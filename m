@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795904958;
-	b=nOyLevqcbSL8DPEALucPr93Adk94g9zZgiS9NfAAwenLJbDs556LzinSR9Xo7PUhm/O/
-	 TIONal3Yor889uW9ZpM2DP/3Y/aCnjmDcx8GTkIJjvTnSx7MOYapHyMUF06PTEb89mwXe
-	 Me2T/FuhHhLfvLk8EAtNU71faWoI1E65d9VfqYs1XjuPJs4fZJwm8fP5mgEb8pR03kgEZ
-	 hvrbul77zjV8hXtplsD3cXwXmtbg2Goz987Gx2tscLTnsqgw02TAtlccy9meSIdVQ6fCi
-	 kM1ivEbqT+mMfw8oGadhs6vBh0cGRwOw9aTkGQctPgKBo2ActVLWNwpbBsoT8GZMbew==
+	t=1795904962;
+	b=PfjOJoggGd28OcMaxjpktoXErfLQb6KutIptUDOL0MZeZWbENy4qkx1nF+xKWdLHo8J2
+	 u6lE7M0llJpNvNTsTu8SB/4b5NevdY2vImj+S5y4kA+f9WMzRBXL9RU9SWm6mLFUJ2M1p
+	 lT7EK7O2qz0Ft+3u7iQT+LmlEwWlHjQjMgbBp5KQYGC8h0aYdlibIwflPZOTSRoeG1I3X
+	 k2R8Fkmjs/6Y8CxUrPoO4SRY1mbC9HvzFzGqKB1uf0OuwfEgokDRDfOOeKu5uvBW85qPx
+	 ptbUPDuCdefUeBxHD9noYC0SOvfqmBdpvsCOaqCQKdra8ncIBLZy1SSoE9njwAZNBlQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904962;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=71nOhDxBTJWA84fDK68OabtNf7TOhbg6Sy53mdk5UCk=;
-	b=3cJnufbOu6M2x3gnL6PUiZhfcMKp6aoF6i7q6yjwHj6Z80IIkCzab/daOKQLwOclZlJv
-	 ulye5Xc6G8CofNxie3vz9x6zY798vhrj5Iy01ua4rdA1GrqTtgIbmjUNpDdBwCntgiQia
-	 8FGWun9HzchzbWf0f+PdGMv+MmZNEfGEpdWHMHzzgklrUeMlsjVziJeHyxOk113ZtAuwd
-	 +exHvD+oNTbKP2XX+HO9i2QM3sM502q2NBqlGfKGygRV238FGPIaliWdEkO7Lsu/Ngn8L
-	 Kuetl9jGE6ZILL6B1OVNIVjq22cRl2DCMyx8IjVnMAAfeBNbhRttWryJTxG0y/1CxJA==
+	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
+	b=S9bLUHRD1FTFFiELNZzhgJ0l3Gebd0/fxmsWd1kGtIzKiWFmFTkYrp568ZQL3EPrzpU/
+	 RRWmwJWpYS5BV9DCT8rtqhDS2hEsyGAWiJuep1LAuobEJeNX+2o9V97Wi54tmXwSz+F7v
+	 FuMG4EXsMqhVC4PFtthGLaAcZFyUcDDODmIPG54Un/KPk57++yqgrbMmxI5WNOXHt5HN4
+	 Aa/mhUicM78vtwdVP550InNutha5kn+ecERC6NaRhUTqx6JOMZTeSmhzDl3EU/vouhbiO
+	 WFixJasGgclhgjE8sNx7RXobhnzIs9E5NTAB4HaN+YgAdJbgEMmOBcUDIhl/iUALabg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wq35a6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8dtkvGI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5892A606A323;
-	Sat, 28 Nov 2026 22:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4128606A323;
+	Sat, 28 Nov 2026 22:29:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wq35a6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8dtkvGI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795904958;
-	b=rmK7nv1ogw7ye+3reY2syNK6rNaHKWON//kNIfmqpJnnyJ6Z38796WSQqi3X8Qdfk+Dk
-	 nq2m3vB4I2VybGAiNklhRAXMYAGWrc9T6DaLgFJ8TCYi0aJA27PThJPkJsVce+LMq5phY
-	 KMy4oXFLMiU+AMtgvpitXBV5q5DTUwtAv7jyeQ9RA1dJE150o5J/vyq0kzGiqJ7Lj1YIM
-	 1e8On/c9okodjY9XwVzZudYdWEQgldemtf8HgXKkERdb1uZcpf0Rv+f386ATVTPdbABxC
-	 01XxeWG5bakIdHPHi0fUbkIOfL7IFs/Piprv6dlOtgcZ/CadgpN2iWfezIEirxw1o1A==
+	t=1795904962;
+	b=CBqWcFdeJ+pc+Clip/q4HRbcCythRG9rOmHej1VOcWPKQStzDXzW/cITY0wSqwEF/y0F
+	 BJvyFk5B3Jr8htYoOClNvdYr/uO1vfJR+2qi0YIRIwP21FbFVsLAGaLt3dgadORLIbug5
+	 kysw7Z2yIT82CaRBJvSRT7N2pvtWvNcEkio6ifOukF6SCmINS0io9atjHCuRMge0w+INt
+	 p6IZoThr4EcRMcy2U9CA2WE0pwRFiSwZb4oO2GD6WifKwp+jgHES/ZBmQiRsclSWKcbky
+	 +rmRjip+1As8ytw1evxbD7qQtXNBLMFBw/c4QrKTdlItazabnxro4XRyvosNprbQa8Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795904958;
+	c=relaxed/relaxed; t=1795904962;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=71nOhDxBTJWA84fDK68OabtNf7TOhbg6Sy53mdk5UCk=;
-	b=kphhJs8fP7vfjs7pXFXDaO1ucgB252QXVqj/JhIgRnoIA8H3QFSMc/r3UVzRsf1y7Tgx
-	 AFYmRTDxSW//FxoyZOUCLJvBNy7qd8pVSBaLP377NWksch48TSYKglSzfCAQ9DuXKkPs3
-	 7E25lnjaWR8GoJwHsfZg+EzUNKynW1Bj/1X5EKcFEQPv58jK1RQlOFBYkSZhfAmYw3W35
-	 las/22scpN3mZw3AsvW8lYzCAoUTP7JmfkeTe8fAkdGIKgBnW/GmnqPMEIqLg8cjhRzub
-	 78jYZssIEVpw7CE4oZD8dOPeZF8TFF+24ZJNndouO+gR6Kp032rJNhfvXnruL4+dEJA==
+	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
+	b=jiCqNKVaCEIdvNkyRmBWwMrl9AaPAQQ/pdgdqsolJ31WxURZsbQw+Tfa/eecTPetLXWV
+	 NX4NEp8RFuZMA16yx5p7SHnumGoIL/xWdFhu3tTBQfiO5zedHfOt9exHY+PykRaBA8qKN
+	 FzhkXlVltqE+v2pPN1OeiHiOh0P6SajuY9zcI9S/VyCJgzbnUVEYLSgKltOVQSdpPix1T
+	 pbUewCTF+YxWw59QbLubvHKQUcRo/TKdAs5OCe0u9qAnwnaK1fBWVAZxxurhmCmuEsDcZ
+	 Jcg8jVmxYu93zpMbjkO/1SuVYjBIMV6vhACIxi1eGQjnzPPfTvMN2UgAhf4wdwyJMXw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AC6901F00893;
-	Sat, 28 Nov 2026 22:29:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D021A1F00897;
+	Sat, 28 Nov 2026 22:29:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904958;
-	bh=71nOhDxBTJWA84fDK68OabtNf7TOhbg6Sy53mdk5UCk=;
+	s=k20260515; t=1795904962;
+	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B9Wq35a6f2Su4t+fBm3jyyutviEAHlGWCJiqW+I2oz6H5Agx4f97O0OmV+qD44Cz3
-	 eh9j7NNCQwgEFsy44FNFobzU/Gd2+nOEJAG8yfmy1Ue9hiTOHeabh5RAhG+kHe3WbU
-	 WT3mnGZBNitDw753hcb3PRYINtljdVjT9uFIGRE0y/nsLkkyHlIJz6ZUK7g+0Aij9S
-	 +fhAmtpAIg9C1/jxHgoY9uucYVAwr0eyT5C4yzOfL9NQTbFpceZrd1MLadtIsG5W+W
-	 i/k3WMKIROZnEoU4M+c3tE3em/WP7/ZlhkFVYk+MWJ3/a0uUlgR4bw/HireVH/3q0y
-	 rhAai0SUxzI1g==
+	b=X8dtkvGIghZd3Lo4zmXk7wh+57ugmRbxF78SfY/nHub/JmpgU3RwJIOMnpXkehFel
+	 UfvZUYS83oEgcExXHts6i0B71D8QrR62uiwIKQPmghbVm2DC5P+ROO0a1Ab5Wq3LTy
+	 PvIKnUb4D9HLy9DBOVm9e0MqKyfuwYoUr3YAGJ9+1wfhURW2j4p06y7UKRHUZcvmq8
+	 kKjVWZbGH2lfT1XlMaNNkeHoTKL9eSPcff1uX+M2MMhuIDxStcmT+EjOHC/4quMzk/
+	 AIEplE7UUtQ5vDEqI0RtfvHnSFSpztyoJXEgF3EK2f+0KWoavasgMzvHeK95/AZ0IR
+	 Gch2V4X7A3H8w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3DC2F4E283;
-	Sat, 28 Nov 2026 22:29:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 62AFA4E283;
+	Sat, 28 Nov 2026 22:29:21 +0000 (UTC)
 From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:29:16 +0000
-Subject: [PATCH] staging: greybus: audio: bound sscanf() string widths to
- NAME_SIZE
+Date: Sat, 28 Nov 2026 22:29:21 +0000
+Subject: [PATCH] staging: greybus: loopback: change async field type from
+ int to u32
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -84,23 +84,22 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-greybus-audio-sscanf-bounds-v1-1-0477ec86d253@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALxVC2sC/yXNQQ7CIBBA0as0s3YSwIZYr2JcMDCt4wIMI0bT9
- O5FXb7N/ysoV2GF87BC5ZeolNxhDwPEW8gLo6RucMZ5a90JacSl8oeaYmhJCqrGkGek0nJSPJr
- JRu/I+DRBjzwqz/L+DS7Xv7XRnePzW4Vt2wFoEzEfggAAAA==
-X-Change-ID: 20261128-b4-greybus-audio-sscanf-bounds-3091c62b06d9
-To: Vaibhav Agarwal <vaibhav.sr@gmail.com>, 
- Mark Greer <mgreer@animalcreek.com>, Johan Hovold <johan@kernel.org>, 
- Alex Elder <elder@kernel.org>, 
+Message-Id: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMBVC2sC/yXNQQ7CIBBG4as0s3YSwaYSr2JcAP5W1ABh2kbS9
+ O6iLr/NeysJSoDQqVupYAkSUmxQu4783cYRHK7NpPd6UEobdj2PBdXNwq+UsrP+yVZq9DzVDD4
+ YowZtLI7oqUVywS28f4Pz5W+Z3QN++lZp2z4CbCOiggAAAA==
+X-Change-ID: 20261128-b4-greybus-loopback-async-type-3881628ae7e4
+To: Bryan O'Donoghue <pure.logic@nexus-software.ie>, 
+ Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev, 
  linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904956; l=2497;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904960; l=1577;
  i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
- bh=UE1qlvJ8vmZLZWZtK6/Tihftr/TSTad5WktIBiNaJvs=;
- b=SmQYAizJweC5IfED0iPm9qY5OmVGhwjdkJd4UO1O5zOBctj4uAMt9Z69wRyMTZljtyheNk+gK
- rRkw5SN5fgNC0eJaMgVRqas3SRdAdnMr/buQg4GIcRgJjOQTy8X5Opd
+ bh=hEIHRl+yDwUff6IBCu0V1F6pBTI5WLE8GFz/BWgIh9w=;
+ b=3nMnKGx25fvIwZbHBMU0IY1wYVZ8/QXwesEghotsqeAXvR+4P+L0epQc2G6V7dPlW4RYgurNH
+ R2RPGoo/hwLAL0tmq0RWeInaiMdkAVyleUW+rpxRoFanILFi95jESWK
 X-Developer-Key: i=takano32@gmail.com; a=ed25519;
  pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
 X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
@@ -111,20 +110,19 @@ Content-Transfer-Encoding: 7bit
 
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-In gbaudio_module_update() and find_gb_module(), sscanf() reads strings
-using unbounded "%s" specifiers into stack buffers of size NAME_SIZE (32).
-If the input string contains a token of 32 bytes or longer, sscanf()
-overflows the stack buffer.
+The sysfs attribute for async is defined with
+gb_dev_loopback_rw_attr(async, u), which uses "%u" in both
+sysfs_emit() and sscanf(..., &gb->async). However, struct gb_loopback
+declares async as int rather than an unsigned type.
 
-Limit the string conversion widths to 31 characters so they always fit
-within NAME_SIZE including the terminating NUL byte.
+Change async to u32 to match the "%u" format specifier and the other
+unsigned attributes in struct gb_loopback.
 
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
-Verification: compile-tested on x86_64 with CONFIG_GREYBUS_AUDIO=m
-(drivers/staging/greybus/audio_codec.o with W=1, 0 warnings;
-drivers/staging/greybus/audio_topology.o default build, 0 warnings) and
-checked with scripts/checkpatch.pl --strict. Checked against linux-next
+Verification: compile-tested on x86_64 with CONFIG_GREYBUS_LOOPBACK=m
+(make W=1 drivers/staging/greybus/loopback.o; 0 warnings) and checked
+with scripts/checkpatch.pl --strict. Checked against linux-next
 (next-20261127) and lore.kernel.org for duplicates. Not runtime-tested on
 Greybus hardware.
 
@@ -132,40 +130,26 @@ The change and the changelog text were produced with an AI coding
 assistant (Gemini) working from the tree; I reviewed the diff and the
 reasoning, and I am responsible for the submission.
 ---
- drivers/staging/greybus/audio_codec.c    | 2 +-
- drivers/staging/greybus/audio_topology.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/staging/greybus/loopback.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/staging/greybus/audio_codec.c b/drivers/staging/greybus/audio_codec.c
-index 9a4f6bca8..2b3d834bb 100644
---- a/drivers/staging/greybus/audio_codec.c
-+++ b/drivers/staging/greybus/audio_codec.c
-@@ -311,7 +311,7 @@ int gbaudio_module_update(struct gbaudio_codec_info *codec,
- 	}
+diff --git a/drivers/staging/greybus/loopback.c b/drivers/staging/greybus/loopback.c
+index efc69c10c..02bd8261b 100644
+--- a/drivers/staging/greybus/loopback.c
++++ b/drivers/staging/greybus/loopback.c
+@@ -77,7 +77,7 @@ struct gb_loopback {
+ 	struct gb_loopback_stats gbphy_firmware_latency;
  
- 	/* parse dai_id from AIF widget's stream_name */
--	if (sscanf(w->sname, "%s %d %s", intf_name, &dai_id, dir) != 3) {
-+	if (sscanf(w->sname, "%31s %d %31s", intf_name, &dai_id, dir) != 3) {
- 		dev_err(codec->dev, "Error while parsing dai_id for %s\n", w->name);
- 		return -EINVAL;
- 	}
-diff --git a/drivers/staging/greybus/audio_topology.c b/drivers/staging/greybus/audio_topology.c
-index 82d6339b2..a69e5e348 100644
---- a/drivers/staging/greybus/audio_topology.c
-+++ b/drivers/staging/greybus/audio_topology.c
-@@ -28,7 +28,7 @@ static struct gbaudio_module_info *find_gb_module(struct gbaudio_codec_info *cod
- 	if (!name)
- 		return NULL;
- 
--	if (sscanf(name, "%s %d", begin, &dev_id) != 2)
-+	if (sscanf(name, "%31s %d", begin, &dev_id) != 2)
- 		return NULL;
- 
- 	dev_dbg(codec->dev, "%s:Find module#%d\n", __func__, dev_id);
+ 	int type;
+-	int async;
++	u32 async;
+ 	int id;
+ 	u32 size;
+ 	u32 iteration_max;
 
 ---
 base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-change-id: 20261128-b4-greybus-audio-sscanf-bounds-3091c62b06d9
+change-id: 20261128-b4-greybus-loopback-async-type-3881628ae7e4
 
 Best regards,
 --  
