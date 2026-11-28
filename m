@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795887366;
-	b=5Jhr1t+PIsGdBtA1qjro3aQrM2KXhJvC/+nHFBfMRhKhtGIdAkk+bM6loP1HzQKnWirb
-	 P3O84CPG2uMLGBFOp2Gc4pzQXNklbLolVbkeOAbVIoG8FnYkv3MnZ+NaXLq9VfSVLYjyy
-	 Q6AWKhB4Z+S9yuy/L7sE6atWU0VArNtjo05oprhJOwGtU8nd+mkMS+Y8y0h0A/jbfJkft
-	 88SNGOZrkjqAkNL+o/fdoNk35yVPD+vW5tHqGFmz2arNDM2RDq+9fDnhB5RkpoTdmbzIN
-	 8SzX+fckbGf6BQ7D8NfmWo1DwDdzcZ7augOgHqXZuSVvSJGm3AQXknYQCytbAEWdkug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887366;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fHfc3YvkhS7yl7zz2uqEmuGOXvhYSIj9e8VlLfqofRY=;
-	b=OkeVD0kOA/6FtJ1G66+0abcBpkCR87ypUPmzAwj1lLYLVDPLzZTemkmBKs+saHq+S2G7
-	 35XXdyBzbnxfoMqGeWDp0HgMSxx8r86IjYEb2rf6aL1dNMXFEGmKBkd33hPLuIHZFm3WC
-	 q+Q5raprS8D7WnYHSfUrxRbh1GIuOXxzJOz1lF64tzflhwIoQqz9COXT5d5wuTdcAHP+C
-	 VuMEsnsdGD6xhdcOFeTBl6SUB90NOncjv/VDyQKcnJ8DU5yXnNXOSmddIPiy+QwyoZsAn
-	 ts0F1Dfmc+oYqQXtzo9VIcZPw2sI3BBt+SL1WuEEZhL50hFvkGsvQhQTSkFMtoeZAzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c6+/epOR";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1CE606A689;
-	Sat, 28 Nov 2026 17:36:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+/epOR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795887365;
-	b=AcY3hppY8lNQANpzifW2gY54ttMleRQbN89fOoKZvflmIWwqN+qub4Zry6IufPXOIqo/
-	 luUYeq6Fj0qD1ZtAQYQ/XM8CBFnQhE04LFJRy38LmVl8Hop5NFROi5WEv3UZB/GRzY0lw
-	 TBOFxJ9QHQEwx0uPvY66E6OkU9gXOvkth0YyxjYvwqcSNd0++PA4NLPj8vZjW6xq9fQZF
-	 fcq3UCH1wsj1U+Jcom6vb5dzNP8qmikaPe+gu96EiXeY8oqE4kSqAiGgLQv0XsbcqPE3k
-	 OPkuGtiHkn05Y1+vJvnRF0fXn+oF6lRLLUOBbOzRupLDkduIrNx3lQ6SsmFjkuthYFQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795887365;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fHfc3YvkhS7yl7zz2uqEmuGOXvhYSIj9e8VlLfqofRY=;
-	b=ysrgTH7PPjRG5BFuCv/fAlsFAkV1qoDuVPyS3+TZDKN3sG7ob5kDuh74bcf9frBOci3K
-	 g2KBGGtjXivzSIfkvWFafbOvq+9PrBuaTpFiX7gY+HAMQhMCXDI2TZ7OphebBvvqltHMk
-	 1SZF8UEpQArbD4pnN36TuGDttbaZAnsfJiuH6VpmON7dEEC4ego4ptkQBbisN0USifAXo
-	 ji8iyj4SGlTiDViiXjvtb8dsEQeEDyLzSzw2aO3Fcpfevzd56Ha2OwLrgrzW1NwvSQHfj
-	 yHcEInY4j5uVmKgo5u1WUpRWcslebEXzVrL7MSinLhZRYVOziBCW/HBlyDmOyk4sa/Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795890659;
+	b=i0N2RV/grKZWIm6W4tXAW23SrO9X0ys3++PvrvWWOTOhLCKeZNUslfji15WJj3v4/xvE
+	 ejRDTqT2YzpuBcD7aMVI4UIVfwvxJVrL4WwJYYFXDYJDbA09gsojpYndQ9lpMJ0YTfEAC
+	 MY3y9rq8otz7CMcOZkfkg09uVShoFxAqPVvLa+ALZ0BlRw5PMeOtbUG7vr6si1b6sSmOq
+	 t7S1c6hPZdQPYzwuJfKhZLjotYXMempsB5EXzCI9QZVVnLyuMYq4RJfnwA5JJBr8L1sv7
+	 snWZu/4Hjk1OwoJv3ZoVJ8XG24vPjGYEd8RKNvB/B5teFqK06T7VW09gaGEalP/2hWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
+	b=Ao9xlh3KCB0c4C4ntKvY83XyVF3TSs4kqccpnsUTNdEJ9ErHkCDp134spdcIWjHMKJ6k
+	 R5ciAAwBiHsZW4YFwmz9/bFhCPuP+g+93iuuvXzmWJOWP3vJny5M4bMKtOwU7tkFaNsHD
+	 PAS5HoJXajwX/VpmYbFZr3BC+Kpilaim5jXfFlE6fvHkBEdFEesxK5cYB7K5zSqvYfA32
+	 gDKQlMDcRtcH4t7L4OYbd1i4OY05kgn5JiFvziEfUpGD3VUkDNRCmcnV44pZ+2cHoNa27
+	 wtfC42fb6Fl5RZ1kaJzKvItIEZIQbGPDRqK4kdZvi1zvI8e1PHkZ+MVRPbTCmk9MegA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zbgoRJrc;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0ACBA1F00923;
-	Sat, 28 Nov 2026 17:35:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795887365;
-	bh=fHfc3YvkhS7yl7zz2uqEmuGOXvhYSIj9e8VlLfqofRY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=c6+/epORJWpFvvDJtf/E6E5HwL7YvvznXzVotIT/r5pnvYJTW+nWDhPvASRVaczIR
-	 BMnO49x7QDf09TV9+5LXLga9NrGNpIQdl9+acqu4cFDcJxxxGzcOvaofa6xDAK+7qx
-	 BmzlhB3+HZMagtd5Np+89/Ovg+/6lbVUHxbK9n+Qdnn8cnuBuXdjcRzEKoQVOCFDUS
-	 STUJEA6SYTzX/6xD1LrmY8WjmJieKnPBYY0UoaOZ44DOx4pN4wEIzkwF5P5H1EI1q6
-	 YDzPUnHqFQcZtreXCSIhOqqjWrKzZigm3bFB4cXl1k2rBHsOM0Moo+ZsbJi/o5heaU
-	 d00lGIsDUhfcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88D414E16F;
-	Sat, 28 Nov 2026 17:35:52 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:35:52 +0000
-Subject: [PATCH v2 1/2] media: cedrus: fail buffer allocations that do not
- fit with -ENOMEM
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F990606A31C
+	for <linux-staging@lists.linux.dev>; Sat, 28 Nov 2026 18:30:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F990606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zbgoRJrc
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso65030615e9.1
+        for <linux-staging@lists.linux.dev>; Sat, 28 Nov 2026 10:30:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795890658; x=1796495458; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
+        b=zbgoRJrcDAfKyvb+sKa2DasxqHOrIxv80DKgyACPqym8hmEGJ5dlIAvkRZKj+G5+Fs
+         JXNas3iiyxWs05B7uSDWfCC6vcisJcZocUxSxRRpKsTdxFK3NCAkdl/UnxYrN9o+/822
+         9HG6dhppvfN4W77IYlRYOX3eDXvfo/ElVmu9VUsaiFWkxWQt/ticPHq2fIgiD7NPBWbW
+         12BE4qRydnxdA3NThKIKYtukHiLtlVhAgy3PqQUGze/9CIEVkHPqUvNzOc9bYTE/aGVG
+         kS5vPqPjT2xa+ETW/p/tOn22bv3zd0myUUdOrkJWgceGla00m7k3fZsm3QQW7/wJ9dNX
+         rO8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795890658; x=1796495458;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
+        b=LtZZmgMOLpdurBCUD86epPmadwxsk8cp7b3Dh4eDe0Xsfrxp+6nbqoPDV55y8FG2Yp
+         KDjGhq3J+IAtldQ+BXsG8i5d561VXPB8qpQ9E9gD5q2hEjjwOTNrM+RgW5nUXwmwAUvQ
+         RQTcKgKJPbrwu/X1G2aAXlyE3XLvuPJs4wqerwLt2uCo7zt1CHaLEoY7DrFrYPYXyage
+         npEkf+rg/DUUBcgGul09ULv86E3+Pr7eAAVh5Vb4Cos/g59n01ptY7gZDmQgutd+NvbH
+         gfxTTIZRjKvqxQmIrpRDTIv7Dee8EMuY/aW9SLgPbf7Sb5wYqk6EI2MEQf9aVbqYMjrn
+         nDgg==
+X-Forwarded-Encrypted: i=1; AL+hErHUPSMaJZG2g2hMJOiIXsn67Bu8mo3/XLXLei6ZUIZKPyOHcB74IerRuTcnMLsMHLNDBaeusK9Sw5sKY0MR@lists.linux.dev
+X-Gm-Message-State: APuU4Z+dR7EObSgpRVPRpgure/tDshbsb2saJkizSPdAdpvXHhHIWSMk
+	lD9ag6IQSGWcHnGWp4IFZvmcaXjy7UV8T1a9uF+A85rwHffDWzgX8Mrj
+X-Gm-Gg: AZFdTZd4egira2l34H5ELVlLbBwQbV7Ws83/i65jgn7dXh4jIg0/+RwvvJJa1lcKZue
+	F4iNqTisn40YBPOJJeqh1dFIVvMo773Ak5IFY715UkNH8RjR6qU0Uk4LBxsXpFhlhLcy8Qy78rM
+	tyzbOMAz8UuojS6XoekVKFygIvBAbzQIrJt+ayV11OaFI2yXy/zL12UFsIeqaB8OJToAtcsAl4l
+	sP3WWUEBMWB4Xcq0PxnWBXvVEzT61URFYNsicsT/2m5EvfBuwFuzImuaH8QFXcl12je+7DSbc5w
+	8GQj6f+3FY9VWkdrkcjVwTaDs0K5gz0Md6lBoGR++V/xe3+6HZZdRWF3oIIIESZ/bRdM3yLvA7w
+	Fpf+ZF2F/CHBaMgf4E1XUbZWMT/a2I2oQEuig0BYjoy+LPm0lq2YD50pNUoN98hCmU/Vm8DMGdZ
+	cuzeKDsgGMZDj7ciQMLB1jkpKbO6bvvlexhPfZw6e2Se6Dg1wgzAY607dky5kGnzSv4ePDEplgp
+	4M08nc/TbiK6Aulp42QIcnQ5e6cbUy/p+e+mrt+HgayDntO3tO5WuPrfd6Sqqqk71rdk/FyMvCx
+	zVeKT5En+cTOKXhY4gJmyWRTCebGzhWErvxhMkf4/EnMmDFBfPMoCUID4Noj+DrQO4bVgkTSl9H
+	vfhmf62xPfyGqAVBVjygDGRxelW/JPIyEOfeh3rcyUs1pOmQzoXPE6ZuXDKD/vCQTHaBrTDAe2M
+	GsQOQznsYi8g03DCnTW+mRsqB9YjJxAIK134pNDTJTu80F53vKPM1Y4DpIRF7tPm0xe+3W5zHGq
+	g3+Ic872S/U2uMtdINcQUjqPg==
+X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr690441835e9.12.1795890657825;
+        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
+Received: from jernej-laptop.localnet ([2a00:ee2:6a02:9300:bb69:6bcf:1b11:e85b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm772328825e9.1.2026.11.28.10.30.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Hans Verkuil <hverkuil@kernel.org>, aiyengar1990@gmail.com
+Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+Subject:
+ Re: [PATCH v2 1/2] media: cedrus: fail buffer allocations that do not fit
+ with -ENOMEM
+Date: Sat, 28 Nov 2026 19:30:56 +0100
+Message-ID: <RfFbI8ONQVOfjM3r1bq-gw@gmail.com>
+In-Reply-To: <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
+References:
+ <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
+ <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -83,69 +109,57 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
-References: <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
-In-Reply-To: <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
-To: Maxime Ripard <mripard@kernel.org>, 
- Paul Kocialkowski <paulk@sys-base.io>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795887352; l=1307;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=GKc4myzCoKXcSVUjdfaxlMm9I9Iejl8cgwb8m6lxa2g=;
- b=HDrLG0HP1UVKFvL84PbBf2CZVHd6CCYBbjQnJgLfZ84ypLJbzlKz5EjdsiWqzOcKrltiMozKQ
- SDuf+7RxpmADaBjCR6V2quKey31b0BjGgkMsGyWKaAQqLrkkCw/TkJJ
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Dne sobota, 28. november 2026 ob 18:35:52 Srednjeevropski standardni =C4=8D=
+as je Arun Iyengar via B4 Relay napisal(a):
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> Behind an IOMMU, vb2-dma-contig builds buffers from GFP_KERNEL pages,
+> so a buffer pool that does not fit in memory invokes the OOM killer.
+> CMA allocations fail directly and are not affected.
+>=20
+> Set __GFP_RETRY_MAYFAIL on both queues: the request then returns fewer
+> buffers or -ENOMEM.
+>=20
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Behind an IOMMU, vb2-dma-contig builds buffers from GFP_KERNEL pages,
-so a buffer pool that does not fit in memory invokes the OOM killer.
-CMA allocations fail directly and are not affected.
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Set __GFP_RETRY_MAYFAIL on both queues: the request then returns fewer
-buffers or -ENOMEM.
+Best regards,
+Jernej
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/staging/media/sunxi/cedrus/cedrus_video.c | 2 ++
- 1 file changed, 2 insertions(+)
+> ---
+>  drivers/staging/media/sunxi/cedrus/cedrus_video.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/=
+staging/media/sunxi/cedrus/cedrus_video.c
+> index ad4ec3490775..9b2d24e77fdb 100644
+> --- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+> +++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+> @@ -602,6 +602,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
+rc_vq,
+>  	src_vq->dev =3D ctx->dev->dev;
+>  	src_vq->supports_requests =3D true;
+>  	src_vq->requires_requests =3D true;
+> +	src_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
+> =20
+>  	ret =3D vb2_queue_init(src_vq);
+>  	if (ret)
+> @@ -616,6 +617,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
+rc_vq,
+>  	dst_vq->timestamp_flags =3D V4L2_BUF_FLAG_TIMESTAMP_COPY;
+>  	dst_vq->lock =3D &ctx->dev->dev_mutex;
+>  	dst_vq->dev =3D ctx->dev->dev;
+> +	dst_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
+> =20
+>  	return vb2_queue_init(dst_vq);
+>  }
+>=20
+>=20
 
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-index ad4ec3490775..9b2d24e77fdb 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-@@ -602,6 +602,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *src_vq,
- 	src_vq->dev = ctx->dev->dev;
- 	src_vq->supports_requests = true;
- 	src_vq->requires_requests = true;
-+	src_vq->gfp_flags = __GFP_RETRY_MAYFAIL;
- 
- 	ret = vb2_queue_init(src_vq);
- 	if (ret)
-@@ -616,6 +617,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *src_vq,
- 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
- 	dst_vq->lock = &ctx->dev->dev_mutex;
- 	dst_vq->dev = ctx->dev->dev;
-+	dst_vq->gfp_flags = __GFP_RETRY_MAYFAIL;
- 
- 	return vb2_queue_init(dst_vq);
- }
 
--- 
-2.55.0
 
 
