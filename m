@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975687;
-	b=JKC+IHqXlnRYWhFyx9YFgkMnsvglOqYko+mYA91WyhHRLFCGYMauGIgeZ+UJlsopBRf2
-	 XjPvUDXLFZ9PM9KOgqjKicGTu/dNLtIJGxN4eL5rFBfE/LmsXi4GG85ysFcPlSEts167P
-	 vRsIiXzXnhjG0nUxf80dyufo/ULlPoHqC9HHXpxuoFgMpZCz9NKd31oQYDYesLnDP1RoD
-	 ZZHf+b7f/B1xbffQRPo2m6304Sn3nI65dE63J9AuSYS+CLqHOd+36vsjB3IrgFaAUs/DE
-	 AhBU7Eddncv+L2kLJQdekXrnGNZNbIMrplDYct4o59MwPP+DSvAO7J50wonC6PEMutA==
+	t=1795979429;
+	b=5nI24zOyHt+lKRuvVkiDnvP3HS39WyJgx3ro2N9xjWRowfMeWaHIIiXUVocPqL5OgVGW
+	 ivk8fHXkpA2vSP8zwO2EPk7DvOKbEyMNiNWhHr6+Yq/J+2re+n6b9uOgC1Ynwddmsb607
+	 FP+yKypDRtLRpYtaqZvsPpmZyabJvqG8Q5VCL7XDfrqxy9Z5DfWJKOL+t9pYOoXRZVeLu
+	 doFCIOmqFsJe0+vhZzCzLIQdN1LzTJndXRZ7HaxPRuG9WmlkWHF1B4ba3zf61FN1M6tDG
+	 DwhnIWJipg+dR2a/8+MqZ+U9/+fpBbhuEbblrEa8oFJYKXpDqgCfAG2bYiihCoAmXfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-	b=QV+LnEW0FHijRJ5pG7+0p/ynFuFnJMsxmirhvfjXZ5ez14evlTLPWVuUi5gfrPyqvUFp
-	 rjd0Gf/76ZZb9IF6INyRyt5HvsRxOdvU0T8jwxga7E8+Ib1ZnhsSt/EyVMKUmDFEuvuTZ
-	 uFFqc6dsmNFueogjmISiLsXLOGM9nwHJRd1kzlZHuwpRmWb2klaXev+EyUExi/KjG9U43
-	 dvVJ8CCI1SEH+n7ygTO5p4WMVXV2wDxg0Kn6rTbIRH4nf5LtvbgnaRhBZ0vTf1Bq7JN0g
-	 rGlmObgSvmk6+s4se3PvH4COR3KhJAk6Ybq0GwtJ1RVPqauwtYuT5N+YaZbitn93wlQ==
+	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+	b=eaSYZ5/gqE/PAEpH7+1OewyX0wN/QwmXGWlnW9Tq81MjvosYpESF/qGfJAxRneJJs4+R
+	 BRczlqsTHryyAS/zTQ2lWU1lJu6TVf1zzPajOF94ej+o6jvPETgfWn/cGW1HXjrGoPWhW
+	 U137T7VtjAgPtykK0XUsQ3jVpAZpUmJZIlBzoFy+9D2pX/5mtmSlwmp/BvB2OoRM0nGOv
+	 bRnkCEhvlw7NXm8I52/kq8k1f5fBz3eGJ6G5IU+htVxFHjvjFXWL5EDBvomJuUFOCVWP8
+	 9CrmvoweRQ93WjNBBTs9gk95XWxkfrzhv4AfaAmO9B1Q5rfrbZSBNd4a4dW3z2tvLZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="knqOo/UH";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEf21dLu;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D5E606A68B
-	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 18:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D5E606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44418606A325
+	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 19:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44418606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=knqOo/UH
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c51d158acc6so377137166b.0
-        for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 10:08:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEf21dLu
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92116a3ef3cso114977656d6.0
+        for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 11:10:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795975685; x=1796580485; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-        b=knqOo/UHFDZCpAKpCNOPMXRbHyK6GOQDaGRSsmujzAhj5kFCGdbIAVUGtgvyj9Q3xa
-         z4xiZRbp6VdS61eMT6AxhHkY562eQMZZzqTXHSfg/0PaWE4N/TBIfeP2LIIijChChra8
-         +pW44wN54E/NaY9DX+qxxV8bd9uZ3hdtv/TMIgnxc3v1DqSoY4uinNmkYbxBEaZKPbEa
-         wJyei5dWc0gCyiNROyk6DzlUGomU4zL0CZ03IEB7oanlJkJM38EkAJXPkLU9p0pJK7fL
-         MqevSMr2Go7LZnLCDtHWyMbS740sSK5QTly0Lhbhzh3dV2TY6Q75qnQEDMTMLDQiaiQj
-         Igcg==
+        d=gmail.com; s=20260707; t=1795979428; x=1796584228; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+        b=sEf21dLuNvp2MTXR+KzbdgL5M0EPf8PydYFyVdoVWuDVjElz0+jdz9isBH2/EQFK2s
+         9THQK7KFts6kCyLmER7rZ72upd7uM5Oi1mgfcuN2+WqJ6YB4wuZ+klZAi94jGMurO6pR
+         2paMMVvuqE2Pha7Ts4gU/AOM5An2LaqZEWnNxQCrYgRj05ZaQYtnGLAwr084A3I14SwL
+         TF4BnUsPmHaCbQ1sU9BOXAPIQLzk8Fh4HA/Jp/72oFEZ02QY8WXnVAUkSOk1zu8GE9Cr
+         tVwUNe/yiuPx3JsyNGW6f49D7HJlpKJ2W2qDoWMb9qPWccGu8pYQHjwE2MJtT4DFwi7J
+         pFqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975685; x=1796580485;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nfSTV7Qg6+YKNRSA7wp5ORSmxwIgTJtrGYFqpQ+OR1w=;
-        b=sj+M54Pp0BwGzMqI+vbHduy9t/ohdx8XMamqnuE5EqIC5r38jto3aLIf+3wCFezIk1
-         x76CJRhknUf4qRcuStB8fanmyqr+Joz0Mt5voDB2llMl4VqS6sdSvQjIm7lTwBzj3PMZ
-         JnXc7HnbKWK5Xkej375Vk6d6XzYKYV5opfLAVby47NWXPLgkXZRd0e0hV0Bh5HaydCnT
-         cYUxUABsJapvWxTaIKL0R4ovFW3R7tDKfQCRVrGH3gb6WyAHExZsiMVJzCWGnM74pXzj
-         mk47TwyFWriYEOD7WrtWpfMzoEfXt1tenW5oq/zGWIqekzmfId5NoGGBWCCNJDwqHwwq
-         E6WQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmc6Sc2BURMTaJFBRZ+zcwZpNS4vJPYs5aMLH1DJoEYQII9RLqom07dil7uHapMpWzJFtbbXYETtO09Hfc@lists.linux.dev
-X-Gm-Message-State: APuU4Z/pbdLFxmPYnhYe7jHjOsAM1U2dtwM/OLXugcal3+VnJsuE+Bgw
-	Of88R8abFMPN63UXi302y/PvTsvLWUah3Bbgxz4GGC/Kc+3q3wRVVYrv
-X-Gm-Gg: AZFdTZd8IAVCcj8Dl8zYBFszJ4f8ymDqfI8fPM2ybms7YiEZaBO6aBhzN11XV7eJlbY
-	myfeh6HntpszEIPnzwyzf8V87IIDA5kmDftEEmHHhp1//ViJ+hvqh51UUEvwa06Ixqt5OOCAIeI
-	8G0DVFEBJmcmCUoLzgTdPhoOXxWHtpheXGYmrgdrFEmRgGT/bJWhNmK3Q8H64d5JGn8Xd6v1gWG
-	jB5X+SSwHvLBvrawgod1d4xUfajUAw8Z5FjE+pdj3Qf05b6jCBGIQQwglfShC9i9IHdEHnlr1EL
-	Ht7ElUInmsBmsXn1gQ5CcX9KWcEcrmqyeavH63zUacet/dEsBr2sJ97TqDFyh8+oB+cDAwJlJo8
-	xaKnBeyBx/5r1BC4v4f5/Y56w7ZaVeR5zv6HJdY9DPAi2wTgTKeN2ZTxjnslFEND0VF6xMcabd8
-	53NqnnyH1aZGgp5nAC6KFg8FruL/M9F5Ig/u8LcGh0+aI4lenP/Ip++Wx3AfDYEr7QOWb0S1OJT
-	4603/QfR/4INaIe3TIcVMfEyEwN2YMo+IVfClJ43jidLhD10NVnQXSHru8D+MMXh9dQi4N9lvbP
-	7/KUy2RkeHMFDvZ9fUoNCHpj9QlKh3NeNry/7ENRTf/WATApN2TZzZbupVQ4MV39CqN0cVW38Di
-	53R+OhuCISg==
-X-Received: by 2002:a17:906:9555:b0:c50:52b5:e17 with SMTP id a640c23a62f3a-c513a5e1d53mr2090792966b.13.1795975685227;
-        Sun, 29 Nov 2026 10:08:05 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1061518266b.37.2026.11.29.10.08.04
+        d=1e100.net; s=20260707; t=1795979428; x=1796584228;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+        b=GtHYXxh9RCvdC78yO9BR4mZ1Frc1iD00kKtYxVnw1pvJE2wNKiwVZttEoUlhlPsg/m
+         /pE8HXMinrxkIKjH89Q1kJYDB7CbHmVXWiUd+8LAS3W6N6ZB/ecPNz+2t9bm2yYzDxvi
+         5uu0DMpXJBlA+puBqiAhG7rqjXxroH/nNOS5GPG9fnPnf3LgtH2810ZcJ7NG3I130d7/
+         +MJSbeziK0PySekbguZikhKJRu2EpOIq6fn/ArlCLFBPgrDZ1GGiNcQKtaElMk2xctn/
+         LYF8fbr+mwlTySy3RtBZkqW1BkRNpEHKChTwfMQWT85tKdrEeloGZBa9eqA1DH+4osbs
+         /Bkw==
+X-Forwarded-Encrypted: i=1; AL+hErGEz9qehIb7V7uAdGT67U9RccZjFwzDE8Wl8jdcAN+gFzCSP6NFM/Ew8o++X/iW6hprnzcTYCjign1XilvJ@lists.linux.dev
+X-Gm-Message-State: APuU4Z8JALjYqx6zaiXhh798z4hQOyoiQgPEh6j1IaRa5PcMPjpS2sWF
+	sRKjgOU54lDvn95EgQmH11hIAczgRR1gWH+b2EFP+1xjtfugeiOkJKmf
+X-Gm-Gg: AZFdTZc7lkO1haBEanQT74l5G+IvUiNJwcA4r43+9NuS/HUdF0dFTqu5d4m/daxrmt5
+	RrXxtC0Ygw7F/SmUkrNd/lL9Kj2FDMTIRdAaCVFX5mVjAtX9gFNZSS9YPsOsda+26QhO11JmCmU
+	rg/oyVdKJNDUTqTBVJK3c/UDnLkiiB0fnEr4jimKU/hSB2iDL35Bezg2ngmyGyiWtx5SSo8OZhJ
+	y+1G9dW5jJ9DbCZKTPjCc+eBgyOYmUaA4N7mn3l+i0Aj/Hc0DtHsfPej3FFXJrpwtFcFpd6e/Yg
+	Oy4my5u5SfBda2nUZqVbMUPmJLcHV10tq2YwywQMtaH8s/jpnz/kFowwEizKzG5/f/MY0CpqX6n
+	WIQ6mrH/ffVrV8Y52PHnoRVQWj2miKgrOCEevaEW5cpHl8Uh+tRs48vzP3UGMc6YaKg/VaKE2eQ
+	hmrUktcjWUacfMVkI1wiFDlQwnZ2Cd3Cpi32q+/WAhAExZqAvL76RQDqLmk+IqT2MUSVuDcOHLP
+	VW0A6UiQQ5BAeM0Hbu5Zjup5s4kKAgcVnPXty28EiO6aDuq9cNDiQI88piCms5KWP/vgZb6bmar
+	oUGwwzXmwEE4Ofq4ygQUoH8AiqhbCZBjPPIgCCmHo1IXv2VrLYnqBO97atYYMM6zO/LwUvVwQF3
+	o71nzIpvtCOn/l8mit+NOPgP7
+X-Received: by 2002:a05:6214:29c8:b0:919:5896:e93b with SMTP id 6a1803df08f44-92134b3f322mr537670576d6.19.1795979428047;
+        Sun, 29 Nov 2026 11:10:28 -0800 (PST)
+Received: from runnervm3lb7s.ob0ekxp3bd2urlvam0p4gi5szb.bx.internal.cloudapp.net ([172.208.109.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213514d20esm275387766d6.23.2026.11.29.11.10.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:08:04 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH v2 15/15] media: tegra-video: vip: Add pad and media operations for VIP
-Date: Sun, 29 Nov 2026 20:07:22 +0200
-Message-ID: <20261129180722.142186-16-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129180722.142186-1-clamor95@gmail.com>
-References: <20261129180722.142186-1-clamor95@gmail.com>
+        Sun, 29 Nov 2026 11:10:27 -0800 (PST)
+From: TAKANO Mitsuhiro <takano32@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+ greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: Re: [PATCH] staging: greybus: loopback: change async field type from
+ int to u32
+Date: Sun, 29 Nov 2026 19:10:27 +0000
+Message-Id: <179597942728.2146.8146570185363401376@gmail.com>
+In-Reply-To:
+ <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
+References:
+ <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -108,143 +104,13 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Implement pad format enumeration, format negotiation clamped to SoC
-limits via vi_fmt_align(), and v4l2_subdev_link_validate() for VIP bridge
-channels.
+Hi Greg,
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- .../media/platform/nvidia/tegra-video/vip.c   | 93 ++++++++++++++++++-
- 1 file changed, 92 insertions(+), 1 deletion(-)
+Sorry for the noise (and for the earlier HTML reply that bounced from the
+lists). I missed that policy on AI-assisted patches in drivers/staging/,
+and I am withdrawing both this patch and the greybus audio patch I sent
+alongside it. I will keep AI-assisted changes out of drivers/staging/
+going forward.
 
-diff --git a/drivers/media/platform/nvidia/tegra-video/vip.c b/drivers/media/platform/nvidia/tegra-video/vip.c
-index 040776775aacc..bc925633b5890 100644
---- a/drivers/media/platform/nvidia/tegra-video/vip.c
-+++ b/drivers/media/platform/nvidia/tegra-video/vip.c
-@@ -21,6 +21,14 @@
- #include "vip.h"
- #include "video.h"
- 
-+static const u32 tegra_vip_mbus_formats[] = {
-+	/* YUV422 */
-+	MEDIA_BUS_FMT_UYVY8_2X8,
-+	MEDIA_BUS_FMT_VYUY8_2X8,
-+	MEDIA_BUS_FMT_YUYV8_2X8,
-+	MEDIA_BUS_FMT_YVYU8_2X8,
-+};
-+
- static inline struct tegra_vip *host1x_client_to_vip(struct host1x_client *client)
- {
- 	return container_of(client, struct tegra_vip, client);
-@@ -36,6 +44,77 @@ static inline struct tegra_vip *vip_channel_to_vip(struct tegra_vip_channel *cha
- 	return container_of(chan, struct tegra_vip, chan);
- }
- 
-+static u32 tegra_vip_get_format_code(u32 code)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < ARRAY_SIZE(tegra_vip_mbus_formats); i++)
-+		if (tegra_vip_mbus_formats[i] == code)
-+			break;
-+
-+	if (i >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+		i = 0;
-+
-+	return tegra_vip_mbus_formats[i];
-+}
-+
-+static int tegra_vip_enum_bus_code(struct v4l2_subdev *subdev,
-+				   struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	const struct v4l2_mbus_framefmt *sink_fmt;
-+
-+	if (code->pad == TEGRA_VIP_PAD_SINK) {
-+		if (code->index >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+			return -EINVAL;
-+
-+		code->code = tegra_vip_mbus_formats[code->index];
-+	} else {
-+		if (code->index > 0)
-+			return -EINVAL;
-+
-+		sink_fmt = v4l2_subdev_state_get_format(state,
-+							TEGRA_VIP_PAD_SINK);
-+		code->code = sink_fmt->code;
-+	}
-+
-+	return 0;
-+}
-+
-+static int tegra_vip_set_format(struct v4l2_subdev *subdev,
-+				const struct v4l2_subdev_client_info *ci,
-+				struct v4l2_subdev_state *state,
-+				struct v4l2_subdev_format *format)
-+{
-+	struct tegra_vi_channel *chan = v4l2_get_subdev_hostdata(subdev);
-+	struct v4l2_mbus_framefmt *mbus_fmt = &format->format;
-+	struct v4l2_mbus_framefmt *sink_fmt, *src_fmt;
-+	struct tegra_vi *vi = chan->vi;
-+	const struct v4l2_frmsize_stepwise *stepwise = vi->soc->framesize;
-+
-+	/* The format on the source pad always matches the sink pad */
-+	if (format->pad == TEGRA_VIP_PAD_SOURCE)
-+		return v4l2_subdev_get_fmt(subdev, state, format);
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SINK);
-+	src_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SOURCE);
-+	if (!sink_fmt || !src_fmt)
-+		return -EINVAL;
-+
-+	mbus_fmt->code = tegra_vip_get_format_code(mbus_fmt->code);
-+	mbus_fmt->field = V4L2_FIELD_NONE;
-+
-+	mbus_fmt->width = clamp_t(u32, mbus_fmt->width, stepwise->min_width,
-+				  stepwise->max_width);
-+	mbus_fmt->height = clamp_t(u32, mbus_fmt->height, stepwise->min_height,
-+				   stepwise->max_height);
-+
-+	*sink_fmt = *mbus_fmt;
-+	*src_fmt = *mbus_fmt;
-+
-+	return 0;
-+}
-+
- /* Find the previous subdev in the pipeline (i.e. the one connected to our sink pad) */
- static struct v4l2_subdev *tegra_vip_channel_get_prev_subdev(struct tegra_vip_channel *chan)
- {
-@@ -104,8 +183,19 @@ static const struct v4l2_subdev_video_ops tegra_vip_video_ops = {
- 	.s_stream = tegra_vip_s_stream,
- };
- 
-+static const struct v4l2_subdev_pad_ops tegra_vip_pad_ops = {
-+	.enum_mbus_code = tegra_vip_enum_bus_code,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = tegra_vip_set_format,
-+};
-+
- static const struct v4l2_subdev_ops tegra_vip_ops = {
--	.video  = &tegra_vip_video_ops,
-+	.video = &tegra_vip_video_ops,
-+	.pad = &tegra_vip_pad_ops,
-+};
-+
-+static const struct media_entity_operations tegra_vip_media_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
- };
- 
- static int tegra_vip_channel_of_parse(struct tegra_vip *vip)
-@@ -165,6 +255,7 @@ static int tegra_vip_channel_init(struct tegra_vip *vip)
- 	v4l2_set_subdevdata(subdev, &vip->chan);
- 	subdev->fwnode = of_fwnode_handle(vip->chan.of_node);
- 	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
-+	subdev->entity.ops = &tegra_vip_media_ops;
- 	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
- 
- 	err = media_entity_pads_init(&subdev->entity, TEGRA_VIP_PADS_NUM, vip->chan.pads);
--- 
-2.53.0
-
+Mitsuhiro
