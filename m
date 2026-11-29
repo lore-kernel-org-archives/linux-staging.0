@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795904962;
-	b=PfjOJoggGd28OcMaxjpktoXErfLQb6KutIptUDOL0MZeZWbENy4qkx1nF+xKWdLHo8J2
-	 u6lE7M0llJpNvNTsTu8SB/4b5NevdY2vImj+S5y4kA+f9WMzRBXL9RU9SWm6mLFUJ2M1p
-	 lT7EK7O2qz0Ft+3u7iQT+LmlEwWlHjQjMgbBp5KQYGC8h0aYdlibIwflPZOTSRoeG1I3X
-	 k2R8Fkmjs/6Y8CxUrPoO4SRY1mbC9HvzFzGqKB1uf0OuwfEgokDRDfOOeKu5uvBW85qPx
-	 ptbUPDuCdefUeBxHD9noYC0SOvfqmBdpvsCOaqCQKdra8ncIBLZy1SSoE9njwAZNBlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904962;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
-	b=S9bLUHRD1FTFFiELNZzhgJ0l3Gebd0/fxmsWd1kGtIzKiWFmFTkYrp568ZQL3EPrzpU/
-	 RRWmwJWpYS5BV9DCT8rtqhDS2hEsyGAWiJuep1LAuobEJeNX+2o9V97Wi54tmXwSz+F7v
-	 FuMG4EXsMqhVC4PFtthGLaAcZFyUcDDODmIPG54Un/KPk57++yqgrbMmxI5WNOXHt5HN4
-	 Aa/mhUicM78vtwdVP550InNutha5kn+ecERC6NaRhUTqx6JOMZTeSmhzDl3EU/vouhbiO
-	 WFixJasGgclhgjE8sNx7RXobhnzIs9E5NTAB4HaN+YgAdJbgEMmOBcUDIhl/iUALabg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8dtkvGI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4128606A323;
-	Sat, 28 Nov 2026 22:29:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8dtkvGI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795904962;
-	b=CBqWcFdeJ+pc+Clip/q4HRbcCythRG9rOmHej1VOcWPKQStzDXzW/cITY0wSqwEF/y0F
-	 BJvyFk5B3Jr8htYoOClNvdYr/uO1vfJR+2qi0YIRIwP21FbFVsLAGaLt3dgadORLIbug5
-	 kysw7Z2yIT82CaRBJvSRT7N2pvtWvNcEkio6ifOukF6SCmINS0io9atjHCuRMge0w+INt
-	 p6IZoThr4EcRMcy2U9CA2WE0pwRFiSwZb4oO2GD6WifKwp+jgHES/ZBmQiRsclSWKcbky
-	 +rmRjip+1As8ytw1evxbD7qQtXNBLMFBw/c4QrKTdlItazabnxro4XRyvosNprbQa8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795904962;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
-	b=jiCqNKVaCEIdvNkyRmBWwMrl9AaPAQQ/pdgdqsolJ31WxURZsbQw+Tfa/eecTPetLXWV
-	 NX4NEp8RFuZMA16yx5p7SHnumGoIL/xWdFhu3tTBQfiO5zedHfOt9exHY+PykRaBA8qKN
-	 FzhkXlVltqE+v2pPN1OeiHiOh0P6SajuY9zcI9S/VyCJgzbnUVEYLSgKltOVQSdpPix1T
-	 pbUewCTF+YxWw59QbLubvHKQUcRo/TKdAs5OCe0u9qAnwnaK1fBWVAZxxurhmCmuEsDcZ
-	 Jcg8jVmxYu93zpMbjkO/1SuVYjBIMV6vhACIxi1eGQjnzPPfTvMN2UgAhf4wdwyJMXw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795929117;
+	b=0XVpzHJrN4Y4JxBWZVzDz/AOyHsKcC+HnNjXepeRpDyOHNjYk+Ldx+lTjXmH6ybA0y/w
+	 WdhutPq/rimC+FV5K9hZdyqyBMgmnjdSbfxAC27TFJUryeiHUa/5JcIxZC2pxMSXtyLCo
+	 Tqu8guYReKQ0uNZxLlLg7FOwn1c7G+4xXkCPQPeOrdS/QrL3PyrYCKBH8fQVO9QnDZOo1
+	 9J4vqA8PrgBYztmcso9WnCvTbGfFk7nrpROlhgR4tdysbzNhOR24mRjeiwgym3hPpg/x/
+	 uSPZGeu84AfO17d3uGJjFdSjZDYTCKhRTKHy9QWuZJc9H6XEruKLDdTMHdyQZBdraog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929117;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+	b=Vg1HqTPW4EpPqiJ4h+pYngBzl5NQdI53P/h9aIz9QtBD6KFrq2NEGl2tZO/PYuGH7tip
+	 FYr/JRJouaZkj5+eQlZXQnVbbf8LcIVisEklOfAnwvff/UJ5o3UyioWfSjbBQWOFXYTRH
+	 3U9Rna282sONPooEm9ra3euXRCsDgApBDz+WEarNRcKr61OLRK6T7bcQpUa0D5YVFsRK9
+	 1LQV9zuOXJ2KzEa0GVP2GO8cXKJdnqc3nM8DLJOldnsu9mDNoce8UgItMlB0Phe+ckWJ6
+	 10npWCE0DYYWjF+OeTa97LlTUH5QyDsJnynVi9ppRYkoDSleBDvB67QorUwPfGo0VCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KubfW/tu";
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D021A1F00897;
-	Sat, 28 Nov 2026 22:29:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904962;
-	bh=niZpSSzHuQSGIm3t9++75ZFOcGkVXxjeblTkzBhWAXQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X8dtkvGIghZd3Lo4zmXk7wh+57ugmRbxF78SfY/nHub/JmpgU3RwJIOMnpXkehFel
-	 UfvZUYS83oEgcExXHts6i0B71D8QrR62uiwIKQPmghbVm2DC5P+ROO0a1Ab5Wq3LTy
-	 PvIKnUb4D9HLy9DBOVm9e0MqKyfuwYoUr3YAGJ9+1wfhURW2j4p06y7UKRHUZcvmq8
-	 kKjVWZbGH2lfT1XlMaNNkeHoTKL9eSPcff1uX+M2MMhuIDxStcmT+EjOHC/4quMzk/
-	 AIEplE7UUtQ5vDEqI0RtfvHnSFSpztyoJXEgF3EK2f+0KWoavasgMzvHeK95/AZ0IR
-	 Gch2V4X7A3H8w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62AFA4E283;
-	Sat, 28 Nov 2026 22:29:21 +0000 (UTC)
-From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:29:21 +0000
-Subject: [PATCH] staging: greybus: loopback: change async field type from
- int to u32
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05AB606A325
+	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 05:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05AB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KubfW/tu
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f07a960666so70256935ad.1
+        for <linux-staging@lists.linux.dev>; Sat, 28 Nov 2026 21:11:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795929116; x=1796533916; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+        b=KubfW/tuymBzhPUGw0ptq5I86Cg12CAtA83KLtaVI6EjeMmMl656+Ci65UzBGNyd6G
+         QscDYZnvVRV35IeVwaZ931K+jBXGKds0S4CpclwNioYFx5WAxUeaN2qcuvsOrLGmm1MA
+         O4RIMPH7mXnmyFxn7h7dEaqh3D5Y7UeKXp4NfWN4ZziF1n5ZRKZID2y8xZ9Wo1ytwsNw
+         iNjYdJn70zS/GAu25OH0l5PleadypUz1W+Cp3U/sgyO06WJfpGhh+pv9sn4N0t9g65B/
+         k7ukZv3oPB7noTyI01tZPZeLGCpN/5svkUMGKmRrBj0AplKw7ijSpKNWQy+BbHieSPng
+         wzEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795929116; x=1796533916;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+        b=rH9BO/nS7aEAaKJ35mq2F4EXd+mojn9+kZRcfjRoEecv3L5qed+T7ui2hZiMtSpgi8
+         4gLy+EbBOtNeQW/E9SdnaTnrULcwsN7JvlYC/fiGwMMQyqCyRnHHgB3IFos2sdhY5Izd
+         CgB5YsXbb790nYZ7nzWpjg1hb4Nplf3DX91k0BE7248egoghbkNy7P6sWJ+bxgQFk1Yu
+         sDaahhg8GzIRNP8Qt1Dup0uV/zNQ7jMNj/JzkBMUov9SLhdtwQI7rXXxB9IuzppLOrKa
+         aewOufU8yJPZeIeTtl8oPqSR7X0oMQh6bC4knDcaOgcIuFhly+umAV/AM+k4KJJFzy7N
+         2izQ==
+X-Forwarded-Encrypted: i=1; AL+hErEc5cPyfuVBuGp6+Ty/af7WoDBZGyJ6g8uhmancvezce65USUZubJa+H0HU6nWuG+EcW3QxBi5GVhb5dZIv@lists.linux.dev
+X-Gm-Message-State: APuU4Z8/+VHmwVXJdYDE4FZalMtZ8qJ4s4Ka6X4kLQhljHPmQ7nvpCNK
+	ZiJcMbBfrCN+8MTcspZmDMKxZtl2ccWV4Tdt6gNXLJoaSQ+6+eo6I7OE
+X-Gm-Gg: AZFdTZcHWL7YF69qMzuGqf1A41+u70QXndQvXxt7Ry41fAdeIcSpUD9sdyYfvwyM3o4
+	FBAPE0jq1f9rLT/IPQ59Ez8JnVuUtHtPVngPxLmaCFLubcH9Ts8O6lKXllERW6ZMa6Vha4H1WJ5
+	auj9gy29J6qOCjTuYf1QAdXBl7DlI3lh6Qz7FqDMILqhoSE85VUiU0o2o5oLyqMDa0hkhujZLwS
+	4SnsBuTURfcf/5dEbPWW/ViAQLfaRWO849jpeOFVZgT3xSuBZs1KmQZlevreiH6rM/0k5QwkzR9
+	UlGIGe9cgvg1SrfZHFLnlgkmH7jkcDF1SKxWzd8MAphljZdRKVbKaURrijI4fy4CpRh0wW9KIyf
+	OGvtRRD7URvviqMKkQP1pRCLRwUNA+d3If9MMKIrsoXGctOcNpSnaLcAC0xPmAGtU1ztBLQ1vtb
+	nXSQfit0baQA2ekotWf+XZzJkDgEWIJ3KWdzrAql1Q5L6ivrWt+/PedP9tT9J1ZwsZdVFZTzn3v
+	eb1xN8524GLmj0u8ZYWutpViTfvzz1DiKZ/sH1hu4AK8Qirtc+eGakitabek0TiM0fuPOsqiLxZ
+	wdYw4o8+pW9xo2o/Pm6JA18egd5qgl7qaVlCzDdLfb0uAjclHyVf+hrjApwDPA==
+X-Received: by 2002:a17:902:da83:b0:2ef:e5b9:5841 with SMTP id d9443c01a7336-2f050c1d8cemr299905505ad.35.1795929115954;
+        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
+Received: from [21.0.7.175] ([47.57.232.232])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08164dacbsm113944425ad.68.2026.11.28.21.11.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
+From: Vaskar Kafle <vaskkaphle@gmail.com>
+To: Rui Miguel Silva <rmfrfs@gmail.com>, Johan Hovold <johan@kernel.org>,
+ Alex Elder <elder@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] staging: greybus: light: use sysfs_emit() in show callbacks
+Date: Sun, 29 Nov 2026 05:11:52 -0000
+Message-ID: <179592911275.2222.17091269596651467903@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -84,75 +97,45 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMBVC2sC/yXNQQ7CIBBG4as0s3YSwaYSr2JcAP5W1ABh2kbS9
- O6iLr/NeysJSoDQqVupYAkSUmxQu4783cYRHK7NpPd6UEobdj2PBdXNwq+UsrP+yVZq9DzVDD4
- YowZtLI7oqUVywS28f4Pz5W+Z3QN++lZp2z4CbCOiggAAAA==
-X-Change-ID: 20261128-b4-greybus-loopback-async-type-3881628ae7e4
-To: Bryan O'Donoghue <pure.logic@nexus-software.ie>, 
- Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev, 
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904960; l=1577;
- i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
- bh=hEIHRl+yDwUff6IBCu0V1F6pBTI5WLE8GFz/BWgIh9w=;
- b=3nMnKGx25fvIwZbHBMU0IY1wYVZ8/QXwesEghotsqeAXvR+4P+L0epQc2G6V7dPlW4RYgurNH
- R2RPGoo/hwLAL0tmq0RWeInaiMdkAVyleUW+rpxRoFanILFi95jESWK
-X-Developer-Key: i=takano32@gmail.com; a=ed25519;
- pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
-X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
- auth_id=1682
-X-Original-From: TAKANO Mitsuhiro <takano32@gmail.com>
-Reply-To: takano32@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+The sysfs show() callbacks in the greybus lights driver format their
+output into the page buffer with sprintf(). Use sysfs_emit() instead,
+which is the preferred helper for sysfs show() callbacks as it checks
+the buffer bounds.
 
-The sysfs attribute for async is defined with
-gb_dev_loopback_rw_attr(async, u), which uses "%u" in both
-sysfs_emit() and sscanf(..., &gb->async). However, struct gb_loopback
-declares async as int rather than an unsigned type.
+This aligns the lights driver with the other greybus staging drivers
+(gbphy.c, loopback.c, audio_manager_module.c) that already use
+sysfs_emit(). No functional change intended.
 
-Change async to u32 to match the "%u" format specifier and the other
-unsigned attributes in struct gb_loopback.
-
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
 ---
-Verification: compile-tested on x86_64 with CONFIG_GREYBUS_LOOPBACK=m
-(make W=1 drivers/staging/greybus/loopback.o; 0 warnings) and checked
-with scripts/checkpatch.pl --strict. Checked against linux-next
-(next-20261127) and lore.kernel.org for duplicates. Not runtime-tested on
-Greybus hardware.
+ drivers/staging/greybus/light.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The change and the changelog text were produced with an AI coding
-assistant (Gemini) working from the tree; I reviewed the diff and the
-reasoning, and I am responsible for the submission.
----
- drivers/staging/greybus/loopback.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/staging/greybus/loopback.c b/drivers/staging/greybus/loopback.c
-index efc69c10c..02bd8261b 100644
---- a/drivers/staging/greybus/loopback.c
-+++ b/drivers/staging/greybus/loopback.c
-@@ -77,7 +77,7 @@ struct gb_loopback {
- 	struct gb_loopback_stats gbphy_firmware_latency;
- 
- 	int type;
--	int async;
-+	u32 async;
- 	int id;
- 	u32 size;
- 	u32 iteration_max;
-
----
-base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-change-id: 20261128-b4-greybus-loopback-async-type-3881628ae7e4
-
-Best regards,
---  
-TAKANO Mitsuhiro <takano32@gmail.com>
-
+diff --git a/drivers/staging/greybus/light.c b/drivers/staging/greybus/light.c
+index cab02b5d..2689f9a7 100644
+--- a/drivers/staging/greybus/light.c
++++ b/drivers/staging/greybus/light.c
+@@ -173,7 +173,7 @@ static ssize_t fade_##__dir##_show(struct device *dev,			\
+ 	struct led_classdev *cdev =3D dev_get_drvdata(dev);		\
+ 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);	\
+ 									\
+-	return sprintf(buf, "%u\n", channel->fade_##__dir);		\
++	return sysfs_emit(buf, "%u\n", channel->fade_##__dir);		\
+ }									\
+ 									\
+ static ssize_t fade_##__dir##_store(struct device *dev,			\
+@@ -220,7 +220,7 @@ static ssize_t color_show(struct device *dev, struct devi=
+ce_attribute *attr,
+ 	struct led_classdev *cdev =3D dev_get_drvdata(dev);
+ 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);
+=20
+-	return sprintf(buf, "0x%08x\n", channel->color);
++	return sysfs_emit(buf, "0x%08x\n", channel->color);
+ }
+=20
+ static ssize_t color_store(struct device *dev, struct device_attribute *attr,
+--=20
+2.47.3
 
