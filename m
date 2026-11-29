@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795975666;
-	b=PCnExl5YygALreA29+02fo82C7B5oIlY3DFpeM/Ycjo3vQHrUEfF+jD34+XC5gLU/IF1
-	 Oieh/e9XpEnbm57Kfp4imOlTfqNX5SJRUDOaahhiNsV6ral1bzSkc/a8WEA8UTKit4+kg
-	 FE6IMql28y49qM4vKI8kJ5ZGh+NqTJPRyPukt2K/h8QZdMLn8YxcLGZbNTqvnlxFGPYkV
-	 6fE9Yaic5bXFY6spTVh7KEB0Aapd31Q6L0q4EpdIiaaObq8cc617cE6m9ztPnDSEBNkwB
-	 MXs78EM/9pYK0WGF59NeTwanzX2m6CuF2KPMyYH0Nne+0J00eeQpDAnggjFIj5lD2hg==
+	b=rSz3Opx9VpQho28Sml+fDDM6tK0a3nzcXby3Nm5TwypEJx6Wc0C5scmOl5XKUMEXQQov
+	 4lUl1R9h7lzlhKkiQ1oQLPC/LUsAzEkqE36L7rSiGb8xh91ySH1VP4n8hHttYXDKR+M6p
+	 jnJEgljnBM9eM8j6adioGM5W0w3z+z8cdP7wmtP5P1uuJvknoZKL9J/enirMzg8h/O678
+	 rXlFpDUpsAgbMpD1zrtjsiLfj0CSgoiF1AW+pTkfgyX6mCyU6m1aGhT8g2IK+DKixL1xd
+	 USY7dO5jO3cX4zyi/cz95ll3O+jKtoheAzcsF4u/9DDK/NiNqytNJDcndRw2/k+oM5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795975666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XXRJcpTU9QjIzfFe4B7wSxdmLX/xKKkJafzMNhCePhM=;
-	b=qCElObcCwjms+6xrts43QvT0IUKRvuxogwDRrXwQd8N2AZ0av/33NNFb+kXY0WW88Pde
-	 87iBbBT2dewIChdpodkqUtPU7OZSFUbKX+zH7EVZog0KSYA1b4oeAgGI5uaQz0ADSAywa
-	 iVTVY9b2qZzgkFw+NP4/d6J0vtWTaD1uSlxL1jIniMrhlm9wot7ARONWgScemOc8291ye
-	 RJbgGLojamj32L7Wqknz+T03TvJBW+HV4s5pzk0acgqUoCjCuFiHUurfo2gdEIVgVUsP1
-	 KWNHjjBQeUU4nV74tKVD9WWQf/IVuXF5lVGF7Zr9Zm5vsh4N+wlpULSS4c16a0JY4og==
+	bh=f/HOt5e/K2+JUqZL/yvHjm3Mj3awp5vr0sICnmHbLxA=;
+	b=hzXDH/T1XXwWbfM5JLoEGQBsZr4kntJgN0pHKlcYrkZw+KFx/IjDSN1G/D1moLj9QQsA
+	 xbP0y5Wo8Mwso/thr6SzbHbgztii7O4HAh8vlvKSMl3z42lR6nx5YThh7Xd5G8KO83jz4
+	 PSlOjQkmx/cdgD90159v6QQA6yNsUPirtB0uIJtPYEZ/lJN7VNZ/ujfBNIsXCiUEXRgdX
+	 6K+2YPx9JmwliC2ktkt+WtKIXvyxrFgPWN756Q7KOMJtIzIRMhttxpxr5FqFU3+LP5Mzm
+	 UWWWLjiS+kiqk6uoE/DAaCegTyasnrfQUmxiOcd4nReK2r2WD2w/MwZSX4MMOLUxczw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HGqTU0Nh;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uJKSrau/";
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209D4606A689
-	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 18:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 209D4606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63611606A69B
+	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 18:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63611606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HGqTU0Nh
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4395d31228so1656718666b.1
-        for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 10:07:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJKSrau/
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c516a574bffso597293066b.3
+        for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 10:07:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795975663; x=1796580463; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1795975665; x=1796580465; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XXRJcpTU9QjIzfFe4B7wSxdmLX/xKKkJafzMNhCePhM=;
-        b=HGqTU0Nhl0W9BsfAaAdO+N2Fgtb2rw7YunTwurtVDTBNmz03nw/D0AtONTrSXMu05E
-         uT1FQYzodLgeH9cj9+BFOq77Jg6jp9EXiI7sRTydahx3tn1AL5li+x8vmj7GKB331Ns+
-         j0/vQtxF8N+mcaqgzZp7aa+GG4a3JlSE0e5epUuar2nV5pYT3n5GpdGORNMkdHX2COF0
-         rkAPh3N0Mbe7Rl1TgU+LCnFUABlwDsLMFPgp9LQYKoTONXh5WEMLU5EWVZWiTytfStVs
-         bdhGAKLyu48mWK4xEHf0gDRVIrMIZLz/BUj/2+bBnV02GSU1gMwAx1PgszszE1SRioTB
-         OCdw==
+        bh=f/HOt5e/K2+JUqZL/yvHjm3Mj3awp5vr0sICnmHbLxA=;
+        b=uJKSrau/Eha35kI5muRL7bKxFC/Ykk7p8ep0uqFYhhYHYfqG+rZ4S6a3LQMoFlIx/1
+         hA8ZiIZMZ/c9nKEI7FKXSxPQhR9wIE558inmWvV4q5Zw9SjP9DchY6CXgDT9sM95CUv8
+         3fSh8+tyqa2meiZsI45s8ytn7O10ICnB70elFfNXYav+rhn2s4ctG96dy3XDdfVvkZ25
+         zEm6mVPgQS35ztxyJ5ANRTnFL9XZ7O/YOcsMxCShR8fNi4yEnCfx5jWaddngDez+PFQg
+         2rlJGGht2XU1dG0CtDlCMbzazBwV0h7b7Nvo0sPE8769lrMngxymgRmFQ1SkxuIODQFc
+         kF4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795975663; x=1796580463;
+        d=1e100.net; s=20260707; t=1795975665; x=1796580465;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XXRJcpTU9QjIzfFe4B7wSxdmLX/xKKkJafzMNhCePhM=;
-        b=H6XEp6coiWsnOVT1qhoDR1Rkvkw2fydMs+DSm1a0EdZpoTtbDrYhBIgcNS03wxTsv/
-         5Oi7k+npZUN2b1U6bvskLwXq5q1tkqGQZveYtbKlhmKAh++VgIQ+jVMPzoC8wdih+fMN
-         vFHsdnYnEj241NDmClh+Xk2gsxbS5q1xjVaT/2PpvL7iYhh5bCATzLGZ2a37Bz3e/knU
-         0KfbgjmBRnGa1OLbQK9LntQWr2SbWLODtKTAhzljYYbAs/+cTV3HFWb8qW6nXRXODlLt
-         GrW1w2bgMElMzbyYFqm5Jok5FnYpPtZfc1S3giatBk9Q3nN6Y439GRkIMdGID/AZm6xi
-         f1bA==
-X-Forwarded-Encrypted: i=1; AL+hErEj9qooHk5yXkLcmwM3aVQTiokmPjoHaO4dL0Bc22kVnFq2KDcNhGu3UwRj51DZ47uUx63GjAL+7Ichw9MQ@lists.linux.dev
-X-Gm-Message-State: APuU4Z9GdrS1AAfGwhVouKsBInMyPSj+fHXJ3CmEkK+LG0T/Z4ncooOP
-	9Tx4qtJ/7hbzgD0pctkDiRfqCRBCBMwcpN4H916FYBpmuuzLtkh0BoMC
-X-Gm-Gg: AZFdTZfId5Lui+peR7i3/jDo2IRmqseCEik/82LCMWKy+OgrvwgnVKuU2A/JSCzhH+T
-	TZKM7ukz8j1svo+ifuxPUBModi+yeuOzX42gw3M07WPX8qHf01qNlgP1oGKIgw42VaeZWGMF3pY
-	llsd5js2MSAVAYvB+w8YtzWI4u/sXTl85KQPNdBqtw1mNDXXMJpQqy7pej0qnnNhwfxOkbrY5pb
-	KYvaTa7qX2pYPjlFVoI6+WXjH0iAxRLqZaAIndygLTJBWTcFhdb2jva/AaPmjZkHSHaVps2R1/y
-	FE4cMDUYG3zlI8+AhdbrY13SeGPHeKuqmYB1bnXFFgEd2Q0ya5KLTWd0QJpVvZ/fU+WWxZufSHa
-	lxrp2RKJ7nGgjX6emCZmMFGlVXpUR0didrQ/C8a1b4hnwSQIImhk/wrFVUN7Cz46LLMvZ0UkQ+G
-	DMJOIfszeeryOkIr/D+x/nFtw7GmrV/XAeGpHzvfzSqFkWcVjtbBebgvrLclnpJR78XAOUKbHUT
-	QvkWvVo75vawBHL0FMk5ONcMAd+XEBYIYBq4ibeZOxC6Y0L9j4ozCZYP5pJdf+7M1qRU32+tBj6
-	aE24urX4LmsVupkCogQpJcu9bRglxhxUNgcl2E2S97X+ltwd3ElWEQyqXb0oDDdnqWUo9RSqppy
-	Ww/9N8ChIiVXgapPLqYMz+FSQKhkeDvI=
-X-Received: by 2002:a17:907:a892:b0:c51:5589:355f with SMTP id a640c23a62f3a-c515589b2e2mr2546388266b.5.1795975663411;
-        Sun, 29 Nov 2026 10:07:43 -0800 (PST)
+        bh=f/HOt5e/K2+JUqZL/yvHjm3Mj3awp5vr0sICnmHbLxA=;
+        b=LottCMGn5D0rtB0UDhRaj47qrjAzn0Iyk3jctkDZmwgsJXbjGII9nIZuX54ACuyxie
+         yyywhCxBvKAmQFT9PclwORcxnEKmf20sFp2HcXY6zwKAbmqMlr+iwB3ShxWkNOBs38Hv
+         4qzka9qBlU9h+L1grIno1OdRjydSUnHwz8y0QiTN+TvLTnqcZfRguaTxVdBbfKeUBbR6
+         pa43hc8BdFBI7yfqRmgQBlAH/G8150qmIc1LynfmjNSAg+24cZFYRFtIC1jL+Qkbws8r
+         W/95KhmoBhgyzDtYx8Rb+U0zJBPPvF57voRBhtL3c/P6f6CgEhJhf0wkGEUKTfuZZS6m
+         8EuA==
+X-Forwarded-Encrypted: i=1; AL+hErEIc/ShX54JSn/ZgHJPu1BiDKHoZvjgoKvp6FeA/9CB5HgzN6S1UV+Gppau3yqZh6rWa+HbyozQCC46Go85@lists.linux.dev
+X-Gm-Message-State: APuU4Z90E8r3NMO7hqm4aDxGMUtCG1dS44VHJORPooOC6VbdSQtMqVWu
+	xEoTAZc1t9krD+Tqz+ocapK/c2uaGN3Ej70dsJ2iCCdSAERujsyWeiBv
+X-Gm-Gg: AZFdTZeLYJqWK1+OsuRitoJ0WrdFQWp3QxonvBuFb4FDMh7j8rYjjPGd9K8ONonqjSJ
+	7RrF4+CGWIRLq4AR1hCX0vLMRqxe3kRNyPF8QnxTJRq3z92pzWOCxHI9gydxnmdGfD1TLvmMdFl
+	vcolX9bl6fPVKDv4Z9s6EUses22lpmVXVoO8NibBnl28rHkJHcF1Gk+X5heFm9SkyjUGW/W5TuR
+	vGD0DB2H+onXqI9Q3Qv4GKEezsYqidjEiv+St7PsGbyFbsJdm9cu+kbKmy+hIQxCoRGI5A1VIVa
+	FeFTaSOH8sKN0INfMWZc5jYvRCY7aER01adxvZSKq9jPT0pG9NntAh8mfyD6C3GXUUZ/UWk2G0C
+	IlYOYxFZD+FYDttqNJsZEdI8KSj/WcjVBy8nAsfcVsJLJeXlC2ysCvyWuDxf7Esm0L/xcDty4aS
+	i5YOiwTiXs/RnHETe9PCUn5GuNEy+aBs5Kn+b/f5y+LM0C59z7zV8a9J3YSaKKdygDko18rukwU
+	qbYtbvKMW82Od6Q/To/RsC5i5BVyXHvXO8BElvDTgR+ERzUoMK/JWS4CaEdnYbJdhWuUATrhq5I
+	hAsCiaHVpBPnVGx/1MMXCK6pBCfWaDgTkLgrVqRBIcoD6UkKicxz6Cc/czj5uJh7ku21DqIItFw
+	PfOYP3J8XDg==
+X-Received: by 2002:a17:907:1301:b0:c50:5005:8ed0 with SMTP id a640c23a62f3a-c513a9997acmr1850697066b.13.1795975664653;
+        Sun, 29 Nov 2026 10:07:44 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1061518266b.37.2026.11.29.10.07.42
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1061518266b.37.2026.11.29.10.07.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:07:42 -0800 (PST)
+        Sun, 29 Nov 2026 10:07:44 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
@@ -93,9 +93,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-staging@lists.linux.dev
-Subject: [PATCH v2 02/15] media: tegra-video: vi: Drop controls consolidation into VI device
-Date: Sun, 29 Nov 2026 20:07:09 +0200
-Message-ID: <20261129180722.142186-3-clamor95@gmail.com>
+Subject: [PATCH v2 03/15] media: tegra-video: vi: Expose all sub-devices in the pipeline
+Date: Sun, 29 Nov 2026 20:07:10 +0200
+Message-ID: <20261129180722.142186-4-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129180722.142186-1-clamor95@gmail.com>
 References: <20261129180722.142186-1-clamor95@gmail.com>
@@ -110,62 +110,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Like any video-centric video input pipeline, Tegra VI combines all
-controls from linked devices into a /dev/video*. This behavior is no
-longer desired, since it causes conflicts when controls are duplicated and
-does not allow including controls from auxiliary devices such as a VCM or
-flash LEDs. Remove consolidation of all devices in the pipe into the VI
-device.
+Add support for exposing /dev/v4l-subdev* nodes for the CSI and VIP bridge
+sub-devices to userspace by setting V4L2_SUBDEV_FL_HAS_DEVNODE flag. Call
+v4l2_device_register_subdev_nodes() in the async complete notifier
+callback to expose all devices in the pipeline, including auxiliary ones.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../media/platform/nvidia/tegra-video/vi.c    | 24 ++-----------------
- 1 file changed, 2 insertions(+), 22 deletions(-)
+ drivers/media/platform/nvidia/tegra-video/Kconfig |  1 +
+ drivers/media/platform/nvidia/tegra-video/csi.c   |  1 +
+ drivers/media/platform/nvidia/tegra-video/vi.c    | 14 ++++++++++++++
+ drivers/media/platform/nvidia/tegra-video/vip.c   |  1 +
+ 4 files changed, 17 insertions(+)
 
+diff --git a/drivers/media/platform/nvidia/tegra-video/Kconfig b/drivers/media/platform/nvidia/tegra-video/Kconfig
+index c53441822fdf2..d6cfbbb3870e1 100644
+--- a/drivers/media/platform/nvidia/tegra-video/Kconfig
++++ b/drivers/media/platform/nvidia/tegra-video/Kconfig
+@@ -5,6 +5,7 @@ config VIDEO_TEGRA
+ 	depends on VIDEO_DEV
+ 	select MEDIA_CONTROLLER
+ 	select VIDEOBUF2_DMA_CONTIG
++	select VIDEO_V4L2_SUBDEV_API
+ 	select V4L2_FWNODE
+ 	help
+ 	  Choose this option if you have an NVIDIA Tegra SoC.
+diff --git a/drivers/media/platform/nvidia/tegra-video/csi.c b/drivers/media/platform/nvidia/tegra-video/csi.c
+index 44bd53dbbf7fd..add526de536f9 100644
+--- a/drivers/media/platform/nvidia/tegra-video/csi.c
++++ b/drivers/media/platform/nvidia/tegra-video/csi.c
+@@ -680,6 +680,7 @@ static int tegra_csi_channel_init(struct tegra_csi_channel *chan)
+ 	v4l2_set_subdevdata(subdev, chan);
+ 	subdev->fwnode = of_fwnode_handle(chan->of_node);
+ 	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
++	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+ 
+ 	/* initialize media entity pads */
+ 	ret = media_entity_pads_init(&subdev->entity, chan->numpads,
 diff --git a/drivers/media/platform/nvidia/tegra-video/vi.c b/drivers/media/platform/nvidia/tegra-video/vi.c
-index fa6114f4b9c8b..71921931457be 100644
+index 71921931457be..1df4700ab35d6 100644
 --- a/drivers/media/platform/nvidia/tegra-video/vi.c
 +++ b/drivers/media/platform/nvidia/tegra-video/vi.c
-@@ -960,9 +960,6 @@ static int tegra_channel_setup_ctrl_handler(struct tegra_vi_channel *chan)
- 		return chan->ctrl_handler.error;
- 	}
- #else
--	struct v4l2_subdev *subdev;
--	struct v4l2_ctrl *hflip, *vflip;
--
- 	/* custom control */
- 	v4l2_ctrl_new_custom(&chan->ctrl_handler, &syncpt_timeout_ctrl, NULL);
- 	if (chan->ctrl_handler.error) {
-@@ -973,27 +970,10 @@ static int tegra_channel_setup_ctrl_handler(struct tegra_vi_channel *chan)
- 		return chan->ctrl_handler.error;
+@@ -1392,6 +1392,12 @@ int tegra_v4l2_nodes_setup_tpg(struct tegra_video_device *vid)
+ 		csi_chan = list_next_entry(csi_chan, list);
  	}
  
--	subdev = tegra_channel_get_remote_source_subdev(chan);
--	if (!subdev)
--		return -ENODEV;
--
--	ret = v4l2_ctrl_add_handler(&chan->ctrl_handler, subdev->ctrl_handler,
--				    NULL, true);
--	if (ret < 0) {
--		dev_err(chan->vi->dev,
--			"failed to add subdev %s ctrl handler: %d\n",
--			subdev->name, ret);
--		v4l2_ctrl_handler_free(&chan->ctrl_handler);
--		return ret;
--	}
--
--	hflip = v4l2_ctrl_find(subdev->ctrl_handler, V4L2_CID_HFLIP);
--	if (chan->vi->soc->has_h_v_flip && !hflip)
-+	if (chan->vi->soc->has_h_v_flip) {
- 		v4l2_ctrl_new_std(&chan->ctrl_handler, &vi_ctrl_ops, V4L2_CID_HFLIP, 0, 1, 1, 0);
--
--	vflip = v4l2_ctrl_find(subdev->ctrl_handler, V4L2_CID_VFLIP);
--	if (chan->vi->soc->has_h_v_flip && !vflip)
- 		v4l2_ctrl_new_std(&chan->ctrl_handler, &vi_ctrl_ops, V4L2_CID_VFLIP, 0, 1, 1, 0);
++	ret = v4l2_device_register_subdev_nodes(&vid->v4l2_dev);
++	if (ret) {
++		dev_err(vi->dev, "failed to register subdev nodes\n");
++		goto cleanup;
 +	}
- #endif
++
+ 	return 0;
  
- 	/* setup the controls */
+ cleanup:
+@@ -1548,12 +1554,14 @@ static int tegra_vi_graph_notify_complete(struct v4l2_async_notifier *notifier)
+ 	struct tegra_vi_graph_entity *entity;
+ 	struct v4l2_async_connection *asd;
+ 	struct v4l2_subdev *subdev;
++	struct tegra_video_device *vid;
+ 	struct tegra_vi_channel *chan;
+ 	struct tegra_vi *vi;
+ 	int ret;
+ 
+ 	chan = container_of(notifier, struct tegra_vi_channel, notifier);
+ 	vi = chan->vi;
++	vid = dev_get_drvdata(vi->client.host);
+ 
+ 	dev_dbg(vi->dev, "notify complete, all subdevs registered\n");
+ 
+@@ -1610,6 +1618,12 @@ static int tegra_vi_graph_notify_complete(struct v4l2_async_notifier *notifier)
+ 	subdev = tegra_channel_get_remote_source_subdev(chan);
+ 	v4l2_set_subdev_hostdata(subdev, chan);
+ 
++	ret = v4l2_device_register_subdev_nodes(&vid->v4l2_dev);
++	if (ret) {
++		dev_err(vi->dev, "failed to register subdev nodes\n");
++		goto unregister_video;
++	}
++
+ 	return 0;
+ 
+ unregister_video:
+diff --git a/drivers/media/platform/nvidia/tegra-video/vip.c b/drivers/media/platform/nvidia/tegra-video/vip.c
+index b73ba0eab5573..040776775aacc 100644
+--- a/drivers/media/platform/nvidia/tegra-video/vip.c
++++ b/drivers/media/platform/nvidia/tegra-video/vip.c
+@@ -165,6 +165,7 @@ static int tegra_vip_channel_init(struct tegra_vip *vip)
+ 	v4l2_set_subdevdata(subdev, &vip->chan);
+ 	subdev->fwnode = of_fwnode_handle(vip->chan.of_node);
+ 	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
++	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+ 
+ 	err = media_entity_pads_init(&subdev->entity, TEGRA_VIP_PADS_NUM, vip->chan.pads);
+ 	if (err)
 -- 
 2.53.0
 
