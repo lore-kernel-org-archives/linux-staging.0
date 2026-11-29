@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929117;
-	b=0XVpzHJrN4Y4JxBWZVzDz/AOyHsKcC+HnNjXepeRpDyOHNjYk+Ldx+lTjXmH6ybA0y/w
-	 WdhutPq/rimC+FV5K9hZdyqyBMgmnjdSbfxAC27TFJUryeiHUa/5JcIxZC2pxMSXtyLCo
-	 Tqu8guYReKQ0uNZxLlLg7FOwn1c7G+4xXkCPQPeOrdS/QrL3PyrYCKBH8fQVO9QnDZOo1
-	 9J4vqA8PrgBYztmcso9WnCvTbGfFk7nrpROlhgR4tdysbzNhOR24mRjeiwgym3hPpg/x/
-	 uSPZGeu84AfO17d3uGJjFdSjZDYTCKhRTKHy9QWuZJc9H6XEruKLDdTMHdyQZBdraog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929117;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795934391;
+	b=ib/8JUho5TH4nGe9wNv8Wvp1vxPq34WgLAXtskt2GiDVKa+X4ogZ8hbn93ggQ6r+3xtY
+	 DkW3/Qv+h7jOiFRDjD9lP7w9hH8QMsya93+R1OmfpCSX1ShIF2qt2xpI4yiJJJK5UV3gZ
+	 ayjdMiNRfnvwwM12y0RMgHvdgP5uOr4y1czEHu9V+j2THAICns8kMWqjZf0KeNFLkUqGd
+	 OEc/avDWRqlIrj06ruhDTQ/J793rKrgwOmoGV8grmQF6m0mg0HilY4lOt00wFaHc9UG/u
+	 cFGnE9U/siLYSr+04lKZV4knM/SB+DkCJgYSc6yZyTj49PikcSMqsItoY2Dy0CptdPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
-	b=Vg1HqTPW4EpPqiJ4h+pYngBzl5NQdI53P/h9aIz9QtBD6KFrq2NEGl2tZO/PYuGH7tip
-	 FYr/JRJouaZkj5+eQlZXQnVbbf8LcIVisEklOfAnwvff/UJ5o3UyioWfSjbBQWOFXYTRH
-	 3U9Rna282sONPooEm9ra3euXRCsDgApBDz+WEarNRcKr61OLRK6T7bcQpUa0D5YVFsRK9
-	 1LQV9zuOXJ2KzEa0GVP2GO8cXKJdnqc3nM8DLJOldnsu9mDNoce8UgItMlB0Phe+ckWJ6
-	 10npWCE0DYYWjF+OeTa97LlTUH5QyDsJnynVi9ppRYkoDSleBDvB67QorUwPfGo0VCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+	b=z2MuK3JuOXLTiAbdtuCT/heSWL4fic4sNqRHR8Lf/qaLUYmu4GwPW3oQ/pjjmfS7AKfO
+	 5hp2YVbc55fXAYQbdJ4ww+2zQtmSxWIBzXonZHKcjMYo3SfNn5eqre7ZN46ebz6er0nyU
+	 SxJKyOIGmRa8u/h4JfSl1hM379tnsTedUM9sbyaftieS5u+tPxiJuWMkTTqrjDYmcQ16S
+	 XFY5KdxhtJFzdP+KofNNMg2d1AykYl6pT1E1crK2V4g32okoQMTLpOaHcfa8U7ZIT4y2R
+	 fYlDBl0UUZjCNQk9EvsL4i9cYXXX7SjH8E4ERPc8OZr8d8r6d/uXnOxH5QKMiGCIvIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KubfW/tu";
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lp9RxeLK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05AB606A325
-	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 05:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05AB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584AE606A325
+	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 06:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 584AE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KubfW/tu
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f07a960666so70256935ad.1
-        for <linux-staging@lists.linux.dev>; Sat, 28 Nov 2026 21:11:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lp9RxeLK
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-702dedeb70dso5398728eaf.1
+        for <linux-staging@lists.linux.dev>; Sat, 28 Nov 2026 22:39:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795934390; cv=none;
+        d=google.com; s=arc-20260327;
+        b=X7y0p7azjjeXcV9tp0DNuf371FgjxW/8TURgvpOXbPjkFYnJJMBBDI0+1ee+WSP4pG
+         tKaqsFAEYaTSsSNu8TWDOqiHY6Jw0si3QDYd0OnfrTeiGw8/PZFrYzwsEv8DhMM8gq/P
+         rhPKX/UEtprbCGEz3HnAn+jFmclOWbc7YutyZxG4d9Ord09sKH+U3kMfQR+DF2DEQTKS
+         vkignrAGPkLi5jGAPviiU5R9XVOlAQy/gRRc1BKay9dsIYhg9t0QuFAWLvPK8xG9PZ26
+         RnQQIV79Zr4R4FyJH7wNqA1wnAa/9Kqn9eINSHlrlc2/IJbSeM49oqM3vzgrQGPA0zIm
+         fWUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        fh=yZx2gwyuZLUIWZlbxXo/7uj+O1nEHP3LAJgqxK4DOHc=;
+        b=qC2kkAx7F3ppdHjiDEu/Tgqmzxkjjip55xpSHufvPchxSgKpa2AaqZyWi1IvszWLly
+         6E6U/UhutIiq5l7dDHZJA7FgvsrLlXuwDCr5UOanmp0Cfv+aISg2dgdYqMZ5/EZopaIf
+         02bDJopRt2pdE3LHOT3ZsxDwCjGUlgRm1/r2VWDN7Nmc33e/dF7FaEJFjIeDi081XkWv
+         tzKFEyzaEIDKjwhvSMBwHi51OakwPN29yZGEUm0bBbxR+IqOCWLXNaPlwgFrTVlRqJcC
+         yjHiuO/FgIi9djBunR6ldLZdXkMmGn83RzOovWG5Mj1AGtFi2nzcr0QGHykmhNVSZ2CZ
+         dSFA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795929116; x=1796533916; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
-        b=KubfW/tuymBzhPUGw0ptq5I86Cg12CAtA83KLtaVI6EjeMmMl656+Ci65UzBGNyd6G
-         QscDYZnvVRV35IeVwaZ931K+jBXGKds0S4CpclwNioYFx5WAxUeaN2qcuvsOrLGmm1MA
-         O4RIMPH7mXnmyFxn7h7dEaqh3D5Y7UeKXp4NfWN4ZziF1n5ZRKZID2y8xZ9Wo1ytwsNw
-         iNjYdJn70zS/GAu25OH0l5PleadypUz1W+Cp3U/sgyO06WJfpGhh+pv9sn4N0t9g65B/
-         k7ukZv3oPB7noTyI01tZPZeLGCpN/5svkUMGKmRrBj0AplKw7ijSpKNWQy+BbHieSPng
-         wzEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929116; x=1796533916;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1795934390; x=1796539190; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
-        b=rH9BO/nS7aEAaKJ35mq2F4EXd+mojn9+kZRcfjRoEecv3L5qed+T7ui2hZiMtSpgi8
-         4gLy+EbBOtNeQW/E9SdnaTnrULcwsN7JvlYC/fiGwMMQyqCyRnHHgB3IFos2sdhY5Izd
-         CgB5YsXbb790nYZ7nzWpjg1hb4Nplf3DX91k0BE7248egoghbkNy7P6sWJ+bxgQFk1Yu
-         sDaahhg8GzIRNP8Qt1Dup0uV/zNQ7jMNj/JzkBMUov9SLhdtwQI7rXXxB9IuzppLOrKa
-         aewOufU8yJPZeIeTtl8oPqSR7X0oMQh6bC4knDcaOgcIuFhly+umAV/AM+k4KJJFzy7N
-         2izQ==
-X-Forwarded-Encrypted: i=1; AL+hErEc5cPyfuVBuGp6+Ty/af7WoDBZGyJ6g8uhmancvezce65USUZubJa+H0HU6nWuG+EcW3QxBi5GVhb5dZIv@lists.linux.dev
-X-Gm-Message-State: APuU4Z8/+VHmwVXJdYDE4FZalMtZ8qJ4s4Ka6X4kLQhljHPmQ7nvpCNK
-	ZiJcMbBfrCN+8MTcspZmDMKxZtl2ccWV4Tdt6gNXLJoaSQ+6+eo6I7OE
-X-Gm-Gg: AZFdTZcHWL7YF69qMzuGqf1A41+u70QXndQvXxt7Ry41fAdeIcSpUD9sdyYfvwyM3o4
-	FBAPE0jq1f9rLT/IPQ59Ez8JnVuUtHtPVngPxLmaCFLubcH9Ts8O6lKXllERW6ZMa6Vha4H1WJ5
-	auj9gy29J6qOCjTuYf1QAdXBl7DlI3lh6Qz7FqDMILqhoSE85VUiU0o2o5oLyqMDa0hkhujZLwS
-	4SnsBuTURfcf/5dEbPWW/ViAQLfaRWO849jpeOFVZgT3xSuBZs1KmQZlevreiH6rM/0k5QwkzR9
-	UlGIGe9cgvg1SrfZHFLnlgkmH7jkcDF1SKxWzd8MAphljZdRKVbKaURrijI4fy4CpRh0wW9KIyf
-	OGvtRRD7URvviqMKkQP1pRCLRwUNA+d3If9MMKIrsoXGctOcNpSnaLcAC0xPmAGtU1ztBLQ1vtb
-	nXSQfit0baQA2ekotWf+XZzJkDgEWIJ3KWdzrAql1Q5L6ivrWt+/PedP9tT9J1ZwsZdVFZTzn3v
-	eb1xN8524GLmj0u8ZYWutpViTfvzz1DiKZ/sH1hu4AK8Qirtc+eGakitabek0TiM0fuPOsqiLxZ
-	wdYw4o8+pW9xo2o/Pm6JA18egd5qgl7qaVlCzDdLfb0uAjclHyVf+hrjApwDPA==
-X-Received: by 2002:a17:902:da83:b0:2ef:e5b9:5841 with SMTP id d9443c01a7336-2f050c1d8cemr299905505ad.35.1795929115954;
-        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
-Received: from [21.0.7.175] ([47.57.232.232])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08164dacbsm113944425ad.68.2026.11.28.21.11.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
-From: Vaskar Kafle <vaskkaphle@gmail.com>
-To: Rui Miguel Silva <rmfrfs@gmail.com>, Johan Hovold <johan@kernel.org>,
- Alex Elder <elder@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] staging: greybus: light: use sysfs_emit() in show callbacks
-Date: Sun, 29 Nov 2026 05:11:52 -0000
-Message-ID: <179592911275.2222.17091269596651467903@gmail.com>
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=lp9RxeLKL4eK1D9Plg32N/vym9pk+algxaswfZ8+nOuutKXyhHbNurPKIBpITKAqLU
+         kN11oQ/UbGl6tXW6163wkrBGHy0XeuneQsVZT6lYbeg7Mm6VusXC8ow3svWyomvQLW1Z
+         c3WS0890kpIJXY5j3v73BT4tPOfUs4wIAqu4w/wArR2yuQo1GZZkhd3Q7cGh+oS872ct
+         2TiqSekynxB8DEH6rzxs9GNwDWYBzFuGHKU8Jbv6huJrQBLh0FvWxhKBva7rS9vAmJvf
+         ju1/Yr6FFAV4QbsxICvmpgMPI1Xs2rUirGCQEBLvKzY5JtojHIitPVSGNQzy/Cz9BNHr
+         /76w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795934390; x=1796539190;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=Q2zdVJmwQAx57dHHCYsb0qsOaxDN+HHlzl7nv6nP2e+Th+3wEbON3TWdWPK3ie+AqS
+         6zx+yEw+8adm5YAQ1nPGdkxMZ3yKV/0hjlxCFGae1I42pQp3EsJY+hWL5Hq4tzsFySyt
+         aP429L5qUF5NKUhaYQ9d7uRCmhXw2DC2YeGYPabFEfPanZm9rE2QARf9tdRTZXtVWG7D
+         yuT2LVg/o5QQIdxiqAZUJKLBNOVZq1b1QiqREUKyYmTsmPaHenMWstp6Sma0N5Snpe9K
+         SAllrKOeetvX/dLjfslJxXotT66SAFLpGvKU6GaLoMGzIhFqx3lFv1lh5lAdunZvZa9A
+         UYpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGVsIQ7OFATqMTIkHge7gan0SfBI44ICH+CEYGcNOTzS87dHrQPTyaTmWlm7GwZ8wkV/9QiJA3lsiVzWUV7@lists.linux.dev
+X-Gm-Message-State: APuU4Z909sNBVOKATt3tBK/iMkR72g+itT2EsBV905hV0J0pDLUjrnAC
+	Kgwp36mv/uUUYwNXWAzKTBtc2qj1T7GTOV1cz2CVNdzNb9SMJkwE0TC3esMW2qbj2IFyhJ5hUvI
+	vThkAdAxTBgoVMx+Nqx7r+p8WGmWxG8M=
+X-Gm-Gg: AZFdTZdOxFvOlWgVlTrmVMFke7MrsCRLQI4Z4Ky/rfjrYrRHaaOJKz3Eg/3GWMLz+TZ
+	NH/uocBTkXyfhGzf2B5YzG/gM0Gwf4nkr7XGQmKKV5ZWhzMFb9sTkSLR3FRueYJy80yvJV1Vjkb
+	FSV2ByeT1TVf5pG/P+fHC2kHQkhcoaD9W+pblYFB79TGInsWkw5zxdR9IScfdTLgDBr7gYg3Vzs
+	tJYKakkza00L+/m5lvM6aPO1TsWDRsHLVIE7RTTNDUo4AR7siA2pCGfY5FcSMOEouRUauf+qT2o
+	JkjkIxtjl4eE4iIxTb82FSrOs+qsHzH0vc9ZacZJNVNWDcoCSeTQWeizMQCnxWsvZVJ7QdvsGps
+	dAUf4YAYetXWiY6iSbGK9SXoPGJSmNkPRFeY7CQ==
+X-Received: by 2002:a05:6820:4185:b0:71a:fb4b:a990 with SMTP id
+ 006d021491bc7-71b395919c2mr21462582eaf.79.1795934390314; Sat, 28 Nov 2026
+ 22:39:50 -0800 (PST)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -96,46 +104,33 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+In-Reply-To: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Sun, 29 Nov 2026 12:09:38 +0530
+X-Gm-Features: Aa3M54o0rRDRrWx3AHDaizIOfyHKpiD1YFZ-gvG2siEhrcSibJ4QQj74iUNWGEo
+Message-ID: <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+To: gregkh@linuxfoundation.org
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
+	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-The sysfs show() callbacks in the greybus lights driver format their
-output into the page buffer with sprintf(). Use sysfs_emit() instead,
-which is the preferred helper for sysfs show() callbacks as it checks
-the buffer bounds.
+On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
+<himanshu.bakshi478@gmail.com> wrote:
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Reviewed-by: Dan Carpenter <error27@gmail.com>
+> Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
 
-This aligns the lights driver with the other greybus staging drivers
-(gbphy.c, loopback.c, audio_manager_module.c) that already use
-sysfs_emit(). No functional change intended.
+Hi Andy and Greg,
 
-Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
----
- drivers/staging/greybus/light.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just a gentle ping on this patch, It received Reviewed-by tags from
+Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+wanted to check if anything else is needed from my side before it can
+applied.
 
-diff --git a/drivers/staging/greybus/light.c b/drivers/staging/greybus/light.c
-index cab02b5d..2689f9a7 100644
---- a/drivers/staging/greybus/light.c
-+++ b/drivers/staging/greybus/light.c
-@@ -173,7 +173,7 @@ static ssize_t fade_##__dir##_show(struct device *dev,			\
- 	struct led_classdev *cdev =3D dev_get_drvdata(dev);		\
- 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);	\
- 									\
--	return sprintf(buf, "%u\n", channel->fade_##__dir);		\
-+	return sysfs_emit(buf, "%u\n", channel->fade_##__dir);		\
- }									\
- 									\
- static ssize_t fade_##__dir##_store(struct device *dev,			\
-@@ -220,7 +220,7 @@ static ssize_t color_show(struct device *dev, struct devi=
-ce_attribute *attr,
- 	struct led_classdev *cdev =3D dev_get_drvdata(dev);
- 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);
-=20
--	return sprintf(buf, "0x%08x\n", channel->color);
-+	return sysfs_emit(buf, "0x%08x\n", channel->color);
- }
-=20
- static ssize_t color_store(struct device *dev, struct device_attribute *attr,
---=20
-2.47.3
-
+Thanks and Regards,
+Himanshu Bakshi
