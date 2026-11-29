@@ -1,100 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795958064;
-	b=4W7TM9BHzZJTr8YJpaBUUzsyfpo84UWJTEcABh11jwp84n+RIbLVq6kkfCU1VpwazqRI
-	 gxR8fKS5TEdl/jZUSOvfEQwE+7HkPH3qIZFHcq1G/PrW2ci8zYD72r2AR0Gs+J6/H+nNF
-	 TD1aVVhI1VMbus+/PPm5vyBcRF30uq32ObeIxm1CA0R/933A329dHQ9Xd3E+AL+wuh1bF
-	 ygMiqqakPfoTMnHNIGGPwzWpRTvQQPzzGPYyLhJX+DV5ylGoGfhCWOkoOMNZylGLAq5Yx
-	 hp0Pp24KcA1yzOXV6TOXfBjFr+U75LiGq48DDoJExtJoLYl8ZNZ2LnI/+0CDCUbKTdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958064;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
-	b=tdUL4xPMLURopyPWsuszcouWnT/mp7eNCKjMc3y126mSg/raQwdZI8Ypw9x9xbu9NHe2
-	 Ynu4GPz0aD6S7aXmUiV2kZuP6NVcDKSsqcav+kgTCA/TkP1v2g3XSDXFDC27rYFGtzHas
-	 HcUJGEbVs0jMLO0FxbrSVynP98SzvrpP521cNJdRQTrZQ7zC4oG3KyIagiDUWjULaUzNL
-	 K1lvk2d23Z9L5iZNe6LhMOvdWWSy/OZcQMURHFamCaJUK9FaybC9W+MZ99D0f//bQ4tmd
-	 +RPtR42bP+HLCKN4TYNKMsFLLQEIBmAZXBoiRaqmSwtOMXiFdQejUJ+cM2Sy1mCMTEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuSttuBH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795960364;
+	b=iAd86gNS77WwmKB/l+tgt3gLLcQPDksx+teVHsDCCtPrtPpWnw1ZuFQ8vKuLS2nGJBc1
+	 bKmWX8KJa/mnHwwWbzB9cLBCrW39f7d9yfKv3HUzR48QxRZn8Z5Wo1IJn64mhSVwRFZOW
+	 aMsxqMsGBo1P+NWwMmj8RTLdTYPjYqduha6Dgink54BZ7+ktlnL4IYbNsifQVMkpZ1M0S
+	 QcoRsG5xD5bgi9FslG0H297mbqv+hTrsxIsbbjczDbs50QZRoSVsIzyq+APoq15sKPqfO
+	 0oJBtgpEcldBgV0sZQiIwOGzlzlf6WmTXpx7YZGo3T5A6aCzL+3AkiU/tZPg7MskbNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960364;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hIXrtYkAc3lX77EtPSqTPR2KerIGkjut8btAqe+HRUk=;
+	b=P//NY/x1Df0a++MQVPgiLZMSyG59N/UGyJGeL+terdtN3bVBS+dFUVoWvNQ/b5EWXz1s
+	 tZth4k7qJ3eBF2O3sgacM9wnxtuGKJkJ1q7Bd1lhe2tKzp9U2MIc9y7pmxTGvSnPAaTDE
+	 a5WzaDZNOqTYmyuOIh0A3P632+6aZJ27C3PT0chPWFzQEu+CTmV87qXPmkwc0kSXe2Q7A
+	 EusRnOSeMA0Z45z1J/1xs+yvqfb5lN//iig1w+DQyOjH/Po5uapvz84ZOO4mZADv0od3B
+	 zqPRTNptCoDfGKGJJNc0mhvr9ehLgVva3OvgdAyTXEcBAh9MnsfxHIR25at3zTYo3iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=st9EY0Jl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9869E606A31C
-	for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 13:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9869E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB33606A31C;
+	Sun, 29 Nov 2026 13:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uuSttuBH
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-85a5455bd3cso5233434a34.3
-        for <linux-staging@lists.linux.dev>; Sun, 29 Nov 2026 05:14:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795958063; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DNYqyn0PRXSWEPHmYA0D04rLarrdEOra+CaviyzJXU2+lmJDb/gJyERQJSugIgtzrU
-         yM/Akwjj4L2A4MtmXuHGBVZ1fM2U8xRv8+IwCN5N0X1PxY/ob2m5l8jhy/TpZ3JD/eox
-         qSyIwYYHUOJvuZe5gjNub6wfZgWGVrSW7Y3gEo04VgfmVMCK6SFApXSk7870aV+HfATz
-         aP3uhW7/fKoK+hSLUjp84SWd05/sYBO75v6yqQ2wo6hhI8ONAcg6AqbVAF8ATgSk3oVK
-         fEYExOral557Hwnql/3eFb40sa4QB/7Jz8sgwg7zNphC18oqw8rjsxVgo+cTgtf8snJA
-         teFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
-        fh=AXcviX+RxfxIBem5abQqRxgHQ1gpS00OL7SmcD8EVXY=;
-        b=hymzfnqiXI4DZI8oUbzvicdTHEBcytf4p5TR40ki2/i3dB6Au1egD/E2cg2GARWrXf
-         KW4+0zThN81+YHCPRSXdflFtQR0YmeFLcMp06u3f0FPCxY0vfM714iQDtnSNC9Dp1IPN
-         yrHuZacAMml/PUHZrfx57bh9BEdmkm5WaVWx5IlJANongSoakypYKPs2lvS/49JBvG3w
-         Gb+tuSXm4WI4ddjTAyZiCYLwyqXahuTY/PBQCZeCmJOx37JVM5Hl9hzc+52bqVIIJlI9
-         eQAmcaULlqiCmHq4qmzcrkzgKfqmGu98ictEoTCtuT11lEBxHYnkZpgJqmtEWvidLgCu
-         EzxQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795958063; x=1796562863; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
-        b=uuSttuBHZe2FZg+zW59fMzI52kkQLub+8Un09NMCLfw0UvTx6LLih9zuSPM3dVrJc6
-         TnK7wGKYpUAedugIRdq/z2Ae8NsgWHp4ivDSaSSQ9Pea2SFsog2KoQHfg6hYOqRw3/oH
-         R0pQPnZWTVgxN0QiZYnzw4Ek1zxJcia8JQXxqjg9Rd15g7Xdgz4OfTXqPomaqhjPDhQL
-         CYAbbFCW+ZeYvy/2uDwK6LwV11lEMPrUk4G0lRhb5YFRxENSZhVfJtF0OEqN6MeT57cH
-         CM5ywS5ZLELTODif3goR1R6NCvQVwn/skvmOWrG4vAAnrk51rVFCfk+Nq5n0EO46E0N+
-         nxbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795958063; x=1796562863;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CdiQnlyqAma/phJCfJ9em09nT3rBueoV5mCizmYUSnA=;
-        b=Dd08qu6wKfx4Vt3Bxf0enuseS8TVhhWzvnGYKKGKsZ3yCNvXADDfZA9qyugch3FtPt
-         V/P0afpHLoJCsXnl8995FvBwQUqV2pnwyNImiZ/FPV47Ko0ymLq2jSnrFn3ux05egWg7
-         kmphZyMalSTP8o/qiOulWjt/XL9qp+5DNnIM/w4oRZWRABVhrUElvcz5EcF8VqMhclzk
-         6NpWI8kfh/QB9vMKQYgM77XOAOLLi0bDfyEse2irgppj7kO+DzX6aKEmhEZnQi6CzdaG
-         rF5Zp26rqoBLbZxYpx2xppWYJihYKJBwZxWeuIYO1duzBZxW3x9Y0uu92DaJLTeA+wtg
-         ruiA==
-X-Forwarded-Encrypted: i=1; AL+hErFkt5pdXgOGac0nbY81JhcBXxbboPE3eQhSpZCyec/mHGozYbCHFKreHXfQGszK6Wvv19sDBcq9PjWNYaON@lists.linux.dev
-X-Gm-Message-State: APuU4Z8V3kdhlRhpop/0BLTQ6REhyBwWRj2HwT3v7CIhMn3MCkib+N9P
-	L0kw+6t06QPfrGwtw9rLAv1PXAzQ/8X49Izj8wVwXOJRrna+c7+KAWHstbWz7bDYiw90h/x/YqU
-	uwnwwgXLKWpYa+xLyHacCFg1vMcdlJRU=
-X-Gm-Gg: AZFdTZeaO7udNKJVtMthH8gg6Km3ff92tR1Xv4Ddapz1ww2dtt9fxqGeARHbfO0odER
-	OV4Leyyo+RzmgOx4HAWFvWnqmgC+bAFLWZWRrH84SbQepsEbAb0n1Ljsne9Q4Ln8ksS1iEcs3gG
-	hOwDu3n8rAk0lu9MiSngwS+4OPKlhx35nYuV2MRD6gJeQkYLTye0J6h1Jvb5wYJGOqE40YIty6R
-	tFtT2xwdMuHkh8mvAIQz11Y1eLeTVfqcy9u/DuPWCc6A6HitqQ35d32DXswK87J+S3VOfoy1Xu2
-	F2L5UYjFYFGmrZBasGcr1IHCJY5ERjzJpnyRFqFpZX1yYUad7j0lVkWc7b3VB12KT8TzziMGCP6
-	k6XM7eEOIpW8XWNA4l3YX1d0OzhxCaMru0C+VPzSBprldUpDxsCjBlN7r8a0=
-X-Received: by 2002:a05:6830:25d0:b0:862:c685:84b9 with SMTP id
- 46e09a7af769-863157cd1a0mr29652154a34.10.1795958063661; Sun, 29 Nov 2026
- 05:14:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=st9EY0Jl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AE51F000C1;
+	Sun, 29 Nov 2026 13:52:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795960363;
+	bh=hIXrtYkAc3lX77EtPSqTPR2KerIGkjut8btAqe+HRUk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=st9EY0JlhItvtaPTmAifeDdW8OxGuLNoem/QlcnBDGU2F5JMqMHlh9Nf5M4xW23Wf
+	 Lo6usewaf14kRFvjqrNCYOuA+V4A5xF0xYT4RgpkJe7ENLlrJMqPBid+nz/4OVc40I
+	 qDTVgRY8OdgOahVQCVaxhjMS9uXS5h00dqMYm6CY=
+Date: Sun, 29 Nov 2026 14:52:40 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Akito Nakano <kero.io.frog@gmail.com>
+Cc: ovidiu.panait.oss@gmail.com, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: axis-fifo: flush the whole packet on RX read
+ errors
+Message-ID: <2026112903-diffusion-babied-69aa@gregkh>
+References: <20261129075921.2897492-1-kero.io.frog@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -104,51 +54,62 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
- <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com> <2026112955-revivable-unwelcome-6b95@gregkh>
-In-Reply-To: <2026112955-revivable-unwelcome-6b95@gregkh>
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Date: Sun, 29 Nov 2026 18:44:10 +0530
-X-Gm-Features: Aa3M54plQ3jr7uWCsKmgn0xy3gvCX0kTUILeCOMrRdqDd1RUXKMM4fm7rNuPYcg
-Message-ID: <CAGLmz9Lq2xY1vgSN4=-pOC98j-1aDCj3PrKB8c27k3ZBrc259A@mail.gmail.com>
-Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
-	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129075921.2897492-1-kero.io.frog@gmail.com>
 
-Hi Greg,
+On Sun, Nov 29, 2026 at 04:59:21PM +0900, Akito Nakano wrote:
+> axis_fifo_read() flushes the remaining packet data from the RX FIFO
+> on errors so that stale data does not remain for the next packet.
+> The number of words to flush is computed as
+> bytes_available / sizeof(u32), which rounds down.
+> 
+> The RLR register reports the packet length in bytes. Packets whose
+> length is not a multiple of 4 are valid for this IP, for example
+> when TKEEP, the AXI4-Stream signal that marks the valid bytes of a
+> beat, covers only part of the last beat. For such a packet, the
+> driver reports "received a packet that isn't word-aligned" and
+> flushes the FIFO, but the rounded-down word count leaves the last
+> partial word in the FIFO. That leftover word is then returned as the
+> first word of the next packet.
+> 
+> This was observed on Zynq-7000 with AXI4-Stream FIFO v4.3. When a
+> source whose last beat has TKEEP=0001 sends 29 bytes, RLR is 29 and
+> RDFO is 8. After the failed read, sending the same packet again
+> gives RDFO=9 instead of 8, and the first word read is the leftover
+> one.
+> 
+> Round the word count up so that the error path flushes the entire
+> packet.
+> 
+> Fixes: 82a051e2553b ("staging: axis-fifo: flush RX FIFO on read errors")
+> Signed-off-by: Akito Nakano <kero.io.frog@gmail.com>
+> ---
+>  drivers/staging/axis-fifo/axis-fifo.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/staging/axis-fifo/axis-fifo.c b/drivers/staging/axis-fifo/axis-fifo.c
+> index 233d2b153934..96653e4afa3d 100644
+> --- a/drivers/staging/axis-fifo/axis-fifo.c
+> +++ b/drivers/staging/axis-fifo/axis-fifo.c
+> @@ -145,7 +145,7 @@ static ssize_t axis_fifo_read(struct file *f, char __user *buf,
+>  	}
+>  
+>  	bytes_available = ioread32(fifo->base_addr + XLLF_RLR_OFFSET);
+> -	words_available = bytes_available / sizeof(u32);
+> +	words_available = DIV_ROUND_UP(bytes_available, sizeof(u32));
+>  
+>  	if (bytes_available > len) {
+>  		ret = -EINVAL;
+> -- 
+> 2.43.0
+>
 
-I've rebased the patch on staging-next and resent it as v5 in a
-separate discussion.
+If you have this hardware, any objection to moving this out of staging
+and maintaining it in drivers/misc/ as a real driver?  I don't think
+anything is "left" to be done with it now, so I think it can be moved
+out unless someone else has any issues?
 
-Thanks and Regards,
-Himanshu
+thanks,
 
-On Sun, Nov 29, 2026 at 6:00=E2=80=AFPM Greg KH <gregkh@linuxfoundation.org=
-> wrote:
->
-> On Sun, Nov 29, 2026 at 12:09:38PM +0530, Himanshu Bakshi wrote:
-> > On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
-> > <himanshu.bakshi478@gmail.com> wrote:
-> > > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> > > Reviewed-by: Dan Carpenter <error27@gmail.com>
-> > > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-> >
-> > Hi Andy and Greg,
-> >
-> > Just a gentle ping on this patch, It received Reviewed-by tags from
-> > Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
-> > wanted to check if anything else is needed from my side before it can
-> > applied.
->
-> Odd, for some reason this isn't in my queue anymore, thanks for
-> checking.  Can you rebase it and resend based on the staging-next
-> branch?
->
-> thanks,
->
-> greg k-h
+greg k-h
