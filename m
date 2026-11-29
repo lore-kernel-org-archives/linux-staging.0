@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955432;
-	b=r0vBm5Yrlx2UFPXYkND5uYNlENwPk9chNRIfIV5UhfzsMyY7IkKicuCvoA3DUx69Kyc4
-	 OGvhJRmqfMYvSq14ijqPK/LVyDunEKMWvzK01bMVy1Za62R8k59+705U82+dVlBuxKzsh
-	 DNZL2I5VQ73SW346y2zGJTptrnYKpvYT5sthee8igyEsgWsOp8nUKd20gMqR90wIfnjzZ
-	 5vs9mdBLoJwvjXKKg7cLF91ZHQbOv9rzW7QbWDLO5xthHM1PW554KSxevMHWPik3j9l77
-	 7zFATzYamRPETYsSriHNEZHzCSa/U8+wf5GxaXgfIvNMQ+5w88DLzfjR6ik8x/fa68g==
+	t=1795955822;
+	b=ziqmsAlWgr4Nuh6Do0w5QiwMn9S1jvMrV88+a+ecSLTACmbRtibCwwM3MlfhwrjDskUL
+	 wjJL6l8jyiJkJAb8jrLIpIqTc8QOiVZAaBBlpDOx+6NbayWHx0bfRRqgTUFgCPr/GDAUY
+	 G2XNIJl4bRUREi1YQwN6YMSSg1yxKiYOhP8o0Z1vadEy8F7CQTw9Z0VhMNvmJ7E9rmAHJ
+	 +YZ4G2sBWPuUtpQsstVElwLyitLW+T4j5cA/gbMpTI8lNQknFzHktQ7b4ue8UzUUPnzyh
+	 CNlb1DwhcSwJiV2WuuQvHmhvhFVcQe8rqgsi0WUcIeb/qI95AgcixsbKE9jf3MdQ/5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955822;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=w8+gKnt+CT2m4/Jba636KiYI/Ptd0Tx1iKM8h/7bogU=;
-	b=X9gbIcKBgnmkK73ALfss+kRLKAfCe57TQxSCuwyzsJp0HscpNgbwprnkDVGU2/h1zsBi
-	 wuBCuAzOZAEl46tewK5yPr36ZJ8xWNN7EuQ9n56f6nbiz7E8avh/XFcUtO15etDilz/+n
-	 P5zx6Zyq9g9IQqFBc4DK/d0q3OuwIK88QCSBTaCuSjlmaUGm84j8XT36coDHGv27OrLnO
-	 xzsBfZv4SYzgsczF5jHqJ6UWOzrnMFDzRQ9Q0a+GRCTY+Lmw/AmVfGOoZM7hZRC20unCj
-	 cvHClvcnDu1y0NfNzHDP63mCUjGFJkZaFH6WgQ4ZtVJQUoFzNyYY7jJkIAUqdums3kQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TPt5OK/vAHQNFfyV2w2mEiNukgPSwLY8xg+aSN42nyc=;
+	b=Ri45GJCYrX9u2QmcLYx3bQ1d/vHZjdzKfyabl7MAQ01+vv0fo9+cYsXU0vurVdoMHsQ3
+	 pSuf99wnMk5jeWgkQ3JNUYc69acyRlxFa5gfIIaaZIgtPSzkIlMGRfyV2c/2nU984Qu9p
+	 TeeJIubW2cjAR16q0xElHDCCuaVho9UJiJclSeELVif0/AJi8ihW0GJjoqzHdTQCI7QTn
+	 ct7HfD3lpUtgo+yjKcjXU6/3LgXMWxu/xp0vrvxtDPSHZWNMKO0Co6qPfYT7FIHCJt8dr
+	 DENiqgZ7b27poA0/Fb7TmLHwUPiO1pvkPDj4yjyB4+J95V6F5SkZOuxpVdYS9+/mYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mwVuI/9/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sebyxo7+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78243606A31C;
-	Sun, 29 Nov 2026 12:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D586606A31C;
+	Sun, 29 Nov 2026 12:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwVuI/9/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50A91F000C1;
-	Sun, 29 Nov 2026 12:30:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sebyxo7+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9EC1F000C1;
+	Sun, 29 Nov 2026 12:37:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1795955431;
-	bh=w8+gKnt+CT2m4/Jba636KiYI/Ptd0Tx1iKM8h/7bogU=;
+	s=korg; t=1795955822;
+	bh=TPt5OK/vAHQNFfyV2w2mEiNukgPSwLY8xg+aSN42nyc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mwVuI/9/UfuyJx5CfpeOuaBC8cgGEQfHJFHs4cfox/yNsAOdKa2zMP+MrNUAjvLmb
-	 LbjbMnF1ojN1oBr/m5vJ1ahC/vUqvmXaDNGgwO47DTNiHnne+Em1BfpA4WigtXmGz2
-	 iAQXy7YdXNCalSzL2y8NWI8f3afrOH+8yffZM+nE=
-Date: Sun, 29 Nov 2026 13:30:28 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com,
-	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
-Message-ID: <2026112955-revivable-unwelcome-6b95@gregkh>
-References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
- <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+	b=sebyxo7+81Ss2iJUHIRoRCdpIk4/eSPFn+lAQJ+Y0vpGeMQvBLiNbVpsiGV5fa1vf
+	 CG/W0Ny6sSGUnsgYSObEb76Z2ehdFvWWPtNF6PDemDsmTdSMRWf3x6Yu7q3vJMdZb7
+	 6zmAgK0/8lxOBcyDPCPzsynCkQAqzdeNWzSIS3+c=
+Date: Sun, 29 Nov 2026 13:36:59 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: takano32@gmail.com
+Cc: Bryan O'Donoghue <pure.logic@nexus-software.ie>,
+	Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: loopback: change async field type from
+ int to u32
+Message-ID: <2026112931-unbeaten-wrongness-de23@gregkh>
+References: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -58,29 +56,34 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+In-Reply-To: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
 
-On Sun, Nov 29, 2026 at 12:09:38PM +0530, Himanshu Bakshi wrote:
-> On Wed, Nov 11, 2026 at 10:09 PM himanshu bakshi
-> <himanshu.bakshi478@gmail.com> wrote:
-> > Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> > Reviewed-by: Dan Carpenter <error27@gmail.com>
-> > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+On Sat, Nov 28, 2026 at 10:29:21PM +0000, TAKANO Mitsuhiro via B4 Relay wrote:
+> From: TAKANO Mitsuhiro <takano32@gmail.com>
 > 
-> Hi Andy and Greg,
+> The sysfs attribute for async is defined with
+> gb_dev_loopback_rw_attr(async, u), which uses "%u" in both
+> sysfs_emit() and sscanf(..., &gb->async). However, struct gb_loopback
+> declares async as int rather than an unsigned type.
 > 
-> Just a gentle ping on this patch, It received Reviewed-by tags from
-> Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
-> wanted to check if anything else is needed from my side before it can
-> applied.
+> Change async to u32 to match the "%u" format specifier and the other
+> unsigned attributes in struct gb_loopback.
+> 
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> ---
+> Verification: compile-tested on x86_64 with CONFIG_GREYBUS_LOOPBACK=m
+> (make W=1 drivers/staging/greybus/loopback.o; 0 warnings) and checked
+> with scripts/checkpatch.pl --strict. Checked against linux-next
+> (next-20261127) and lore.kernel.org for duplicates. Not runtime-tested on
+> Greybus hardware.
+> 
+> The change and the changelog text were produced with an AI coding
+> assistant (Gemini) working from the tree; I reviewed the diff and the
+> reasoning, and I am responsible for the submission.
 
-Odd, for some reason this isn't in my queue anymore, thanks for
-checking.  Can you rebase it and resend based on the staging-next
-branch?
+Odd your LLM didn't read:
+	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
+:(
 
-thanks,
-
-greg k-h
