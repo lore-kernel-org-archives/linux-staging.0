@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796047914;
-	b=SghTM173FpShz3MkYsiGAlevYovU1ZlCDwUf+7aTLmDnuv4QIV1SM/Uy+IZOwelTd0mb
-	 t1IQzG1WJPxqR+b8DaNrZEv36Gcpf+RezTWdIiLUc1HsVEglYGhFtkhEzstlvcdu58az2
-	 +qLoxu4IwB0muY3uswiu1gikw+qOorJCOVPg7mY/EkvqQYqToD7iKYMUNrCCBViaFK/pr
-	 Aj9iwEPk8qwZrVlSRi0dnyca3jUHlgqHTcqbgcP0Z9KX0ujZ1MXwkGV8W66jZS3GktSId
-	 CBb+CMUruAsjAbZ+M+PAfKmXyXV1dJT+ZoNBSVnyB//y1XLLN8zafYhhPKqvKkM5OSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047914;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796063388;
+	b=f5efVaB1M2c1o3tR/4zzewqSJEafu0UPu7kCSmFSxRiomEDuviXF+HKhmmNk5FItqDa+
+	 s2PgCmYjgNFUbcPEKJWAPJyJCyLTrq6pfLh+zq4BPP27xfAIVXI/wcVcVwDYpf1ZUuLQ/
+	 HmyXHNURq1GWfdzBImJaS2k8+6S3g/z/swOOY0RuXo2Q9euP3EmUFXW5KOy2a0RPEgwKm
+	 DXo2NSJxXyUayASfuwwx/cUvikpqWmCerzHRY6twrBgKxEqwb33QLquqyOzKpln4qUczl
+	 vR0HU+WbeAaNVeh0E4WWbdDvhuRDno1gFpmkBqxnrVFDrsYqQGEBt7VrLXQjwINXwqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=txE+KIvmET6jDw64FZUG+RAJHxRmmjZPVt+E+jZ+KrI=;
-	b=v9em4CU/3wtoUtqcW5g5OLT/Jke68N0oRMtkiXG4GtoRvIhThuK2PKZtvud6SAZwkxpC
-	 d6ptfQd34Zjs/cG5/jqkovJqBWoyNeAr8sVElYtY/itp4VHjgH+ik+9xwgroyE7+m22un
-	 5VTG4N7VW4eb0jJYj0MO5R6M54atmo5aOL0AI38O5OBNOMeatDr0ZHB3k4dGEd9pHtXBt
-	 BFMnKkPX2aa9BYy3YQco+lBke4yw+VFk6l58wKOZBnYhknT2RM1BpxhWxbp51QPbrDiNY
-	 SYuTUqmot0Ewy0+mFewB/DTMIjsArg5ZzcUES5DdI6VYSsgjLoDMPiZlCkX+dgbavkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+	b=J/u7zEmXLx8c0bcNieUn8wvsfP1ZimuVT8kjE1DsboSnEDnALzQJBuTO2mUEFc59H7VP
+	 ++GqWcNmNF+pqjl0gmS0cvLECnDeLrV0b0FWJWB6/onftehIl4BLA0809d6KkR8hjG6Ox
+	 skSNAjGzuLlzuUr93wSsQhxJA6tUxs8iYVFmCrmj3uh+MVym3QHugmj7kOdOZ/9Hs/Cwz
+	 0sLM1d6U18hW6fLorIgMlvmjA/5ZRUPkWBa2hvSUwCQdd9QMNog/SEDPIVjLUJvdwNHNT
+	 tip1w3sbpN0bYMKvyqO6uwzyRM8NUoVv99O0qKUBPEopSw45dG69+YpzNCWBLs21wbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iO8o4rHD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZbdeItL;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA07E606A32F
-	for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 14:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA07E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F40606A332
+	for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 18:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F40606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iO8o4rHD
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67da69e7c31so11572415d50.3
-        for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 06:11:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796047913; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nGArNvdiebQoWjRWgOTkvfT7ucfrTyiLCXaAerBM5311PROdQVvBsNIxDt1Qmahnri
-         UehFmS/FQ0x68m2PAX5mkTqwe+E8B/6Npjs9nvsf1Iecb4RVbbNpT/srE5ajyau25IOA
-         I4HfyBFLa1rLJMAFKW2bISmARwc4KaW4uafIyWVc0rJrVKEV1I/hZgrYMeW2u6Vuatby
-         OdUSTdI6DlBIMsdxJMw3KA3ATa099A1LPgBcMuYOSLo0If0hOfz2bNlE9DEIQ8p4MVd+
-         E31b7qSIu0Demq92Zl0Y8nS32dVwNXgI3XkpQwZlROGmClvChPNehXTYM+HWuthThfQE
-         CJcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=txE+KIvmET6jDw64FZUG+RAJHxRmmjZPVt+E+jZ+KrI=;
-        fh=1CEUa3BHSE5QtvRfhVq+v1JQ+KbCit0XS33WzpeFHkI=;
-        b=M2Xa25rDh0gjvaEcRn9Gb9xQcfOB40NWl1GRF3N+dklftztcEi2lx0lyVzjTXCyBY/
-         F2IUte3pZwteRT1xVZfsIxnKbTGOzPi770SRWY1QlVXYB/VtsELTE4boFd3KzWuFK61Q
-         qDBywoayXohcsERvzQnaLiNZAXHnR8yqL+BOA28lThGYBPMObdHguU9J1f2W7AslyRCZ
-         /+7wPTYbxbrleyzPkJbYO06zmxwRmPn9Lmd27dwACexnHLcX8tHQ+pBtKQuL7asLOhW0
-         /oMdDjgV1yls/vMPlmu8Y7pDutTcRjwOIm91OCPQUyCvnjh0Es000k+xC1u0csnDb0zL
-         jH2Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZbdeItL
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c71feeeaso7920015eec.0
+        for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 10:29:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047913; x=1796652713; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=txE+KIvmET6jDw64FZUG+RAJHxRmmjZPVt+E+jZ+KrI=;
-        b=iO8o4rHDSeoaDVSonpAp0TE/MffmShqo7twsw0c42AbhAnRGDRifQKAOfMiVIbkdFU
-         32mIaYR7qyRt8WyPmj11GTPZv9A5QI2imhUCd//aMB+Lv0ItYDgi2dB3CeOQTedJMKp9
-         rWcv2gggjJsE6KgYboT1qE8Z6fuqQ3VbRkImNmbhoY2whiQec1BWSqG0y0x8VvpdVaXT
-         blJBZxB74neD+K8VvPBXfTE9kzMgGoEPjJNq4khx7Toz6XTu1KwKTYo9TGkglzQU7wbj
-         jSc0LcZEd5ZkvtUgtAp1bAlJolgzM0jXcpRKHhFJVuj6TLuaxsLEcIov/BX0KuZ05RzF
-         5djg==
+        d=gmail.com; s=20260707; t=1796063387; x=1796668187; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+        b=SZbdeItLgH8ilbNmq6b7uRWLRk6TagVTmwyNCQlJdEADHnioJTLhQvf8vjQVzMwHeo
+         A9bvhc2YN+IjLoLUsg+wlxDlCtcQrFTdYajDZuvtYjwXr3TPW1OleRRws69+sOOMSAlp
+         Vw+Nw4BY+uy+o5AsRvISgDwp5L+RB+ZPqz3cbp+GpywXSbgjZ0+0dxGyiG/97w8EQNqh
+         EIQJD7jJEe7D5jNsp8HNT2m1aZPjKoIWeFDAcBTtmfXi9Dh7JquqpBo54szsXq7Nj5M/
+         nhKMV8PlmHL/OHu763+Tw1MJIc+qqvRCb1eQNCCyAax6LAXvu+uq6TiZyr30Dr4RvmBT
+         oH+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047913; x=1796652713;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=txE+KIvmET6jDw64FZUG+RAJHxRmmjZPVt+E+jZ+KrI=;
-        b=YZolfRdUb5odJ7gVy6SbEsmvrVA07EIcBAl8h3/nyqXvpiLVumvvGpNEt/dDIuuvQX
-         NKMZuqhZlT5Sy7OWqlga3rZtbgBH9X6tgsJhKWUJ+jR/RraC0HGJ2mIeWkC6sNo7+iFq
-         OIDwotVvgCP6UfFGg0e8njgytV2d5kYiKPjfiZdIfLyd69qPBaDHjyVS2uRBwqxxXevo
-         o4BTpAXxV4RzYT0lRtMc6s1VEUNlbWMhzgE8j/4MyrxvSLTZZmH7e3432UkCi6toAtnz
-         lVTqSKMSSlWifVCVF8kZjogsYVzFqesBVeeRK5GVQYEIPkXr+WI4u82PnIsq2tFKQ5Wg
-         kK0Q==
-X-Forwarded-Encrypted: i=1; AL+hErGEGDlgrfA0NAeql5n4EnbteAdn4bThBTuaAkf2q0vzMZiZoMpn4TmU9DowkO88crxaHgE4vcnI66drgB33@lists.linux.dev
-X-Gm-Message-State: APuU4Z9LRXXyvtBQn+rS/vwofx9KGObpSLFhsML3/CdXvwzvGw7rz34q
-	ejtdUfFULEYPu+e3615SDQ3FZ8M1vDr1ChHHOgtjh0VwDZHPIbeWsEkt6hIzwYPI5ouYOKGZ/et
-	F0Fi37WeuubiarZ4g0PbeECeV8KYeQQU=
-X-Gm-Gg: AZFdTZe/eeW65UhASvH5PivhCebNaPcKzm5zxvoXCECCbwmd5zhYKHXs0ghFTz5wd/N
-	jmrwoZpVS5wEtAXaYjU78GKBYOa0ZOcfZDRNr+EQKhRmR+NJAadDmcgGq1OnkZOEak0VL47TjMW
-	jl1+4BCEKZngtCaYo8l9Hd/1oZlAamtUpdG3jxPNJScJiI/5+zxy11YMzM2QeQOQ7qKQMljdZwz
-	IsvOAPzYgK9YcVOMQDWp3vDGpLAzC9V2iNVsrgmL95a1Ecf3+5YVzLyew+kGetyj3dvRER5Hl+5
-	edozNZX+GlN4d7iSEQvPgVBALYRT2AlHLORjT4d20IXW46QtUDYOCtecSf647k9++BWlr3N/gQP
-	mN/2aI+CZQ5+l1tiQfICj2NZ5ySEejQhMApiy9Q==
-X-Received: by 2002:a05:690e:191a:b0:67d:eac4:6562 with SMTP id
- 956f58d0204a3-67df44fed1emr16101382d50.97.1796047912967; Mon, 30 Nov 2026
- 06:11:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796063387; x=1796668187;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=46xiGicX6GMD9/LPI/9ZErX4De24KAP7GTIJcoawg0c=;
+        b=NbKHCiIXf1J6RtPqV+eoCFGtFO9P9a1apvu/g2h/m3B916IAq0dDiCTZyVZ9CRUgk+
+         wqUC1/1Q58fOiwxQGianYiPA9+CxOYw2TQG1bb54pS1Cf6wqSK5ILeIcs/q0fkt7wirC
+         LrZizHuPC4b1kXYqC3HRvHfPPl3IclsIllguU6iL1zoZm7PLVvbnVR/98+l17KHgEyLj
+         tPR0wxP9JvG7I9L83XVFyFBUp+2uW7Qj9GSgnqbqySj79zP1JfiPe8eLryTNUEJI3w9A
+         9LKI4GN3uGwCNfq5rJfhH/qOqOENr9IHM+kgqhoqD2tMvaQk0s++hajP6ZWnQ/hSWalB
+         rB4g==
+X-Forwarded-Encrypted: i=1; AL+hErHUboz5UDhO2mqUzna8hb6znhaQ41vHpqknUC6ndqTX2AQ5EjNbhlD1RmQqqCkdcybRaHFTwm4/6mWAM4Af@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Qz8c1y1nbJVLaVUbgqaOBaI5ElLFPWWpdV6wZAJd8FBFHqMwv
+	XJAaFAd8VUgL7jw/hcLoxAAmN0Ns81srCckodFvvKA9ezu+Je0wT/p1o
+X-Gm-Gg: AZFdTZdhhRPd8KzuplkuzXfDmntMu/+73R78y+JFFcBTWEehUqomZONhcoERc8pIMMM
+	EExpTBDQtv/y1hL1jV6tX2cKrsYlNG1bUAh9u4F2hwuFboSibOfveHtgXgtTLWjN2OnJKSiXF2u
+	NCTB8YPn7ZQ6HOUoOBO6CMCH2h7eH65QJ3ndaxyWaXx5DRMwMcMh3VF6Cr5FUO5Rje+GH54cm0B
+	Ml3N3mC/KlcRtqDfxKu7/FrvnnXRuBZ9SM1ZRa4srjLzP0IUdVK2mOH2Mq0E/lwmSSx1e9ZtAAi
+	xhpYtGvPwcacBDDRDsHJiB1P0svrBxhEme8rYItecmdw5SYTSvapR5PYZFK4bnsdew/+EIxbVQe
+	QNOFWOYFfXO73n7t9vwrjsPTVgWl6qMI6gYQ4YJvpYU9/mDrAZDCc5TDPqHZelJrrVMbGNUzvYX
+	55hIC8e/yrqQiKo10Z+xMI2ttRTVa/unotjknxScVC32oRr37h9h9wp5dfLQ76lUKMJ8Pt1XDpi
+	1AtQZ/KoMI3ld88LjnX+lcCZCT1CtzeBZZH0rWRhr/GyEabseltOuSY00fFGcmcY2RWYRBkqIRs
+	+2aGl+TUOz5BMIqTHtZsZcVw6/x2o7BbkY0cE1S5
+X-Received: by 2002:a05:693c:87da:10b0:386:aaac:7017 with SMTP id 5a478bee46e88-386aaac73a6mr25462222eec.26.1796063387363;
+        Mon, 30 Nov 2026 10:29:47 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm127684682eec.11.2026.11.30.10.29.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:29:46 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mark Brown <broonie@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH] staging: fbtft: fb_ra8875: replace udelay with usleep_range
+Date: Mon, 30 Nov 2026 18:29:13 +0000
+Message-ID: <20261130182913.247536-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -104,94 +98,38 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129075921.2897492-1-kero.io.frog@gmail.com> <2026112903-diffusion-babied-69aa@gregkh>
-In-Reply-To: <2026112903-diffusion-babied-69aa@gregkh>
-From: IO KeRo <kero.io.frog@gmail.com>
-Date: Mon, 30 Nov 2026 23:11:41 +0900
-X-Gm-Features: Aa3M54ohm7Yc9KtxNQPBvaqT9TmQWbzvbKpBc-1d042tAOuu09G-P8W_-cD-8Rw
-Message-ID: <CAM05N7KXrGfUYR+qWVz2Fr3oJEXBkBAkJ2piArCaKAMMq5pDKg@mail.gmail.com>
-Subject: Re: [PATCH] staging: axis-fifo: flush the whole packet on RX read errors
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: ovidiu.panait.oss@gmail.com, linux-staging@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 10:52=E2=80=AFPM Greg KH <gregkh@linuxfoundation.or=
-g> wrote:
->
-> On Sun, Nov 29, 2026 at 04:59:21PM +0900, Akito Nakano wrote:
-> > axis_fifo_read() flushes the remaining packet data from the RX FIFO
-> > on errors so that stale data does not remain for the next packet.
-> > The number of words to flush is computed as
-> > bytes_available / sizeof(u32), which rounds down.
-> >
-> > The RLR register reports the packet length in bytes. Packets whose
-> > length is not a multiple of 4 are valid for this IP, for example
-> > when TKEEP, the AXI4-Stream signal that marks the valid bytes of a
-> > beat, covers only part of the last beat. For such a packet, the
-> > driver reports "received a packet that isn't word-aligned" and
-> > flushes the FIFO, but the rounded-down word count leaves the last
-> > partial word in the FIFO. That leftover word is then returned as the
-> > first word of the next packet.
-> >
-> > This was observed on Zynq-7000 with AXI4-Stream FIFO v4.3. When a
-> > source whose last beat has TKEEP=3D0001 sends 29 bytes, RLR is 29 and
-> > RDFO is 8. After the failed read, sending the same packet again
-> > gives RDFO=3D9 instead of 8, and the first word read is the leftover
-> > one.
-> >
-> > Round the word count up so that the error path flushes the entire
-> > packet.
-> >
-> > Fixes: 82a051e2553b ("staging: axis-fifo: flush RX FIFO on read errors"=
-)
-> > Signed-off-by: Akito Nakano <kero.io.frog@gmail.com>
-> > ---
-> >  drivers/staging/axis-fifo/axis-fifo.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/staging/axis-fifo/axis-fifo.c b/drivers/staging/ax=
-is-fifo/axis-fifo.c
-> > index 233d2b153934..96653e4afa3d 100644
-> > --- a/drivers/staging/axis-fifo/axis-fifo.c
-> > +++ b/drivers/staging/axis-fifo/axis-fifo.c
-> > @@ -145,7 +145,7 @@ static ssize_t axis_fifo_read(struct file *f, char =
-__user *buf,
-> >       }
-> >
-> >       bytes_available =3D ioread32(fifo->base_addr + XLLF_RLR_OFFSET);
-> > -     words_available =3D bytes_available / sizeof(u32);
-> > +     words_available =3D DIV_ROUND_UP(bytes_available, sizeof(u32));
-> >
-> >       if (bytes_available > len) {
-> >               ret =3D -EINVAL;
-> > --
-> > 2.43.0
-> >
->
-> If you have this hardware, any objection to moving this out of staging
-> and maintaining it in drivers/misc/ as a real driver?  I don't think
-> anything is "left" to be done with it now, so I think it can be moved
-> out unless someone else has any issues?
->
-> thanks,
->
-> greg k-h
+Replace busy-waiting udelay(100) calls with usleep_range(100, 150) in
+write_reg8_bus8() since SPI transfers execute in sleepable process context.
 
-Hi Greg,
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
+ drivers/staging/fbtft/fb_ra8875.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Thanks for looking at it.
+diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
+index 0ab1de664..edd467c6b 100644
+--- a/drivers/staging/fbtft/fb_ra8875.c
++++ b/drivers/staging/fbtft/fb_ra8875.c
+@@ -210,7 +210,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 	}
+ 	len--;
+ 
+-	udelay(100);
++	usleep_range(100, 150);
+ 
+ 	if (len) {
+ 		buf = (u8 *)par->buf;
+@@ -231,7 +231,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 
+ 	/* restore user spi-speed */
+ 	par->fbtftops.write = fbtft_write_spi;
+-	udelay(100);
++	usleep_range(100, 150);
+ }
+ 
+ static int write_vmem16_bus8(struct fbtft_par *par, size_t offset, size_t len)
+-- 
+2.43.0
 
-I have no objection to moving it out of staging.
-I have the hardware (Zynq-7000 with AXI4-Stream FIFO v4.3).
-
-So far I have only tested the RX FIFO read path, but I can
-help test related changes if that helps.
-
-This was my first kernel contribution, so I don't think I'm
-in a position to take on the role of maintainer myself. But I'm
-happy to help with testing where I can.
-
-Thanks,
-Akito Nakano
