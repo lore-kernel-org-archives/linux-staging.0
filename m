@@ -1,86 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032317;
-	b=jUN647HtVYbq2C/7gMNOfIolFqjmef9168k/uMqPG4O+5saxjm2iZ6oEHfPuz+VBc0aY
-	 ugxsxZLDawUvXja3XHLax+qhC9JbZeyILSQs/f/+bcO0zX/ebvePLdQPTnJsBT6qFY+JP
-	 fAhIwRw1Ayb9zvhx8/fqbpmJne5C7pB3eh5NqBOc8v5oi5XiRrRThANVCMIrZUt3Cundt
-	 M3R970Rx0FJkiHJnJ+uKuY++nQxAGHGUBTiNVbwB9r4rdRo4z+VSnvhCOx9DfibawIYF0
-	 cyuIhchxtSh7l2c0/kXzc3zaocJth3lCKXxWqGUzcddi1DqQEAxZNbMqCdXBWTwCZrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032317;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796035684;
+	b=Ic0MyxbNkN3h65USP3iAyyJ6Q7SYJjLCFoPsDfvcBvP5NrQ2FhQ/VOlftMDhRRT0Klhu
+	 bYRadT0MBkyXVLQLfo1eFZ0WIha+WratHrM2zWBUNKeqD0fpp1T5SihksjbqQQ2y8U3/n
+	 eh2ZTfwXrKyEYovlZghb+hBcxprZVyoBE/vDz/zCaCWhHJxXiN70Hx2fsQ/mwmk5jbzr2
+	 OF+yrhIYdYUey/fajugfZLBWZVNRHQI3fk9+Dp9bnDaCFQFn6bbTc80qA8ZFGvJosc6vD
+	 xFC72CFfFeRwrSU2AKcCrt5LvrpE05WkfBscoUjwbjta+PvgHpth9behH9xiCUgRfog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:To:References:In-Reply-To;
-	bh=TYwsYl0jzPqcd0twSuiLSZhlpvSargcAOjkAcUbQTY4=;
-	b=U1kgwesjQTce2EYo7mdPl/kIi2dBFCZdlqRlN8MakQIKMLiyZ6kZKuPVQ2Ov1wShy6TR
-	 XIEpQ/n8UtvqSw+qfZHZqV2SvjQKGLjd7bv5QZREvONQoByiPVjoYFfx4ye0HHfMdDzz/
-	 VA1SU+pjHZZlYml7XhZ2XED49LZxvedJYWtLsb1ivrb7UFY71AdMoQdubQmBXsfA/Yf08
-	 xn6adA0Ygp7X13H7iK/soNtITidXNXzWVqtr8v6QMatV0wMXE1dWG92Q4ReP6wbNI2pAC
-	 BJ5o+sANJc7YgfY5mMsuwy3atI7IFUCBDysZYt05hPDo65NI9/V2mqr7epFdCLwo6dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=L2qa+5ET;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rPYIm8/KgLABqeqkjOCNYFtoNML/svIPYWypMGbwkNg=;
+	b=wwZFlfLRGYBAtHIafNXWFKQHzvURgULhSoGtNN7HcqAH5XvsPHUVRAHdtunzYJxUPM/s
+	 lfFcqdGvhC8rLqiOFQN5u2Unqo1dGLWcwKDX5qab1IdwgksBneNDC3jeJ2oXDg0oGRAit
+	 5/192yDrfP/ufJbPHvXUxKlI9XLlYmQJiVQonFtYuO7aHLFAzJHh5eFLp0E75hbRkB/aE
+	 T4NhFDn3Xn4Vh6fkU/hWABSF7GxPq7RWyEDaL+NjoAWuFnCTB5WKhXGV5DBbnc7fstxT9
+	 Wi+TXyjNJTod57ln0hTy0JXvGRj3yx9BTgK8z41X78cCXfO60DwdnJoc9Pr2dLj405g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l/GxnSiU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E255C60A2606
-	for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 09:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E255C60A2606
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E71606A325
+	for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 10:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E71606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=L2qa+5ET
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so43151575e9.2
-        for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 01:51:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l/GxnSiU
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67da69e7c31so11274748d50.3
+        for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 02:48:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796035683; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y+4cX3iqHTY/HGFVf9R5hcJ4PQru3CnomHiL9I47ygzrFEPHSXnXNJiclugrZIxM9l
+         sHek23nWQv0Rt0oz3cSPkvtJmLaYKQarsB1/Rot7H4J0GjBE4IDmY/IRNrbecvck2N7K
+         PDhCL+4L2g/WZWb5UnmtW8C2Pdv7w3hOB6+Lh/MTVEGryoaFrD2ogaDthQmDwNbxegzd
+         PDmzb4/HNlWhZoHtTn8poRxPTF8JX4aYlNH9CTY5QaC4/zYxu6dCco8CvRT+GWL81hs2
+         W4hqqphKAk4+FLeBXBSoDptznLf/JykP6+7pufnhTh/28kOsRvIXMNwng5rCEhH/Tsmd
+         qJUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rPYIm8/KgLABqeqkjOCNYFtoNML/svIPYWypMGbwkNg=;
+        fh=eWMOckwLD1dyuGHy9RhdubKQJ8sclUItWuFy10VV/Xw=;
+        b=RfWXebi4oBlHwI6cmgchQiyv933vY3MpC4FmD7xwawxp7DRhsHq8pN22UDgVSzMo+x
+         SlvBxmLyl2QBfnAAg1xyT7O8heTPARZHyk/kS2hyrcjZ26+srCnePCyw9cCmhETjDAuR
+         gMyxyErkP9754bYpTMRO5+gbLgmK29Gak8eg5ZNEolkdBRrZLr0z8G3XQdEGvU2dHDvl
+         l+tIZrxmeg+xU4QuVizBGNQ3UAL0dqvchpRXzkEj1IKZvuLhMKjikDaZrm1ut00LIXny
+         Z8FCtlIz6k15Y7PUGGHTVicMTc6ssamoh+tapXe9U2RqyPvRiXOucEaKtr4YVwCx2PyB
+         Oi2g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796032315; x=1796637115; darn=lists.linux.dev;
-        h=in-reply-to:references:to:subject:cc:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TYwsYl0jzPqcd0twSuiLSZhlpvSargcAOjkAcUbQTY4=;
-        b=L2qa+5ETi7Tr1ug4eM3zU0cIKP+Sp4AAN6s9rSxKm/yI7N/NoRlgJvwFpCheQPZ9/O
-         YGUDq4/HOfsuKKo1tHLt+q1w2yJ7vfFJpzZ2XMFxSdMftfUnBa9mh3/TH0AsHljF8RhE
-         kIiqIoHVTmjHWs5IfW/bbRvYBBE6VnkkdwgpbCAVzE3RkSWZ0v9ffTkieQM+i/W72STN
-         iSwQ8wWtCLzXZmgasPhqC2lGG+IlYy6hWjNy7Wf8FqCDl3/Ecw5VPUtCA7aiZSiHKrZs
-         cJjBD6vLTL4A43sdiBf8nol5sY779XbxAmy00UV40d/sr04lqwxwQITv+mgQFX6w3eQd
-         2eaw==
+        d=gmail.com; s=20260707; t=1796035683; x=1796640483; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rPYIm8/KgLABqeqkjOCNYFtoNML/svIPYWypMGbwkNg=;
+        b=l/GxnSiUG0gReeMhfGZj0DAkDXL1QW8Cod56S9iY4YwSx7jzBFkfnvjz3nK2Y0WEKU
+         n/3sIh32zUSyo3LCSmBkXtHGoOANOvleA1Tc/BzepttyLJV54f0Amx2FxuDQMtjDvFJ3
+         gJH6jxrfwNwu2yLFHEl1+EiVSIk2DHZCxN5B9tEjcWwvL0pTEWsnRrHyDXTaGbzh68W7
+         ZvRLn5PppEqG0LUF1B8eT8/8fEogVOv8rSGjrM+nbKpaiJwwYNoxh1CQfYfUWmAvtUKx
+         ynPfrM2+9ekgv+0j48TDvr6C9QxLd5if56NkLWkwWNpWYciJ9DWBk+1JWpXBkyYrS3mq
+         2Zkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032315; x=1796637115;
-        h=in-reply-to:references:to:subject:cc:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796035683; x=1796640483;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TYwsYl0jzPqcd0twSuiLSZhlpvSargcAOjkAcUbQTY4=;
-        b=aC8RF6phWipCBsA71ABG0+OF/idA4FgMErMfSvzU83Dcn6TY4nV3NWdMNCy3KIO7vf
-         QZMi/rY0E+ViEvc915CGLLBo32A2AgnBmiBppcIlM42+YisfdgdWizkOdvN4AoV/qPaL
-         Q2ZoEiDkcT1Dxj7/G5gawLVjXVTTGFep7d8ic7EBO2D21qzPBhHrNrG8kK/3SDhuvo5f
-         ow4MpqanyfWAafXqwdhIJTHy4T4isddE3zFhqupDmZe/4a9NCAa0h0/JUnjllNqwKDMe
-         DUJhgzCaWnpTeMAgukPHgW/Ie8rlzkR/7+BdwBzbk3U2OGwXZEMbP9gS6Pzve1/ekeZ+
-         P3yw==
-X-Forwarded-Encrypted: i=1; AL+hErFhBSXuhV6z3Eh7howIPZfVKB5HlxyeNwkSNiyOHJ0eO+C8pjxTJqNH85jy5MjVS4VdJlUxStW8UugmC1kN@lists.linux.dev
-X-Gm-Message-State: APuU4Z94F6B1Pb38SjqCBNeicp5UOnTJ+ypPmYbJd8JX+kuM+V02KAgr
-	3qbkeqT5AF4xxBuxV2rWnjoijczE2j2OnjUK5+hZv+RucRvYb5E0Y6iELNa/SRFfm5M=
-X-Gm-Gg: AZFdTZdng8dUNlK9OyPZz35jTCHoVByfU7ltvUAKyJVNgJaecrG8RTnMGRaJ9JX4jHd
-	lOS9grvItjO54EQfFRxLWvpNh2wFFATRQQ4uSiwnzcXm+XPSk7T/rOaIwxmrv0Y7Jc/aAlxf77B
-	fqhddV8W/j424XddIHZdbbzZx12m5lo9sUistxHPDffAPGfVdKDvd7rmJQMbRKyKULw710m8hxX
-	JaSauhDK7FTKJTPDvybXesOyZIZB22wERl98OGdGXGzRPMLcKTmDPimvN2b1yjeeqbwNo7NmqJ2
-	QhtccSMRctYnAI+xCM2t87b9xIiYDTNNeCHvxY3oWwtt1erxiJflye+NH0gODLK7hkuAbxX0X0v
-	tDnmf6vOEVDxtGHnLJ04j++rJmhnt8SY78ZB+mPuwXqIvdIm7Jc/uhPL+KAzfWngdlZV/GKtRzX
-	73B8TShqEtuUuyy4R58csRTdOX4bE3VX2EcajpFlFo49L30082wbyJImh+Bo6lqvgZEinrne6p7
-	c7I8VJOUUeYV/52E8ERitNnC7xAlhJ3+GGTQTCSS6yhmI1XVyxw7QXuuGrNKqmuGMV5P3jwO2Gx
-	EPDhaOVKSNVACvJfMjpvBA0082QV5g==
-X-Received: by 2002:a05:600c:530f:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bb887e220emr657138075e9.2.1796032315242;
-        Mon, 30 Nov 2026 01:51:55 -0800 (PST)
-Received: from localhost ([2a01:11:8f11:bb70:17d2:d825:e2b8:2e8f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm581122105e9.2.2026.11.30.01.51.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:51:54 -0800 (PST)
-From: Rui Miguel Silva <rui.silva@linaro.org>
-X-Google-Original-From: "Rui Miguel Silva" <rui.silva@linaro.com>
+        bh=rPYIm8/KgLABqeqkjOCNYFtoNML/svIPYWypMGbwkNg=;
+        b=HxHyl4HASk+XWq61kaBec9CpgIlJHiOJTIskS3fX/ck64II1yU0+2gDbRAJHjBqtm6
+         3DD8dU4seCpu8DA7nES6ZgWdGwyH+kDfphXNV5KzZuutTmxRBLWK96B5kXgLT6jJnLMZ
+         RsrGRRequGSJcY8NTgNOkgL9E52ttga3Y5h1h5W9uc8sPutsy8OPlmUwEt/JGQvuQE6p
+         XFsq6SQVqh66LEm45ekKxXKm04b98pSD3fEinFtuCKVdMrZ8AWszUTrqTod3P5dnCJl4
+         jPI7Q+gf6HvfpqQLnLU247MafgAJDoQEJUa1dL3Ip/0Ymym/C9Ed5vPF62z9UXICkpK7
+         ZSrg==
+X-Forwarded-Encrypted: i=1; AL+hErEDR86X4sNz3UWMnVXGCsj1b1iGNAsSG6RxPNvTh1tvmAx+qI9ct2RwtkbCBpG7KxSFPqvWit5JzfG5gGvg@lists.linux.dev
+X-Gm-Message-State: APuU4Z9+S3hgsAAZpy4ud2U4E/fO7LSUy/qNzOH1qODOmkLTLxeceF1e
+	nYJKe2zmosvuSPyHRlpOj7LvlIX/xEY8mmIRVpPYFZ3wjuRIO8Xi9apxW9+/EjX+MzrC4h0eobE
+	zNHueeYn5D+ExMmZmJPIn0ly2FfWl/3Q=
+X-Gm-Gg: AZFdTZcWNvr1oQf8XbrWKcLLi8FU0oLJCEXbtI0RgokedDS0nU3k1e8EXEjcFWZVyLl
+	bdZRA3atH9Qd3aUh8Qwalk6D6gVu8bdC+vqjAR1t3KGzAuOm+wFUnB84CyZdUf/wcgDp0h4YPY3
+	qIH7fqJl7UAC6TcKW9XPc04+k+OWWnjh7xzgN4c69NGWDRl1cRINCPSrUtBcExGxggDOmuSHIzj
+	AiW/md40jTahOUw4HRppTIvkrWqkCPEl474eWHurQbK7k2jnXLARHN8zfNnuIIm9FNPGeHXdWOk
+	cYC822EJ0JmR38rx/hwI7IdaW/itMAJ6LeiGshf7dwG3Lp0ORqjUYC/m8jhYNYUIkOQk9CTesay
+	04ajJqaYdHw417NKjQEPLQSwnyakozMVkPZpQcgqMxuopyYfNHDBvYqX/bdIU16rQ5Qv+jaQfjr
+	hPOL2SQmCbcsS3lKSGLi0z55gls1W42N1kED6KQOnuJD3ZZLkCikLJ/IbRNTIlPAdDOpr//LmIc
+	0mLKcar6hQyh/a6IHFwelErZkpNcPVtRAWGxlwbGxcYIL+R/peHuJY2dhz7dYznN5GaAxxvpqjO
+	cqU1FGuI
+X-Received: by 2002:a05:690e:419c:b0:679:f97f:fdf6 with SMTP id
+ 956f58d0204a3-67df448c769mr11535840d50.66.1796035682939; Mon, 30 Nov 2026
+ 02:48:02 -0800 (PST)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -89,79 +106,36 @@ List-Subscribe: <mailto:linux-staging+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261128160716.8753-1-antonio.arias@gmail.com>
+In-Reply-To: <20261128160716.8753-1-antonio.arias@gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Mon, 30 Nov 2026 12:47:25 +0200
+X-Gm-Features: Aa3M54pbgKSh7gAHi1qKv85CywWXAAYH8zG_lsHcjEhb8MSuT8Q_-GwH64Dlxj8
+Message-ID: <CAHp75VcrWc+vZswb9zn=HHd8i5s6R7r3fkjqyuobYA0AYviEvg@mail.gmail.com>
+Subject: Re: [PATCH] staging: media: atomisp: Fix trailing statement.
+To: Antonio Arias <antonio.arias@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 09:51:54 +0000
-Message-Id: <DN8GBIMO8WM9.Z1KCPU00354G@linaro.com>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- <greybus-dev@lists.linaro.org>, <linux-staging@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] staging: greybus: light: use sysfs_emit() in show
- callbacks
-To: "Vaskar Kafle" <vaskkaphle@gmail.com>, "Rui Miguel Silva"
- <rmfrfs@gmail.com>, "Johan Hovold" <johan@kernel.org>, "Alex Elder"
- <elder@kernel.org>
-References: <179592911275.2222.17091269596651467903@gmail.com>
-In-Reply-To: <179592911275.2222.17091269596651467903@gmail.com>
 
-Hi Vaskar,
-On Sun Nov 29, 2026 at 5:11 AM WET, Vaskar Kafle wrote:
-
-> The sysfs show() callbacks in the greybus lights driver format their
-> output into the page buffer with sprintf(). Use sysfs_emit() instead,
-> which is the preferred helper for sysfs show() callbacks as it checks
-> the buffer bounds.
+On Sat, Nov 28, 2026 at 6:08=E2=80=AFPM Antonio Arias <antonio.arias@gmail.=
+com> wrote:
 >
-> This aligns the lights driver with the other greybus staging drivers
-> (gbphy.c, loopback.c, audio_manager_module.c) that already use
-> sysfs_emit(). No functional change intended.
+> Fix checkpatch error "ERROR: trailing statements should be on next line"
+> in ia_css_anr.host.c:35.
 >
-> Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
-
-Please look at the archives [0], this change was already
-submitted several times and dropped.
-
-The sprintf is ok in here.
-
-Thanks.
-Cheers,
-    Rui
-
-[0]: https://lore.kernel.org/all/?q=3Dgreybus:%20light:%20sysfs_emit
-
+> Signed-off-by: Antonio Arias <antonio.arias@gmail.com>
 > ---
->  drivers/staging/greybus/light.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/staging/greybus/light.c b/drivers/staging/greybus/li=
-ght.c
-> index cab02b5d..2689f9a7 100644
-> --- a/drivers/staging/greybus/light.c
-> +++ b/drivers/staging/greybus/light.c
-> @@ -173,7 +173,7 @@ static ssize_t fade_##__dir##_show(struct device *dev=
-,			\
->  	struct led_classdev *cdev =3D dev_get_drvdata(dev);		\
->  	struct gb_channel *channel =3D get_channel_from_cdev(cdev);	\
->  									\
-> -	return sprintf(buf, "%u\n", channel->fade_##__dir);		\
-> +	return sysfs_emit(buf, "%u\n", channel->fade_##__dir);		\
->  }									\
->  									\
->  static ssize_t fade_##__dir##_store(struct device *dev,			\
-> @@ -220,7 +220,7 @@ static ssize_t color_show(struct device *dev, struct =
-device_attribute *attr,
->  	struct led_classdev *cdev =3D dev_get_drvdata(dev);
->  	struct gb_channel *channel =3D get_channel_from_cdev(cdev);
-> =20
-> -	return sprintf(buf, "0x%08x\n", channel->color);
-> +	return sysfs_emit(buf, "0x%08x\n", channel->color);
->  }
-> =20
->  static ssize_t color_store(struct device *dev, struct device_attribute *=
-attr,
-> --=20
-> 2.47.3
+> Hey, this is my first patch, I appreciate any feedback, thanks!
 
+Nice and welcome! But please, study the linux-media@ mailing list
+archive to understand what's going on with this driver and why your
+patch is at lowest possible priority if ever accepted.
 
-
+--=20
+With Best Regards,
+Andy Shevchenko
