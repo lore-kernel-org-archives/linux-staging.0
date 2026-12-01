@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138818;
-	b=2GQTRCcIANukoQR0W3mSGlfKeRwvm5gujvNEmbIBvbYwKmlsoE2RFq6HO6j+kIssRzTH
-	 ctJ2B0qad8ogBHcDQH2heQO5zzTtcqJHBbB8xmQkeuYYlzu8d6Ry/V+w7Wr5UDJnVHAoQ
-	 jYxXlBVZ+Hc28QmDvcSAoTmmOWJN9vZXU2bLazKwljz2VAHU+2RCFGAcFeDGAf5DRV6hS
-	 ibq1X0GXYjq8N1eOyCcn4JhT2L0spoU411XE2AlUkVVzaiHyfrYcn1Dx/8YR2Gs9zZ8oy
-	 qk0N8DbcttgCZVGF053H2gJqNV9gGx21beHIHwn6c5BtdYy1oeGJPHnW6ggqaglxxtA==
+	t=1796138826;
+	b=4hqPQc80twipyhVJz5CS1zxamAdr8IqbG2AiT1M41OK24UkKQPc+cgBbX4FiLomKaQNu
+	 UsPO2/1As8PWbX8/d+a3kRJz4I50YVCrS3Cz5v+fMpE/KBtmC3+jptZ4LkU3tEjQBeeB6
+	 s9pV52aG7f13kpzwKaaBpO421ENziOzPWCCz+BGbzy3RNX9hM1yOsmaB8SYNCRZUvpRSD
+	 Njfr6JPtiiDngBrOMEXPOfDOJqXa+2DGXRjp67cOQfUE2ydMPljd+POOS5hUkxTj462tM
+	 G4kB9ZOY9u7pRsDQHMSuVnWUig+s9h2ZCxIoPcn3XB2XzwiJyI2NCAH+1Nw0MVNGJTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138818;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	b=UZ71XUwWpR5eEzDGasa8j+YlEk05WzyFLrupynpzcwdf3BDdKT1/rnYvwaQkXKhDPgGs
-	 mWf+ZupaYsHOtshoGfAW4TmZBTtkBDeyeJ2i3lZ8PvY9Y88iILV3Xu5/r7HNZHNHM/T9F
-	 7PMkqpdfmvYNMYYabvxxrOSVCULxfKf9VTq/oCOvAuymjpAUQeoLXBSig1w21pfCcZgTD
-	 YFYVynFWxqTcVvpy0hzikt2KLF6IOQUylkSLZ71OeTNHOMhBDJM0RPRK/bZJIIvMBDaOn
-	 Jxacm+ySNMB5mzqbrjW+KCIOS3TrsZvBH3FQ9XdxHYW8L2nKZM8UiJ7r2bDAgTpdGZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138826;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z0l78lr46tAN0jyx6LQ/1Kb7OhFkUtVPfBBt5/vnY0Q=;
+	b=wYAEZUo6WTxXeWyLyyO9oP5J2LUKhEJOyQFA+6/D/tJ6VSiYgWcblnCcf/zD+s/0S8NK
+	 Z2bbrfst9jVegXp6hjHYPjrhs6yzeiKut46FNeybqxLtvk2X/Wo+mVOCDk2bi97uxWbpm
+	 S/HVmw+Hd1b0Gx9lr41KszZQyVmuebg4zQBtvA3a0n8AX556i5Ao+eazfBqDnJyecbt89
+	 82vh/5/9/3arBeqZTsNLuWRuJ9o2+PRxujiDRbumMhcCdDQdjGT76l4XWtY1Pr1SCrjDb
+	 QUzsUqLEg1f0IfonJ+XjLp7OjgYGOzXhpd6x78UqJAeo+JABTGdQvCALSB/IwIV/EKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PauG4q5p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXmaNgpB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BEF606A31A;
-	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D2F606A32E;
+	Tue,  1 Dec 2026 15:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PauG4q5p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXmaNgpB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796138818;
-	b=GAtFTC/QRAIAo+upZ4OKGjK9M5JMhC9XcVZVgyvS5a0gVzw9WafFjPW6MWy7tPuFYxHh
-	 mTjb65zOw2uEhKlduNb9l1zDO5xcj5jLpfOjG4RpDDphht7JQfFrfXJ/QYlm4BjEwzIGK
-	 VxKiFZCU+8Wc1M4xbJJGdUCBKHIKgNpG1gmXJOGDb64CY+RFDAQ4RBQ9vNBfQyRZ2Kagt
-	 n/HyKsNGd48iu9lL7AD5Pl1eNvGehKYZ2dx6PTydqVuJkCC5lCuXQbyTX5TN3oMDkhoEr
-	 v+Ty3w9+ryshaPW8UqQfBAjoZedNfyzjjxGPdeU4Syq3LgwYQ4o6HNTKKH1ZOgSbZjQ==
+	t=1796138825;
+	b=k5q1Xf9C6TsTJLL/dQ5ZbS0D+ZwgZW02+kmXVazta1Qm8sLhtAenVMg6BIR4IJQruAcq
+	 dnDTiN9jNXY9liYu3tIrALMcW5rH4XSh7zOBd8PmQ66fnGt46CZn9Zc3kp7u9OaXZZJWl
+	 55TIjGWmKMtR23Gp7bg35wscEwfCdxKRp6txhKwAvr1E/twRRnBuNYOWHxNZQFidLCnDb
+	 j/tVLHWrrh6yYDMn63Da+kV/0D6Gm4htXlpFo5uKZPyZuxohbZngufGR38plczByn9Sms
+	 VcbvxMxGKUAcLBzY7zjOAzJB6sGBW8jneRGnG48pH6Zbhy5yilLDUwpDSibbmc5ZTYA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796138818;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	b=3IVTocuI2hkBCdXhjEGxmiIq25miwvNpAUiChjqXBFx5/90V5q1n9I0CiLd+DcM4qU/7
-	 g5vXlIZ0ZQ4EwDunF5uenouqdeUYdOm+O4QT+hXtMon+bwHx0E8cZClnenpGRH1I+kWhT
-	 1mWW74QNlJrEM2p6S63avY3Bx4gxTdmrajGy0lPh9W7BlaPNj5vDeUFXvvLyqGDm1HbNR
-	 4Cz1cMGZKqKfSs32HF4UHrXvHnjKr9IxpLlj0Tq7Rndk2Q5dEPKKndDhF/ykkPAf21iO2
-	 lqWsxEfWvJt9j0KloZCWcSUH5PkR1njIQSbsc9YsxfE5lQQo/lnnQGvD5I5QPmNpLpA==
+	c=relaxed/relaxed; t=1796138825;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Z0l78lr46tAN0jyx6LQ/1Kb7OhFkUtVPfBBt5/vnY0Q=;
+	b=0ISgTGUQPPqmMohXjIwU3Voob+OgtkLT0Y//fXbDJfZAaWpB9tCZqoOkDH0a59rjS2V6
+	 S4/Zrc9uAA3yj6yN/R7PEZG0K663Mad/QajjeTBLXtCUZm7HDcwIAM1F+tm9xtqC354Iw
+	 IvFNek21vJekTNePf6bki3CAIuNHAA5Jpoz0XbO0eUe+SRo11VBVFYzeIXJYLGAObG85n
+	 lSDIn5LWuTri5Goc15bg+aASFnC1LmvlvG8tRg8Bcslt4fOa0pfVfLuuBZDSsE4Kea2P3
+	 tSxxFXPJieuGYGxwIxDkhfnnetFQGmsdwKO0ZP2z8JZrAMG22+Z8sj6Zidd5vRp6Asw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C4BD91F00899;
-	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 065AA1F000C1;
+	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138818;
-	bh=elsHpj2YmTBoRkaANCCEeSB3WYVDYBTYuS7GPNedXCM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PauG4q5p7B51KP/f3kt9UYYNCYf10NEc5ngpMN8BexOh7IPC7b/kFUb6e5GhncOYv
-	 kdlvdn2yW4vdoHEO+3F58PY8VYY5qviN1nM7/GBWg2DbvYbeOHwyRgbzs7KELm2HLq
-	 HeZHKnYvJWBSoDLg9szfAE6y3tXDX/vk1nDzAOrCX4z1jmM9OOvzSBAicNVNUACft3
-	 VcXw4+34Alyrhn3LXzO+ZVOk3w7D0k+QX2xkXYnMM3XEIoNSdOCjwBkVqz6ZskB9fi
-	 1W3urusYKMbDXyogtDCfuCvmfKd3dcDB+3CDCBlqeh/m48ciwhiYbbDz0Egu9GKzX2
-	 F/r3dkVcrsfRw==
+	s=k20260515; t=1796138825;
+	bh=Z0l78lr46tAN0jyx6LQ/1Kb7OhFkUtVPfBBt5/vnY0Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MXmaNgpB/2GFe0EiR8jI0WqWUwTeigjKqSY5JHedKY4tRaDknbvRjexKvD/MK52AS
+	 n4BFYyyuu1UOWQ9k0Z6pgzUN7vHm2JM5GHSQapyosPkLgfubNasBG26dpa3abY886y
+	 2XxDH7yVaGaKlvkhCvX+RAJjYqsBlO3pnbFFlAPKiPBRYQKlFAa/tDrzhXIvaQy1/O
+	 JLatrfUkqp4L1+9lZisK3dT8BL75TzyXM/w5lt9HTv84snEh1OcQF2grSEr4Nh9057
+	 txirYToe1Tx5oVuDZltf8UUT0aIrJzzJ00HhBkbSYqBM3ncwfg0ERUlX+1c1tafMTF
+	 VBtlYtoWqnTlA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DF5D4EE5A;
+	by lkml.kernel.org (Postfix) with ESMTP id 818144EE3F;
 	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH 0/5] media: staging: cedrus: bound and check the bit reader
- setup
-Date: Tue, 01 Dec 2026 15:26:56 +0000
-Message-Id: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+Date: Tue, 01 Dec 2026 15:26:57 +0000
+Subject: [PATCH 1/5] media: staging: cedrus: h264: bound the wait for the
+ bit skip
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAxG4atUnrFEogharoIYkvgvmKEgu0VIV
- e9OgPEb3lvJYQqnU7eS4aWuj6kh7DqqtzxdwSrNFPfxEELsuSSuEFuci86GLDBOQ+5FxnIcEqi
- VT8Oo79/1fPnbl3JHnb8r2rYP828YsXcAAAA=
-X-Change-ID: 20261128-b4-cedrus-bitreader-49a8ddfb794e
+Message-Id: <20261201-b4-cedrus-bitreader-v1-1-678ded51faf1@gmail.com>
+References: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+In-Reply-To: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
 To: Maxime Ripard <mripard@kernel.org>, 
  Paul Kocialkowski <paulk@sys-base.io>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -104,57 +101,121 @@ Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=1855;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=3458;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Esv4GGftyOz8FYPDqpYvx1D4chNrGvbZhiN7xyAHvTA=;
- b=rBAe3BQ+oAOLE7JsTCI38VZNFR/GKiDSJ1MKgrT0K+5HyGg2TG4GlNqriBBRb7fAmRIEPAKRH
- Qp0w847aOVRBr55KsgPY/CnWFV6T50c/HEovwLy2G6jYOQhiMhR9UEU
+ bh=CsJ++nqTkpy9Djep2DaoSeJdm8taMvSxbW9ar0q6VwQ=;
+ b=Fls518uxgYLCPy5drLn1h4EqL+P4oCllCJNbnSGnPrUVCx104IOwv0UXKo5bCNVwHH1HspcP8
+ Rq9eWHOitYdA+TaqFaEKMl2OCN4lnw0i8tXVAHjuCNzuBFprDS5xohB
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Cedrus sets up each slice with its bit reader in device_run(), with
-req_queue_mutex held when called from the request queue ioctl:
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-- patch 1: the H.264 bit skip can wait forever, hanging every close();
-- patches 2-3: userspace bit offsets past the slice can lock up the SoC;
-- patches 4-5: H.265 and VP8 ignore bit reader timeouts. Patch 4 is
-  Dmitry Osipenko's 2022 v1 [1], rebased.
+cedrus_skip_bits() polls the VLD busy bit without a limit. If the
+bitstream engine does not go idle, device_run() spins forever with
+req_queue_mutex held. Use cedrus_wait_for() as the H.265 code does and
+fail the job on a timeout.
 
-Tested on an Orange Pi Zero 2 (H616), 7.3 based kernel, with the bit
-reader stalled by holding the VE's IOMMU masters in reset. Before: the
-H.264 skip spun until a VE reset, H.265 offsets past the slice locked
-up the board in 2 of 3 tries, VP8 decoded until the watchdog. After:
--EINVAL or one -ETIMEDOUT within 30 ms, no lockup in 9 tries, and 42
-conformance decodes run afterwards match the control. On this base:
-build only.
-
-Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-tested it.
-
-[1] https://lore.kernel.org/all/20220914150105.209484-1-dmitry.osipenko@collabora.com/
-
+Fixes: 61ad123318c2 ("media: cedrus: Fix decoding for some H264 videos")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Arun Iyengar (5):
-      media: staging: cedrus: h264: bound the wait for the bit skip
-      media: staging: cedrus: h264: reject a slice header larger than the slice
-      media: staging: cedrus: h265: reject a slice data offset past the slice
-      media: staging: cedrus: h265: fail the job when the bit reader times out
-      media: staging: cedrus: vp8: fail the job on a bit reader timeout
+ drivers/staging/media/sunxi/cedrus/cedrus_h264.c | 28 +++++++++++++++---------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
- drivers/staging/media/sunxi/cedrus/cedrus_h264.c |  31 +++--
- drivers/staging/media/sunxi/cedrus/cedrus_h265.c |  40 ++++--
- drivers/staging/media/sunxi/cedrus/cedrus_vp8.c  | 159 +++++++++++++----------
- 3 files changed, 143 insertions(+), 87 deletions(-)
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261128-b4-cedrus-bitreader-49a8ddfb794e
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+index e7a3bfbc3531..c683f1261da7 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+@@ -6,7 +6,6 @@
+  * Copyright (c) 2018 Bootlin
+  */
+ 
+-#include <linux/delay.h>
+ #include <linux/types.h>
+ 
+ #include <media/videobuf2-dma-contig.h>
+@@ -346,7 +345,7 @@ static void cedrus_write_pred_weight_table(struct cedrus_ctx *ctx,
+  * rare cases frame is not decoded correctly. However, setting offset to 0 and
+  * skipping appropriate amount of bits with flush bits trigger always works.
+  */
+-static void cedrus_skip_bits(struct cedrus_dev *dev, int num)
++static int cedrus_skip_bits(struct cedrus_dev *dev, int num)
+ {
+ 	int count = 0;
+ 
+@@ -356,15 +355,21 @@ static void cedrus_skip_bits(struct cedrus_dev *dev, int num)
+ 		cedrus_write(dev, VE_H264_TRIGGER_TYPE,
+ 			     VE_H264_TRIGGER_TYPE_FLUSH_BITS |
+ 			     VE_H264_TRIGGER_TYPE_N_BITS(tmp));
+-		while (cedrus_read(dev, VE_H264_STATUS) & VE_H264_STATUS_VLD_BUSY)
+-			udelay(1);
++		if (cedrus_wait_for(dev, VE_H264_STATUS,
++				    VE_H264_STATUS_VLD_BUSY)) {
++			dev_err_ratelimited(dev->dev,
++					    "timed out waiting to skip bits\n");
++			return -ETIMEDOUT;
++		}
+ 
+ 		count += tmp;
+ 	}
++
++	return 0;
+ }
+ 
+-static void cedrus_set_params(struct cedrus_ctx *ctx,
+-			      struct cedrus_run *run)
++static int cedrus_set_params(struct cedrus_ctx *ctx,
++			     struct cedrus_run *run)
+ {
+ 	const struct v4l2_ctrl_h264_decode_params *decode = run->h264.decode_params;
+ 	const struct v4l2_ctrl_h264_slice_params *slice = run->h264.slice_params;
+@@ -377,6 +382,7 @@ static void cedrus_set_params(struct cedrus_ctx *ctx,
+ 	unsigned int pic_width_in_mbs;
+ 	bool mbaff_pic;
+ 	u32 reg;
++	int ret;
+ 
+ 	cedrus_write(dev, VE_H264_VLD_LEN, slice_bytes * 8);
+ 	cedrus_write(dev, VE_H264_VLD_OFFSET, 0);
+@@ -411,7 +417,9 @@ static void cedrus_set_params(struct cedrus_ctx *ctx,
+ 	cedrus_write(dev, VE_H264_TRIGGER_TYPE,
+ 		     VE_H264_TRIGGER_TYPE_INIT_SWDEC);
+ 
+-	cedrus_skip_bits(dev, slice->header_bit_size);
++	ret = cedrus_skip_bits(dev, slice->header_bit_size);
++	if (ret)
++		return ret;
+ 
+ 	if (V4L2_H264_CTRL_PRED_WEIGHTS_REQUIRED(pps, slice))
+ 		cedrus_write_pred_weight_table(ctx, run);
+@@ -503,6 +511,8 @@ static void cedrus_set_params(struct cedrus_ctx *ctx,
+ 		     VE_H264_CTRL_SLICE_DECODE_INT |
+ 		     VE_H264_CTRL_DECODE_ERR_INT |
+ 		     VE_H264_CTRL_VLD_DATA_REQ_INT);
++
++	return 0;
+ }
+ 
+ static enum cedrus_irq_status
+@@ -562,9 +572,7 @@ static int cedrus_h264_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
+ 	if (ret)
+ 		return ret;
+ 
+-	cedrus_set_params(ctx, run);
+-
+-	return 0;
++	return cedrus_set_params(ctx, run);
+ }
+ 
+ static int cedrus_h264_start(struct cedrus_ctx *ctx)
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
