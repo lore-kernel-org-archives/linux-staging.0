@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102616;
-	b=014+BHeHgcvAIk26yFwY1XzT13UuPaJOKR5WjO+V04gqth8jsiGYAxbITa4AWbLoK4q/
-	 9HDxn/5FgacykpMfaBM/JMpJLW58OtNr00MYwK8tFXWLg4MqFFMpL6NH8jCxO4FB1r6s1
-	 AkZvlyL+4WQ/XAiErHXWlLXKfD6ZKMGybZfXa936gnzCv4Pmk48CCvSihRpQLTjw90qWz
-	 uJ5jjVvBzHg/8ehdLpdH0oMT3SyOzSHJs3gQK/Hv/9FRyPBnZa7dff/B/70c1NuSy3qfi
-	 /fA55HQx+DLnZvwWuYIJY+DTf9dsY56aDrh3FS8czQWhZ4ivUvAWduCAe3BVpfVAwBA==
+	t=1796125926;
+	b=DRayZ1EWW7SPSRJ6Xk+hQbcSY0JZZYiW+x9RVOBL7k2FaTsrsGL/SibRXjAjRVylk4u+
+	 CbCcLTEIe05Zow4ZhvNAiSCsA0cypUzil9LYDzEFXMNVcES+8pJ15sE6kYHFeY6+bQ+nz
+	 SRoyLB89v4NNDLBINehujVhetfiN781XEz51QTvEurB/SVIWaFXk/zpyp3Y/ZMAvzyVYu
+	 XKzYiiq8+BA6Rb84BBH83fTnQRs4jpiaZg+qM0P/xNCMfFov1wZfxmpptgkmA1VtdPHOF
+	 dZMUoGq/hbIcBEnitkaFXKAbAkxpJoeZ1h0U9EStMeszKStryXrFsKrRu5k956p/HeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-	b=jqLi0SLQ5Owz/r+hZvanR64AbXBYJ+mGz2DE9aeGm3PJxehZTqAAOfWXwNN9pyRZqJjm
-	 10QqP/DBTQMladXHxLniKUExr6zgb8SOAWoArBzSk4GKPKHyBrECUafNCmIN0EZK5b1fM
-	 VKVHZr1b2VdlLSsKx5k08S3VpSNQm1hHT4t7osOzYTmhjX46UVCg72w4yUxXwdSq8cUeL
-	 HOQSh/XCbEF73UlviKhYAf3mpv60mykWt0VFXySkXh7eh4m/06Bm60JWnsTUeJKt9Hapi
-	 9v17+s0rFHNA6TZABnyCPrVsDdixzbK+62npLylo2zWmPLnqP0rN9/htIJnlK7dJDZg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+	b=xSq9a5NeuHElHoM2LH+wzYWYXWWJcP1z0i0VXACH+cpuEhLl7zh5ptwhwvKwjpsiC9QF
+	 wwVEzU7fkd+upTBMyGYfxJNe+alajAs75FJuC7Xg8yGAU17FfMXavC5cWJlJoocTvv9o+
+	 2WS4tXkZharQNCWNyYA36+iQJOYgJzGWbLXbkGzqe/6N1p/FQYKAAOn21W9njI8OzIJhz
+	 6rdIirk+5oiA1UTO939y+nLvt8lKedBW7pWJrBdxOPTxF+CYEVphEC9uT+QnSdKWzEZkw
+	 V7Gzb1orwOfw5bB9EJ219wr/E9nR8R2fiX3nI7NgYQHFb/FK8ofxUnpoCqjYhRRYmOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb+0CBtv;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POQC07fL;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4607A606A31A
-	for <linux-staging@lists.linux.dev>; Tue,  1 Dec 2026 05:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4607A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD386606A320
+	for <linux-staging@lists.linux.dev>; Tue,  1 Dec 2026 11:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD386606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bb+0CBtv
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1390815f8f.3
-        for <linux-staging@lists.linux.dev>; Mon, 30 Nov 2026 21:23:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POQC07fL
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so10485497f8f.1
+        for <linux-staging@lists.linux.dev>; Tue, 01 Dec 2026 03:52:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796102615; x=1796707415; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-        b=Bb+0CBtv2GohBnSKLeRH6Xre1LLwr/To85Y6jejOTxj0/OxsKFAG006qTdhJ5PSXJ/
-         vYUcRb+3wubC7871luXoya/kbHjINT9GcsbCUr2Aj+sVj1ZfloJRLxURvmurx0rLGdO1
-         N6R6Tbgj57Z8NNquvjBGnfZUtsz2ij3ez3kT2H7TzJKXZhNeQ3apOoP4TilVlcBj2qTB
-         33NJZIpGsQHkt4xNrBJAwN1fapc2PfFQH+hdxGR90rjm+F/leTAH1nh3pzqraTvR8CC+
-         TpX35vaf/2t1W4GliT0oCdTTkBL1JUleO842doQsEsveTHbv78Xz8vMRhLB7y7o3NhGW
-         P9MQ==
+        d=gmail.com; s=20260707; t=1796125924; x=1796730724; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+        b=POQC07fLJWDD9X/2JWPc2yq3K1IHl0SExQJiRgveFC8zTRPiZ7gvXNlI0cgrmBly1i
+         U/UMeYaVnW7Uzq5qVOaUKHgchQIRd+yRKICuF2kAgjxUI3dCp4dcCKpHrVK06wqFabfD
+         KdmkJI68oDsY26qVJPPPdXPdSIwSHSOczZDd5Ism4nwQMpj6QOPFg3c7S0qF7LTLyvLO
+         FIX+arIVCvVHHZV0LIbvBKjPUARIB8/ja/xzYhU3Mmu0PFAq7TmFSyAB5dXAg38gh1U3
+         U3T3Mn0F9lIpTNqfnQGn7bUhPxaOr9Y8UMDz3/6p3FlKYTPwaT9qCBbwk9Z3iS64g2D3
+         K+jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796102615; x=1796707415;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-        b=T46w3Um/4S2k/48AxdhtYF2vCfjGkcgEg19P/aI857CLTXD2HueXbMBayEcjXxKzxp
-         vtmE1l3IxyPC0m13UkT9eKg1ETR31G/JVp8spHA5R0F/aqvhhl/IbCxImnuREygtqPux
-         dGnCTpxkG1v67TkM0vXlgbBazG2VpmPV9PW/DH4sv3xgd2m7XpSh402JGxeVIXInP+KA
-         r3p1BElHuGaeFnx7kkAAjCCBaC7RxF5TEUeiX+0cUHUaX7OV5hMoepU5SD98oCRUq6B3
-         fOGVIqGz5jdwjQ0NEnewsxX/zD2j/h5C2lwFPE/zoMIAKNF5fY1XfxoHbUHiriwU5cDF
-         hkiw==
-X-Forwarded-Encrypted: i=1; AL+hErGQp0kdCezKrUdLtvLeIAw+KVSFD3eh5YpitGBJcwOFvHObO0NPRMeLBGVYBGemBHkY9rVRfWV5hsWX5JqN@lists.linux.dev
-X-Gm-Message-State: APuU4Z/asomBv99IwJnDWCHOIpibyxYImFWD/HWW/5pAaiYCcTUp6iok
-	aVK2iR9oU4fTS194Tk5+fvoqFgVQ+MV/c83w5+M4WOg8wcks1vDU4ca6
-X-Gm-Gg: AZFdTZckBYfrAnMd7L6KpQrVZsHCJvlAzBRZbjZU1lWOwWtx7eWxcYpxqoJ45sk1RM5
-	KpynN5gaphH065/FbxQTxj7hk92o18vlroV3nAioPGgMyEWQIGN1GNsNh100DdMB5ksq5w9ZYqo
-	PDB5b7/8J4kGqXW6tDwb5wYVeySL5Gj5XHw/98reVwM4uihDMhCilVUh9FqKGQiEYIJ/K1rcMvr
-	EjfOxR0arJOdXJk5R8CsrCzlgklsOC/zKJS/INPa7c4ZyPQ8QXudBselDUdXBtzPNRPk5IzY6Pe
-	8JNhqXPwzSbYuEt/pmVJkHhPI98LVYAcw27sBK750FWz9hcO513pw5RtTdgGoOBe31/08rXtcLZ
-	T/z8kmHtpx7q0YajMe8/U3Fi18utDbz5T8wEvWqmHf3QCN/I1cqKynLDDXdKvu7cUNIXzunVolG
-	BTnn1KViKIB+vvXRl4hhORX59oyPRNsOADSDVGDowtyz6MlB8rug+Hx4yMr+usFEYAc9cAB8Oi3
-	neA/8T29i1+ndEirqAG2diPwUt1Z2cnE0ouJtNXWZJNRkCjMjXuFGbG2xPOcxEJsR3xLPnGll32
-	jcerQUVRb+6HJRxiBJtkrxsY+fX1r/iMYXtxa46UFnX8uanLRnnss3A5S8aGE3D0w5bgi2svioO
-	rNNQC5SEnlj9aBPKGePTrNBjeUC3tzFQ3fXl5L+3AFlVet7zP8C31g/NOSkFI+dv/Fw==
-X-Received: by 2002:a05:6000:2997:20b0:4aa:d196:f325 with SMTP id ffacd0b85a97d-4abb7f2ee9dmr48837862f8f.40.1796102614591;
-        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf62f7sm68464684f8f.13.2026.11.30.21.23.33
+        d=1e100.net; s=20260707; t=1796125924; x=1796730724;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+        b=ZftMw1PkdAehFHljOSBC+5NxZZHxBbbRwt28CJMsu2lTa0I67ntYVm2i97H/JyB8or
+         4fNjjecCzGwPFs1124+naNWlc3M+V+ic5C8pSYroOoNRHTHF/SZaj0TJd9HeE5hWlVx6
+         0uMJV+K6udqhRi5GF0eURDnum1ykfrQUmsaSualz7xJtVKDsUNdhqaKub+1vcUE/aWgI
+         mKGxAaEBwOeKItm0Tbje2VnQG0QewFxZaF3IAE7TbgCLK1alIg+AoPBYHA7oTWLv35Fi
+         iy4L5PnAPNcHMoNVs6ppR1/SX0Q5D0xt3bNbVPAWx68YPgQ+Avhwz1fHI9uxDoE855uT
+         F81g==
+X-Forwarded-Encrypted: i=1; AL+hErGMWSAp29QDAY2Vl1mU9dX/oAsg9Tjsbe9Ui3nfo+yedPongs813gCC8ve7HaTVK5BJ/LVYvAK+LhZ2PtTo@lists.linux.dev
+X-Gm-Message-State: APuU4Z+/VA6yf+0MqhVXtq4a353bqs/I1/nYdSDRqIhEQ7zyU9LoRCLj
+	1L/gQQlqD6ZYQRXEUqMbCXAzgl6dWaUcJKNA1KrQCj3+v3VyDte1YulUw6hr2iJK
+X-Gm-Gg: AZFdTZfPgy4nsgBw41UVd/3TCRrBCNvXF8dY3nc9TqfJpHDJGbpoFicqBfutR0BkctT
+	ZdmmiMV6vsECRVQBtioECLXl/Wyf8tKRd0h6sXXOD3bg+GYnKIObzfk7kvihAzVQjfRNUKwH3Bn
+	T2Aqk5fBFPmoBL4D+Wam9qeYGHzoR2HCZftqZm04r4mmdJlcPT4aCvP+bVTtHxPMAcd/u4w34tC
+	gk09nHBHEm3FvGMFvIqM1e1S6unVq+L7kIOiPQizGop6Xo6+ZdcRP+L5QlWziiL0Oc+T0BfFgE4
+	Ab2DsN2mMVQYQXCMwnxxQ4zLtWjI3U+AXBhV6F06X/wymoyPvsENxnaPrT45AIXyE8l8t8Cn5nD
+	aWmoM0OQfvVf7NBDirsTTLPESxTJgrDm/B0iH98kxECtT8Hk593c0evpDjxSmdLcaUgnQCTu7sa
+	AkvKqCsVl977I8zUf5iH6Mmhg0NrYoqvbcnpwdWYfbK2i5PTC01DXtsYvGsmPmh1IlfL7Lv06RY
+	uRYO2jPC5cUWLw+f4KTli7VyWMzupBYQXmEqwN6wcpdW2L72g67bpwHXVY8v/2K5bItROftxvKU
+	M6QQ4NcYpK7ju60YwVvBioxnA0cJ87pxVCKNH/U6lM9RRQJQBP5Zjkk4eAaxRAFYg/7G6ZgWEn0
+	+upeYyn9BCbAvtwSE6JeXRgYn
+X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr449581555e9.9.1796125924177;
+        Tue, 01 Dec 2026 03:52:04 -0800 (PST)
+Received: from windows (mm-184-41-213-37.mogilev.dynamic.pppoe.byfly.by. [37.213.41.184])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm72731185f8f.20.2026.12.01.03.52.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
-Date: Tue, 1 Dec 2026 08:23:30 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Gleb Titov <dexield.community@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org, ac100@lists.launchpad.net
-Subject: Re: [PATCH] staging: nvec: use dev_err_probe() for reset control
- error
-Message-ID: <aw5Z0iNWYUVV8xCE@stanley.mountain>
+        Tue, 01 Dec 2026 03:52:03 -0800 (PST)
+From: Gleb Titov <dexield.community@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: dan.carpenter@linaro.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	ac100@lists.launchpad.net,
+	dexield.community@gmail.com
+Subject: [PATCH v2] staging: nvec: use dev_err_probe() for reset control error
+Date: Tue,  1 Dec 2026 14:51:57 +0300
+Message-ID: <20261201115158.1271-1-dexield.community@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
+In-Reply-To: <20261130193540.1510-1-dexield.community@gmail.com>
 References: <20261130193540.1510-1-dexield.community@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -99,16 +102,37 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130193540.1510-1-dexield.community@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 10:35:40PM +0300, Gleb Titov wrote:
-> Signed-off-by: Gleb Titov <dexield.community@gmail.com>
+Simplify error handling in tegra_nvec_probe() by using dev_err_probe()
+instead of dev_err() when failing to get the reset control. This makes
+the code cleaner and properly handles deferred probe errors.
 
-Run your patches through checkpatch.  The commit message should
-explain why a commit is required.
+Signed-off-by: Gleb Titov <dexield.community@gmail.com>
+---
+v2: Add commit message description.
 
-regards,
-dan carpenter
+ drivers/staging/nvec/nvec.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/staging/nvec/nvec.c b/drivers/staging/nvec/nvec.c
+index b4ad6cb27..7f3b39e7a 100644
+--- a/drivers/staging/nvec/nvec.c
++++ b/drivers/staging/nvec/nvec.c
+@@ -823,10 +823,9 @@ static int tegra_nvec_probe(struct platform_device *pdev)
+ 				     "failed to get controller clock\n");
+ 
+ 	nvec->rst = devm_reset_control_get_exclusive(dev, "i2c");
+-	if (IS_ERR(nvec->rst)) {
+-		dev_err(dev, "failed to get controller reset\n");
+-		return PTR_ERR(nvec->rst);
+-	}
++	if (IS_ERR(nvec->rst))
++		return dev_err_probe(dev, PTR_ERR(nvec->rst),
++				     "failed to get controller reset\n");
+ 
+ 	nvec->base = base;
+ 	nvec->i2c_clk = i2c_clk;
+-- 
+2.56.0.windows.4
 
