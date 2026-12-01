@@ -1,100 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141003;
-	b=f6M+JeVXx9T6VkPk6BB2KPwZcNHOvXXGpNIBEBMfIAGzx9BFgldcLXsGY8fBxszSwmYv
-	 7FyXA29YoroFvAwqroF89HLxNtxiLt7J9islxls5tDrRmUvw88s6D/NTcyv5ina3QCebc
-	 i9GEPDH332Y66+g3+7GK+9mZD1/QhZuQzIeOJZMBB166arYz63hoGNhl+L/bVhfqvpMYe
-	 fpATh02InR29aBkOVF1speWkRCTX27NxQxDQ8jY7d81kZNu5x5TvL6c1IGdcOatTsA0/L
-	 QMVHCM6AFWIY3w2Hoh8mpCwrqY1VJnb6sEs8JeoWbnQnVGtbesgLTeEfILkKf0Ycslg==
+	t=1796141278;
+	b=0wXlEbhkEuO3igUJPhur1piFu3pwPvn5IM5mv6BUQkZX4SigPC/o03sYXQ/myJsxyMT5
+	 8kT0ypyEOEnu1gSH7zolkMaOsuC0IRQgc9HYA5xCmNiKCkrqWKMB7r7Fms+x/FLtsGSZE
+	 rhCNK/6te2mdePoxN9qTh+tWcOq1HRp0FGzk6y6h30xETbz3BWS1HcwsHHFNH5pQHq5kJ
+	 zqM5g/yGb0OV3ALeKezyWyx9leNHat9N17Iu13T/79x0P94YDOdcwtpq7ZEQri+b4OHJk
+	 8WLBBu71XV15oSSX4XuQesqtfX2r6BT7lUoGvBrgSFfMwGzV7S5PdbIIQmQlpyS9eRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SYPhFZmoX0/HSGnuBZ0/fWSR3gKvdj3sq6Az+gl2ugI=;
-	b=Q8jPyPxwDMDOTYvlKgVL8OxGuD+Crz8awwBy57nghE+pL3AP1uvDL4lm55ONs7a1Saxc
-	 6rarwCCVOuojvH/U+pM1guj6xXSr8cK/TlKaPqcCA5hdNg35N3cexy8ocnlz7fPHYaabq
-	 wBG2B7Z+trkBo9OES/U0n5/8Bd0E3bMV0yboZCWdmDDta4lQlbWpAAD4n81ovwD3jW+0I
-	 EbUFLeLQwhWucC3bI5c8pgmKivwTO0DqcHt1p544sESl6hzKh9jAzsYrjRIjdylI+Nc3Z
-	 auy4QxABP3KxbqwtH7ZIyMsxq6o3RNfbPW13kYXNwMn1bJys9VM4/5pgmHl6ZrLr8og==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=ftr2ycWary1TDstOqYPc7cH1Xqpjd1qjMZ4MGpJeEcs=;
+	b=QN7jM7GaBqO0GDPUBUqmb55xYIH58bsgk3endvyyPJdoZyGSfL9pZRAorQKOxnOnBg1C
+	 F6c+BepXw2xlVa0SE5VsLftG26IhUaAH90z7DN0sC6fqKCT1sqRtSbxyhWhjMAHAiOBzb
+	 Mq0opYkvRDEAQGrTzTpowyfpG91ozkRofUVyXKW0pEgMTlTzMEN8dn2LNK8tqHZP2M2e7
+	 1Amd4Y2KFLw7K0z6pNqtzTG2bUHt58+OS6nEz4LF73YfJyFtXIXbKYUczQN5wkkLiXiNL
+	 J6NoKwFoUlYRCjVUwkvkc7USinL/Pwe9rhc+bTXV1wWcaUUMxfiInio/VGPhS7XzSUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OlbkLUys;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ts1l8sms;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18A7606A32A
-	for <linux-staging@lists.linux.dev>; Tue,  1 Dec 2026 16:03:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18A7606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33CA606A327
+	for <linux-staging@lists.linux.dev>; Tue,  1 Dec 2026 16:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33CA606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OlbkLUys
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so1533773a91.0
-        for <linux-staging@lists.linux.dev>; Tue, 01 Dec 2026 08:03:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ts1l8sms
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so107866485e9.2
+        for <linux-staging@lists.linux.dev>; Tue, 01 Dec 2026 08:07:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141002; x=1796745802; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SYPhFZmoX0/HSGnuBZ0/fWSR3gKvdj3sq6Az+gl2ugI=;
-        b=OlbkLUys2Vi9sYI2t291yCrWe2o0r6RnY9gKW/T2vIDsMussns4CFO/bXsfJT3g7Ie
-         eKjmsi4nxjQJ/l69N6/QDr1KuraWXw0uCt4+ePjGs4K7+CZHSfEUUWEJz+JpygohA7ri
-         htVMD+pTAWbG0BQWWP7wxsQ759R2iE5DhLhor2ZchL63O804wzCkheILA5Z0jHpYewgz
-         v4FARg2fLToiFC2/mswlB5hxiLuPVQKB/KGyGcyLz4F0arw9nklEyPjr8eqmiK1wsbbY
-         Cj+PuggWp76s22IIbqvQE9F0tG3Zxsiw4oSoQk955UOPJi7bWt7zAHeM9Po1RM3umA1n
-         uCTQ==
+        d=gmail.com; s=20260707; t=1796141276; x=1796746076; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ftr2ycWary1TDstOqYPc7cH1Xqpjd1qjMZ4MGpJeEcs=;
+        b=Ts1l8smsClh4Mxc33uPjz9J4utyxVaTXlZRJccQ9iiwsDQ9IjCOsNvYkEo62rp7ygw
+         dBgiNT0iIKMYDOLiwOAQQSKhFNapTdYQHB4KSBJAB4k4UZhl3z9lzy9zleu7PsxsDiND
+         QYssvXzYSVTk6aw7TjqW3VWRtAJmMhmsvsWseQZFleuGVkAtWNdFsZN/jY3Lx7glEaDr
+         DyO7SxDEqlSrZ4ppvgqUCECfeDiyatdJPOY7yrKoO/Nj8yWNd/n/mVjwqZTWsIspHpUr
+         dmgtRrAtiRtovo8TZ4waU0htUiC8f5/EMhd0k/8RoDUPToLYW2ecTFkLgw4Vcl2pHA8w
+         OdcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141002; x=1796745802;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SYPhFZmoX0/HSGnuBZ0/fWSR3gKvdj3sq6Az+gl2ugI=;
-        b=QOtJzQbu5z38urKrwt7HOW0SftY3+7RtExen0t87Pdt2zSQSk31zOEBwJrLzrimqKl
-         OtxRgZU8dGKPj+j5MntyUuPNKovhGar21PLyT0jItDtrWtePUC9iYfKW4dwvq4pPEmMb
-         u7lxtlNcxHR2RcdQgHQb+zDrjLPBsRGEU9XSTN7tak6FXhu9xT4DeBCK3aiykArHlsMD
-         +nh9c3PDqBZDa99ekTlbFGrw7/YvB891oupArvXawvajy9qpluTZdxzdCt8RuCtFryHm
-         deAtn1axzpRCqAeyaexeGLpdZ6hmnRyHZqO2eZI9twNeyChwUb3GOEs47u/N2xXKRz0/
-         LRbw==
-X-Forwarded-Encrypted: i=1; AL+hErExQO6RCPRNTRd88tTNFu0/oLYZ1U5XpMqWA/Mx9kc5G56prDwhb1ftyPlPDt8xrvEqtfAdCg9YOXEB0LaG@lists.linux.dev
-X-Gm-Message-State: APuU4Z9cFvec/3jbY55MUO8gwAPg8hOpmDq/hjp0QImc88y4oxgmFy/s
-	dYFVYYWlx1lWdfD4XdojFISuGLH+/Cu6JZcwrx5as2A8XbJmP0eVC23I
-X-Gm-Gg: AZFdTZdPfXULGukrgYmj9h8teCKL+6Lwowo16+PwpU3CPB7O199BSpVNaLqjbfxwN7s
-	iTsFNGDRvfgb6gWGIIbMF85SxeyINhv3jh5hYwmL10EiUMAeBaTfptC94rgQgDKTACW2UT0eUcP
-	xvGXka1qcNwHIKpM/bZRESBRpiKdIBOKimEizlgwiTTXGLUEZ6XBr/OGAtT4Y6lzYdDcnUN4sYu
-	zFPJZTxl7qIYtuv74WluLjIKJxS+HiSqtaXHItj5oH+S0FDwz+DOFkkBixXE7Z2JRbp/D/n6mT2
-	4ORnkf2MDfxT/KN3uw8zO4hYBj5PcGPvf9tg1lelaQP6G3V/iXwFz3hHRMGoie/630VDtYWFmUK
-	qRgdAx9xda3+dpcfW3UDnzaT7Wg33tB731OPNezMZkKnGP32mmJo5nQtfq+f1GwgbvfUaY5rRcZ
-	GTQodVFF/cGpjvNRNaydNrEV2dfhfcEOgL518tH4K11fIRe4cCw1+50hRQoXSe1IccESolBG45K
-	hwA/2LIM6vzv0g3LKi9YDWtJEZDhdQwIvUiXYed0FPP2QhcGMj2lB6PuIxK6dpOI7uR+Vo7WDxC
-	Gyi4ij63dfzS64n+5eeUc0Dm9a9IZiXFL/KFg8faAblTD0qDbJrwVwZY8fCezktTJiU=
-X-Received: by 2002:a17:90b:39a7:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b41c7b5dfamr37100836a91.2.1796141001676;
-        Tue, 01 Dec 2026 08:03:21 -0800 (PST)
-Received: from localhost ([2401:4900:1c2b:7b6e:99:978:d068:edcb])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b792474sm28549929a91.3.2026.12.01.08.03.17
+        d=1e100.net; s=20260707; t=1796141276; x=1796746076;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ftr2ycWary1TDstOqYPc7cH1Xqpjd1qjMZ4MGpJeEcs=;
+        b=j4EPFk01GgVTgSlRDp2+t4PzIvXsuHriXG7DReGs5xAIEQjpstDZJyTrNlGah6d2YQ
+         yCLbqayS7AvtM1k9k7+MPW/NOlUpLLa34jmrxze9IBCRBGsAChm9x0emC8qlWttHk9j6
+         at2j2ohIHb7VZHxTBTmj3J/NQt1/InUiZzFsVLzwFi8pwAovKzwJM1VfGpeBuNqYNFws
+         x443qB4a+WnwuG5Pk70yyGjFIq1dUMf9wZ3nE0vWsV4UnlZGZbKw1GeqXpiB507zX/np
+         eMtWsGBd3fkLj9nFaFsFn8ij43zjvo/oqklkcZUG3p2kXfblzkZyYXYJWDTPrC1YckO/
+         mb2w==
+X-Forwarded-Encrypted: i=1; AL+hErHhoVPj1VSefurAFyZs+vVww212n1Stgl0uMg5GhROtAZLr0unAwkjpOu0iVi59DVoJLN1+SAUlD4dtHLWn@lists.linux.dev
+X-Gm-Message-State: APuU4Z/4w208Z6aC75WAv7bc6piosmRQk7QVs+KreZPZ+ajXBAtA9e69
+	n7ugA5Ja6J8rqUGee5NfN7YLCJg1kaPhSbzZt92ukktoCChrhNtqMVI1
+X-Gm-Gg: AZFdTZdL0NiSDiXE5m6oO0t6aCdz8aByFxTK/SwfQhooQKAVN2Z5oUOTg7gQOOkFwyc
+	ZOgwmSFQDYh1zW6UZeE9YNR8kGAmi9n1G6OwCPRh1t3Bawep3kJoz509x1m8Xa5d9JrFWFz3sj0
+	IPPtWKDtxpXgTWWtd+I8EKfHfC84sl1IOK/FUmwhY6aKgnAZH6QJY572hB2W2nd+5KnYRieO+0G
+	/FGPmz3hmWa0nyF94Mari7MsoTlWCOVnvKSFwbnlweZUtiZqaPYvhAD3+xVRguU6UDizIS4X/cz
+	kSjpzMV25nH9AkDg8MSZy9kP1M4I4MXRGKd/jUjM0XBcRygKrvqNiYrXkh24Aeg8ZwT1I+89PqS
+	+gx2NXEBgztHEG8tl7hHInVtKnvcSThPLLduLlqIhk3wV76+LoDHnxB3LXrsGD93KgVRRoKWR30
+	7Wamur50+NSi+TMU7ZVpGgjEmltyiw2Uk+/IJCIq5WlpHLIfXrhZAXBWl988lK80FGQTaM0bjNb
+	UNg5H6YjfSOhIduTAzUdS+FcfL7T67XTHr5KP6cmyHXmSWiXk8fxnJN3ORHioZJtAvnyJlBIwqN
+	aTpULicFp445LX2mfX5t6ToaHlIlZ2Su4e2V+0uLCRBOh/+47n0rwplan4dU2Bst10dIvH6P5oY
+	ZRQq5UxtrEIFI5ZaNZLjIuqCLECd+gOzh/ka8DSqaNUMX7wZR9vSRhWPqZQxUyjTpG4/hrNsXj5
+	xdisVSa1Pmw9FVxwyRnnhKLOBgx4qwfwg+liWcjCqGPeaxHpwin9Cai5AwnuqYT96I9WXo1xusp
+	g+Ho0bdM2NdOUt4fSkTjMVqb0K1yCl8JaYSitakZiyTyjpUmBGr1hvgVfUcb4HF
+X-Received: by 2002:a05:600d:6512:10b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bba3e35821mr317243445e9.8.1796141275814;
+        Tue, 01 Dec 2026 08:07:55 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849e598sm1038567735e9.8.2026.12.01.08.07.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:03:21 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux@analog.com
-Subject: Re: [PATCH 3/4] staging: iio: impedance-analyzer: ad5933: fix settling cycles readback
-Date: Tue,  1 Dec 2026 21:32:47 +0530
-Message-ID: <20261201160247.193713-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <awmhXCDdp73f3Szt@ashevche-desk.local>
-References: <awmhXCDdp73f3Szt@ashevche-desk.local>
+        Tue, 01 Dec 2026 08:07:55 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Hans Verkuil <hverkuil@kernel.org>, aiyengar1990@gmail.com
+Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org,
+ Arun Iyengar <aiyengar1990@gmail.com>
+Subject:
+ Re: [PATCH 0/5] media: staging: cedrus: bound and check the bit reader setup
+Date: Tue, 01 Dec 2026 17:07:54 +0100
+Message-ID: <KlrStotqSi2pajqlEaiobw@gmail.com>
+In-Reply-To: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+References: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -104,31 +110,67 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, Nov 27, 2026 at 05:27:24PM +0200, Andy Shevchenko wrote:
+Dne torek, 1. december 2026 ob 16:26:56 Srednjeevropski standardni =C4=8Das=
+ je Arun Iyengar via B4 Relay napisal(a):
+> Cedrus sets up each slice with its bit reader in device_run(), with
+> req_queue_mutex held when called from the request queue ioctl:
+>=20
+> - patch 1: the H.264 bit skip can wait forever, hanging every close();
+> - patches 2-3: userspace bit offsets past the slice can lock up the SoC;
+> - patches 4-5: H.265 and VP8 ignore bit reader timeouts. Patch 4 is
+>   Dmitry Osipenko's 2022 v1 [1], rebased.
+>=20
+> Tested on an Orange Pi Zero 2 (H616), 7.3 based kernel, with the bit
+> reader stalled by holding the VE's IOMMU masters in reset. Before: the
+> H.264 skip spun until a VE reset, H.265 offsets past the slice locked
+> up the board in 2 of 3 tries, VP8 decoded until the watchdog. After:
+> -EINVAL or one -ETIMEDOUT within 30 ms, no lockup in 9 tries, and 42
+> conformance decodes run afterwards match the control. On this base:
+> build only.
+>=20
+> Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+> tested it.
 
-> Are 511 and 1022 mentioned in datasheet explicitly in plain numbers?
+Which part of stop sending patch series you didn't understand?
 
-511 yes, 1022 no. Page 25 of Rev. F says "The maximum number of output
-cycles that can be programmed is 511 x 4 = 2044 cycles". 1022 is just
-511 * 2, the max you get with the x2 multiplier.
+Nothing of this will land in v7.4.
 
-> This is a mess with shift by 9 bits and plain numbers like 512 (511)
-> and 1024 (1022). I'm wondering what datasheet says about all this.
+Jernej
 
-It's Table 13, "Number of Settling Times Cycles Register":
+>=20
+> [1] https://lore.kernel.org/all/20220914150105.209484-1-dmitry.osipenko@c=
+ollabora.com/
+>=20
+> ---
+> Arun Iyengar (5):
+>       media: staging: cedrus: h264: bound the wait for the bit skip
+>       media: staging: cedrus: h264: reject a slice header larger than the=
+ slice
+>       media: staging: cedrus: h265: reject a slice data offset past the s=
+lice
+>       media: staging: cedrus: h265: fail the job when the bit reader time=
+s out
+>       media: staging: cedrus: vp8: fail the job on a bit reader timeout
+>=20
+>  drivers/staging/media/sunxi/cedrus/cedrus_h264.c |  31 +++--
+>  drivers/staging/media/sunxi/cedrus/cedrus_h265.c |  40 ++++--
+>  drivers/staging/media/sunxi/cedrus/cedrus_vp8.c  | 159 +++++++++++++----=
+=2D-----
+>  3 files changed, 143 insertions(+), 87 deletions(-)
+> ---
+> base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+> change-id: 20261128-b4-cedrus-bitreader-49a8ddfb794e
+>=20
+> Best regards,
+> -- =20
+> Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+>=20
+>=20
 
-  D15 to D11: don't care
-  D10 to D9:  2-bit decode
-              00 default
-              01 no. of cycles x 2
-              10 reserved
-              11 no. of cycles x 4
-  D8 to D0:   number of settling time cycles
 
-So the shift by 9 is the D10-D9 field. In v2 I added a patch after the
-fixes that gives each field a mask, builds the register with
-FIELD_PREP() and takes the limits from FIELD_MAX().
 
-Punnay
+
