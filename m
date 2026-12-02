@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238255;
-	b=IgtLaG+659FRrHOBClvH0G6bAiVQnc6cnbUbvLDGwdgI7XbKTVa6K/Yk+FPP7eISwNlK
-	 BCHJb9KjwhATHqkeXfIOs2wR1qC4Nk/D46oduvdrYDHkOKxNBI6aLytSSIGPpQLkcuwhK
-	 ngmT68Cg6wNSG98Edmq94tepsbv+mTdO7zBYufp1KL6+9I70cfqK6MzLU9XSNRd96acuB
-	 sYcanQo8g0pSzlKKr/kUEM6p8R2C1i7RjBPbfLWMQ1y6esdK2KhS56lTd9C+KcNTR9qSI
-	 CS4xcx6izTujSIs0xENIIEJtT77nxOuSB/rqbhptO9fCh/HAdb5HrLpFdl/MYTQRwug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ApdPhCCVkulUoJu8fpwXdpnlMkfPEzOhOtGvpA81v3A=;
-	b=szN+29pbPIxr7owdiJZriVapFBVnNXjgeBn/z5DPribiE1y5J4exZRw8lfIEWUTSbKNs
-	 qSCt9VfSbAlUKIN5xQFU9s+vjFJpkFN3A3zlFQZa/fvLuEHO0ah6IqPlIsXZMYFJXAsa6
-	 rUh239WxGH7JUi2+ERNTMDrKHxxg3yKF1DyPptzvq2oxiC7JHXRzYfck/owgdyG/Nq9aM
-	 kHia3U6FIJUCMMkabxOE/Pv/W2Z7Q7iL53SWZgRRfsbPquNW9oGsmUzK6dku+53bh7ibB
-	 9sfVHF/iMIQI5/y/rN4zdfcwcCr1iRCI6aUxiUyj20oNwOKXJRvWNDzYfBn4GpMidHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HU0K03bM;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796241455;
+	b=uhlu8RgOWynTF9PpXFJtdF/P0u9XV8FwyaApAFIal923qCu/H5/ZUkFidre6DrGWRth+
+	 iYRCSayBRDYWlUYImlZrGh09XvqhjibqUkLce8EV46Ed2WmLwCwXsBfv5rluT6akyZi5G
+	 ULlE21P2PyXfcc4uEgTl44kJwA8inY6xnMtsnCtgXxiqea2vGGVcBMwkq9cgk9KYuRcta
+	 VbNbkLW2zXmN5yIM6srCQnSwQQh8Oz5+bzViJZXnFkdMUJ4YEuyQGm4UBMwXe703jR4n3
+	 j2WViYf3V1jCHXEwgIKArCQsCy61YIcuFecwUJFsgsrv99/lAaP7WYhYV/zoisiWdUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241455;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+	b=NJMfLO8O1GPfPiYLFWxq/qcY0nx/fnljB/bee/+o4paUCkH/4GzKO8i3Oi5d0MAoYi7S
+	 IQgXv9aOM3txpTmlQ6wwR8oRU95TlJRSJ98RbEbZWv7vz252eAr1loidKRrFzuN3m2Cly
+	 95IaXCWiUIo8bxaG7mtw9xWWurJg2Jc5O8lnHEoDUhWHx+a3/OQzpcS1lzm2OAo2Z/7Sn
+	 6kD80CJmZuTplgBu+l2AXFELXGLUf/22wDpJCqhAnnWCn17JGFziwELBQKJON/38Zv5yN
+	 2g/L9AO/q93GLYABv3ALbx+znWpLYsDm59HktTIVbrBhIXoxvV7RY4FEm4XaIoZlKgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Nbq2ZFw2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.10
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013010.outbound.protection.outlook.com [52.101.72.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6F8606A32C
-	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 19:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6F8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4E1606A322;
+	Wed,  2 Dec 2026 19:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4E1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HU0K03bM
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so108117195e9.3
-        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 11:04:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238253; x=1796843053; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ApdPhCCVkulUoJu8fpwXdpnlMkfPEzOhOtGvpA81v3A=;
-        b=HU0K03bMkT3fZnUrC8fU7LqIC9GXtTC6jFKwSsMTsqGqppoDy7NHcRTFw7steXg4AK
-         keTzt4clswYe3vCaYS21hdTVnWsya4UzZwDiDDxsOc94EWZKeYahmjw6DY0K6es7Y9Q8
-         F10i75018Lir8JGupK9sA3Ve1ZYpkB/ib5PYh7A6wl7eMdT5mo6HRM6dOsHwA0Zrkw8w
-         P8vpmnjEVFPYuALR9e4niE6sCVpbrxc0FZ8Og1gkaqsAhDsWLH+kR5d7+KPc2yTFglsR
-         zyyu2Z+UYetq/yDlwPwEt0ZOyh28OFZPVlhtr3hh03x/JKFnuUgEm0H2DyDfjwkcoB0/
-         jDyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238253; x=1796843053;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ApdPhCCVkulUoJu8fpwXdpnlMkfPEzOhOtGvpA81v3A=;
-        b=otls0vTQHWW61LXJmGYskufqNWiNr0kRE9rgn+FtcZhrVhvgrhbuTzDax9aJCnarGT
-         VDMxKnBmg25SRsfgQ7uo189GTw5J068DqeoOKLRJGGnQ3AtQqSSiIbrs/Tb5sQjqVvSe
-         NEwy2DVTgibspvUAYdoS7ke6sb3Hb1YsayL5IXSpYUg9/dDe1L17zC38ty1LDcIih8Qb
-         csuPh3OAWpbmdXqKB8v3hF3LPG46h5HE9Paik22QEebI5i+wvYeiLtfqpTcCZJB71WDl
-         uQpfbtY4TEc+HE5wAN6u1U6UXJoKgOwegNxLtHh1ShfoMsOc4CUMnQ/2BYOQcKEV32sE
-         4ewA==
-X-Forwarded-Encrypted: i=1; AL+hErE6mfL48LNSJAaIhJ2vM6375cM5km3Vc9PKuFgvc0sEF7VRJ6z++FtlirYBLokMoDAaSaGe7J2f/SEP2z3J@lists.linux.dev
-X-Gm-Message-State: APuU4Z/sc6v9VZvFAlzmWEctHHlM0/CYr1mtrfi26lKlqehdDKVQ8goa
-	Qoa/hRGnocHf2paJdNXldvcEyXy//ytuvDlQ7OWuVjgkLSWq0eNwNAZ+
-X-Gm-Gg: AZFdTZem2pbJJ99ViFkMBaoBBQi9B21e9b+Bur2D6nBW7qLez7Hics3mOtGa5qlX0XP
-	/fEX1SaGclKvOeQ9PdAIzA8EcyOCrP4kJnWIZ56dFPdNJZBLoq4nSZWvvUkx+jQrDw7yQ+x1Qkp
-	VOsPbDOarS5ml14HC1OVRG99A+INhyusPA9G62qOK7c4CBwfBsGtUskNEfNMUxMNothDwUSiryu
-	Uhn0VfxkXzRa1dOEDAAeImOLY6USuv5bJ4i0dn4YFK4WuwPeTVZidzwWkPE/IeUalnNYuAUQ//2
-	BzqI9TmG8kbDGYJ+H0edf6bZPhG3J1dYte7KqT0TAtXXnXPrzbUQaH7GtoaRz1Tkwwlus63DcD8
-	eNwQB8SNop+D44cPpBrPIHg9MYvuqZcMqXuetsZ/43wgjexGtFkf5DsZ2p2NplO7ZNtVM6Ra8Fe
-	Xxw/ABZB2xTYKBOHquPxf0hTFmiv2Xv7FLH3IU8sU5Ow0foFY4zIo2eSjmgREFEcJaDbFmq369+
-	OQ/Dxp0lwmkZt+D27zeuZzy8/PPAvnfoUb8qfcUlHtjgNMwXC7deH59N9fBZ4zmvkVrVu5Tcx90
-	sVjmfo686SZfr9vU2u/8RjCgMQeuBKqftlFlaEuXx2WLpA/Jtc6RL1Sm5Sv4rypJHYh0bKJcHgX
-	52kVI2JspddKJLTyL9Q4/re3Cy4+zg1u1T8dSYxrUltqWWVDlVZNp420CSkfp6nKqjQ==
-X-Received: by 2002:a05:600c:3b98:b0:4bb:7033:c92f with SMTP id 5b1f17b1804b1-4bb88826810mr818171875e9.11.1796238252562;
-        Wed, 02 Dec 2026 11:04:12 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm641550325e9.3.2026.12.02.11.04.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:04:12 -0800 (PST)
-Date: Wed, 2 Dec 2026 22:04:08 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-Cc: gregkh@linuxfoundation.org, vaibhav.sr@gmail.com,
-	mgreer@animalcreek.com, johan@kernel.org, elder@kernel.org,
-	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: greybus: audio: add missing newlines to
- sysfs_emit()
-Message-ID: <axBrqKIPIisPtqZT@stanley.mountain>
-References: <20261202190048.30966-1-andrii2014hatsuk@gmail.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Nbq2ZFw2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JA2hg42aWnJuV1FDd6zBgkqbcaDcerikFd9YKXSXJvk73OMnHamhfdHJxhkgu2QNlCz9F4qZ9G0JvmIX9ZI4ywZfCZC/mW2VV/8zU+NuuofRIod7BrlB8palOIHaTRXYpYXK7WtpkUSo2+xHEmtJ8hi6fVbUcB2YIqdn8RlZOJDIZS0whKj5P6IkHhq7QCHWiWLTJM3hdWhN0lUwtH1S1hvyBj4Xu3jgSW0NRgzu1gRtCUmhbfPagCCqV5qEh91tb+yMKe5mDH5ZSQfGn4+rrnrWQq+nUIjAgw3gj1cFvTEm34Kq8VcwJbiJX269jLwU+GyvJS9L/HnwV5TYEr8wMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+ b=rCaIZgX/aWYYs6sk97A3w++446O8zuAqOl3qxgmy0TWRpecXdrkuCPMT4XOmMdQ1Z4lW3UffsBAZsSD3WObv86JYJHxs5oh6n+i9wow5zmAWxfce1ml0gEmXhIozyagmhGouHlE7jzXmeT2GMo/ueelljPSVCibE4E2ioE4mhodqJV5Q1qBTnijriSq6R7K8mRyuGt8P4oHcKj01G1XyCkbfpiu75bLC1i3Qmw3DLXNlUCpSIQaHBy3XSU2Rq/kWlJ66PCgsWa5oYFrk3XjtOP+oW4hqTZOCAllKmGPCOmedpbtmw0rk6A798Ac7wehMUO6lKMqDBbyHTDAgm54YcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pkuEMXCr//dkdfdd+OUCoRv0mRCBPhiWC0rW1AmHN/w=;
+ b=Nbq2ZFw2GZednkG4NYA8+0JafELsgngyKxX2mwABriSSWZpJoMlVd4m9obMRXlNGGBhww4/eugv3lBnwMuyFi4KU00Tw0/ztb/ScKWLlys2IRqSeQNoEz6DkoL9dHf/axJsUFmCxrwQPTgJEWzleVeUZMFUZSabIdq3rJbWRIFocQpkCGc2y8JpURV4au70xnoqtKrOR+t9fAm13YiKwCMWG9GtOnXfgnVwVjnW2KUHjGMzC5lsNIc15zec3tDb9o3n8/nPgucYQXrz0fwxEBEDuymA9H+zCdbcmycbsazTl3mFeEIEYYe+bFkR1jf/EpNdK9eYs/JlytvMAMAtfLA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by OSKPR04MB11367.eurprd04.prod.outlook.com (2603:10a6:e10:9d::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 19:57:31 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:57:31 +0000
+Date: Wed, 2 Dec 2026 13:57:20 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Jiaqi Shi <shijiaqi_develop@163.com>
+Cc: linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-staging@lists.linux.dev, slongerbeam@gmail.com,
+	p.zabel@pengutronix.de, mchehab@kernel.org,
+	gregkh@linuxfoundation.org, Frank.Li@nxp.com, kernel@pengutronix.de,
+	festevam@gmail.com
+Subject: Re: [PATCH v9 0/3] media: imx: staging cleanup
+Message-ID: <axB4IN9AfrGH2ivr@SMW015318>
+References: <20261202171827.867089-1-shijiaqi_develop@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202171827.867089-1-shijiaqi_develop@163.com>
+X-ClientProxiedBy: PH8PR15CA0014.namprd15.prod.outlook.com
+ (2603:10b6:510:2d2::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -100,20 +98,115 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202190048.30966-1-andrii2014hatsuk@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|OSKPR04MB11367:EE_
+X-MS-Office365-Filtering-Correlation-Id: 690851d0-e787-4355-25a5-08df50ae7fc5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	uwKb8Zoa3hHsr5GWjzdmaBhApnFb1ZOciG1LqEtRxusl3M7sML9JOG76S4m33sa9ZERDyZdqOA250P8/eyOvF2aLKXrwo0e6Mg+qOhQkcDHVPaPm0DacAnZUdYliL2NE6tzITOQAc1AoJpu7IMD9Mhy8UsRLZvHyX1KvqmVA0G85+D/UAbc+pixH7kMSiF+0ViIFBbomA+I6rC2WUVXtobHLJqbE+RmiooXVNPzS7mhvoUQyB9AMmuW2G2/ly/fJcdyOHPWNAA8ncVX1RkYbY6DUx64x87U+n9iJzJR8I8o6QMcO/wOD1ufjomDMbTQXGwfqy7U+VgKE005tSrZ4l1R16fChZvcbbd+ppCrlVtAopHQWKYvAH8MunXxC3H8h7jloylMPapZxQkxUOIBUPsyqaEWr96TNydpiwa8P4asteyAPuUnxD4074mNOXGkql/bX8RoI4C0JdPUagLtNRdhdcAxiAxOHGK5Uiv79cJpF1Bzt9i/M8HKUVZgAy5ZsIXLFVCGbQuydCccHzsionF3Vb1K+aNhrb1uF9C3NIdXI93H23F/f77hSUMUSqiNvqQqr8O7k7BhwbUuoGAfdLEtqdmR+IgSUr0bFkB93bqZqXmxEtKk/0bYUkEGZQDZkNKHQmnZWf4ba1OTx7C0cuURte1Ul5NqpRFcz7h6LZMo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?PZPbhQ9FKfzzhzI3Aw6GO4BVomuTemeR4TPfYrhynu73KulFJjOqKxgqNqQX?=
+ =?us-ascii?Q?+c5mI0zR6jioetJbv4emS7GUAxS57+MsEvJeG8QlMMMe3Dg6loU8jli14b/K?=
+ =?us-ascii?Q?nraOnC6Spx18Q/y99SpZCmbzGIlTpaJEFe+YuqaBUgrPYayjbkXTk99YQ60H?=
+ =?us-ascii?Q?4q7YVtJdB5atojFHbTE+Ou0RNdgykdFBUcaReVqT4vvUI6Xq9YlVamgMgp6Z?=
+ =?us-ascii?Q?LQ34ra47bEgcPGbN4RtqCZN0Mi2ckUQ/iwSDde+QmQNEb9BOmmJdQ/FFZeau?=
+ =?us-ascii?Q?1QcNRjp3WXICVjmD/zWGDeDTIAwY6RDdzW3PQ41x+Lb2M/9KP8DWDlaWQi95?=
+ =?us-ascii?Q?jh6ggMshfztUAHXyXH12yQIdsMKAAb/O4LOOKNZUBSeebwGL7qIXuuvzULa+?=
+ =?us-ascii?Q?phBoedBfGvk+OOQGI2wey8Dt6IjKI7BCjp4QXVT53yio5XOyxEV3J+o+p6V5?=
+ =?us-ascii?Q?r/NCJvXFd7b7blPGcSZAqpjbE0uS0Z4flOxOykmt8nKcy/J5bOlxEpzid+eN?=
+ =?us-ascii?Q?DcWPNWXx+Fyr8P4BTiXhlPD9kIDrq79icUOsip0whc98fF0/GmGmiNFa861g?=
+ =?us-ascii?Q?eR0XPkiLbjXCZu7eVtwa5IF11FgKJ3MTp6xl6m+/+LWYTtbXKMyWrQNCeYlG?=
+ =?us-ascii?Q?Mn2Gem0A6wgAhqAFJqetjOA5OHVmOVYq9x2M0Xe534SoIdmaZo8kFZmVAv+C?=
+ =?us-ascii?Q?In6whRmrgw/qR7FvwXgF+qeAcjb/rQ9242lR996u/tUf/OfUmlJcef/S68F6?=
+ =?us-ascii?Q?CuU516XzeyqAL0N4q/fmY70KF2z4liec2pUm1exhjKLs4Z0Dxua/Wry4g33L?=
+ =?us-ascii?Q?39x0xnqN9mXD1392q3TimjO6NxWzek0bfTy3hsFkWyy1gkXtGEgMFGDZDxc/?=
+ =?us-ascii?Q?f7x7lFvwt98xROj3zxikq07NsBl+FRhICha3MLshFSPS0CI3VJZD53jOTltr?=
+ =?us-ascii?Q?eObjbnsf2inxsVp5VuP1ZzoZeuMxhbM+uufbqM/BccQncjmumpEvI+WnhVsK?=
+ =?us-ascii?Q?thH2S+s3v7g13TaHX6JFFRPPAjkmJDBGTzCjJzrlkYCNZNVqD1IzVQiGGCae?=
+ =?us-ascii?Q?6DDZsKEE83IKnYrSizPu8M0HLphzXs7bSCHwjf9CiXklvgXEeXr3W6aXqrhV?=
+ =?us-ascii?Q?3+wP9v28r0vna58c7lywZckM4IwIbIR1STFPihsr4Jk+dq9akq2fSsCNlcKi?=
+ =?us-ascii?Q?cKz/3PVmsLPM/fHQu9NgdOPNKFS6HN7+9dEClSTo9vrWoG1bWxxzVaS4Dqig?=
+ =?us-ascii?Q?DD7dvhFvTBhN4zAJKwjcgv24/h9ILnOtfyIZxxvNtZmTyt8Xiuw2/HrzBsAh?=
+ =?us-ascii?Q?A2VzduvUpoxFbRqmbf948rpTDV2gZ/4hGKAF1lIy5GWA4qutEvCaMbUuBCQN?=
+ =?us-ascii?Q?UP2tx13weoBl92IsuQJ5mTa3cfxR4EgKFjkhu6fg7teIZshCccWs3yth5vno?=
+ =?us-ascii?Q?Mnd9W4ZKpMS9Xi7MDgXj4I3Psb98w5g8PIG9iZQbDjZVl4zhR3R6hlJCMkBM?=
+ =?us-ascii?Q?lupB7/n7W4TrhzU/ZYF178+HbZRvn8qud53XYrJYul70p9F0OkdQ42fCHYrZ?=
+ =?us-ascii?Q?7y2A85jjlQGCc4rMogGoU4xiWAsMzQSAXWpM6pWdUwqjlmP/Ae5Rfz9ujgSp?=
+ =?us-ascii?Q?NH6ygEv0r7s4sC0asHIzA0DBl1HaZu3xAMFve3JlXSiUc9NFKauZY72f4gaN?=
+ =?us-ascii?Q?PNs7J3DgndOVEiKUK93W/eVLolDLR4iSx+OQl41+kRfJ1evcKQqND6encf7q?=
+ =?us-ascii?Q?d76+g+GiAYFOi4U70DNyCj1yqVkUQYXCP6S9dOJIZhbhTfwe1lMd?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 690851d0-e787-4355-25a5-08df50ae7fc5
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:57:31.0352
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: O0J7m5CbLoz2c+yNp2zHZEmXw+y/my54GCi6nvBrCnuxAbqKimhwE4BFtpo0Kw591o928NZM5kC3ZL3L6msFahh0Xu/zAnR5/aMlDrsFuzMdWIuTqSmr3F4Of21nEiFN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11367
 
-On Wed, Dec 02, 2026 at 09:00:48PM +0200, Andrii Hatsuk wrote:
-> Sysfs show callbacks should return values terminated with a newline.
-> Add missing trailing newlines to sysfs_emit() formats in
-> audio_manager_module.c, as reported by checkpatch.pl.
-> 
-> Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-> ---
+On Thu, Dec 03, 2026 at 01:18:24AM +0800, Jiaqi Shi wrote:
+> Changes in v9:
+> - Split the previous cleanup into three smaller patches as requested by
+>   Frank: control inheritance removal, format handling rework, and FIM
+>   removal.
+> - imx_media_capture_device_remove() removal is a consequence of dropping
+>   the per-video-device control handler, not a separate bug fix; the
+>   original error paths had no leak.
+>
+> The result is identical to v8 apart from the commit split.
+>
+> Validation:
+> - builds on media-committers next; applies cleanly with git am
+> - checkpatch.pl --strict is clean
+> - i.MX register-level and hardware DMA paths remain untested
+>
+> Jiaqi Shi (3):
+>   media: imx: remove subdev control inheritance to capture video nodes
+>   media: imx: drop legacy capture format handling and validate formats
+>   media: imx: remove frame interval monitor
+>
 
-Nah, it's part of the UAPI now so it's too late.
+Basic look good, I need some time to find a board to run a test for it.
 
-regards,
-dan carpenter
+I hope more peoples can join review.
 
+Frank
+
+>  Documentation/admin-guide/media/imx.rst       |  31 +-
+>  .../userspace-api/media/drivers/imx-uapi.rst  | 125 -----
+>  .../userspace-api/media/drivers/index.rst     |   1 -
+>  MAINTAINERS                                   |   2 -
+>  drivers/staging/media/imx/Makefile            |   2 +-
+>  drivers/staging/media/imx/TODO                |  13 -
+>  drivers/staging/media/imx/imx-ic-prp.c        |   1 -
+>  drivers/staging/media/imx/imx-ic-prpencvf.c   |  11 +-
+>  drivers/staging/media/imx/imx-media-capture.c | 418 ++++++-----------
+>  drivers/staging/media/imx/imx-media-csi.c     |  84 +---
+>  .../staging/media/imx/imx-media-dev-common.c  | 113 +----
+>  drivers/staging/media/imx/imx-media-dev.c     |   1 -
+>  drivers/staging/media/imx/imx-media-fim.c     | 430 ------------------
+>  drivers/staging/media/imx/imx-media-utils.c   |   9 +-
+>  drivers/staging/media/imx/imx-media-vdic.c    |   1 -
+>  drivers/staging/media/imx/imx-media.h         |  21 +-
+>  include/linux/imx-media.h                     |  25 -
+>  include/media/imx.h                           |  11 -
+>  18 files changed, 182 insertions(+), 1117 deletions(-)
+>  delete mode 100644 Documentation/userspace-api/media/drivers/imx-uapi.rst
+>  delete mode 100644 drivers/staging/media/imx/TODO
+>  delete mode 100644 drivers/staging/media/imx/imx-media-fim.c
+>  delete mode 100644 include/linux/imx-media.h
+>  delete mode 100644 include/media/imx.h
+>
+> --
+> 2.53.0
+>
+>
