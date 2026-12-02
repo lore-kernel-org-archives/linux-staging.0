@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233268;
-	b=kuu31r9I/laGN5aw2rwu2+kuwJqFH6/qZNhLc8z4P5uSviodsiZngvgKViz+4MWv3Lfi
-	 37mw1YqCriWnK7xWjh/2cCLLksrWH2dcsPt7CoxV8V71ZYqBwM6LXpRZVmUbiiHK6r3Jp
-	 zmOkHM3hcNTmSFaWp/r6flrGNIJtURRtppX4743FxDmm6HW2K8Fakdg7jT8BEoV2iLgI5
-	 Z4zLE3bcxMdITas7Sw7LN57bLULl9uXpSYwQ6eAy0UNOyDTRdh8oPIMavJ+WOV0435eVc
-	 Rc96JGraskAthzpjI4S5xZA7AP0A15lKI2iZB3JMTiPYqNtQ4ehk19iz4kS3U4ww2AA==
+	t=1796238080;
+	b=p65mc21GhAluW/l1aQF5RRWoE021v2351O5N98Rj8NqomGgZxaqBTjjH8DocYul5MCU9
+	 1OYYbie0RuazNKXbOfVNZztkGjRsFTfnrKvNBWgqSrn0815vCVRwmqaKVF6sWWe6NqSQA
+	 yz5EMLs85934JPprAFj5ObdRkcYasx071othoNDLW0N/IZ66SWkWgAsOPffEXblZkCk+u
+	 YgBm1rOwcpgjcpBrOHq2d8D0N1lIN9SNKRUfmzoQK2w380Zwm3b54tU22KZS3x7tEymy/
+	 nU2v2l2Co+z4VX+J1PvE2lb3d+dm3jQ1EX5pyYOEQ5EzfU1YHy4UYtYnNA7blAvSCMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238080;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
-	b=H44RpdLTvGtrt6xd2+C6V9ZDRzGU2LeWKMF83uBkrPIi1zu1jyM4MrLAAZQ+YxAZGw5m
-	 OI9ouEXyFLq1OocP2LmjkJbmky3HTlQjAoWS6togxklrkKlsTICbgA7f0J2p9w8BAG8NQ
-	 fhNDwleBS5sKL36S3m7A0uAuFeoK1YdMTEgNi7WyK+05GTwnZ7W1aIVTh8XByMhahy7Jw
-	 Y6iCRwBBZAmH0z8IWJ9OY52xFiBYN53eJqF30+Wfu5TznsGqZQsT3QgHMpsAbqrJDzSTC
-	 EHRYxJZcO6r/duyw3FoamhvwU43S0x3/6lc9uSbBAR0FYZibDTbmq4ZqG6Fu3vob6yw==
+	bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+	b=2TCoNJ2WuC40rd7ItmX/cF1/p+pU35jx5K5wwnwmJXAkMrlhylY8j8+o3zPaCxKnralp
+	 WXXmucEGdb/y9Jd2I/2Rma/cqUaDZU6JJTaeOlw+iugQzCD956ZVMsFty41aRhW7RkIri
+	 IlLTNIZr5u8gzPgvHHR/2jFDyh7BJoSrbdwpI9F8R74BpTB+Emd+1vhNDt2Md/D2qSYCr
+	 e7KOJWnjG4acWQhNVqgETGFjyszTa8WZNFjg0KXzim2ILEqXJo7Gq3k1W88bHAr9tlI68
+	 E7vJVWIVGv8ioxgIHa2AjZU6/bwnGhEDE2JozYklbUCH6kexa63mWVgMrRvAdEtTjcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/yErNDb";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mG2RVhBz;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734AB606A327
-	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 17:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734AB606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB3E606A322
+	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 19:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCB3E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/yErNDb
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b589050416so6903182c88.0
-        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 09:41:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mG2RVhBz
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so5840221fa.0
+        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 11:01:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233267; x=1796838067; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796238078; x=1796842878; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
-        b=s/yErNDbcNPI1Ymn8f61U21ODVAyOqu5aFKjhKlpa/7Z7sbBPldyQa2db3cahGdI5W
-         WNUoR0u/aWwZMlBSfQhjrrRH9TevjGJkCn8f2l7c3FCTsSUPho2icd78vcVOHV+regTA
-         sGAq9DNVuxizCwyVyroG+HouKu1lxDUeAjmDgawKj8+65qCNviZwnuIPkHeRwsIb6B31
-         8QjsOnUN7LqbQLX2FlFMpqFjlz8sFE5m3uwf3CSFrpzxweMDIs+hxlGCBIOcd168PhKl
-         YzTLequOmxc9ZBQzfvq150IUMKg02ExHnJRAv/At3ZptVWdjGfw4595fUrFA2vfqJ0mV
-         0D4g==
+        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+        b=mG2RVhBzi32p+zQgFiJtvI9ERGdak4O2Dn7hKyu7xxu3OoVquypFOQoSfLlC+Ur5bI
+         5k73kY36IAHvAXHph8iT0iSlaY1aLc5QIM9w4PwZsbK6hKzqXZlfnsGpEYNE8RhqFrsY
+         gOaXYAxv336SwZzMjW6z2RZ1T5QJt6KFy/ml6D9usMneWdAyo9TXfTkNMoAIWaOHQ+vB
+         i3jSkZSL9YfZv+Mu6YD/R5vQ3E2MJl8Wvon4YGRR78H9dYW2Eyqi+/ICFaIpKKWG9rZX
+         kkU2BgsQPjrxheYPu/PEkeK+XZxMlDrQtDI7mr766L1oLtixZQzd6RbsizDwYJKrt+n5
+         RI8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233267; x=1796838067;
+        d=1e100.net; s=20260707; t=1796238078; x=1796842878;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
-        b=gzEKnRX2eT7aErWOt712h3GiUNzAgEy3xeoDyhSUaMT0AoK0lmVmrdjVAkr9cVU6YQ
-         sdSO14T/oxmckBO3CnBV8vjNp2ybv1WuDouktpzKsbn1m+nxu5FKt9yz6R+RT3ZJV1fS
-         LEjp2kMku3YfDe4yRMbqVlBACN9dxB14ou2yvoNVlkDln1bTQmrSWhx+YFeVnDweWHan
-         uCci/uEZ63Yr+Zr8a0cSsqI54XtQdId6pVoF5CTeT7c/UzMZPUqJ3gdDksx/QX7AWhCs
-         SCRjYXgyVCmor1smc8aUnGMD/y+s0Z52WtU7TxX02T7PIXJMexcaYVDedl625Ut77Rvp
-         TXWg==
-X-Forwarded-Encrypted: i=1; AL+hErESEJksiZ2HfCm5knY+NDDSV5rsdZgTXyoFG39fe77VpcAAAyOPZn+vYXDSAAGb1h0ZdMI9rDf6nmCZF/5i@lists.linux.dev
-X-Gm-Message-State: APuU4Z/wjVWXoqEKXUHa00yY0oZsRVff9P6TsY5YSqXRttCKHPO+JQb3
-	qhcouinex+ol3mqyRzQ9DN1utoH61BsiVnjedfWxo1X9aQNAjxaBkzU/
-X-Gm-Gg: AZFdTZf1FwPbF5O2p9JSSNJVm3AQaoncxGPiz66/RWtxffp8Hp71C9OL+I20XGRUG0E
-	Q+Vf5nrO7kOkXdVc0EVx8tvbq6/4st+6ybNm8InPnS5WSMxf0FTN4YZgALtQVadEA+bTX6d7gzF
-	q1smcyeM9f8FHMtzpeYl2//F/fje5wVgl3wP4FnW8FV1T3/AiNIFh3yVM6HXnGIaRA8ytlBXA9m
-	cKLd+D5EAuoeYsgfy+VqMS002izl/WITTUKRXqpaYvdCjCNmC8GG4wTVnbvoOc6rqJhLiwWvUAc
-	pjBLl2M4Rkx2OKVIKd7Lnzdjl1+9w+uhbdgr6Gz8n8/N3/NHIGiJpiXrL4BpgIYdt8dOSLwO+qx
-	OE1+KNu9vHYx3V1LmRmJfBBonrgfdhWv8+FoGBvProvftCVQ/KtJacMXVSWekuAOX8GMXee0DRz
-	WEmThms1yrHyhZoVrA8JtlIcFTjeD/mTR+dv3Quk3FESQpACLoZMLcktMyP8NMtp5KgLnCzGzho
-	rkG7oWlRIAnUs8nLQbFGU2bM8dvimQOy2NX27jpp10XMGa2buo8OvtHexLxl5d5GNUBLOmUcy5e
-	GswqaJh1Bmy5YAO00z5lEs51RfiDLt+vkyDewkPS7je1qG1leA==
-X-Received: by 2002:a05:7022:3c14:b0:16f:c9db:c5af with SMTP id a92af1059eb24-1b5568a16c2mr34010229c88.11.1796233267230;
-        Wed, 02 Dec 2026 09:41:07 -0800 (PST)
-Received: from avisirs-lap ([2a09:bac5:3af9:a8c::10d:37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm86478413c88.11.2026.12.02.09.41.03
+        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+        b=eoM46fWFRjb1ANKV93uXPPPYdRKyRu23l6HII7HDUI4xhRHFq2tpMUi58KXN3f22uK
+         I5fGu6RCaMXmEb1czi5PNNKlo5Yh0LKtatq4go36gXMkzefiYrtuhrKafBOM0XYC7GXo
+         +5aJtYUQEofvSaNQ9sTBmpMPZucaOb9l7hQmexrtBBEktHoOcr0nLxhi2TDkbZLtfix/
+         zyU4GUntvjUV0BtcrOgWgrhqkQFxI9owKS4LX/z3/BML9vL229WqYTU/kZIih/y+x09E
+         WII2rwmlTu8EOo7o1jQyuPHGQhoS9F7LPESe1dbDZonyFtzBC5OL7zSEYuT3RgQQFMUl
+         28ig==
+X-Forwarded-Encrypted: i=1; AL+hErEs7JkcUQduC8zeZ9RuZr7FVo5O/qSlqu22VfNMDBDjo2hU9byDp4/GiHUSNjMyWRfU+Yw8B/ICQwk7WEAT@lists.linux.dev
+X-Gm-Message-State: APuU4Z+MQF1+Pba3wUheoeTzgoM92T1H/2w0JXtvsW1+DIJbPYBbiO/l
+	F3fjAD4B9o5naVri5GDeqPTu0YlBuf1xxwhPO+kMeREiUaIBeLLaYRL4
+X-Gm-Gg: AZFdTZfJt2Iuek79d+tHdjmadTlbvY0RSht6XYiFXCsahKIA8zWGr0fc07nOb03ZN6Y
+	/O7NjQeixgnihExgeMNNxA9XSEJHCqk+HHE/nazPcbt2CO/AQFiVdP4NV0SshpQRwkLNxl5woiK
+	Wr5hZiu2+XlxWA1kwMZD/cvZ4uh7nW7RzVlomF3uJa/rAX7RFsXHr6icnDNG6I0KIkp4V/T++5m
+	8DMEcZWe+1evM8uJFYO0ZQ/cdHfAfTNOWGSh1rcFSOx83/PArdsFXM4K7Bd37l/3J27OOw0BS77
+	KZVfxpsC1e6K9HylVtwz3dSUW5MT23RhEzEsrbAKuFJBTNj/EVQoxSLks709zzxoGSVE4ocXS/C
+	1ksTkOKd0HoT1eUXHZlBgMIhYBLcyVi7zL0be2Pmwjaoo9qgjnDzEbfq/b739xP8YuQUt87qX34
+	VGQDa1QZBob4eQwNWKcrPxQp9cSUqiTXa6A+BCi3T957S3TDC2hB/Hba6DZ/ZkykAKkCp0aR5k1
+	z2+zzX4IGvNb7b4ppaHgtbv3OsoOUOiqcbzlxPnfdF8U43RlloCfEFGE3oHWw1oZYSMT4UiGG8Y
+	nMOJJM1PdOLW8Awp0CrBGGvYGx9u3eEu
+X-Received: by 2002:a05:651c:a1ab:b0:3ae:7dfe:c212 with SMTP id 38308e7fff4ca-3ae7fa07f62mr113900801fa.17.1796238077845;
+        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
+Received: from archlinux ([109.95.34.84])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae80536a6asm104851871fa.26.2026.12.02.11.01.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:41:06 -0800 (PST)
-From: Atulya Vats <coffeeisworking2409@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-media@vger.kernel.org,
+        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	vaibhav.sr@gmail.com,
+	mgreer@animalcreek.com,
+	johan@kernel.org,
+	elder@kernel.org
+Cc: greybus-dev@lists.linaro.org,
 	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Atulya Vats <coffeeisworking2409@gmail.com>
-Subject: [PATCH] staging: media: atomisp: replace leading spaces with tabs
-Date: Wed,  2 Dec 2026 23:10:38 +0530
-Message-ID: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: greybus: audio: add missing newlines to sysfs_emit()
+Date: Wed,  2 Dec 2026 21:00:48 +0200
+Message-ID: <20261202190048.30966-1-andrii2014hatsuk@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -102,53 +102,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace leading spaces with tabs in function parameter lists in
-atomisp_cmd.c to fix checkpatch.pl warnings.
+Sysfs show callbacks should return values terminated with a newline.
+Add missing trailing newlines to sysfs_emit() formats in
+audio_manager_module.c, as reported by checkpatch.pl.
 
-Signed-off-by: Atulya Vats <coffeeisworking2409@gmail.com>
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
 ---
- drivers/staging/media/atomisp/pci/atomisp_cmd.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/staging/greybus/audio_manager_module.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/staging/media/atomisp/pci/atomisp_cmd.c b/drivers/staging/media/atomisp/pci/atomisp_cmd.c
-index e66a7d1c7..525694646 100644
---- a/drivers/staging/media/atomisp/pci/atomisp_cmd.c
-+++ b/drivers/staging/media/atomisp/pci/atomisp_cmd.c
-@@ -1884,8 +1884,8 @@ int atomisp_calculate_real_zoom_region(struct atomisp_sub_device *asd,
-  * Function to check the zoom region whether is effective
-  */
- static bool atomisp_check_zoom_region(
--    struct atomisp_sub_device *asd,
--    struct ia_css_dz_config *dz_config)
-+	struct atomisp_sub_device *asd,
-+	struct ia_css_dz_config *dz_config)
+diff --git a/drivers/staging/greybus/audio_manager_module.c b/drivers/staging/greybus/audio_manager_module.c
+index dc90cc2d2..5737f2a32 100644
+--- a/drivers/staging/greybus/audio_manager_module.c
++++ b/drivers/staging/greybus/audio_manager_module.c
+@@ -75,7 +75,7 @@ static void gb_audio_module_release(struct kobject *kobj)
+ static ssize_t gb_audio_module_name_show(struct gb_audio_manager_module *module,
+ 					 struct gb_audio_manager_module_attribute *attr, char *buf)
  {
- 	struct atomisp_resolution  config;
- 	bool flag = false;
-@@ -1919,8 +1919,8 @@ static bool atomisp_check_zoom_region(
+-	return sysfs_emit(buf, "%s", module->desc.name);
++	return sysfs_emit(buf, "%s\n", module->desc.name);
  }
  
- void atomisp_apply_css_parameters(
--    struct atomisp_sub_device *asd,
--    struct atomisp_css_params *css_param)
-+	struct atomisp_sub_device *asd,
-+	struct atomisp_css_params *css_param)
+ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
+@@ -84,7 +84,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
+ static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
  {
- 	if (css_param->update_flag.wb_config)
- 		asd->params.config.wb_config = &css_param->wb_config;
-@@ -3900,9 +3900,9 @@ enum mipi_port_id atomisp_port_to_mipi_port(struct atomisp_device *isp,
+-	return sysfs_emit(buf, "%d", module->desc.vid);
++	return sysfs_emit(buf, "%d\n", module->desc.vid);
  }
  
- static inline int atomisp_set_sensor_mipi_to_isp(
--    struct atomisp_sub_device *asd,
--    enum atomisp_input_stream_id stream_id,
--    struct camera_mipi_info *mipi_info)
-+	struct atomisp_sub_device *asd,
-+	enum atomisp_input_stream_id stream_id,
-+	struct camera_mipi_info *mipi_info)
+ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
+@@ -93,7 +93,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
+ static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
  {
- 	struct v4l2_control ctrl;
- 	struct atomisp_device *isp = asd->isp;
+-	return sysfs_emit(buf, "%d", module->desc.pid);
++	return sysfs_emit(buf, "%d\n", module->desc.pid);
+ }
+ 
+ static struct gb_audio_manager_module_attribute gb_audio_module_pid_attribute =
+@@ -103,7 +103,7 @@ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *modu
+ 					    struct gb_audio_manager_module_attribute *attr,
+ 					    char *buf)
+ {
+-	return sysfs_emit(buf, "%d", module->desc.intf_id);
++	return sysfs_emit(buf, "%d\n", module->desc.intf_id);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
+@@ -114,7 +114,7 @@ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *m
+ 					       struct gb_audio_manager_module_attribute *attr,
+ 					       char *buf)
+ {
+-	return sysfs_emit(buf, "0x%X", module->desc.ip_devices);
++	return sysfs_emit(buf, "0x%X\n", module->desc.ip_devices);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
+@@ -125,7 +125,7 @@ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *m
+ 					       struct gb_audio_manager_module_attribute *attr,
+ 					       char *buf)
+ {
+-	return sysfs_emit(buf, "0x%X", module->desc.op_devices);
++	return sysfs_emit(buf, "0x%X\n", module->desc.op_devices);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
 -- 
 2.56.1
 
