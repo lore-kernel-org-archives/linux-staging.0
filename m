@@ -1,63 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231961;
-	b=W8HhoV/lMRbtv1N65iCECO0Jj2f6K1dCXSOHif5XQ6xAcLANX0TzWnm4squBFsMnpsWM
-	 q8ZRjzDIk4/hJJvo1MQNAie1OIn3zSMDwpulM7P7IYQnF7nT6bzKDT59HaWA5z60qX8SB
-	 obthV7QNNgnnKir7nVCeQf3zdlxq0u9Rn1KAfz/+PW5bHuoXEv4DGWs+SGiTKqbVqq9/5
-	 gTQKbYingbkCVDmsOQt9HbwvSlFHGJOYDM99GOSL/K67dFBjOrXSrKasT+ty12jq2sRff
-	 a88lrJYwaxBRZK+qq8BTYcZ9ZQUCmZuXXhwKdhnD10Od8Gs2Cp+aDgm3iISYhfU0Piw==
+	t=1796233268;
+	b=kuu31r9I/laGN5aw2rwu2+kuwJqFH6/qZNhLc8z4P5uSviodsiZngvgKViz+4MWv3Lfi
+	 37mw1YqCriWnK7xWjh/2cCLLksrWH2dcsPt7CoxV8V71ZYqBwM6LXpRZVmUbiiHK6r3Jp
+	 zmOkHM3hcNTmSFaWp/r6flrGNIJtURRtppX4743FxDmm6HW2K8Fakdg7jT8BEoV2iLgI5
+	 Z4zLE3bcxMdITas7Sw7LN57bLULl9uXpSYwQ6eAy0UNOyDTRdh8oPIMavJ+WOV0435eVc
+	 Rc96JGraskAthzpjI4S5xZA7AP0A15lKI2iZB3JMTiPYqNtQ4ehk19iz4kS3U4ww2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231961;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=axiORFZGuNPz+AXD5ecPmpOPeHCFrrTCx0hnDZrFNl4=;
-	b=sLMjeBHyz8lsqaetuaJgubU9b8sw4kVcX9jQbBGb80iRv1lLVWockE390K0mjACJATHg
-	 QNBuhoTtjTmkAqewL6vhsbb3x7wpcyjnj3LGnpSmm+Rj+agchI+QKkVBjof8gaUqo40vA
-	 vLazod9Bu3mKJJusg76hkwDG2JVtviHEMkfvpvRog3+/+v2IBU5bEQya8ch327anh2J8Z
-	 NYsYdDv1DepAXHo6K2QrgaeWmuXJKfFzAyEeq1/bfF1vn2yrr9aLiNTY9OVfBYI0C5Lds
-	 j8xxCTI4L6ExovJnVMOw5unHGgFV6Bv1OCM/KAxWvTkbuQ9u6NP4Ql2yJmiI9WQ8NQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
+	b=H44RpdLTvGtrt6xd2+C6V9ZDRzGU2LeWKMF83uBkrPIi1zu1jyM4MrLAAZQ+YxAZGw5m
+	 OI9ouEXyFLq1OocP2LmjkJbmky3HTlQjAoWS6togxklrkKlsTICbgA7f0J2p9w8BAG8NQ
+	 fhNDwleBS5sKL36S3m7A0uAuFeoK1YdMTEgNi7WyK+05GTwnZ7W1aIVTh8XByMhahy7Jw
+	 Y6iCRwBBZAmH0z8IWJ9OY52xFiBYN53eJqF30+Wfu5TznsGqZQsT3QgHMpsAbqrJDzSTC
+	 EHRYxJZcO6r/duyw3FoamhvwU43S0x3/6lc9uSbBAR0FYZibDTbmq4ZqG6Fu3vob6yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mng3O4eh;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/yErNDb";
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03442606A31A;
-	Wed,  2 Dec 2026 17:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03442606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734AB606A327
+	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 17:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734AB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mng3O4eh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ax
-	iORFZGuNPz+AXD5ecPmpOPeHCFrrTCx0hnDZrFNl4=; b=mng3O4ehd9e0zwe/mm
-	thiohxq6s37OYbWwEtxuXNUa3egJjxyDKzjfVWvftdtf3FmDhMvkrd8EZse6b4mu
-	pOl4dfr3BDv3rdM2LRUKdYFhy/odF3X1FOUNqtUNI6s0x1/IkRTBwVvrS6MatY3k
-	7XK3RJdrKwplFDM4w01QiMg7Y=
-Received: from Ubuntu26.04LTS (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCnhBDjUhBrjnKcLw--.61858S2;
-	Thu, 03 Dec 2026 01:18:28 +0800 (CST)
-From: Jiaqi Shi <shijiaqi_develop@163.com>
-To: linux-media@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-staging@lists.linux.dev
-Cc: slongerbeam@gmail.com,
-	p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	gregkh@linuxfoundation.org,
-	Frank.Li@nxp.com,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	Jiaqi Shi <shijiaqi_develop@163.com>
-Subject: [PATCH v9 0/3] media: imx: staging cleanup
-Date: Thu,  3 Dec 2026 01:18:24 +0800
-Message-ID: <20261202171827.867089-1-shijiaqi_develop@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/yErNDb
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b589050416so6903182c88.0
+        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 09:41:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796233267; x=1796838067; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
+        b=s/yErNDbcNPI1Ymn8f61U21ODVAyOqu5aFKjhKlpa/7Z7sbBPldyQa2db3cahGdI5W
+         WNUoR0u/aWwZMlBSfQhjrrRH9TevjGJkCn8f2l7c3FCTsSUPho2icd78vcVOHV+regTA
+         sGAq9DNVuxizCwyVyroG+HouKu1lxDUeAjmDgawKj8+65qCNviZwnuIPkHeRwsIb6B31
+         8QjsOnUN7LqbQLX2FlFMpqFjlz8sFE5m3uwf3CSFrpzxweMDIs+hxlGCBIOcd168PhKl
+         YzTLequOmxc9ZBQzfvq150IUMKg02ExHnJRAv/At3ZptVWdjGfw4595fUrFA2vfqJ0mV
+         0D4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233267; x=1796838067;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=07Q+y+Cy68s5KUr2gO/ZlOsbo2PFfXqL4qEPSYXAbbQ=;
+        b=gzEKnRX2eT7aErWOt712h3GiUNzAgEy3xeoDyhSUaMT0AoK0lmVmrdjVAkr9cVU6YQ
+         sdSO14T/oxmckBO3CnBV8vjNp2ybv1WuDouktpzKsbn1m+nxu5FKt9yz6R+RT3ZJV1fS
+         LEjp2kMku3YfDe4yRMbqVlBACN9dxB14ou2yvoNVlkDln1bTQmrSWhx+YFeVnDweWHan
+         uCci/uEZ63Yr+Zr8a0cSsqI54XtQdId6pVoF5CTeT7c/UzMZPUqJ3gdDksx/QX7AWhCs
+         SCRjYXgyVCmor1smc8aUnGMD/y+s0Z52WtU7TxX02T7PIXJMexcaYVDedl625Ut77Rvp
+         TXWg==
+X-Forwarded-Encrypted: i=1; AL+hErESEJksiZ2HfCm5knY+NDDSV5rsdZgTXyoFG39fe77VpcAAAyOPZn+vYXDSAAGb1h0ZdMI9rDf6nmCZF/5i@lists.linux.dev
+X-Gm-Message-State: APuU4Z/wjVWXoqEKXUHa00yY0oZsRVff9P6TsY5YSqXRttCKHPO+JQb3
+	qhcouinex+ol3mqyRzQ9DN1utoH61BsiVnjedfWxo1X9aQNAjxaBkzU/
+X-Gm-Gg: AZFdTZf1FwPbF5O2p9JSSNJVm3AQaoncxGPiz66/RWtxffp8Hp71C9OL+I20XGRUG0E
+	Q+Vf5nrO7kOkXdVc0EVx8tvbq6/4st+6ybNm8InPnS5WSMxf0FTN4YZgALtQVadEA+bTX6d7gzF
+	q1smcyeM9f8FHMtzpeYl2//F/fje5wVgl3wP4FnW8FV1T3/AiNIFh3yVM6HXnGIaRA8ytlBXA9m
+	cKLd+D5EAuoeYsgfy+VqMS002izl/WITTUKRXqpaYvdCjCNmC8GG4wTVnbvoOc6rqJhLiwWvUAc
+	pjBLl2M4Rkx2OKVIKd7Lnzdjl1+9w+uhbdgr6Gz8n8/N3/NHIGiJpiXrL4BpgIYdt8dOSLwO+qx
+	OE1+KNu9vHYx3V1LmRmJfBBonrgfdhWv8+FoGBvProvftCVQ/KtJacMXVSWekuAOX8GMXee0DRz
+	WEmThms1yrHyhZoVrA8JtlIcFTjeD/mTR+dv3Quk3FESQpACLoZMLcktMyP8NMtp5KgLnCzGzho
+	rkG7oWlRIAnUs8nLQbFGU2bM8dvimQOy2NX27jpp10XMGa2buo8OvtHexLxl5d5GNUBLOmUcy5e
+	GswqaJh1Bmy5YAO00z5lEs51RfiDLt+vkyDewkPS7je1qG1leA==
+X-Received: by 2002:a05:7022:3c14:b0:16f:c9db:c5af with SMTP id a92af1059eb24-1b5568a16c2mr34010229c88.11.1796233267230;
+        Wed, 02 Dec 2026 09:41:07 -0800 (PST)
+Received: from avisirs-lap ([2a09:bac5:3af9:a8c::10d:37])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm86478413c88.11.2026.12.02.09.41.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:41:06 -0800 (PST)
+From: Atulya Vats <coffeeisworking2409@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Atulya Vats <coffeeisworking2409@gmail.com>
+Subject: [PATCH] staging: media: atomisp: replace leading spaces with tabs
+Date: Wed,  2 Dec 2026 23:10:38 +0530
+Message-ID: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -68,58 +101,54 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnhBDjUhBrjnKcLw--.61858S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWfWryUGr4UXFW5Zry5Jwb_yoW8uryDpF
-	WrK3sIy348JFsxurnrJ3W2yF98Z3WfCa97K3srX34rWFyrZasrXr18ta40yr9xJryfA3y3
-	ZF15WrW7WF4jyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRbdbUUUUUU=
-X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbCzgSsAGsQUuRKqgAA3L
 
-Changes in v9:
-- Split the previous cleanup into three smaller patches as requested by
-  Frank: control inheritance removal, format handling rework, and FIM
-  removal.
-- imx_media_capture_device_remove() removal is a consequence of dropping
-  the per-video-device control handler, not a separate bug fix; the
-  original error paths had no leak.
+Replace leading spaces with tabs in function parameter lists in
+atomisp_cmd.c to fix checkpatch.pl warnings.
 
-The result is identical to v8 apart from the commit split.
+Signed-off-by: Atulya Vats <coffeeisworking2409@gmail.com>
+---
+ drivers/staging/media/atomisp/pci/atomisp_cmd.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Validation:
-- builds on media-committers next; applies cleanly with git am
-- checkpatch.pl --strict is clean
-- i.MX register-level and hardware DMA paths remain untested
-
-Jiaqi Shi (3):
-  media: imx: remove subdev control inheritance to capture video nodes
-  media: imx: drop legacy capture format handling and validate formats
-  media: imx: remove frame interval monitor
-
- Documentation/admin-guide/media/imx.rst       |  31 +-
- .../userspace-api/media/drivers/imx-uapi.rst  | 125 -----
- .../userspace-api/media/drivers/index.rst     |   1 -
- MAINTAINERS                                   |   2 -
- drivers/staging/media/imx/Makefile            |   2 +-
- drivers/staging/media/imx/TODO                |  13 -
- drivers/staging/media/imx/imx-ic-prp.c        |   1 -
- drivers/staging/media/imx/imx-ic-prpencvf.c   |  11 +-
- drivers/staging/media/imx/imx-media-capture.c | 418 ++++++-----------
- drivers/staging/media/imx/imx-media-csi.c     |  84 +---
- .../staging/media/imx/imx-media-dev-common.c  | 113 +----
- drivers/staging/media/imx/imx-media-dev.c     |   1 -
- drivers/staging/media/imx/imx-media-fim.c     | 430 ------------------
- drivers/staging/media/imx/imx-media-utils.c   |   9 +-
- drivers/staging/media/imx/imx-media-vdic.c    |   1 -
- drivers/staging/media/imx/imx-media.h         |  21 +-
- include/linux/imx-media.h                     |  25 -
- include/media/imx.h                           |  11 -
- 18 files changed, 182 insertions(+), 1117 deletions(-)
- delete mode 100644 Documentation/userspace-api/media/drivers/imx-uapi.rst
- delete mode 100644 drivers/staging/media/imx/TODO
- delete mode 100644 drivers/staging/media/imx/imx-media-fim.c
- delete mode 100644 include/linux/imx-media.h
- delete mode 100644 include/media/imx.h
-
+diff --git a/drivers/staging/media/atomisp/pci/atomisp_cmd.c b/drivers/staging/media/atomisp/pci/atomisp_cmd.c
+index e66a7d1c7..525694646 100644
+--- a/drivers/staging/media/atomisp/pci/atomisp_cmd.c
++++ b/drivers/staging/media/atomisp/pci/atomisp_cmd.c
+@@ -1884,8 +1884,8 @@ int atomisp_calculate_real_zoom_region(struct atomisp_sub_device *asd,
+  * Function to check the zoom region whether is effective
+  */
+ static bool atomisp_check_zoom_region(
+-    struct atomisp_sub_device *asd,
+-    struct ia_css_dz_config *dz_config)
++	struct atomisp_sub_device *asd,
++	struct ia_css_dz_config *dz_config)
+ {
+ 	struct atomisp_resolution  config;
+ 	bool flag = false;
+@@ -1919,8 +1919,8 @@ static bool atomisp_check_zoom_region(
+ }
+ 
+ void atomisp_apply_css_parameters(
+-    struct atomisp_sub_device *asd,
+-    struct atomisp_css_params *css_param)
++	struct atomisp_sub_device *asd,
++	struct atomisp_css_params *css_param)
+ {
+ 	if (css_param->update_flag.wb_config)
+ 		asd->params.config.wb_config = &css_param->wb_config;
+@@ -3900,9 +3900,9 @@ enum mipi_port_id atomisp_port_to_mipi_port(struct atomisp_device *isp,
+ }
+ 
+ static inline int atomisp_set_sensor_mipi_to_isp(
+-    struct atomisp_sub_device *asd,
+-    enum atomisp_input_stream_id stream_id,
+-    struct camera_mipi_info *mipi_info)
++	struct atomisp_sub_device *asd,
++	enum atomisp_input_stream_id stream_id,
++	struct camera_mipi_info *mipi_info)
+ {
+ 	struct v4l2_control ctrl;
+ 	struct atomisp_device *isp = asd->isp;
 -- 
-2.53.0
+2.56.1
 
