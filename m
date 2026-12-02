@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199187;
-	b=DSLfB5qscbBRX8lHFD23f1t1sscOZ6q+XdciBWeM1QW+9NUF+LVLp7NtGA+ivkD1zRhP
-	 vMn2yoEBwEniC/U+Q7/mtsM4kODdYP5hiZKaTQTTbO10iEYY8Rv2YJ16L+bEpU7KntXA6
-	 IZ4UEOtThCuuaG7NZ2nKmLWwL45XYJkYMsqvNNalaZe5pD/xfbCL03O31Y7nXSus3TJIj
-	 TF5fqIk8kQ7r2Lx/piESAXuWb9zjYC/IRFOz2TfnmoUspk05yNPDDDcNnzqpMnweas5B1
-	 +wNVOQl5LEKN58QLRaageg7gR8IRfBI0g+Nxav99WR4ftwtChW78n8jAj4xNslN9tDw==
+	t=1796221977;
+	b=5BtFtC5yV1rkDEc+BaJ9MghVUFgUxf+bWynM0kVeskIKrFDgRHDIZVnjJ+4wpRn7a+N/
+	 9xkZYyGM1mOG5zbfJYUz0ZPh0NPTTjEKtS35BM3Deod51/++v9qSb+OZwgl5Lpa0LG/Rr
+	 v2AXGjUokJLP5Ky2PdMniJ/uNg5eTRE4QhFguf0aqIpoaiK60oYohwLHpnMOGMf3zG8Z1
+	 DuLADV4RV1RVTCBEIhCp8HbGBNqZI2my4twlH6+Te1+Iam8RKcwAhsMKXBJCpYzHHgHTc
+	 JcTnCAzU6RS8+sQzB0xg+0Ikf5VNEh1I5YQix4GfM+q/EfTA6KRP2zTtK5Po09m7UeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=x2x5IDv++3Y83cK6jRY79K2de7S4aD3xKEVLyPlFjeA=;
-	b=i5eFC7bVAOJkXhb7gjv6KewK5EnKRxaQt6u8Bp17WGetwgi3gfkOA83UHCeBF57djJ3h
-	 A9ZGKFisYfDxo8++xKXkwheIiqv6Vgo/k9IT2cO6FneZzCERBsvpNm41CquOEdFRzoDEy
-	 xbyX6DXvE/cUzUOYQ19nIUwXIMYd5g8t95jFZxTkSlOOYcIIO5+Wsbr17XxCxu7mFPss/
-	 gGuhWfk1L77OSm9lBvwnqhSCs895YKnTOtsZMmIlfsKiC+2ta3Gq/6Vh1elZZWXVIs4N6
-	 VMNvB/Z9HP/fiCXpyoA3uSKyqD3Olfi+WKok7s7uBwseKhU2AmMdffYCaLLccrRfT6g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hKH31hrOzEXobO7+xSGOEI9pK4u0ueT72rFtkBkBqG0=;
+	b=yQPBiAkU2YETwUq4uMAnQxcVqQzVQnaF9LmIoL8B8NCMsfFKzAsDFnM2wnC85RR8ZDHF
+	 3FgSYufLWFmWRuvWN4rbxFy0vVHFAWX58QC8aOhXSYBOaVFewpdy2ifRoS2Z0f53OsS7B
+	 ahaBKF+Uta+YV2PCcjKi2TnKgnn4MNiL2PwSBQKEhNW+CAT3+GU+ArNzTegx4trl7nzfj
+	 qOH6QUfxAF/3vgz0Ey76efCLLo+hV8FPGWQFjEAvGjHcX1EF0hbii5T8M9tSybh5ZW/dd
+	 9tMKiPsrFDj21xCsStUlmvCsiuvmqHzfZmEZW6bWA+TTlGTdyO+W0x06bHO3uZi97xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8RAAl4B;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQWV3SLD;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90678606A327
-	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 08:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90678606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4DC5606A31A
+	for <linux-staging@lists.linux.dev>; Wed,  2 Dec 2026 14:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4DC5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8RAAl4B
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2382bf051so6627524b3a.3
-        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 00:13:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQWV3SLD
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so5896571b3a.3
+        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 06:32:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199187; x=1796803987; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796221976; x=1796826776; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x2x5IDv++3Y83cK6jRY79K2de7S4aD3xKEVLyPlFjeA=;
-        b=T8RAAl4BPp2uRCENP+aXsyx2qoKNS1Tpf46aJowBbruM2dUOzZRuTHH/dtg9uJwazZ
-         y5qJOinng4GGCJ7/mCOyJidji3mFLf4aTK4JIKdNAeD0IEXB+MRyFVkbwnmlnWDa8DOg
-         PCYwjw9MJ4ffSVhHRYHPMO4dbaPH8cOg4UjITuwKQj12o5gVzfkeBqlhlnhseyuGNVQb
-         I1G4KpNW0quotazYLRzbeeRUQeGGhSpDwMDUvk1AwpMXgBxNRGYQZUZy1+5tFRIf+BVL
-         3CWP2soq+/qyj6R5ALsSHiIEiMfOVNdgUmEaZrwgFjT82L1a3ZU/850Xyc34pP/9JgH7
-         Lycw==
+        bh=hKH31hrOzEXobO7+xSGOEI9pK4u0ueT72rFtkBkBqG0=;
+        b=JQWV3SLDemzwZlIdJP3nyWSiBc9VtmfA05XFMliVmWRLRhf2dILLZ/rR5jb2S2JLyE
+         X2Mr0+gyVD9h78TsNO6BOPTX5lp9Xdqj+fiugIp4c8lYYjuTqUo+IPTSsXpWA0pLc6BN
+         RaQUK4Y6Uo0uWOJU7Go2Hq6ahvoplwuwP1hMIjy1cuL1iLFT7IZzhGCKfprafw6iLSRk
+         J3ulfXaIQ62l0Joo/7Gb3oqokq+x8mizKJT88vzCUImusnvfX3Ke/dWEQd/fYPukTG9q
+         OReGzhikY7abYqVKZK9H1Bxo4kdoXVPe279WFQPwfFKlk8XNtucJit7dGJGN+pkRHUYH
+         U58g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199187; x=1796803987;
+        d=1e100.net; s=20260707; t=1796221976; x=1796826776;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x2x5IDv++3Y83cK6jRY79K2de7S4aD3xKEVLyPlFjeA=;
-        b=kGV8TRDm5BHkgtWy39T3UYFpP48gJ0AVpZ633S8cR2kUNRuuw0zsVfJ3sPmdEG+qAW
-         5hQnfpYrvz9NsjjaNBYm0+A2yXkvbTuHqF8ZnQ7gvv6RNFb2OISpIE6oZY2URHm7/DjT
-         wpN7jiFfPVhaT4f6kI2XUC8Lzx46cNUEXM0Kuz9afgklMAr+X8trqSnG73moh2iiXxWV
-         R+rIsv1vHNfHzc821R/HxMn4V3BS+fbVT2Fkeo3HV+y974ZWjxigAGVjLhQSq12+aMbc
-         WTQ0DRHzooy/Cz9aY99n2scQaLZwZJwT0pBdOWGkBqTOsU8r0xU6t9/ujFGAst0KOEJr
-         oMIg==
-X-Forwarded-Encrypted: i=1; AL+hErEBxnvKhjHceK66/vN9w6ulP1T9xmJZaGUnom5nTjUuolGt1v5AMIRj6dXl0eMBYHRdJmEvXyTlImbC1bjw@lists.linux.dev
-X-Gm-Message-State: APuU4Z9G5WwTZSexcxtwdWG9lDIrycyxLP5E937ho2pbAupyQq1NsBfR
-	O18YtHJNPy4b9YvRFWKn6HkkARXTLNG/IYgEgI3CqxsQjZvGQMm7vHao
-X-Gm-Gg: AZFdTZcVlin5p1WuyFv1UMG0n6GcpwBDCIFQWaZG3DPWUEh6FHVs8UfsQCbhkTpMRBE
-	cbEXpB7louKeZz3gcDnAlq+IbXF4sI5ttinMLzBPPuYbUAdUJjQzGl4vIHXJiA/d3BzFiax++Pw
-	7OHYkP8iVzAJVp8jK2zR/nfiFd5mvPAGCjlsgVEB3p0Rh+hNkgx2xNNvR0gUpMKCH35nJraCdxK
-	ksZ9e8Ud8DDWA1VDrxB83jqIfxR71Zus8KfEiWEVp+SmhNgOVot4d2tyF1KB6cbjPBKWNThHFZB
-	SaX1IQIblObNAritTqqGKXGVBJG8CyYGsXwBg8r+knnZDoXC2w16atqmJ8l6CJZcIdPbJqQi6Uv
-	pIKahLR2Nfmujx+TPLqgvYWAt2PceBa2rk5qpK8KN91jkGZCtuCue/m+9wuwV+uCnz6UnFnpc0m
-	/XFzzp+XDrnXerng0iN0U0qqJgOrS0L8mt+yg5oVQiOAUrC33HktYaZuDXE5a5Gi2l+U/CXAN8m
-	ANy9alRd/dWEvqmUVLGAjRTO/BV+aBPiJ3dRmwTzy1T4D7ut2oY5W9nilPO+EJPom1x9kNXAvck
-	M9hiRMWUM+jWLqQvPHhlqWLvwmynYY/ESWnPIjKfeYQrPXRzorHMNbOYgttDDd2riihT0j6EXjL
-	ss9cYgrIl5ktp1uRH+cwY/JBeLat2ShLPwi0IjqnunHy6Nhm3rWUlPtT5AE8r0CWZ7Kf/gcAcMf
-	mqWoHVemKrMJiySjbWnIuK6+V4ZeykeYxtrqDa
-X-Received: by 2002:a17:90b:388c:b0:3b4:1877:8d35 with SMTP id 98e67ed59e1d1-3b41c975320mr41068214a91.52.1796199186594;
-        Wed, 02 Dec 2026 00:13:06 -0800 (PST)
-Received: from localhost.localdomain (c-67-170-60-64.hsd1.wa.comcast.net. [67.170.60.64])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65002888a91.16.2026.12.02.00.13.05
+        bh=hKH31hrOzEXobO7+xSGOEI9pK4u0ueT72rFtkBkBqG0=;
+        b=F4ImT7Ktyh27e86GLcKh+wRlfXBeTN4aj0sxU/pfo3kopOsYbtU+XmiqdMYvB3YaPS
+         OLX5y9lKTwsrB7KYtwYVAkYlCx0axXVIhdsGdQGmbFYy6kmipM9LBm5kqt+5ul7rTIHJ
+         shWrDATxFAnCMfQICl7RgReyQw8APWek5J/kkAlUjZYwVVC8hWVObPiCegqfTql7DwXE
+         eZRI44T9wY0ygOGe189UrLX6KhhPGWtkg/5FOpNdE38n/e6wybnengqWmfyOTA02qLXE
+         1KgNAIY2/N08PNdv/gX8jqkyGRwfqwkevSWFOfSaqaZOUJ6nuMRcS1DBTqYtNt/TO5TP
+         6puA==
+X-Gm-Message-State: APuU4Z+2HUBegemq3qq/rFbspPv6Z9AkyuDhaQRSb2QEsXKxXvUsm6Ow
+	jiqDpJKrze2vSr81fsU2g/ZtH3FR5rFUXF5oOK0qHxbs7aWgxFDEh8rU+osfCX0s
+X-Gm-Gg: AZFdTZecIqYjEiJZSDADl6Wu16TF9Tpqzc1F1O9eyqyN85GZN/0ii6KeuL9soAq9m7/
+	lMmBvzJTrKNbKXLtJmkQ2DCoM4wv9oNqGY20K0UpXvLP2fam2TnqKSCvgFd+kXkr3Dk+ZPtH8O6
+	LYXm/ugCF6OiykCpSAbR0Un6a8BqCbVoQPiOc+lDRYQoElRK8JuXP9JtR8DGH3WDY5nYUHfjwsa
+	6Vw6f3bj+ubn06EhT74uepMiywdSfdp7yGyNXgKs+fqxz8lv9Id9KGvuu7nl9t3fxUxRbofJLw8
+	r9/UMNwcs/wat/eIG+3w7zvwIUQSyEZMoJBdQYthPUF5BoTqZoNFrPNpueO0rE2dXvM2M76dTBU
+	Gh8aOIfvfNhNES+dJTS4PCSkWmjwYs0y7a5McKDmzcSU5XRKoPuFdC2vMTqcRyP3lC8eW9N8ZW1
+	NPfmPQTsecCUDJeALssx8btuq6xjpIAv93XueiWqetQzZDk3+YXZfsHcZIfYp/ecTM2NjTBpOm/
+	jxnugMjQbr6YtDP1B6PE8IJmUh/YsT9zeCifdozA0QREtwHuF70tsbjHIQLnDaV+eY7W5vNOCe3
+	tTim9cdRzLK1wEz6yf/DKmqmyg//QZY0lpgTVs7SQMUtk3T9iX2udigpYiv3/N6eifKWL58plrm
+	LVhhmttEuWIbCUxCMyyat9hcinUA=
+X-Received: by 2002:a05:6a00:1f14:b0:878:34d7:69b2 with SMTP id d2e1a72fcca58-8c87d51d37fmr35349372b3a.57.1796221975941;
+        Wed, 02 Dec 2026 06:32:55 -0800 (PST)
+Received: from localhost.localdomain (36-237-253-206.dynamic-ip.hinet.net. [36.237.253.206])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b889sm22410038b3a.42.2026.12.02.06.32.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:13:06 -0800 (PST)
-From: Gabriel Changamire <gaberashawn@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Dan Carpenter <error27@gmail.com>,
-	Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
-	Teddy Wang <teddy.wang@siliconmotion.com>,
-	linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Gabriel Changamire <gaberashawn@gmail.com>
-Subject: [PATCH v2] staging: sm750fb: clean up sm750_hw_imageblit() kernel-doc comment
-Date: Wed,  2 Dec 2026 08:12:48 +0000
-Message-ID: <20261202081249.9303-1-gaberashawn@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        Wed, 02 Dec 2026 06:32:55 -0800 (PST)
+From: Yi-Feng Lin <yi925151306@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-staging@lists.linux.dev,
+	Yi-Feng Lin <yi925151306@gmail.com>
+Subject: [PATCH] staging: octeon: fix typo in comment
+Date: Wed,  2 Dec 2026 22:32:23 +0800
+Message-Id: <20261202143223.6531-1-yi925151306@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -103,52 +95,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The @start_bit description contains a stray ">-----" artifact -- a
-literal copy of an editor tab marker -- that leaves the continuation
-line "0 to 7" garbled. The @fg_color and @bg_color descriptions are
-also missing their closing parentheses.
+Fix a spelling mistake in a comment: dont -> don't.
 
-Replace the artifact with a plain indented continuation line and close
-the parentheses. Comment change only; no functional change.
-
-Signed-off-by: Gabriel Changamire <gaberashawn@gmail.com>
-Acked-by: Dan Carpenter <error27@gmail.com>
+Signed-off-by: Yi-Feng Lin <yi925151306@gmail.com>
 ---
-Changes in v2:
-- Resend as a standalone patch; patch 2/2 of v1 (removal of unused
-  ddk750_reg.h definitions) was dropped after review.
-- Collect Acked-by from Dan Carpenter.
-- Rebase onto current staging-testing.
+ drivers/staging/octeon/ethernet-tx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v1: https://lore.kernel.org/all/20260913040140.4517-1-gaberashawn@gmail.com/
-
- drivers/staging/sm750fb/sm750_accel.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/staging/sm750fb/sm750_accel.h b/drivers/staging/sm750fb/sm750_accel.h
-index 6db54c6526dc..a0fda56d955e 100644
---- a/drivers/staging/sm750fb/sm750_accel.h
-+++ b/drivers/staging/sm750fb/sm750_accel.h
-@@ -223,7 +223,7 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
-  * @accel: Acceleration device data
-  * @src_buf: pointer to start of source buffer in system memory
-  * @start_bit: Mono data can start at any bit in a byte, this value should be
-- *>-----      0 to 7
-+ *             0 to 7
-  * @dest_base: Address of destination: offset in frame buffer
-  * @dest_pitch: Pitch value of destination surface in BYTE
-  * @byte_per_pixel: Color depth of destination surface
-@@ -231,8 +231,8 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
-  * @dy: Starting y coordinate of destination surface
-  * @width: width of rectangle in pixel value
-  * @height: height of rectangle in pixel value
-- * @fg_color: Foreground color (corresponding to a 1 in the monochrome data
-- * @bg_color: Background color (corresponding to a 0 in the monochrome data
-+ * @fg_color: Foreground color (corresponding to a 1 in the monochrome data)
-+ * @bg_color: Background color (corresponding to a 0 in the monochrome data)
-  * @rop2: ROP value
-  */
- int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
+diff --git a/drivers/staging/octeon/ethernet-tx.c b/drivers/staging/octeon/ethernet-tx.c
+index 44534b94aec..9f7bac69576 100644
+--- a/drivers/staging/octeon/ethernet-tx.c
++++ b/drivers/staging/octeon/ethernet-tx.c
+@@ -290,7 +290,7 @@ netdev_tx_t cvm_oct_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	 * be caused by a bug in the following code. If some field is
+ 	 * in use by the network stack and gets carried over when a
+ 	 * buffer is reused, bad things may happen.  If in doubt and
+-	 * you dont need the absolute best performance, disable the
++	 * you don't need the absolute best performance, disable the
+ 	 * define REUSE_SKBUFFS_WITHOUT_FREE. The reuse of buffers has
+ 	 * shown a 25% increase in performance under some loads.
+ 	 */
 -- 
-2.47.3
+2.25.1
 
