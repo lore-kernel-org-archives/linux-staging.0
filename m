@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309242;
-	b=UQdfcw9ZwA5A8485nudYlfYyZfWAO/5dKZdRHrLK3TXyOlSI7W54MRXgb9YFVar+BbUV
-	 T4nXsK9jNOI2c/cL0hwmMTvSysWIElk7E6vRkDmb/IZzbTXhRc37z1tQ63f7muvqdDK1e
-	 ZWhI1U3DCzVmj5O5n0o2QXn5xAy6bYYyv+iCKzT3AhoFf9U8jjnV6/0AvIuW5TenbbZJK
-	 w4YO6xVMKzicqW62SxbasN3xL5OCkCM72QP7OhCmO78YvzeYd4kruOPJOa0DUDPnpeDiM
-	 kFNoefzlx12tHAN3QD7JQ+lYalJAbUkysC645jAXwXTulvAAH9QsI05+b5/Ig2Ysvcw==
+	t=1796318200;
+	b=djuVlSRfZZFDIVR/xXlenmpLSYW1qQY50bcSn10SqvEAduGU+BtBwyE8APbL/Sqi0hzw
+	 xTyzDcilG7Q0aoEl5ugQbG0We6UAvPOtkR8of2X7MGFaARHXoqhbnu+eXgu4BgA7vxvAe
+	 S9I4IFY2YO+C4oKStQW7p5JeJeV5p6hSyfwotxAQ3nYP1Q4Ohefov9TZfg+hpRi9aUGFo
+	 6L/4Eal8Y+1n7fegk/jVvmCgktzSJSs0jdMa/Vn7KLkB1f2nFeMzamlKhJ3cJYCp7VnOt
+	 vQaUbCpMzNA1JJtUhEqZcJqSCiOZK867e1AiA7BJWRUmBz3ThTaZ9coufhPxaqgBSGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318200;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
-	b=sNqEZXh7tldzOkArH/HDtm2Yt1ZFO3wDI4VeWruHigN5tmUyJXPCCPjEm3MExQlrQgvq
-	 LzJ0UfYi3W7Dzwo53kk9jAS1ZRpDVEbZw6QtJQ2Wvj5BaBpuu2UDBbPSPuWS/WiRnS3E1
-	 AGyenrIi40C+AVQCgzPcnAMKzVEoCFQHdiTOj4Mf8vGBs/JI4WoJ69aQtyENJQu4qC/ap
-	 Yc+Ml9FOy6pSngDlTg8h5YiZbxr02/Y5A1N/qdoEKAXwOOTUCjtU/XSPCTplz8yTQdtjN
-	 JE/Pk1x/C9XJzL8yMJb/j+v26ioWAd1wDKxv+rxLWcJWbLRlQ0uxdjdGmm+HFYU7b8g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
+	b=b3aNgqJECDHfLbgF27Aw2gdklDZQXM+VQWWHUyVYCnr14kitb+bYdtW40f8xI9EVVhvc
+	 FPrVOyh6iMYpWNviyn/LSOP5xKQcxTP7DruAHk3JdTqtcw14RmJdHRi6NihQy4gCfTlaM
+	 QCP5llOwTW2cnMsVhdnpj2eQ/T+atCwh6NTbPQJPh6hgY4Ibk8BmV+G1VxgxzjwLLD0KO
+	 /BvXvphRH/G+Mx/s+Me7mi7w4JX1iN01p0W1iE3f31eXw4woy5bM4fufh85MZ1Jn9+w7J
+	 ArJvMZInAA5NYXUFhgkJbfp9nfncB+yUne9aAwHBvRdTC8lxZmhrhKPmbO6aLtwlAgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCZn0YpT;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pq4k6Aen;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFEE606A32C
-	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 14:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFEE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC598606A697
+	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 17:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC598606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCZn0YpT
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso132514691fa.2
-        for <linux-staging@lists.linux.dev>; Thu, 03 Dec 2026 06:47:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pq4k6Aen
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so13049168eec.0
+        for <linux-staging@lists.linux.dev>; Thu, 03 Dec 2026 09:16:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796309240; x=1796914040; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
-        b=NCZn0YpTbuNFO6lOIqMU47UFQErnCaMiiWnCPHzf0DrBtoFnSlJdxvUmunX/z8gAJP
-         LMD3s7bz0Va2bvxb02K04Srq9c8yCs4ptQWp+tP1QL2kwNqCobiMSN//p6RiU+nvpg0p
-         /a5ElZmuz8Z5urePi53rWeEUo6dTCi4bNB4UuuAO/BVwNVUB92TbU/hpwUZBJ7IgBzYA
-         dPUuRx/VzuZqttLJAdEjzOkqHz68XJD0ryeDaQn3AVwlK3OGQuvOwUAEC2WyJYerbAuR
-         0jv0yPNnweHv7zpSlvZsObP+No0lRevoc/Oy645Z9UZpK2lJxE3dXKP8gDaFTeRoS6Ep
-         HWyA==
+        d=google.com; s=20260707; t=1796318199; x=1796922999; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
+        b=pq4k6AenTMqz7JRls8TvG3jalevvJzb+M2E0mPqa07KKPIv+OZ4GXppoThCTFB1GQd
+         XHGF/83JGjIDAh0GWTLLspVSUaOPdGx9ICNEZRDG7HlpaB5NGxmEl9o5Ky+AQzz2j0Tj
+         TacXjaNzz/JH/v3VqV5sKl4+f8zHjuhdRGE8mcGKfxCU+hRyn1pk9JaDmmjluLR62FFw
+         D5oTRMLLnoKM8CA8exJy2os5YywoSzkIFD0J+V5Fu/633r7B0aC0UqbyESy2yVfBC6El
+         Flw9SNmWbK98gyDaSTO5ECDO7JDiwEGzSRwROe4eFg4fAqHoc2xZFUryPLblrGCJdgAu
+         4Zhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796309240; x=1796914040;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796318199; x=1796922999;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
-        b=sjoBWGIYiGB6jQ8hhgxX9zfV0bPuQVsfsn1GIXuAxgIbhnxcwHqpXr4rBIwFC9GDoB
-         TZdCTF79VZsnuNfC3dHqCQ+KwCqWDEJFcwoxUsroCoK0N5OvRNEUz1j3emI5u6MEI2g6
-         7CIYsbPK01Ta2I917XuyBhQZnt2NMMGoeGty4TUUmBpIoIUq8fQSTtUB7xRyPDZLlCeE
-         j4UmBS/7C9rw6omvVgBFAmeFBPLFZ4dPAvHya1Nn7NUaiGA7P9+QfVgXS/3d4A9OJlNh
-         RaRxHbPPBtSqwEO2NkcyJL3RRNxZljTHAnScr0ltGeSOJtg2flAyRFxDFttdvjxLgegq
-         HOrw==
-X-Forwarded-Encrypted: i=1; AL+hErEprGGGwwTUc80RSAQEJj/WzKtUslVtr6etqaw3doMxNzNmSJ/7YmwLZlw+3eiMYhCqCNwOSlTsF3e6ctKz@lists.linux.dev
-X-Gm-Message-State: APuU4Z/uT0dHhMsO/iirPenFhltB7LkCsWqI4icIHSGTmDzTyfyoSUdQ
-	KVBJWHWcTDIg28NMZT7lPBkks11a+eZUU1Uq4vkG2rscN6dlQlIx8wfE/FsUIH+zfOM=
-X-Gm-Gg: AZFdTZfwtRAWnzu+hg7POiUqvY4gs2PueW7SYtq58t0TPeZvitYFZDPDGkuJ4ClE3Ln
-	bUbZK1Ap57XBkm82pYWB1NYRN0+yibK+MTk84cY8SUEf+oGaU7MSX1ITDdXU4l1l9y/KWnOCSbi
-	davr1NZ0jNSf1PlaT2EG3d8ByztKSAzszajAgc4lMb8X5m1RpiO/SqOCNqa0RwJUAJ09qgT8KR+
-	uy5QohkP6IwRKIRAMFvZ3PBY1VTs9MQTe+wBQEHJ0Rg41/yEija2HsvE2wJdPJFl4zdMdTJxGXw
-	tn4NUuni6oGNiQc1NWlN4ZdrTzm42A6XC7xyKRFgHgwXLhzkJRxxtX3gXOGYYE6BN5HoUzulUlW
-	OoFxPPbxk6hnex4vrmcx/UVJ70QhfJp3Sh9nPLsKbMepOp8/SmdxL0QuLUEZ5VBL1OTqpS4nNfL
-	EhEehvOrcwnZhbzVc1PcTXJ0/z08uvtE/m287861dsQsOQI/etgdHnYbqMHB2M1aVaFawAmbM/F
-	F6DFjSl04PSLAwto1mmTptpf9Bz075nScPbkTl/f63487D2eUHsadG/0VVB1gtg1nCJPuZ15E9e
-	pCtbgNfMpUd90PfGNDnJ0fB4iOXZ5peQBA==
-X-Received: by 2002:a05:6512:6681:10b0:5c1:57c1:3a49 with SMTP id 2adb3069b0e04-5c1bc7c4509mr9007121e87.20.1796309239687;
-        Thu, 03 Dec 2026 06:47:19 -0800 (PST)
-Received: from archlinux ([188.190.72.66])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae805575aasm109106891fa.33.2026.12.03.06.47.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:47:19 -0800 (PST)
-From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-To: gregkh@linuxfoundation.org,
-	johan@kernel.org,
-	elder@kernel.org,
-	dtwlin@gmail.com
-Cc: greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-Subject: [PATCH] staging: greybus: uart: convert tty_minors IDR to XArray
-Date: Thu,  3 Dec 2026 16:46:53 +0200
-Message-ID: <20261203144653.27577-1-andrii2014hatsuk@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
+        b=frTbkwKwDqMO1exdQn6moh0BFHP0ZIF3q7/HgZkQpkKBSjSXcB/0E/biYfucVIFXeI
+         Ycps3nZVu2nvnkprxChbI2LL65jk/DY8k41VTovGzc1NeO2sAwnSOBIy7j3Nsrz9ukhp
+         lQQZ549P0sOHgzMOS99yOhfDOYdxuiQAu+iwFCfjSej/vJlCWlvFBU7q1sPyYhg4Dc2f
+         nes61Bkj/coXGNr7QWGY5uRgu53zn2PZ6FJl1UKW4yOrs4GIjRFxjVLyUub+PuJwDQ/3
+         ZFdRJ+MwYc9Q8pDU5Ft4tXiRNMkjWy8Zg1JZcL8+TfE1eJc2QPs0CtIbD/r/2crB8p4T
+         HxuA==
+X-Forwarded-Encrypted: i=1; AL+hErGrFPtC7VRiw//2o2W/RQXXAg5Lg/4npC0/hVI+tvKEY9WpbGqTcWM3gPtNZo6Fl87EVdZaWnFtg+XG1LaH@lists.linux.dev
+X-Gm-Message-State: APuU4Z9PyyyeVqyG1JfL9Fk052mXo6hEx2POkNai/c8UqBaue9GPODwh
+	l1Jozkuhd1QSbJawCUJ6CgsjYhGMLRefRPb+GAoJdW9C48Y9e9R4AoRX0gwFbifIs/Qf+KsmY5i
+	JSmsEF0p+rQ==
+X-Received: from dlbqd2.prod.google.com ([2002:a05:7023:b02:b0:1b5:25e:958b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:c84:b0:15d:fb47:4268
+ with SMTP id a92af1059eb24-1b5568c9b56mr40983056c88.21.1796318198534; Thu, 03
+ Dec 2026 09:16:38 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:46 -0800
+In-Reply-To: <20261203171549.438355-1-irogers@google.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -98,90 +78,49 @@ List-Subscribe: <mailto:linux-staging+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261203171549.438355-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171549.438355-5-irogers@google.com>
+Subject: [PATCH 4/5] staging: media: ipu3: Set .owner = THIS_MODULE in v4l2_file_operations
+From: Ian Rogers <irogers@google.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Yong Zhi <yong.zhi@intel.com>, 
+	linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-IDR is deprecated in favor of XArray.
-Convert the tty_minors IDR in greybus uart driver to use
-DEFINE_XARRAY_ALLOC() and the corresponding xa_* helpers,
-as reported by checkpatch.pl.
+video_register_device() passes vdev->fops->owner to
+__video_register_device(), which sets vdev->cdev->owner = owner so
+chrdev_open() pins the V4L2 driver module while the device node is open.
+When .owner is omitted in a const struct v4l2_file_operations,
+vdev->cdev->owner is NULL and the driver module is not reference counted
+on open().
 
-Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Set .owner = THIS_MODULE in imgu_v4l2_fops, found with Clang's
+require_explicit_initialization attribute.
+
+Fixes: a0ca1627b450 ("media: staging/intel-ipu3: Add v4l2 driver based on media framework")
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/staging/greybus/uart.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ drivers/staging/media/ipu3/ipu3-v4l2.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/staging/greybus/uart.c b/drivers/staging/greybus/uart.c
-index e1b73db6a..b50b826b4 100644
---- a/drivers/staging/greybus/uart.c
-+++ b/drivers/staging/greybus/uart.c
-@@ -22,7 +22,7 @@
- #include <linux/serial.h>
- #include <linux/tty_driver.h>
- #include <linux/tty_flip.h>
--#include <linux/idr.h>
-+#include <linux/xarray.h>
- #include <linux/fs.h>
- #include <linux/kdev_t.h>
- #include <linux/kfifo.h>
-@@ -66,7 +66,7 @@ struct gb_tty {
+diff --git a/drivers/staging/media/ipu3/ipu3-v4l2.c b/drivers/staging/media/ipu3/ipu3-v4l2.c
+index 61fdefe78c3d..12b808c2bf7e 100644
+--- a/drivers/staging/media/ipu3/ipu3-v4l2.c
++++ b/drivers/staging/media/ipu3/ipu3-v4l2.c
+@@ -951,6 +951,7 @@ static const struct v4l2_file_operations imgu_v4l2_fops = {
+ 	.release = vb2_fop_release,
+ 	.poll = vb2_fop_poll,
+ 	.mmap = vb2_fop_mmap,
++	.owner = THIS_MODULE,
  };
  
- static struct tty_driver *gb_tty_driver;
--static DEFINE_IDR(tty_minors);
-+static DEFINE_XARRAY_ALLOC(tty_minors);
- static DEFINE_MUTEX(table_lock);
- 
- static int gb_uart_receive_data_handler(struct gb_operation *op)
-@@ -341,7 +341,7 @@ static struct gb_tty *get_gb_by_minor(unsigned int minor)
- 	struct gb_tty *gb_tty;
- 
- 	mutex_lock(&table_lock);
--	gb_tty = idr_find(&tty_minors, minor);
-+	gb_tty = xa_load(&tty_minors, minor);
- 	if (gb_tty) {
- 		mutex_lock(&gb_tty->mutex);
- 		if (gb_tty->disconnected) {
-@@ -358,13 +358,17 @@ static struct gb_tty *get_gb_by_minor(unsigned int minor)
- 
- static int alloc_minor(struct gb_tty *gb_tty)
- {
--	int minor;
-+	u32 minor;
-+	int ret;
- 
- 	mutex_lock(&table_lock);
--	minor = idr_alloc(&tty_minors, gb_tty, 0, GB_NUM_MINORS, GFP_KERNEL);
-+	ret = xa_alloc(&tty_minors, &minor, gb_tty,
-+		       XA_LIMIT(0, GB_NUM_MINORS - 1), GFP_KERNEL);
- 	mutex_unlock(&table_lock);
--	if (minor >= 0)
--		gb_tty->minor = minor;
-+	if (ret)
-+		return ret;
-+
-+	gb_tty->minor = minor;
- 	return minor;
- }
- 
-@@ -374,7 +378,7 @@ static void release_minor(struct gb_tty *gb_tty)
- 
- 	gb_tty->minor = 0;	/* Maybe should use an invalid value instead */
- 	mutex_lock(&table_lock);
--	idr_remove(&tty_minors, minor);
-+	xa_erase(&tty_minors, minor);
- 	mutex_unlock(&table_lock);
- }
- 
-@@ -991,7 +995,7 @@ static void gb_tty_exit(void)
- {
- 	tty_unregister_driver(gb_tty_driver);
- 	tty_driver_kref_put(gb_tty_driver);
--	idr_destroy(&tty_minors);
-+	xa_destroy(&tty_minors);
- }
- 
- static const struct gbphy_device_id gb_uart_id_table[] = {
+ /******************** v4l2_ioctl_ops ********************/
 -- 
-2.56.1
+2.56.1.839.g22a8290db9-goog
 
