@@ -1,97 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277522;
-	b=QaEh1snfSPthFO5hsp7lrn38k7Nd4VSOT3e1set+2IgnwfLSqUJAJwr/FTCp83V0+Md3
-	 YYEzvDrJrpEK8btlRCAPz/E4DoYJqIAfQ8fVH6l3dvec+gihZpQ59jyIofID7tSO9ptEc
-	 AzjvUjL86MvRhht9iFM0AhLnbeqJL9r7ppWmzlJ9iF2QG9mLeFXvmxAjDMYD/FYMYPsPC
-	 N2kFf5GwYpUJ+m9SEf/Rsyk49SnPQyJNGi8kYyoHy83WRvTrpWFRPsLHT0+G6Q/fCP2dK
-	 IIqpJJ8Ebmnhr7b3HFBLVbe0+DI4x//phI0qX4Cnx/zk//WVFUDfaE+sX5rTKbDAzdw==
+	t=1796281132;
+	b=p1m4Hi/r/VeITO4MuK9I7I7jwGegn5epqAaiopX3T38MGfG73LY4jCZCZMY1BPkXeaMc
+	 HLaL7/UQOiqWaqhHpthZ1Ms3001hn5vhXQTZ0oLGIKNtb+pyeWqeW/dyUl4/ZC6+3KThm
+	 gdB0WkwsPlgrod430ZPi17YktKpZWYYEmUhPkLG7ytzBVShJxOjeSpGwM0WKReYWuNs74
+	 FgpsnFVzSOG913uTw5Xp6nhXOW5v7dvcocp3Jix1kI0XuMC1davnReoQZnpjsksu4gKb1
+	 xbdIsKRg+R3VFXPMDRxkdFxYp/q/3tZMF4WS4S0Sm2QUnM9errUOB2CJO3LmQI5XaCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-	b=GnNihlCGydsA2/3ucvHh9g6R0PSeH8j4Q8FQMwDFGx/4TwPlyx9DfyeTsgLdR4BXvKjJ
-	 yCc+12JLWuiQhHXdRQG/3TyPa2owT1DKlJYBhl5sBxyMsUh0k5hCLbl4wgMaejzS1+vU6
-	 jCsBx/POllXvtp8CFQJBwUokqdJCLG4hpI5O6z9tFu9oO7/M33tTVZYCo1W3v9mxja2iP
-	 5HrSDy9vtcXME6f3OIggqRMPNpsd635Gq6axIkGzvV800e3tCsksTB5SJnEGGGnp0YX3H
-	 Q59rdwrcMPLVAt9nOrgB1SYnX1YHgCHr1lePa886lv+xYTp4NnYI5aExpIXCoQSAX7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+	b=lDOJcHhXjoF9ACcvDOONLuD90mBelsrtAMF75wyNASdATDbV0E1S2szKJ6apWJRnXc5y
+	 yEp+pPUQv41gjAPeZCOHvwtqZVDwdsL8DBh1oTec+BLosbtzrZWvWrUDFeK/13p7F92qW
+	 xvFvkkCb1cDaGVpocE4zgZdJtfe9OEDamN2KBbLzOhYTYfUBr2o9tlQ917RxdY2HHNitb
+	 VENVGar1myd9ReU6U5EKMXLnvzvPFkgF9r/k6YboH+9LycTzBM/VTCCR2RmEwusrPgivc
+	 nuz2cr/uCXuMSJSMF2UTHKjuC2n1jP4XglJ6lv0qBrRBXYXNIlLkhoWd4xxMY30bQgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phtouW66;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9IcZk0+;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B818606A322
-	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 05:58:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B818606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134A3606A32D
+	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 06:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 134A3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phtouW66
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so127573945e9.1
-        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 21:58:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9IcZk0+
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so120773765e9.0
+        for <linux-staging@lists.linux.dev>; Wed, 02 Dec 2026 22:58:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796277520; x=1796882320; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-        b=phtouW66cXh7Mg5SN/9zsmyioq3h4LQ9oXy+WHCSZIRUNleC4CS+ytpx+KWBcNnYrh
-         6ixl/WJtRSHNhDpgVQQhaZo04PfsetSFzinLxHAV5k0dgQyoS4nC5HWPj7NNPzZxUxet
-         WAr2s7oUlkf/oFNdys9ucRnGpvOr/ukUebUf4XbvT6pc4WKipCUK+nzg59+O44QH/TNQ
-         hQHbzOb5SUuI/yOBGc2Yb8dYHFImwCjT/Dl6ohpoKtSh+G4Cm+JXTMM/3ADJdPfplXM7
-         cn0V6AOP30XuNvQk+q7L9+YANz0LvRWjRhH0qrJBcyFEEiZ3QjacNdDmWPCTyPg5oHmC
-         AaJg==
+        d=gmail.com; s=20260707; t=1796281129; x=1796885929; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=R9IcZk0+6BCyZ3Q1nVz93JnlU6c4On1taxmn5YsV2D5vSNZKzn4zuUZAPXiXzp1agK
+         urYV4DiaADY++1R5fl466FwiAUWEV1hgew+o2jcHYXzkrHdHyLFc6EgeYR2KMhRvpJ/Q
+         7BJB6uzf9a3e2RDyGVHFLwvnOoQs6Z1EWqQjOxxrTwEV6Lv7Ux5wn7v87vFV4yW0YxTS
+         dSz961iJtauQfzFb9lZUqW1BXMEY1sLwEF6aG9+2EDIJ7vmCQLb1IaN92L6L1lCsqmL6
+         fHoPKpwxAek4fR2z60l84vPrJv8pbJlg2687GHecAspi/EOE5YkmscTCdTdF1Vwri8Gn
+         +duw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796277520; x=1796882320;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AFTr4kfRa3RqFe0tOHoR45ayNl5pmG36BhRyyTTp/sE=;
-        b=iI+2lGe3IvYJ3YLptmV2HQ/6mEv3zhISVbqMyYb0zUug9djBk5AUUIg417Uu9Bv/8B
-         AOIABiCRloqKXWCJFzU9Etl9LyVVQKbmV6kUqBYibQmggFiT9dmFZqtd7mnTNv4Zlwq7
-         jOqqmin6wH7dtM4Lcpasic296BCYqUnK+ENl1v3GNpsvd3lutb17bYwB4+uD40kajjLD
-         gYcYeb2xv2WNdqUp5b03UiPuQ2Y+j8PA5cEWMK/mg2jIjhBpZoWfgjqZRvY4TsfiKOfa
-         E4p9DYDGSsiDinmgwIILZkaKfn3SCcldXPUaWMCfXJzDRQkjq7EcbQqrCDP7r3fbqJY7
-         1Euw==
-X-Forwarded-Encrypted: i=1; AL+hErGgeAhJMP0cgbTm2kC00/G0eVPjWm3cZBqVBN6CrqE9sGcZHixdjLzRkcwy8qYIa+WH6qLa+ptY3Xo62P64@lists.linux.dev
-X-Gm-Message-State: APuU4Z8iqVtnFOviilAdC3z3gMaXligdNTkkM8gZbpMIO0DgAzuqPU6Y
-	uyi8HG5je5gR7hFRwU6e2rYjqMmjv5Pbh0hWz0dlghV/8N8BJ4pxTmDx
-X-Gm-Gg: AZFdTZfeUqLX11fNJVwXlsxQx9lYVT5YT/PQWmUvw04Oxt3qXfU/pcY02LgXxiB6DGL
-	lzyTh+cQ05Ssk8q1YGVl3/biS/vAz2toYRVmIXPvlqlj3hexrNtkGUAp67TewoOBBhn6tvHVT4P
-	86EojbOjaSjlkCgYREmTyiPzeGumIsiYAI/5m+mgmnSeAFtmWeXc4k8ZKy2zZqM7Pp6oKn3WGWn
-	LHJ6WYEFjMJv9fci7rHylQtXc7HtPC77F0aM4fGgyn7cApRDHVZqrM4SQJo/mrOTlOvwjWp9PQj
-	CPazxsK9OPwFHzZ2EMYJPRXk3LX+NzZjs/IrbevoF13TSbuxIVdu7NNp1JZ2f+7P+J7q61/ldmZ
-	DP9wPr89MFMQkPkR0qZUVtSx5tcpLyW3E0ZqZfQK/h//b8QchgyYTj7HdSlv3PCemiWPCGQxR3A
-	eMWtk3EgOk8OuSuYai2v52BzxvEgCOKRmXT9Ruu/41efhR4rQ9d4i2sK0/nUU+ttSIqyKL/pF1O
-	nerQtC8/MXLeLQY02NLjFC5FFE9S+0i2MyodLir8ZBW7ZZsqzAlsSkryM319ac7apPHxnIU50KM
-	9nMwi9vDl8w1/b4Xk8MxtHZOkfsv9xMD0jBJdx83/NuLbgu3lunlrJ5Hp1b4qqPmA7sXTr8RPkM
-	OKGQCeomkWXaNHLKsUvhX9H4eung7fDYq2eG+9gmjjKaqZgVlMmNuWDOtOmiV+TTWo04Ci4MnFc
-	slLHGvADHp0hA=
-X-Received: by 2002:a05:600c:3ba9:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bb8881c741mr991255855e9.6.1796277519845;
-        Wed, 02 Dec 2026 21:58:39 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm93908661f8f.14.2026.12.02.21.58.37
+        d=1e100.net; s=20260707; t=1796281129; x=1796885929;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=nCLc7iWAa2Eaxlv5KL6jhfpGy1lZFjny5A5iIuPmUEaoKc+vCYJKs7IMMsOCAZSwBi
+         lgjOPw1nLourHajk06uN/Eh4YjYwSnv+0OsgSdiTs1fJSw6itxIr2Cqh1kRzs3DcjTby
+         WzNcZFJX/JpzyL6tyGg0g16Z9X9yzxX7cvlJJM+e0egy8T5ptQj1v9PMtxu72lEyl2I+
+         o3mVcuUKXdfNd0IP+qIPyzx6myEkdSGcsQgjvZHAdrCTqCWaDAI3K7XhAuMyZXXndNSn
+         YpIucabU4387M3t0Hi0kJpnqz2eFIf5/Q++uWq1AOHb7hDf+B3KVGkQONMpO6dWSNhuT
+         grkg==
+X-Gm-Message-State: APuU4Z/YYLjjcBtmEG/410q8dHy9zZ+1mUhQyc8eqc/L1dyhJLakBFmG
+	Rlid6PCpuWRJ3wdORB9FBaAzkz3gvubgwQnD+pAvTEawX7nltUTBfpKq
+X-Gm-Gg: AZFdTZfXlsid2rlAP/EcuaPjhvhjQ95xgHHpuYZhNzcvun7nXTA3j5Dy/9aNWAiBLKS
+	8+qOq8Hj8ZB7Ixeas5l6QZe9LBB2CaEuK33cVi3Yi9i5hvIKJmIGPIeQ9CviLx0zxp9uRsFY2cS
+	HgPDyB/0+Xjb5I7WR2wT42Tztce0Vk+cgaexiskgF8wT9TzVQD0Ut25bDHfo7kij0kCqC2dao15
+	rwb6OILCgKekkCOoOynSt7fA9C+hrlPr7/Z9b7aFCbx+OLINRUu3va0t0GJPN4zSuUX9LTgUsdc
+	NYN8H5NNaROkAPcb5RPV/p4Tu/gdKgyk9Uwh4WjySrIqjMVacB6KXXnM2z8xbaBBcuxHvwv+EYC
+	7whL0T0QHE8vp26o7Ct1LxKmj2SXOe6CuwvaW8RelyvtGsXUr5jxE7Ieg7K2c+sV1Li+KWUSSOF
+	tzAGkXVUsJdJEfY3IyJtKr2lL+7yt1xhFbk+wOQ2MBk7oaTGefqHiuUTYXeJ+bk5Fp+4j+U9wfe
+	a7oR9mLqXaw+9tE5/8tL/RFeC1YVc6+n0X8FL5LDftf2aFETdd6dip9Zu7pK3ZNHP1kgrvDTSud
+	JrPWO0sTZBKYuLvFRz2RjKAK6rZcnfgREAddrRoW2gYUcvHmnGjO+QI/drzjza2TypQ=
+X-Received: by 2002:a05:600c:1389:b0:4af:83ad:8f70 with SMTP id 5b1f17b1804b1-4bb88924f66mr837662355e9.35.1796281129322;
+        Wed, 02 Dec 2026 22:58:49 -0800 (PST)
+Received: from archlinux (46-133-72-180.mobile.vf-ua.net. [46.133.72.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm805868585e9.0.2026.12.02.22.58.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:58:38 -0800 (PST)
-Date: Thu, 3 Dec 2026 08:58:34 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Liam Georgiou <epikman20@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
-Message-ID: <axEFCv7zDCBF4csG@stanley.mountain>
-References: <20261202220848.76736-1-epikman20@gmail.com>
+        Wed, 02 Dec 2026 22:58:48 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	mchehab@kernel.org
+Cc: linux-staging@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: media: av7110: replace msleep(10) with usleep_range()
+Date: Thu,  3 Dec 2026 08:58:24 +0200
+Message-ID: <20261203065824.10020-1-andrii2014hatsuk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -101,47 +95,31 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202220848.76736-1-epikman20@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 05:08:48PM -0500, Liam Georgiou wrote:
-> Removed IDs:
-> 
->   V4L2_CID_ENABLE_VFPP
->   V4L2_CID_ATOMISP_CONTINUOUS_MODE
->   V4L2_CID_START_ZSL_CAPTURE
->   V4L2_CID_EXPOSURE_ZONE_NUM
->   V4L2_CID_ATOMISP_SELECT_ISP_VERSION
-> 
-> This works towards the "Remove/disable custom v412-ctrls" TODO Items
-> "
-> * Remove/disable custom v4l2-ctrls
-> "
-> 
-> Nothing was using the IDs so I removed them.
-> So they are currently missing
-> if it is perferred I can come back and re-add
-> them and just comment them out.
+msleep() for values under 20ms can sleep for up to 20ms.
+Replace msleep(10) with usleep_range(10000, 11000) in the PLL lock
+polling loop to ensure a more accurate delay, as suggested by
+checkpatch.pl.
 
-This kind of meta commentary should normaly go below the --- cut off
-line so it's not included in the permanent git log.  However, no
-would ever want you to comment them out.
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+---
+ drivers/staging/media/av7110/av7110.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> 
-> Signed-off-by: Liam Georgiou <epikman20@gmail.com>
-> 
-> Date:      Wed Dec 2 16:47:12 2026 -0500
-
-Why is this here?
-
-> ---
-  ^^^
-This is the cut off line, I was talking about.
-
-Wait for 24 hours before resending any patch.
-https://staticthinking.wordpress.com/2022/07/27/how-to-send-a-v2-patch/
-
-regards,
-dan carpenter
+diff --git a/drivers/staging/media/av7110/av7110.c b/drivers/staging/media/av7110/av7110.c
+index 432404ece..8679d5cd7 100644
+--- a/drivers/staging/media/av7110/av7110.c
++++ b/drivers/staging/media/av7110/av7110.c
+@@ -1818,7 +1818,7 @@ static int nexusca_stv0297_tuner_set_params(struct dvb_frontend *fe)
+ 		if (i2c_transfer(&av7110->i2c_adap, &readmsg, 1) == 1)
+ 			if (data[0] & 0x40)
+ 				break;
+-		msleep(10);
++		usleep_range(10000, 11000);
+ 	}
+ 
+ 	return 0;
+-- 
+2.56.1
 
