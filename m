@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318200;
-	b=djuVlSRfZZFDIVR/xXlenmpLSYW1qQY50bcSn10SqvEAduGU+BtBwyE8APbL/Sqi0hzw
-	 xTyzDcilG7Q0aoEl5ugQbG0We6UAvPOtkR8of2X7MGFaARHXoqhbnu+eXgu4BgA7vxvAe
-	 S9I4IFY2YO+C4oKStQW7p5JeJeV5p6hSyfwotxAQ3nYP1Q4Ohefov9TZfg+hpRi9aUGFo
-	 6L/4Eal8Y+1n7fegk/jVvmCgktzSJSs0jdMa/Vn7KLkB1f2nFeMzamlKhJ3cJYCp7VnOt
-	 vQaUbCpMzNA1JJtUhEqZcJqSCiOZK867e1AiA7BJWRUmBz3ThTaZ9coufhPxaqgBSGA==
+	t=1796318859;
+	b=e/Piy3TO6Aw1sYjlSaO7oahvm0ue7fOyj93ETW+5ZYpU9uERV4RDtS3phN28zOoYW4qq
+	 Dnf4w0+mmJV5JWV/Stu7MBOdVQ6jNqNegmYC/WKcRpeFwkYZu28GKjqKh9NK7iueFsX0f
+	 xqfResTahfgXNhbNCo93n7JDT54sBaEW2SzwvmA2uCmZEdZaoj4CnWs0OBT9WB2QhUeHp
+	 BKr1QpvHL/uKQDkKLvbDwKEl1uXlxp2bYaG94Tdqtkn3pSsdl0/euGuf1qs9zY6axsg5H
+	 5WbMZYTuczZK61VEBKRHR707Yfo6A2JaSEY18cAlOG4s9J+AXawQB7dQ2y4k4kDuL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
-	b=b3aNgqJECDHfLbgF27Aw2gdklDZQXM+VQWWHUyVYCnr14kitb+bYdtW40f8xI9EVVhvc
-	 FPrVOyh6iMYpWNviyn/LSOP5xKQcxTP7DruAHk3JdTqtcw14RmJdHRi6NihQy4gCfTlaM
-	 QCP5llOwTW2cnMsVhdnpj2eQ/T+atCwh6NTbPQJPh6hgY4Ibk8BmV+G1VxgxzjwLLD0KO
-	 /BvXvphRH/G+Mx/s+Me7mi7w4JX1iN01p0W1iE3f31eXw4woy5bM4fufh85MZ1Jn9+w7J
-	 ArJvMZInAA5NYXUFhgkJbfp9nfncB+yUne9aAwHBvRdTC8lxZmhrhKPmbO6aLtwlAgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318859;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=AkBT1UhHFDd5ZN1Y0icT/6ob4NzZoLYhqmzDxjkQX/E=;
+	b=t2Kh5yTVHo7+0N3t4loa2w5KHbw7dn7SjScFEC2KrOzNLCB5R2OJy0YUH2Ffm91nTOkC
+	 EnwtFDbccHtAFCWny9YoD+bxpwb1zlyr4cktmh0izPCvI+uSl/0qYO7jU6GVGrbBdhYS/
+	 SrwLXriBzX2IoIXwtKFmed7DtbpiqJAF2ggV3H1aY8igXjBb4Qvy/Nfw6qHWaCUBM17eR
+	 n5WxqyiJgfwz38HaYx2GfPSqvH+QycpbYlVqOXBsG05W2q4K4JgQBsR0B8V6O6NG+4jhL
+	 V0GoP1PmEkTj3YTl1VgxuO4HjhsoISvGMI3lvDI1hTD1NAu7HQ2KhN6I/fbdF9xlMjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pq4k6Aen;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbZdwgJr;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC598606A697
-	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 17:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC598606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38C3606A32D
+	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 17:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pq4k6Aen
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so13049168eec.0
-        for <linux-staging@lists.linux.dev>; Thu, 03 Dec 2026 09:16:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbZdwgJr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318199; x=1796922999; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
-        b=pq4k6AenTMqz7JRls8TvG3jalevvJzb+M2E0mPqa07KKPIv+OZ4GXppoThCTFB1GQd
-         XHGF/83JGjIDAh0GWTLLspVSUaOPdGx9ICNEZRDG7HlpaB5NGxmEl9o5Ky+AQzz2j0Tj
-         TacXjaNzz/JH/v3VqV5sKl4+f8zHjuhdRGE8mcGKfxCU+hRyn1pk9JaDmmjluLR62FFw
-         D5oTRMLLnoKM8CA8exJy2os5YywoSzkIFD0J+V5Fu/633r7B0aC0UqbyESy2yVfBC6El
-         Flw9SNmWbK98gyDaSTO5ECDO7JDiwEGzSRwROe4eFg4fAqHoc2xZFUryPLblrGCJdgAu
-         4Zhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318199; x=1796922999;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iexy0xjTfcf+IxHbDoI9KqL5krGNGWE0GWHjcBrciDw=;
-        b=frTbkwKwDqMO1exdQn6moh0BFHP0ZIF3q7/HgZkQpkKBSjSXcB/0E/biYfucVIFXeI
-         Ycps3nZVu2nvnkprxChbI2LL65jk/DY8k41VTovGzc1NeO2sAwnSOBIy7j3Nsrz9ukhp
-         lQQZ549P0sOHgzMOS99yOhfDOYdxuiQAu+iwFCfjSej/vJlCWlvFBU7q1sPyYhg4Dc2f
-         nes61Bkj/coXGNr7QWGY5uRgu53zn2PZ6FJl1UKW4yOrs4GIjRFxjVLyUub+PuJwDQ/3
-         ZFdRJ+MwYc9Q8pDU5Ft4tXiRNMkjWy8Zg1JZcL8+TfE1eJc2QPs0CtIbD/r/2crB8p4T
-         HxuA==
-X-Forwarded-Encrypted: i=1; AL+hErGrFPtC7VRiw//2o2W/RQXXAg5Lg/4npC0/hVI+tvKEY9WpbGqTcWM3gPtNZo6Fl87EVdZaWnFtg+XG1LaH@lists.linux.dev
-X-Gm-Message-State: APuU4Z9PyyyeVqyG1JfL9Fk052mXo6hEx2POkNai/c8UqBaue9GPODwh
-	l1Jozkuhd1QSbJawCUJ6CgsjYhGMLRefRPb+GAoJdW9C48Y9e9R4AoRX0gwFbifIs/Qf+KsmY5i
-	JSmsEF0p+rQ==
-X-Received: from dlbqd2.prod.google.com ([2002:a05:7023:b02:b0:1b5:25e:958b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:c84:b0:15d:fb47:4268
- with SMTP id a92af1059eb24-1b5568c9b56mr40983056c88.21.1796318198534; Thu, 03
- Dec 2026 09:16:38 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:15:46 -0800
-In-Reply-To: <20261203171549.438355-1-irogers@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796318859; x=1827854859;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=AkBT1UhHFDd5ZN1Y0icT/6ob4NzZoLYhqmzDxjkQX/E=;
+  b=BbZdwgJrVe8uSmoH73tZ9ozlQES0Qg9B5PT+p+u/LaSmqMhr9VQkYt56
+   zojEvHUIqhNdHTF5QkBiwz706LyKXFHxLB/UwsZYRzGT2b9JpsGkGUuAb
+   IzRyS/tdOWWn8wTdkth89NsudZKfCqz1NRuLh/lW5LAbjx2WqSq058nzF
+   QkMNEovhbCskfpVko4N+xCgRbsm1UeZPl8stAiYfaiSYZB1ER896xwdiE
+   4HIlR4qGqZiX06kvyHFVBGLw6uJ29RofWXY1TOM0RA+JKlxegMQd/Y1i5
+   PozkNBkQJbxXIJ3l7o+nBU7E/CUAF7eUy37Cty1gUe8rQ187NGKzY7UAo
+   g==;
+X-CSE-ConnectionGUID: oJV0wOr8Q3qkC+4IV66X5g==
+X-CSE-MsgGUID: b1VKRwLxSZSqTTLUfezZjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5305132"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5305132"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:27:34 -0800
+X-CSE-ConnectionGUID: ls644Nr+TQS0K+wOB26ekw==
+X-CSE-MsgGUID: L/907BdRRrW69pRGT/owcQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5344619"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:27:31 -0800
+Date: Thu, 3 Dec 2026 19:27:29 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atulya Vats <coffeeisworking2409@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: media: atomisp: replace leading spaces with tabs
+Message-ID: <axGmgdVj5Bh5nvTW@ashevche-desk.local>
+References: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -78,49 +81,22 @@ List-Subscribe: <mailto:linux-staging+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203171549.438355-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171549.438355-5-irogers@google.com>
-Subject: [PATCH 4/5] staging: media: ipu3: Set .owner = THIS_MODULE in v4l2_file_operations
-From: Ian Rogers <irogers@google.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Yong Zhi <yong.zhi@intel.com>, 
-	linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202174038.33789-1-coffeeisworking2409@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-video_register_device() passes vdev->fops->owner to
-__video_register_device(), which sets vdev->cdev->owner = owner so
-chrdev_open() pins the V4L2 driver module while the device node is open.
-When .owner is omitted in a const struct v4l2_file_operations,
-vdev->cdev->owner is NULL and the driver module is not reference counted
-on open().
+On Wed, Dec 02, 2026 at 11:10:38PM +0530, Atulya Vats wrote:
+> Replace leading spaces with tabs in function parameter lists in
+> atomisp_cmd.c to fix checkpatch.pl warnings.
 
-Set .owner = THIS_MODULE in imgu_v4l2_fops, found with Clang's
-require_explicit_initialization attribute.
+NAK.
+All the details you may find in the mailing list archives.
 
-Fixes: a0ca1627b450 ("media: staging/intel-ipu3: Add v4l2 driver based on media framework")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/staging/media/ipu3/ipu3-v4l2.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/staging/media/ipu3/ipu3-v4l2.c b/drivers/staging/media/ipu3/ipu3-v4l2.c
-index 61fdefe78c3d..12b808c2bf7e 100644
---- a/drivers/staging/media/ipu3/ipu3-v4l2.c
-+++ b/drivers/staging/media/ipu3/ipu3-v4l2.c
-@@ -951,6 +951,7 @@ static const struct v4l2_file_operations imgu_v4l2_fops = {
- 	.release = vb2_fop_release,
- 	.poll = vb2_fop_poll,
- 	.mmap = vb2_fop_mmap,
-+	.owner = THIS_MODULE,
- };
- 
- /******************** v4l2_ioctl_ops ********************/
 -- 
-2.56.1.839.g22a8290db9-goog
+With Best Regards,
+Andy Shevchenko
+
 
