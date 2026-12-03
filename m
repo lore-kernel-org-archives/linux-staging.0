@@ -1,82 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294031;
-	b=p1Qmub919Eg7rPwFDZ59ooPG5asit/ZwqKHEoRz2EK1K8hT96IPdjcuRRoO5z1l3U6Jx
-	 TRTQRszcOxm/fcAn8FaTE3+DjKbI7J6UdIRG1nfG4/G+/AqDuAy/AxrV9NJSRbj/x/8s2
-	 +yQrq4G/NN429CRn6iS7kD723Ob+4AaFIN1Z9kZqduOZHW2/3rJqtKisXYDUBaBT7GYbI
-	 vFStWb/E4ymgn1Z99JoaWh2SSm0QEzrFPxNVnw8szVoa41GcHUt9H20j1gzU+ijnj1nYD
-	 ljN6dExjahOWX+L6nC5byVeSHsDJNt1ee4B1w/uc5gDsM/Ju/bx45e6aAZ2yv6QDJyQ==
+	t=1796309242;
+	b=UQdfcw9ZwA5A8485nudYlfYyZfWAO/5dKZdRHrLK3TXyOlSI7W54MRXgb9YFVar+BbUV
+	 T4nXsK9jNOI2c/cL0hwmMTvSysWIElk7E6vRkDmb/IZzbTXhRc37z1tQ63f7muvqdDK1e
+	 ZWhI1U3DCzVmj5O5n0o2QXn5xAy6bYYyv+iCKzT3AhoFf9U8jjnV6/0AvIuW5TenbbZJK
+	 w4YO6xVMKzicqW62SxbasN3xL5OCkCM72QP7OhCmO78YvzeYd4kruOPJOa0DUDPnpeDiM
+	 kFNoefzlx12tHAN3QD7JQ+lYalJAbUkysC645jAXwXTulvAAH9QsI05+b5/Ig2Ysvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294031;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=dPj+e+e5TSiBd/rav6plgzewf4TXZfnZy2ITBwNpT0Q=;
-	b=XVfLk1tUqTRv7f6fS6TXVQWeY6xHRnZlHnC7DAl2H/jtfdDeH1nxcwOnfsnPZ5BWwEx6
-	 +lb/sckSIhADOZdEq8WCarR7RmXcIJLjlZSlOV+NsyPDsZWZMcZg7/BBYhiQ56YTpIybz
-	 Raij8O0OnaW+JUQnvSKkIT033JVvh9+kg09R20e6U1XTMmB7AHGB8AH4lufKQaDiaepH2
-	 FvAMHTu97LLBHfwD6PrsiftESIWvT1I+tGlwoL6B5j8hgsfrWw3eBQolqNHDJJV4Ae8Db
-	 Y+G5gJMsLWErbudea0V9ZJdfSdpfoC46QylcLZXgkmUtEKKEAdv/VSiVCfmSmUhuOeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
+	b=sNqEZXh7tldzOkArH/HDtm2Yt1ZFO3wDI4VeWruHigN5tmUyJXPCCPjEm3MExQlrQgvq
+	 LzJ0UfYi3W7Dzwo53kk9jAS1ZRpDVEbZw6QtJQ2Wvj5BaBpuu2UDBbPSPuWS/WiRnS3E1
+	 AGyenrIi40C+AVQCgzPcnAMKzVEoCFQHdiTOj4Mf8vGBs/JI4WoJ69aQtyENJQu4qC/ap
+	 Yc+Ml9FOy6pSngDlTg8h5YiZbxr02/Y5A1N/qdoEKAXwOOTUCjtU/XSPCTplz8yTQdtjN
+	 JE/Pk1x/C9XJzL8yMJb/j+v26ioWAd1wDKxv+rxLWcJWbLRlQ0uxdjdGmm+HFYU7b8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKYUrftt;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCZn0YpT;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D482F606A32C
-	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 10:33:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D482F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFEE606A32C
+	for <linux-staging@lists.linux.dev>; Thu,  3 Dec 2026 14:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFEE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKYUrftt
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCZn0YpT
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso132514691fa.2
+        for <linux-staging@lists.linux.dev>; Thu, 03 Dec 2026 06:47:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796294031; x=1827830031;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dPj+e+e5TSiBd/rav6plgzewf4TXZfnZy2ITBwNpT0Q=;
-  b=bKYUrfttyu5bH5VVvCRSHWakkJVc+dZZ+BhmqL8OwhYV1un7z76DOESM
-   bbiQEQ5Xn2026Aku0HAhMQoc2ZcIWn5bTfeb54fyq9Ahe/fMR5NT8LVav
-   ayVL344yQ5eNW/w6ancm0F/v0PS+iEayoiP+gtt7cis6Fs7Qpmv+/DHuq
-   iD8UPN5W5mH0mBdX3WMygWPwX64MUxhWdK0GnHZZ1bweiUzNibTXZoh8p
-   PJgWxwPFmqZehvnRK+WVkGTqewNGVMeN9aub/l+7WUfnY51bpb2mDUiMz
-   ybNrqGdSxZvk2LnwMjfOE8U7ojGxl+NMrdFkZCpJ5ldqBcAxWD7kabtl4
-   Q==;
-X-CSE-ConnectionGUID: gstszJQjQXGNGYDgyfwhpg==
-X-CSE-MsgGUID: ZZHrwoOGQquEXAK0vqAxSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5265460"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5265460"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:33:50 -0800
-X-CSE-ConnectionGUID: oko9cuN1REyzdu/preYV8g==
-X-CSE-MsgGUID: oyjkB8x/R5eYCatV5Om8nw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15443033"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:33:47 -0800
-Date: Thu, 3 Dec 2026 12:33:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux@analog.com
-Subject: Re: [PATCH 3/4] staging: iio: impedance-analyzer: ad5933: fix
- settling cycles readback
-Message-ID: <axFFieNLGpmK_x0E@ashevche-desk.local>
-References: <awmhXCDdp73f3Szt@ashevche-desk.local>
- <20261201160247.193713-1-punnaysharma805@gmail.com>
+        d=gmail.com; s=20260707; t=1796309240; x=1796914040; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
+        b=NCZn0YpTbuNFO6lOIqMU47UFQErnCaMiiWnCPHzf0DrBtoFnSlJdxvUmunX/z8gAJP
+         LMD3s7bz0Va2bvxb02K04Srq9c8yCs4ptQWp+tP1QL2kwNqCobiMSN//p6RiU+nvpg0p
+         /a5ElZmuz8Z5urePi53rWeEUo6dTCi4bNB4UuuAO/BVwNVUB92TbU/hpwUZBJ7IgBzYA
+         dPUuRx/VzuZqttLJAdEjzOkqHz68XJD0ryeDaQn3AVwlK3OGQuvOwUAEC2WyJYerbAuR
+         0jv0yPNnweHv7zpSlvZsObP+No0lRevoc/Oy645Z9UZpK2lJxE3dXKP8gDaFTeRoS6Ep
+         HWyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309240; x=1796914040;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tbrvvShPFWkUbOxLf2XrQWk/z/B4DNzkcxd0twer7mg=;
+        b=sjoBWGIYiGB6jQ8hhgxX9zfV0bPuQVsfsn1GIXuAxgIbhnxcwHqpXr4rBIwFC9GDoB
+         TZdCTF79VZsnuNfC3dHqCQ+KwCqWDEJFcwoxUsroCoK0N5OvRNEUz1j3emI5u6MEI2g6
+         7CIYsbPK01Ta2I917XuyBhQZnt2NMMGoeGty4TUUmBpIoIUq8fQSTtUB7xRyPDZLlCeE
+         j4UmBS/7C9rw6omvVgBFAmeFBPLFZ4dPAvHya1Nn7NUaiGA7P9+QfVgXS/3d4A9OJlNh
+         RaRxHbPPBtSqwEO2NkcyJL3RRNxZljTHAnScr0ltGeSOJtg2flAyRFxDFttdvjxLgegq
+         HOrw==
+X-Forwarded-Encrypted: i=1; AL+hErEprGGGwwTUc80RSAQEJj/WzKtUslVtr6etqaw3doMxNzNmSJ/7YmwLZlw+3eiMYhCqCNwOSlTsF3e6ctKz@lists.linux.dev
+X-Gm-Message-State: APuU4Z/uT0dHhMsO/iirPenFhltB7LkCsWqI4icIHSGTmDzTyfyoSUdQ
+	KVBJWHWcTDIg28NMZT7lPBkks11a+eZUU1Uq4vkG2rscN6dlQlIx8wfE/FsUIH+zfOM=
+X-Gm-Gg: AZFdTZfwtRAWnzu+hg7POiUqvY4gs2PueW7SYtq58t0TPeZvitYFZDPDGkuJ4ClE3Ln
+	bUbZK1Ap57XBkm82pYWB1NYRN0+yibK+MTk84cY8SUEf+oGaU7MSX1ITDdXU4l1l9y/KWnOCSbi
+	davr1NZ0jNSf1PlaT2EG3d8ByztKSAzszajAgc4lMb8X5m1RpiO/SqOCNqa0RwJUAJ09qgT8KR+
+	uy5QohkP6IwRKIRAMFvZ3PBY1VTs9MQTe+wBQEHJ0Rg41/yEija2HsvE2wJdPJFl4zdMdTJxGXw
+	tn4NUuni6oGNiQc1NWlN4ZdrTzm42A6XC7xyKRFgHgwXLhzkJRxxtX3gXOGYYE6BN5HoUzulUlW
+	OoFxPPbxk6hnex4vrmcx/UVJ70QhfJp3Sh9nPLsKbMepOp8/SmdxL0QuLUEZ5VBL1OTqpS4nNfL
+	EhEehvOrcwnZhbzVc1PcTXJ0/z08uvtE/m287861dsQsOQI/etgdHnYbqMHB2M1aVaFawAmbM/F
+	F6DFjSl04PSLAwto1mmTptpf9Bz075nScPbkTl/f63487D2eUHsadG/0VVB1gtg1nCJPuZ15E9e
+	pCtbgNfMpUd90PfGNDnJ0fB4iOXZ5peQBA==
+X-Received: by 2002:a05:6512:6681:10b0:5c1:57c1:3a49 with SMTP id 2adb3069b0e04-5c1bc7c4509mr9007121e87.20.1796309239687;
+        Thu, 03 Dec 2026 06:47:19 -0800 (PST)
+Received: from archlinux ([188.190.72.66])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae805575aasm109106891fa.33.2026.12.03.06.47.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:47:19 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	johan@kernel.org,
+	elder@kernel.org,
+	dtwlin@gmail.com
+Cc: greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: greybus: uart: convert tty_minors IDR to XArray
+Date: Thu,  3 Dec 2026 16:46:53 +0200
+Message-ID: <20261203144653.27577-1-andrii2014hatsuk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -86,43 +99,89 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201160247.193713-1-punnaysharma805@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:32:47PM +0530, Punnay Sharma wrote:
-> On Fri, Nov 27, 2026 at 05:27:24PM +0200, Andy Shevchenko wrote:
-> 
-> > Are 511 and 1022 mentioned in datasheet explicitly in plain numbers?
-> 
-> 511 yes, 1022 no. Page 25 of Rev. F says "The maximum number of output
-> cycles that can be programmed is 511 x 4 = 2044 cycles". 1022 is just
-> 511 * 2, the max you get with the x2 multiplier.
-> 
-> > This is a mess with shift by 9 bits and plain numbers like 512 (511)
-> > and 1024 (1022). I'm wondering what datasheet says about all this.
-> 
-> It's Table 13, "Number of Settling Times Cycles Register":
-> 
->   D15 to D11: don't care
->   D10 to D9:  2-bit decode
->               00 default
->               01 no. of cycles x 2
->               10 reserved
->               11 no. of cycles x 4
->   D8 to D0:   number of settling time cycles
-> 
-> So the shift by 9 is the D10-D9 field. In v2 I added a patch after the
-> fixes that gives each field a mask, builds the register with
-> FIELD_PREP() and takes the limits from FIELD_MAX().
+IDR is deprecated in favor of XArray.
+Convert the tty_minors IDR in greybus uart driver to use
+DEFINE_XARRAY_ALLOC() and the corresponding xa_* helpers,
+as reported by checkpatch.pl.
 
-Okay, can you somehow incorporate the above information into the code comments
-and/or commit message of the respective change(s)?
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+---
+ drivers/staging/greybus/uart.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
+diff --git a/drivers/staging/greybus/uart.c b/drivers/staging/greybus/uart.c
+index e1b73db6a..b50b826b4 100644
+--- a/drivers/staging/greybus/uart.c
++++ b/drivers/staging/greybus/uart.c
+@@ -22,7 +22,7 @@
+ #include <linux/serial.h>
+ #include <linux/tty_driver.h>
+ #include <linux/tty_flip.h>
+-#include <linux/idr.h>
++#include <linux/xarray.h>
+ #include <linux/fs.h>
+ #include <linux/kdev_t.h>
+ #include <linux/kfifo.h>
+@@ -66,7 +66,7 @@ struct gb_tty {
+ };
+ 
+ static struct tty_driver *gb_tty_driver;
+-static DEFINE_IDR(tty_minors);
++static DEFINE_XARRAY_ALLOC(tty_minors);
+ static DEFINE_MUTEX(table_lock);
+ 
+ static int gb_uart_receive_data_handler(struct gb_operation *op)
+@@ -341,7 +341,7 @@ static struct gb_tty *get_gb_by_minor(unsigned int minor)
+ 	struct gb_tty *gb_tty;
+ 
+ 	mutex_lock(&table_lock);
+-	gb_tty = idr_find(&tty_minors, minor);
++	gb_tty = xa_load(&tty_minors, minor);
+ 	if (gb_tty) {
+ 		mutex_lock(&gb_tty->mutex);
+ 		if (gb_tty->disconnected) {
+@@ -358,13 +358,17 @@ static struct gb_tty *get_gb_by_minor(unsigned int minor)
+ 
+ static int alloc_minor(struct gb_tty *gb_tty)
+ {
+-	int minor;
++	u32 minor;
++	int ret;
+ 
+ 	mutex_lock(&table_lock);
+-	minor = idr_alloc(&tty_minors, gb_tty, 0, GB_NUM_MINORS, GFP_KERNEL);
++	ret = xa_alloc(&tty_minors, &minor, gb_tty,
++		       XA_LIMIT(0, GB_NUM_MINORS - 1), GFP_KERNEL);
+ 	mutex_unlock(&table_lock);
+-	if (minor >= 0)
+-		gb_tty->minor = minor;
++	if (ret)
++		return ret;
++
++	gb_tty->minor = minor;
+ 	return minor;
+ }
+ 
+@@ -374,7 +378,7 @@ static void release_minor(struct gb_tty *gb_tty)
+ 
+ 	gb_tty->minor = 0;	/* Maybe should use an invalid value instead */
+ 	mutex_lock(&table_lock);
+-	idr_remove(&tty_minors, minor);
++	xa_erase(&tty_minors, minor);
+ 	mutex_unlock(&table_lock);
+ }
+ 
+@@ -991,7 +995,7 @@ static void gb_tty_exit(void)
+ {
+ 	tty_unregister_driver(gb_tty_driver);
+ 	tty_driver_kref_put(gb_tty_driver);
+-	idr_destroy(&tty_minors);
++	xa_destroy(&tty_minors);
+ }
+ 
+ static const struct gbphy_device_id gb_uart_id_table[] = {
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
