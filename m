@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408731;
-	b=WdxNVRnOz2+GqH1LqJJpSNtwTNTx55zWkVLJ9SEHsrDrfY+hif2bOphxqDqEiKf/Ojp1
-	 2Zl+ALHw4xz7qlg5v+EbOYTx+55QcXAvuc5S6T85BiHtOlACS32SDS59TZ7H5eVzHKBZt
-	 pCGbTVflyuxOE6tfIup/MP+rJYfcvkX0YNkyawURWhIBtNsb0bviduDN+ehTy6PtBJfjl
-	 OdYMGg+eOI0scLOSNKH0jECabKHuk+y7wV6Oz4PHIKBDbbjZOglAk7wetEYWxhE0g5wIE
-	 +spXe+BCU+zrdmJeLtjojcD/qQI0McEdOegXEqR5wggdsuu7Wum3g8hQz7OKIoIe3vA==
+	t=1796408734;
+	b=FHiU6BDfeiK27HF+UU3x3u87L5utg3Cbv7KcBC08m7qJcX7nttmphwnJNiJw2FV2ypjw
+	 +fi+80EsaizA+3RWl+ppi56TwzkeYE+4gdNnvfIQJfVKicmaLH1m5J9viJRTb0ziQymU9
+	 P5TADEiwin/Gm7K+3UX2d0VD2P0ZwTG960GyzkDxPLFW/2lW71EQNTynUrA65/dT4M0hc
+	 Un2HweZjzl8Q7q1R0LuLK0zoKWS1KHE7p9FdcXZC7o0hIn3r0jVS7LpatM8S79CHqdrML
+	 4dL7d73kLZNfB+jr5Qr+lRkQJP/JCx1ucT9n5zfj9TlD8SyLJgvKU0mW5mmc9wH67jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4rHyPVqWBUlPacAe9SMYT92eCRUGnmuwt+MUbelBx6Q=;
-	b=bDU7FLNvEJtEmFSYKewa4BQnYG3vWoszhuobJDQeaTX6lSRR0dclnwuDmRBDM3KIS35p
-	 qszAeZNHHRl7IsriYc2DniHnnbZZbkzctFwIQQgH46cAOmsm2+4eyYRkGy0TgZgx91LpN
-	 nVCrFWUqqNOjFj31Qh5WGvtkKC8Cg6jJOJKodZ/+er6QSIJu7UrFWA1Xb6BGHHeiiHN8s
-	 8bubPEvaDJCjACI3oUHc5+6ddFgfQSfdUcUIL1QYssVyjTRBS47EndLxuI23mLuVIOXht
-	 oO9Q+/qW2/2CKEmcUuJMg6v02EBZN7BHy14W1IilLyx91ZwKFF+XXqZgmX1hlfnSA+A==
+	bh=2dtVSaxuJB1DpK1jRXutPEONF99tfdLkPN7/U1qMde4=;
+	b=TJvbwh+eVCdu3xM+xznnDhG0iTQAsIaM/CYxPlYRF1gsc72l1J4WlRDYobRnc33rXjS/
+	 DRG8kau/QQn8AEeTuyP97e5Xv1stzf/Iiq/0l60wKPAKkr0c66UJIxIoaGAHUIkvCX2ou
+	 SjxKPNXQnZmkSG9S7lH/nrzOdyLi5tC/nQrcmQLkh5C9ipRPTbkKPgFqHXZMZn+A+i9dd
+	 Ux7/XQIunDmZFNHOQ+bsYvXnHtLc1Mz+xTtGyy0I1IAVzoa+rl8jL3gOlt2MHb5I4sjnE
+	 2OhJ+Xjc2woOc77zwoUj5wP92fhSpRUtbekKRMiOvP2iwQRvSbb/Dw1kBgJi03w0bsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbDPwpk0;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZGChstB;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034F8606A336
-	for <linux-staging@lists.linux.dev>; Fri,  4 Dec 2026 18:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034F8606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFDB606A697
+	for <linux-staging@lists.linux.dev>; Fri,  4 Dec 2026 18:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FFDB606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IbDPwpk0
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so12479165e9.2
-        for <linux-staging@lists.linux.dev>; Fri, 04 Dec 2026 10:25:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZGChstB
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so9207245e9.0
+        for <linux-staging@lists.linux.dev>; Fri, 04 Dec 2026 10:25:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796408729; x=1797013529; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796408732; x=1797013532; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4rHyPVqWBUlPacAe9SMYT92eCRUGnmuwt+MUbelBx6Q=;
-        b=IbDPwpk0nMWv6PW3DqBb9PHtNd+/GTgmwe/mCdMh3yG26wS1FyKSqAmSrj6VSnhxis
-         yo35lye384K4PFjk6oRRG9R1wWW+NTDtKLLcTRZb/KnjX+9MN2XKUfWk/Nac9slERG3v
-         qRvmqCAadu7zGAtM1pDEijRp13DI2IDt81/d7xV+0TvDFlDVEqh5hm0b/Tp9Rk/P8lHU
-         dVEn/R0tgNUXjHa356P9T/kE21Ehl5s04NmQTpVKujgCQO4Jpv0GVV/3adDl+N53wp3K
-         lRFqgotxIPlX6K7uu96xbZZWFLQhao8GCRuSsfy6s0CDdr3QMm9f0eaSIt17dn90gW7W
-         aOkg==
+        bh=2dtVSaxuJB1DpK1jRXutPEONF99tfdLkPN7/U1qMde4=;
+        b=sZGChstB2Kb4mbPlLfwJg7OP814PdAd0yHa+Q3fYPd6KM098MGlQ7rax5BNiuC0/YS
+         2VdTd4eK+aJ6SRDK5pWp3uSY2QKdPsMQhttTrPbneXAO82J8PTmqGg7V3mRn18TEwYYg
+         +1haaptiqrH6385lBsgeZm1ZUIHLpIDWLlGeFdk2XgS6+f5QgOEI8qauq6MOCbYJsKJt
+         owrRjWcbdOLYqB6g+NGUo/JsqZPgJPKHYc5AM2hfcNrFGbq5qKlTEA0IC0R49sy4c1UI
+         KDq7BDRu0SzFfc8lOV1JAoVMvuKihJ8SRptqcWcaLWrpAS9dldSpm+kzcBK/v+VH50da
+         75OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408729; x=1797013529;
+        d=1e100.net; s=20260707; t=1796408732; x=1797013532;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4rHyPVqWBUlPacAe9SMYT92eCRUGnmuwt+MUbelBx6Q=;
-        b=gdtfadQtjapaIelh0ILbWHBxFRoYbwrUEBFliQt0KOauq6Ool1eGVAttMlZqSG0kCi
-         /p1ZfMP0RRX8mz2RpgHgg2YlQekh5Lpj/JR+cQ2opkoRa3M31V9nG6S6j6Wo5xcSy3vN
-         Zhp0sJTPmW6VQPOol0i4St51iX9axjyVQDDBUmrBxyJLxdRIGSzbBelKR30uXeQThrLd
-         xRMzQ8lzgjNm3KEC4l0S4YGXvZlcVv5iG0uE+8m3AwiV6lP6bo3rBzGoOHyTXMDLUxpS
-         fEllDluD5NmzkZEM64jby6PDIGUgpqKtjpbwiL/6DDu5B7aWM0+mk6Bj+Mw2gKdIMguD
-         MXEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAHFxrWaz1Z5amnknQvgIfAs+/UPO/I8H0+iZmSOOhVKwKz41L3LZX9xELyXesMk8ZYseAtPdMl7TBnVb8@lists.linux.dev
-X-Gm-Message-State: APuU4Z8m2LiuiKLnbO/r0uVjPBr+CE+kscVkRoAn5RMdMLYSpKiurzIg
-	tG9wS97EP72ljvWbT+pxftbcXyoUCugCAJ0zbaK6Ezpopp+vU6F/JV4H
-X-Gm-Gg: AZFdTZfXMJ6S0cVT5xEZ5JzDQ0MNHW802wshWlrjN/4TFOZF39CoQu+RPeZPbLxBANk
-	eU0KgjlSK1IM1rmx+QxAQ1NcJm2xXbbHU0Zz0yuLt6xN+FDN7MSBsTtNYMsxC9Ei+EKoqcr4ftz
-	MN+2tWRpXFpTTinia2A7ARugTwFlXtIvGrMFAxMWU9xzfEJqBWICKXYaRqdetb0d4xgFuqzgEJR
-	9l+sT7munDKSIjKXweKXjPVWkOR0z38PFFBEv9KfPGJLyFrUBzVGyE6u+IQpghBas+vmzWwXV1V
-	yERwEYVENKhpAL7MMkQGryh/8w3fI4su7AYGoXqZf9/idCExMPb5G1QBlOt9HhcKgyHP8Up9EUK
-	p85Yjs8JM+Y2zXQLkh9BSLLnQtbGnQhZK4yQt6CDBWAr7R7XFEUphT4NmYnsuhXdVKV5Eul7xy6
-	q9LFAq37+ug8l93mX8G7WBIAek5mhzE8Z2RpLnuC6SiPhqdSMRGugLFk7z9sK7XNBFoMSFj0XR1
-	EN2a+CmSwUp2ArBZEfK59TPuE+X/0D3epUYRXAh2ZtTpeSAbDoG6sYGIiMQFdSDY5k1fxiQAZOe
-	qNPZO9zbm/zucqiy4D7qjzC6qgyefD/QAIoBdsuEcEaAcmk=
-X-Received: by 2002:a05:600c:314a:b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bbeb6ecd1emr49968935e9.3.1796408729250;
-        Fri, 04 Dec 2026 10:25:29 -0800 (PST)
+        bh=2dtVSaxuJB1DpK1jRXutPEONF99tfdLkPN7/U1qMde4=;
+        b=yLe4YdWnX5YaP2X8tBR5AvCEfw+YVzctLXVHDraK2DoNxMbA83UndwU+iQqnBywebF
+         O/BD+dT5VltYHeRRqmF29hpJY4aF1GyD6C84gPJ/lZJm1K+N7AXJ6KLYSiy8bF23dJ9A
+         NdlBmvod/tAG4SQSHWsgrkZW9oNiNjJZh6B+5lKyy3tSsNcUXz0NYIsHcTTJgvpxUm1w
+         TyH5e0q1yvSUlZiYO1qaYY2DYGw5ambZBZ7cCvNupss46sdP149/IKROFzseQDvO7Pbx
+         GYfqsjQLKq49fPI2Tbffdk6NVzFDk6HMknF9uWKYf3EiOZ+ShYtCjAU76hRFGLPRNSvx
+         UxjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpO5owBmZjRXC7SypMODFs3BI0IWwXKUkFEOFFjLhiFABVOAxR5IZyrDKEIFbUAA3yF2hJPJQjdyUdJwOh@lists.linux.dev
+X-Gm-Message-State: APuU4Z9nbpQTiOg0ERcbygN41kgAhX3odSx3ZqLVBJLe0A7j+S23SQ2O
+	b/vJGXz22vjije3NAJjgWpCurFlt4L/0bpbNCNYTT4zequ9GEZAi+NLh
+X-Gm-Gg: AZFdTZdLz3ugRYb9W3TWkfphvY/PbRHqOm01pVVN/BqaCda7kMOnGhOHvuJVKm4AcR6
+	sk401TXlGV5xEjADhwlP4iX63pBxihu36JRRqcJMNLhf+bIy+3QM1GIJQl1iMPrq+tFQRAU9koB
+	S9QTYzHNJVhrWTKtqhDVdUnBNNdWw9Jci9Sr5dZb7tklFn8AIsLjfX0Flq1u4iiHisBgU8U7CAg
+	C7pVKWSCmnNuKgipzWbYw72cnjYM4cSH3isTAg7slRWDK12xL9bAn5CfrPJHgTMePyIk9HBbj/L
+	PUhhnVEsbMaxDv1Xu+fJwGJgphSOzwTN3Nw5AvUGko7FP7txOMhzpZLnMdHalBNfEsR/P6RLuPx
+	cLnfJ0hf8ds32XGT0bDJM1jb7JdjvPbs66xC2gx4ucYjBZ9OoYesm3pAhhbeb3tMRLbXjUML7E4
+	ZVUcpj9ltBdLWYMx85iOH0tldWWiPFraqeC1zjiYzBCf8bCgB8n/9h4nSvGKwm164RrdgphQjBS
+	XUv5GH5XRznZsbjcI7zN02mxP9uF+lnziWqwX6YsrSYN3t7AJVaA+zKLbV/m8149VWQ1J/DbFlZ
+	2ALckUUUgze+F4s3I9COLdUSRHiQtnzPxOWxCPrHq9XojzNbiFwjejILHgn/fWzfNmo=
+X-Received: by 2002:a05:600c:1f8d:b0:4bb:f0eb:cfe with SMTP id 5b1f17b1804b1-4bbf0eb0d1cmr11265215e9.29.1796408731841;
+        Fri, 04 Dec 2026 10:25:31 -0800 (PST)
 Received: from DESKTOP-LN89GAJ.hgw.local ([78.175.57.50])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm181778975e9.3.2026.12.04.10.25.27
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm39931065e9.0.2026.12.04.10.25.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:25:28 -0800 (PST)
+        Fri, 04 Dec 2026 10:25:31 -0800 (PST)
 From: =?UTF-8?q?Omar=20Yi=C4=9Fitcan=20Meng=C3=BC?= <menguomary@gmail.com>
 To: Viresh Kumar <vireshk@kernel.org>,
 	Johan Hovold <johan@kernel.org>,
 	Alex Elder <elder@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Dan Carpenter <error27@gmail.com>,
-	greybus-dev@lists.linaro.org,
+Cc: greybus-dev@lists.linaro.org,
 	linux-staging@lists.linux.dev,
 	=?UTF-8?q?Omar=20Yi=C4=9Fitcan=20Meng=C3=BC?= <menguomary@gmail.com>
-Subject: [PATCH v2] staging: greybus: bootrom: fix firmware size endianness in debug log
-Date: Fri,  4 Dec 2026 21:25:25 +0300
-Message-ID: <20261204182526.414-1-menguomary@gmail.com>
+Subject: [PATCH v2] staging: greybus: bootrom: keep fw->size access under bootrom->mutex
+Date: Fri,  4 Dec 2026 21:25:29 +0300
+Message-ID: <20261204182529.428-1-menguomary@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -103,13 +102,15 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In gb_bootrom_firmware_size_request(), size_response->size is a __le32
-field populated with cpu_to_le32(bootrom->fw->size). Printing
-size_response->size directly with %u outputs a byte-swapped value on
-big-endian hosts.
+bootrom->mutex is documented to protect bootrom->fw, but
+gb_bootrom_get_firmware() dereferences fw->size after releasing
+bootrom->mutex when selecting the next expected request type. This
+breaks the locking invariant for bootrom->fw and also triggers a
+Coccinelle deref_null.cocci error on the error-exit path where fw is
+NULL.
 
-Print bootrom->fw->size directly with %zu instead so the logged size is
-always in host byte order.
+Initialize next_request to NEXT_REQ_GET_FIRMWARE and evaluate
+offset + size == fw->size while still holding bootrom->mutex.
 
 Signed-off-by: Omar Yiğitcan Mengü <menguomary@gmail.com>
 ---
@@ -117,24 +118,42 @@ Signed-off-by: Omar Yiğitcan Mengü <menguomary@gmail.com>
 Changes in v2:
 - Resend using git send-email to avoid line wrapping.
 
- drivers/staging/greybus/bootrom.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/staging/greybus/bootrom.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/staging/greybus/bootrom.c b/drivers/staging/greybus/bootrom.c
-index fb1fbd3f7b9..4e225084851 100644
+index fb1fbd3f7b9..ed8e974c622 100644
 --- a/drivers/staging/greybus/bootrom.c
 +++ b/drivers/staging/greybus/bootrom.c
-@@ -222,8 +222,8 @@ static int gb_bootrom_firmware_size_request(struct gb_operation *op)
- 	size_response = op->response->payload;
- 	size_response->size = cpu_to_le32(bootrom->fw->size);
+@@ -245,7 +245,7 @@ static int gb_bootrom_get_firmware(struct gb_operation *op)
+ 	struct gb_bootrom_get_firmware_request *firmware_request;
+ 	struct device *dev = &op->connection->bundle->dev;
+ 	unsigned int offset, size;
+-	enum next_request_type next_request;
++	enum next_request_type next_request = NEXT_REQ_GET_FIRMWARE;
+ 	u8 *firmware_response;
+ 	int ret = 0;
  
--	dev_dbg(dev, "%s: firmware size %u bytes\n",
--		__func__, size_response->size);
-+	dev_dbg(dev, "%s: firmware size %zu bytes\n",
-+		__func__, bootrom->fw->size);
+@@ -293,16 +293,14 @@ static int gb_bootrom_get_firmware(struct gb_operation *op)
+ 	dev_dbg(dev, "responding with firmware (offs = %u, size = %u)\n",
+ 		offset, size);
  
++	if (offset + size == fw->size)
++		next_request = NEXT_REQ_READY_TO_BOOT;
++
  unlock:
  	mutex_unlock(&bootrom->mutex);
+ 
+ queue_work:
+ 	/* Refresh timeout */
+-	if (!ret && (offset + size == fw->size))
+-		next_request = NEXT_REQ_READY_TO_BOOT;
+-	else
+-		next_request = NEXT_REQ_GET_FIRMWARE;
+-
+ 	gb_bootrom_set_timeout(bootrom, next_request, NEXT_REQ_TIMEOUT_MS);
+ 
+ 	return ret;
 -- 
 2.53.0
 
