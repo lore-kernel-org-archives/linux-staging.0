@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356352;
-	b=h3IouJuhIn4WVckwnSIMlc6LUgVEcivEUyJzBYnJozyyI+LjvbC4IEswNwEOpyG0YB/P
-	 CTp41HyQo/ovnTXrfRwavt7QknLw5LdlXmP8R7SGURhlWqN1LTcPwH0uAcUu1wKamR+G7
-	 kof2CfdOEwNKhfCpEER2lVo/BFZXLMSkfTVWIskqQTGE/apIkd7fLnuBCGLAokwi9dZfR
-	 zB1d5pHPYuwI1ZC0BDzryejhLPtLpi3SgMbPTa8Qf4Tj7lAasw8OSgIopqnHmUtgfNti3
-	 O2/doR1Pv14lhksZp32sp41FfPy5PazgeVJv9PKES23ZXX7RQcmikt7UOMam7iMzhDQ==
+	t=1796356456;
+	b=i7os68jBHsRQLl7W2L3DVWRczilIs6WIwIosMJ2rgL96gI37UKG5dAZfTf027uskc/9O
+	 +YwFWdM2El/Kr4lJf67GlO5f6oZeLjx+z1ATQvdIaIa4cwkRgvKRQIWQAfgAGjqKfDwQJ
+	 HSVsUkbHjXEgWu9RznfIaY6cz/gT/O7ZCSWMG3lJkbVLVIzazGZ9hOjeH+X+mcNYiV8sE
+	 nH36xCz6IDWWoIOICs68i7n8pOZ9njBSpBFto2Sl9vYmCOPNg2uL8BlsaMKA583Zi144I
+	 pVJnMTVPRjcXC8r9qjMrWBcqAjcFCXvZkmw5OEFlyTQvh5gZCs50hdgrYgfe0ugTpcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356456;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Cx0FC9I5cwlBynSOjNczf2HWWdWtjqL+08FM3Cv+mkY=;
-	b=FlmU+VUMcAQ4qJs7xdPIPpt4TsWCOKWraR9iLaiu0EaAaS+qm2P0vO4iBSXifrXNhgkX
-	 rVpWKWEGb1hzwaICn7v854gRDVWHy13jIxExBhhq9zjwoBZXW76iYMJVhf8ooHt7OCGqp
-	 oAC4pOtoKNp+4J2GIG7Rlt1bjr+RzUwqKKPrJtDoIEiHkhbAzgHU1EnE06R/qgvbR+Co2
-	 VYppGvB7bOvrGkOU8A6sBNkXTpVUH95jhih+2OeleDk5Fr28Ii0N6Yyq0MDmy3LOr6jj6
-	 sAsw6CpGYWGYnCLSuJseObP64u0Z4jIfXkU9ZvvEn5E4UiZEvk95HQC8JtBAuSfwUYw==
+	bh=Y0NO7uFBLfy6fM5NXjzF/VjCNaTPe8XOMWLOdd3Bq5M=;
+	b=bDvaHcYYt26WKRxSYXWVnu5dVWeDhtwYf6AzJjEQf7xrEb5Zcw1iXINZAQD7Y/78xBdj
+	 hXpRxtmdIFnRgx2MgxN6HxhvEt4mXzWBnfbHdJJPpkYb+CYcL7qShcOmEI389qsm7IsRR
+	 7mdZKGJCQG5/i2YPEM4Rcj8YlK30J052OzCn+ar4z/3gkFWuOegQUG4SVuvZZquO7yvpn
+	 e4bwPc6DrhKhN6+pq6jZOb0pCy2eS3S/eRKfx4ovsnqcFnvqZHYJh3myx9EP7X9fJNl6L
+	 0F7xzEKIuEvdoUseRyKVjqfcJ7m1JzhkS55hV04tyEC3Gobax5CJey3rq3AZvX9B8cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIOtkZah;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbPd9cHJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9B0606A32C;
-	Fri,  4 Dec 2026 03:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35413606A333;
+	Fri,  4 Dec 2026 03:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIOtkZah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1BF91F00935;
-	Fri,  4 Dec 2026 03:52:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbPd9cHJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69EF21F00933;
+	Fri,  4 Dec 2026 03:54:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796356352;
-	bh=Cx0FC9I5cwlBynSOjNczf2HWWdWtjqL+08FM3Cv+mkY=;
+	s=korg; t=1796356455;
+	bh=Y0NO7uFBLfy6fM5NXjzF/VjCNaTPe8XOMWLOdd3Bq5M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YIOtkZahRT6G+KBGEKcHx3a9p+TKWsFDF8OOZjm3VUs1S93zGHmiY7BoTmaeokNll
-	 9r6Bebejdy9me1s/hMJid7AKrqh02MExK9UfBCI7qgP7d8yMI1hnXPnOE2C92V5A0O
-	 Pa32nEslCRfTvaTeuqVYfHx6cB2peXngBj0LSTOs=
-Date: Thu, 3 Dec 2026 23:22:18 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Mark Brown <broonie@kernel.org>,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: fb_ra8875: replace udelay with
- usleep_range
-Message-ID: <2026120359-superhero-shimmer-ac1e@gregkh>
-References: <20261130182913.247536-1-vineet789thakran@gmail.com>
+	b=wbPd9cHJiZlOuzdH7Tj55rpgHlyfodTv81vfQj4xUSXA0M1uS0DrcPpPndZUjteBZ
+	 6J4Gp/+h/MoHFAmo0briTG+koQ8I7e4INofcTg2d2Na+3cIgsUBVIdBWnHUKGbIrYp
+	 C6An+dgtKprx47B9wmHyCuGptq6IStsnOY8JTSMY=
+Date: Fri, 4 Dec 2026 04:47:13 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Cc: johan@kernel.org, elder@kernel.org, dtwlin@gmail.com,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: uart: convert tty_minors IDR to XArray
+Message-ID: <2026120433-ferris-scavenger-fc4d@gregkh>
+References: <20261203144653.27577-1-andrii2014hatsuk@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -57,19 +56,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130182913.247536-1-vineet789thakran@gmail.com>
+In-Reply-To: <20261203144653.27577-1-andrii2014hatsuk@gmail.com>
 
-On Mon, Nov 30, 2026 at 06:29:13PM +0000, Vineet Thakran wrote:
-> Replace busy-waiting udelay(100) calls with usleep_range(100, 150) in
-> write_reg8_bus8() since SPI transfers execute in sleepable process context.
-> 
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> ---
->  drivers/staging/fbtft/fb_ra8875.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+On Thu, Dec 03, 2026 at 04:46:53PM +0200, Andrii Hatsuk wrote:
+> IDR is deprecated in favor of XArray.
 
-Please see the list archives for why this patch keeps getting rejected.
+Not really.  Please look in the archives for why this type of patch
+keeps getting rejected.
 
-sorry,
+And where are you being told that this type of conversion is necessary
+or wanted?  That needs to be changed.
+
+thanks,
 
 greg k-h
