@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415882;
-	b=wtf+1pZygtMCpj6UimtdgEe7Cf5WU3qT3opLSDUP3+Y88lr8CPeULdFLMqVf/spEouUa
-	 bVTwSqnQRyeHHkAZmIvs0x942sCPlaHI3n6pUS48sPH7QiAhXI7okb0lXEUXvi9qhbTCt
-	 NawVlnx/mRaY2NHUbM/uRqa2wlmbP10gQ15EMpAHoHQJ/5DXsSedBVVBhc50ZexrkYZGS
-	 guiANSK2eVvA/bLh735aSwllsjIhJLdmjM+eSFDMpKp8bBEiE+FuvmGVJmfmZWHeu/ms6
-	 uV+4pMdgJauKJ10i+GiJTMudIe+ZWKoG9J1Z0B8Glo59z0dL5x806VaFoFiGmNbQEow==
+	t=1796420840;
+	b=nqE/vlEMsLXOhtZKEpdAqcHHdslVcl2Ym1pge3Ugys8YtGPrFkSNLtbSNlJlMES0HCgv
+	 VWjKxM7vVM8Modj/wcVgB/jO2uXscY3uyh18VdJddpRb0nhaQ0XSmBj2eBZSFdE9C6IBn
+	 MrclvZHUs/y22BplHcePGVc3nCh529clp8GAOPPtukPFTHwV6FgIWKCT33KYCHu1aD/X3
+	 icnHWSlDJ4vjT3oUCJxaGBYWaw6RGdHOBbi764mpjEKvEdD8vImPdG7/R53RcJSqYMY2t
+	 vri8aDJ81mUmTaZoBFoTwW1uzQbgPjXK+BLOBNrSHjd4xOPGUKFz4SKyrKX1jWYLmIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420840;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MtDp4fiTnmCzsOm1YwRlbscvL5SFzY1P/9XIrJTmyFU=;
-	b=3PKADRnchxLfAE3WNdNvQ4GN7JVb3KHfXr4ZyHCmWu2bzsbzm0Mk3Zo9TjK6yHdJ2kI+
-	 GjMRLB+0pC4hWUerO5kvqbpJ4eqgz6jH+9IQJPTXDkdZ4rmCDJbh6adnpy9LwBWQtSOoj
-	 JbarXtQz0jj1gSN9CuNyaXJWP6ZSdNcG0G/lxVpt5ahPpPWbcROL3SwFd88cGXMP+ssqm
-	 4Rhuc0Sp2XuseyMhExPsYo2TsYQASq1xV3qiltH8Jp6YTGRcJ+4l89LOuBt6xGNm89HUP
-	 FImFrr/t9gKJFcYEQrPOEo3HkN4GnEjLi08Xvqsi9cykZp5iKZlmAWAcfFfCoAIr++A==
+	bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
+	b=ZOsfzjhsMmdOIdAiSWNKh92JeYXvMEeu2uq11+6Vt+H0R7l9uI6k2JGwQDdOXzir821t
+	 VPM8MEZ8L2qxk++pUA5WranQCKCwjcKSEbiAb35khCGtIqdtHJUegyo5q8SCS+agOm/o3
+	 hOrLUOc8pG+Igdh0+mzKJxyS7FNF+dF5DvdhIPL0iB2ai+Ozu0EbGg/zO4Ii6zcyNKM2z
+	 2Eh56RzCHVmFKJaf7MRyDJv2MALyyUNn5b2ejgb02sxJ3pyeKkq71K4Ksarl5flUU8H49
+	 bXD/b6ar7aYdumoEgAp80DehhAwef6OmpHEQHq5U1q7rflzlpiQMnIMvqH5ARkbdhNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwKWymd5;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2h8tLzg;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B88606A32C
-	for <linux-staging@lists.linux.dev>; Fri,  4 Dec 2026 20:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B88606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A79C606A322
+	for <linux-staging@lists.linux.dev>; Fri,  4 Dec 2026 21:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A79C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwKWymd5
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so1971082eec.1
-        for <linux-staging@lists.linux.dev>; Fri, 04 Dec 2026 12:24:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2h8tLzg
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2542506c88.1
+        for <linux-staging@lists.linux.dev>; Fri, 04 Dec 2026 13:47:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796415881; x=1797020681; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796420840; x=1797025640; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MtDp4fiTnmCzsOm1YwRlbscvL5SFzY1P/9XIrJTmyFU=;
-        b=GwKWymd518IVL5rkHeVMT+bxH7iMGwKKOsyscj8zXm75IgMA/U+QPDF91g3lp+m1Px
-         POFdEq615tMWGnzhxguVRi+w3c8qf5+xGpb7mWwjHkPefiGNy+7kkIVJeXELxTDEkkgV
-         9e3GDIuN8jKBSiRfmAkP3DlMSjVFcqwOh7ENI6vYhKaGiZTtgQBMP8s1szJxYzTmiU2I
-         mLerhnJYlBGQxeKW1GWCC0Lk7O9LjOE5qSiWXsX/s2SyJ8hdVoP96oYHm0DOH+7TTVwM
-         x/27Sdt2Uca3QmjzCld0uxi92NnlHvgpHSuvRfLLbL9ycD3U+rqyIS79SG7KO7kT22Jb
-         XkPw==
+        bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
+        b=e2h8tLzg2suWzzL5DV+WXoef69GvDfGlsbLntHVQVXiw1ciFQQKfJpub9JeJlT70J1
+         Ngk15vlJLqQNipKCwobM1GsexRVLDMnBVj9BqFIM7axScG3mcb092d0vHWp8NV1GB3Zx
+         +XSAQepYw3Aczrb1f+fjG3EbeJ+tomv4Xg6m32tzE6jnGL4o00OfpuFt4Vsk8MOJBI8A
+         dTG7b2Meyjp/NuI9O16X8J0piu2tmi6QXOrQeBXpgImOqUA7YRRVe/b6f3cMJub2DAlC
+         QAyZkrktgpEsGDE7XPMJJx/rpGl+/EwLyTi0nfNIyTtGW5sryng4nohPc/DM62Z0HBlw
+         n2AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415881; x=1797020681;
+        d=1e100.net; s=20260707; t=1796420840; x=1797025640;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MtDp4fiTnmCzsOm1YwRlbscvL5SFzY1P/9XIrJTmyFU=;
-        b=ZbpO34Pv1xDxDxS6I/BEmbMVnvH2cS40OZIwYUAkSGMPqq3ex76fM+293b5rnBXByG
-         Q5HGuv+FYqj3/ryISZfCyXJ4fco6EQKKQh3RjJFu5MlTxT5SMyukOQjWXroFwRobTl0B
-         /kvj3b172HFrYlCpNEGYOD2SlqtWHVh098aSR/8Ee7H1KEgN1TDrW5z2QgCNNbHo/kbc
-         37cBKdH5jBSDkWhbVEFh21ycCxs9VI22kl4NGsB/AVVbF5HCCMqC/bkiDMw+gnLC8n0B
-         zHPIwUUTuGRa+2pDWHUiDB+11jznabGY2LTcXNQKJ77//f1Tpsuka6IFFvbSwJ4/dSFN
-         2+Dg==
-X-Forwarded-Encrypted: i=1; AL+hErHFYewaL9JZWiTVdoUBb1nmy1XMLaI1srxfDrsr7V8noIFelnQVBCpDJKWaWOqSlU/HNeC3gxhaBPuF8qOQ@lists.linux.dev
-X-Gm-Message-State: APuU4Z81m49p4UovDfBrZj8hj2u27zGSDIB0C5y89YRJPoJMCPOEXmyA
-	Pz90kZaqhaWSi/FqZFpPIvM5mLctM20H5GilXRenllCJl/YWRHQh7pgJDXxywF+u
-X-Gm-Gg: AZFdTZfWQOymoJm9OaPZcksK91/dsvqk2vXkgpl4AV/f8YAJDl+M7PQAGPh4RwHqKiM
-	E+m6k1g2mYPs02pKNi8N8yW7FVIBvanarHwMUuQWLY5aBSAeKYE1xpTZd5T4acFTnSElT0XHLOv
-	zYA6Qmd10PwmESinmeqvrgPI+J9VZ02W9VnoYLp95bz4dh7cmU/bch2UHTw0kUyG2Wuxtl2nqyu
-	RAXYPalG3XtC4HIZmsPYjJnxQcUlN+1t9dAqgP/YFhY/+q88nUAKZcKhm3LkSImwK2Hz+hRvey8
-	EZXYdMoClMVUoIlKNIlHVY6/BEFvZfFvJOA3SC8dkAHs+xlpTj0PnQehXx854R4RfLj8lhv0Oba
-	PHHOUIuAv8hkuYc9OS+hPAnRiBX8A1GgdMBxItteuQxrimO01wTmhiuBoNl4bqmi7iw+0BT4qfe
-	Y3m/ogbNUDLkcUbnoW+FVevt8n4Y0DKot/XL/37jNtSHg7lIUjtVBvzA9L6Nuvwv/p+8iD47isq
-	LvOxSC8rf88DskUJJW0EH8BnFrGVFGyRb9Ty22dQ10Afk6lHOnkYW2K8IAjL8Yz4ulUCjmGg1hQ
-	1YJ7mPp3M7TwFHc7HwmUVIpHJBygHFk/K05s2jKBmyA/Q8Ilf16h
-X-Received: by 2002:a05:7023:e4b:10b0:1b5:5a81:d388 with SMTP id a92af1059eb24-1b5d706415amr2643414c88.4.1796415880967;
-        Fri, 04 Dec 2026 12:24:40 -0800 (PST)
+        bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
+        b=Z8xwOJ45CVQXuoVY1z3yfbJeFrIiYwvZnfM/Ir9v9LcuxuoHmn3KiA2yebLonQyhvS
+         5fwWP4oH13g2rXozmTtULIX6XwCXgVMgqytWRQJB+1+ez4pz/96lXY4gVwKCDqGVcD7Y
+         tJ6Eq2U//w7xSxnjlsn+kyMzVZdgtGFmusdmTamOGyeu4IT0D7marMWSEavSWbnJ47HH
+         InNIV6xDW9lvaOX3DQINwoYrqAqp7hDUnYGewVqi0wi+EX5JV3XVR67EqkNsuaWtytpB
+         6/OXZI8JGd0/VmOztIiR3U1szUeh0HJtiniiHdoRcDmOLJkP8UNMNEOzUtWDLdChxcjU
+         9v4A==
+X-Forwarded-Encrypted: i=1; AL+hErHtX4e3sI3CeBf0x2OVeYK42uU+T4GI6VwfdLKUuPJqn8JazFMyoTNUOOiRalrkJEylgLz4JguZrgW3eUqw@lists.linux.dev
+X-Gm-Message-State: APuU4Z/QgR9FieA4H3sIQPr8OmZrS0Ki0oTX/JKUCRwFvo0xQkdlqY0X
+	rE56X/WiLdlH+afvK+vjVn67N0hR6DJk4qmbU7t4fq1GLxLOvbbNLZol7BxwrZNJQBg=
+X-Gm-Gg: AZFdTZfZwB6QmdBF47E3xu31N8c6fI9W+tfSoA/K6QOlNjKn5Ru7lUOHlBAxb2jihCV
+	Vbmb9kNJ77j/DnR4JR55qogpKfcVv0o8+ICJnVS6vTiclGeQ0BzGc7u2JoKgJjw07UHD12yhKqr
+	V3ZYMV1HAqgqCeoXXtQAHki70KCuPm/VH95vTINSum2ZS139zjOHmLQiHCmYYcs8ZPm0835mCjc
+	cIrSmP5RA9YcX5bbsyEKzeUggIClYUex/TLUtDe4OyUZUGzHzKLmQ440p9LUvGnkLVZmVhpok4E
+	B5R0D7JZFUMf6fMl8tkW/VbjaMyH3q0Ux+ftJsfGsqNBAfGlNN7d+L6Nfp7kgkiikgprQWZyVMT
+	E3BFMOvu7MHLUH+EcInuh8zLAZ6/PlpxsXWSL33Rx5SOrDxwBWOfZ7t2T3K4LZeII5VLXYI8pWw
+	3eC4vA5NXSsGhBBT4w0li1LEFyK1LKMzEKhQUWTW74E4c4gnZlEkxsh2vC4arW4eulKgfR4EsGN
+	78n6wtUnwiWcdHURXs0fWLOwzQe7HSVeqUT91Mlzy6N2CsdXhRvWT4XU7HQP1qFS7yWKCGFDoCa
+	4ZzPZnBCz0ta4ytzUwHlh/YDG66aD0I=
+X-Received: by 2002:a05:693c:65d0:b0:387:43db:4d5 with SMTP id 5a478bee46e88-38751fc0860mr3203957eec.2.1796420839347;
+        Fri, 04 Dec 2026 13:47:19 -0800 (PST)
 Received: from ubuntu ([2804:2728:23b3:7b01:d70d:b61c:7225:876b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm9686028c88.9.2026.12.04.12.24.37
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm9868998eec.17.2026.12.04.13.47.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:24:40 -0800 (PST)
+        Fri, 04 Dec 2026 13:47:19 -0800 (PST)
 From: =?UTF-8?q?Vin=C3=ADcius=20Bruno?= <vinibruno.dev@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Rui Miguel Silva <rmfrfs@gmail.com>,
+Cc: Vaibhav Agarwal <vaibhav.sr@gmail.com>,
+	Mark Greer <mgreer@animalcreek.com>,
 	Johan Hovold <johan@kernel.org>,
 	Alex Elder <elder@kernel.org>,
 	greybus-dev@lists.linaro.org,
 	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Vin=C3=ADcius=20Bruno?= <vinibruno.dev@gmail.com>
-Subject: [PATCH] staging: greybus: light: use sysfs_emit() in show functions
-Date: Fri,  4 Dec 2026 17:24:23 -0300
-Message-ID: <20261204202423.92623-1-vinibruno.dev@gmail.com>
+Subject: [PATCH] staging: greybus: audio_manager_module: make module attributes read-only
+Date: Fri,  4 Dec 2026 18:47:07 -0300
+Message-ID: <20261204214707.152059-1-vinibruno.dev@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -103,46 +104,87 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace sprintf() with sysfs_emit() in the sysfs show callbacks
-for fade_in, fade_out, and color.
+The name, vid, pid, intf_id, ip_devices and op_devices attributes are
+declared with mode 0664, but none of them provides a store() callback.
 
-The sysfs_emit() function is the recommended way to format the output of
-sysfs attributes, as documented in Documentation/filesystems/sysfs.rst.
-It accounts for the PAGE_SIZE-sized buffer provided to show() callbacks
-and prevents buffer overflows.
+As a result, the files appear writable to their owner and group, and a
+write passes the permission check only to fail with -EIO in
+gb_audio_module_attr_store(), since attribute->store is NULL.
 
-No functional changes are intended.
+Set the mode to 0444 so the permissions reflect that these attributes
+are read-only, and writes are rejected up front with -EACCES.
+
+This changes the file mode shown for these attributes, but no attribute
+was writable before, so no working userspace interface is lost.
+
+Compile-tested only with W=1; not tested on Greybus hardware.
 
 The commit message was drafted with the help of an AI assistant
 (Claude) and reviewed by the author.
 
 Signed-off-by: Vinícius Bruno <vinibruno.dev@gmail.com>
 ---
- drivers/staging/greybus/light.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/staging/greybus/audio_manager_module.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/staging/greybus/light.c b/drivers/staging/greybus/light.c
-index cab02b5da867..2689f9a7524a 100644
---- a/drivers/staging/greybus/light.c
-+++ b/drivers/staging/greybus/light.c
-@@ -173,7 +173,7 @@ static ssize_t fade_##__dir##_show(struct device *dev,			\
- 	struct led_classdev *cdev = dev_get_drvdata(dev);		\
- 	struct gb_channel *channel = get_channel_from_cdev(cdev);	\
- 									\
--	return sprintf(buf, "%u\n", channel->fade_##__dir);		\
-+	return sysfs_emit(buf, "%u\n", channel->fade_##__dir);		\
- }									\
- 									\
- static ssize_t fade_##__dir##_store(struct device *dev,			\
-@@ -220,7 +220,7 @@ static ssize_t color_show(struct device *dev, struct device_attribute *attr,
- 	struct led_classdev *cdev = dev_get_drvdata(dev);
- 	struct gb_channel *channel = get_channel_from_cdev(cdev);
- 
--	return sprintf(buf, "0x%08x\n", channel->color);
-+	return sysfs_emit(buf, "0x%08x\n", channel->color);
+diff --git a/drivers/staging/greybus/audio_manager_module.c b/drivers/staging/greybus/audio_manager_module.c
+index dc90cc2d2308..ccd8f0bb84fb 100644
+--- a/drivers/staging/greybus/audio_manager_module.c
++++ b/drivers/staging/greybus/audio_manager_module.c
+@@ -79,7 +79,7 @@ static ssize_t gb_audio_module_name_show(struct gb_audio_manager_module *module,
  }
  
- static ssize_t color_store(struct device *dev, struct device_attribute *attr,
+ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
+-	__ATTR(name, 0664, gb_audio_module_name_show, NULL);
++	__ATTR(name, 0444, gb_audio_module_name_show, NULL);
+ 
+ static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
+@@ -88,7 +88,7 @@ static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
+ }
+ 
+ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
+-	__ATTR(vid, 0664, gb_audio_module_vid_show, NULL);
++	__ATTR(vid, 0444, gb_audio_module_vid_show, NULL);
+ 
+ static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
+@@ -97,7 +97,7 @@ static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
+ }
+ 
+ static struct gb_audio_manager_module_attribute gb_audio_module_pid_attribute =
+-	__ATTR(pid, 0664, gb_audio_module_pid_show, NULL);
++	__ATTR(pid, 0444, gb_audio_module_pid_show, NULL);
+ 
+ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *module,
+ 					    struct gb_audio_manager_module_attribute *attr,
+@@ -108,7 +108,7 @@ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *modu
+ 
+ static struct gb_audio_manager_module_attribute
+ 					gb_audio_module_intf_id_attribute =
+-	__ATTR(intf_id, 0664, gb_audio_module_intf_id_show, NULL);
++	__ATTR(intf_id, 0444, gb_audio_module_intf_id_show, NULL);
+ 
+ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *module,
+ 					       struct gb_audio_manager_module_attribute *attr,
+@@ -119,7 +119,7 @@ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *m
+ 
+ static struct gb_audio_manager_module_attribute
+ 					gb_audio_module_ip_devices_attribute =
+-	__ATTR(ip_devices, 0664, gb_audio_module_ip_devices_show, NULL);
++	__ATTR(ip_devices, 0444, gb_audio_module_ip_devices_show, NULL);
+ 
+ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *module,
+ 					       struct gb_audio_manager_module_attribute *attr,
+@@ -130,7 +130,7 @@ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *m
+ 
+ static struct gb_audio_manager_module_attribute
+ 					gb_audio_module_op_devices_attribute =
+-	__ATTR(op_devices, 0664, gb_audio_module_op_devices_show, NULL);
++	__ATTR(op_devices, 0444, gb_audio_module_op_devices_show, NULL);
+ 
+ static struct attribute *gb_audio_module_default_attrs[] = {
+ 	&gb_audio_module_name_attribute.attr,
 -- 
 2.53.0
 
