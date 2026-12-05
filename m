@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470043;
-	b=hudP85f1/MiUQYJJhT5w4dg5e660GFmB3jvpfMs0V1zQnN24X3udNRtOp54ys0GIaOA+
-	 vrJFzLUhk+8CaexasoFW1YaXNN+YhZgRMKzMKRdZGSatQlFtl56t5b3x1pw1IC+ymfbz4
-	 OHxwziPXX7J5xXMzzw4MdbCByHCWZWkSCWWN2zgtT9vSl0gfNm4Ob37bNStCX1f7VQpaI
-	 J9ZiMCMBbOAcoofjDUtDfgQZhBzSmKPYP3KvHRBRbbhExBAUdR4Q2VDIS/UNsf0WXH9+b
-	 buJWq68/8SdWhbDTNCv+QE3NT88LsBa3ib+yiTt4iX8qOPUwo5iAXpuxms1PU9EU1Kg==
+	t=1796470050;
+	b=OF847qMvwOet8OY/RrKk96ehoJUMCNCRwGzDHuF+O3oVthYp8CR6Zw5lhRz25wdIfEva
+	 iwQHsPu1UVuZnYIpM6E3em5+R2a2c3g2LElhS0rqkzQm6TRL+uzquTGvA9Ko2Ytw050Ak
+	 6V3IBIeBvzjPGIHI0B2MqsR9n8rDzJpswLeBQx7U8hmXJmfFUmkhEPdZ40vcqrr3Cu3vG
+	 dO4ybeCb8EIwpyaVB/0RvVqLOxV5MRITSf8Tzrql3UuKPpqDWC7PfGUb3Xu6A1fu7Jl6N
+	 JI0QJkjRtmMnr4X3vzC+jFzLCcD/UKl8HJirUAO9hzs71juf5TFUTDEveoFPcESH6IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470050;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=js1OAmP4Na0gtqg5kT+Q7US8w22Xwwx0af3JUF7f+bM=;
-	b=2m/5OmAQj4WVcDi1ktMsYd47dj/TIFEFRmkz2hZGBF4LOnh46kx2IuxDP/eiLfcoPyLF
-	 8Hl2rT+qHF0Q7EdMvB2wibS0aq9XJZZy1gjSgboyLUxsLRVitVrtmKb7FH0MrNzm+phMx
-	 L2jjXYorOQqYO/viO/K7Kabo5WuC99omvyE3AoNHm36pVAjg0nBHFC2prJkGuKjVGR4Hc
-	 6JVzx9j3FADh9mzok4YwrN+Q0T1Lm5sPUyZK8WnryenOQvaMmU0nK8nprqthbjxzHCI0d
-	 xMAnL2d4ZF0nrJroDNocyp+SUXC1GqyIQENet8YASpJT2bK7izC+UsKP8l1zdTZkMaQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=nDbH+C9B0tw5wnInxPURwd/+Ppn2nm5GKAmCNj/NHTg=;
+	b=I4+J0UNTLRK7uQxOmleqMSkyQJRXRWqQZT80+V4bS2wzEeHKAWUmbDfl52lNTpzf2mTZ
+	 ERZhCQvSNlNMK1jg8lRbPOvkBv9927c/tf9C+LUUcj7SnDB72e8yXR26tC9jlhZTcEr+D
+	 HMrtfvLgT+6n/2YiQDlZnIg/XsJh3CbWgOdbOzIVZ7rnhXIyAhjTzVDFTlL/vxu0KutSM
+	 b9hadmRrQnTo3mf1OAw0VdVW3/QdA/YkU3gkLzVSa9CQtxmcTomNUw1KTxDDZf+m5VYkt
+	 5y+hErPV7rYslFMW8WjtoR8+3Sb7QzK8tuNF64qQZ7h3aHo5r8QPrUc6vyo8yzAX+Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ph0BEWRw;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5WSxf9b;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63983606A322
-	for <linux-staging@lists.linux.dev>; Sat,  5 Dec 2026 11:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63983606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CC9606A681
+	for <linux-staging@lists.linux.dev>; Sat,  5 Dec 2026 11:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CC9606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ph0BEWRw
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso1097820a91.3
-        for <linux-staging@lists.linux.dev>; Sat, 05 Dec 2026 03:27:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5WSxf9b
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e47347279so1215995f8f.1
+        for <linux-staging@lists.linux.dev>; Sat, 05 Dec 2026 03:27:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796470043; x=1797074843; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=js1OAmP4Na0gtqg5kT+Q7US8w22Xwwx0af3JUF7f+bM=;
-        b=ph0BEWRwhukGWOTGEpJRU4/hSI2Jfs3PrNkgxdyFXSPelpCIQJcETa12eCRE0/0CNL
-         Fq4pRRAQgwNBZdhfz0zL6dHWo3c26evaJQLPwW0U3ZQsnoWIl3RCE6B+CQAAbzohHIzi
-         NZFIccklYiKnnoYAQUA/W6q7e+PSigioYey7ggSWBICIL/S57ZtlbOIWRSHTjt9cEav+
-         niz4h1CBUWlZUN3YHi5JU6HpwmtaCHPuQKDFEDBYjzZTT5xfMNNV/ink5Mnh2O3Dk7r9
-         XW8Ro3lVzVoQ3On+1c1rtBQ5gZx7QZnjPQneFx8Z11oygZVOPIO9+9wp1wn21V45kshR
-         1yEA==
+        d=gmail.com; s=20260707; t=1796470048; x=1797074848; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nDbH+C9B0tw5wnInxPURwd/+Ppn2nm5GKAmCNj/NHTg=;
+        b=D5WSxf9bULFHJ9DdqUom9Tv0rEmjP4FLi59DVdh2rF4eX92TKXsp7Jp+9s3tv34s29
+         hLORILVKzJRdS9OZwYdWle7J2xzVyASgiE8H5JEeuTwY02gIU2ixTCQBkAvraI6rvyvQ
+         djedH2zDNM97oMRKOmNPzjN28Lulo7l1BsJY0RvsGp6XPS7N5LwHdp2SC6k1rwCfOVQI
+         11gdolmDjQjICgBGj0y/cHrTB+zIvY42aX2cPfqYtR19hJEz/tetqZzr3v0ceBzCW1BI
+         YaFuV8pLGhKdRi5moP7EdjR+jdVuJL3296+WY88TMunu/IEcY3nft0v37/SRQ8Fe0d6l
+         xWgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796470043; x=1797074843;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=js1OAmP4Na0gtqg5kT+Q7US8w22Xwwx0af3JUF7f+bM=;
-        b=JFjcn74v2z7WNLIwrsmb0EVGKzmoJL5p1uMiW4sx8JqLvSug3Q1nb/ZgDujvGCtvGM
-         u7vTwfdHKtrUCgtnBTnF8Ohs7wvPB2hRPULSMeB+FpEOCgXQC5pPhnQt967KD3FPjc0U
-         c0lJOfyvZBYyRq/UaBjCY3dLpE44IPGnycaR8o8BNi6QORi0OFVgvy66T4qB2U4jBYmW
-         +MdcU+WKydXMM6lFAhtBkNMGFASNbLtJZIypSFiE8Yl3NMhaOrU6T8iA4fxDHPJmOe+Q
-         nclY61zuZ6416umj40IHgCVqQ3+WMieT1plL5Dw7Ujg+4kq+Ok1ScEWI1wQoTeyqz2Hl
-         M+qw==
-X-Forwarded-Encrypted: i=1; AL+hErGvFca4+i/INL6qTkUp692WJw+HOuS4gWwmsDv7S4EeEg14Oa+YltZRtuu9XMMK7DUA8vYd/e/d8MyGqusZ@lists.linux.dev
-X-Gm-Message-State: AB4q+uHMxV9iQvHrEDqwbx+o2LWFWeVU1tVIys8yzxalu2GRVCmtLoUl
-	OKwsN/qtqbfjN01daNg86ciJpjX1b4PwoZiMwu05rak3zyzryaEq63WI
-X-Gm-Gg: AZFdTZdjsZXYH9EDhdoegneul+DwblZ4N/6aSrpGguKbgaDHBSd2hLU4LWOItruEuSy
-	H/BNj8VIWcSc0TdHFeli9yUQdRNVM3Hv9bqZONXUWigl3srfIUSliIAG8wXrEFTSnxaUKNG1Ug+
-	+dh5qAccVTTyVS4wzPTCGPfTTeYitrOPjBKc1svxmjf1RW8IcgaIUpEVIX3qevKMNmRBc3GolH7
-	842xUGGTB0PCDsgPKsPN3Q4IHNHUFWLiYkHSZ9Ys5p64OOpv5p2Cetm/TM8zYzNIdqYyDuLUGMY
-	8aIlmFVdcESWjhzzOUqBqvjpZA+6gTls2i3xjPN80zZmQQxUbdOAGu/5wKE7ChCI+j2hEm5V73R
-	7YFiVgeICddotCsLU4kPdbbwnai757OJ4ttO76aD/wrkCDbGluQlS1IZuCDstuaCvCWvJrq8wiP
-	zY23kqBAQACnQnwr64e/X6rtpcBaqK2f7pfxEjYYZzB/SBfTsl481At83JLwkWuhC/jCZTAgiSL
-	UxQ6+3FPRmIOTGBCGoLnm21fEM2DxsV67Yxs9XfWaWlj4P0IuxINricuvr2opwQCFaj9BcjCOCm
-	FxKfsO+hhhwMDOGyeNk7MHR7i+Um2A==
-X-Received: by 2002:a17:90b:4f88:b0:3b5:348b:9322 with SMTP id 98e67ed59e1d1-3b5e0605411mr4439773a91.30.1796470042702;
-        Sat, 05 Dec 2026 03:27:22 -0800 (PST)
-Received: from archterra ([123.201.215.116])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6321a2ffdsm738836a91.0.2026.12.05.03.27.18
+        d=1e100.net; s=20260707; t=1796470048; x=1797074848;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nDbH+C9B0tw5wnInxPURwd/+Ppn2nm5GKAmCNj/NHTg=;
+        b=P+WGOodLbxkDZYmGuC5Gvt+T/q5SaBG0A3srpiqj23S28u7PXSZy1nkyaKAcAQaz7h
+         eDb/fcKecHShNU4tzyorxZhy0cxf5fS2w6ZxMwrXeHmxVswdzSAtzHoJIJA84FMh4ltf
+         lTkvIX/KSLU4AC79uMitN62wKmt7rNWSLMliig1L/oaVosmQKFLQU8BBYMmqyfEIESfD
+         Dsnvb7ZahN3FJShbU0n3+HYU/mXwftrBYJWoPKIZmoOCQPTf452wFo3uHfarRrjVGeic
+         rxEI8JZ6G/QPpAtuLabql0FU5Dwe7FGskZRvQLdIMLKs5YwDV6av9/zCnVF9gRvQh7Bx
+         dfcw==
+X-Forwarded-Encrypted: i=1; AL+hErEizf7xKFy02lWgXao5VyTk6HbzoTGkeNBqaImG9vqE9RIuKhBexCu25N2UnzWjVnVuYwFUzUHe+Q0/inH8@lists.linux.dev
+X-Gm-Message-State: AB4q+uHHr0DKYTz26JPHaM3DaSLMY1vCZWtg7kp/OMrhxM1+qEXaQcoo
+	RqkNxfrCVnxvosz/F84ICm3pTA5H9g0J0H8KpDVSEAK7z2HqXqOisJdZ
+X-Gm-Gg: AZFdTZd+l6lZPqm4nK4xGbam4SFmtbOOMxbMseFPNWXEkCLN1FeXCB3COmC2lV8MHiH
+	opVeQq7gtwNT6YNHopouKXv2BGN4YXnY7yzdba9lPFeTbXMU3zKfj5PceTD5GDsU7d6eDqSvS9M
+	7O7NMLruqQy+i4pQDYKs3Rimjfu0vfmLQo1rqMkSs9rnOeWMfjTAiIT3l+cBwx10lu7Nl5ELUdz
+	/ZzPLWi4bDp62buv1S3if9mVZcGmI/XY+CclQL4InevqPz8sk/Kkuv1ozi4VKlveG7JphOCiivc
+	7cM75beD42oNJjZvqxpi3RhgMtvaLoVXVBdnIPJbpTWd1UhemGG254sH6iHnTypdHCKeM+kjah8
+	/89ZXqebwWUaYFV5H6482CgOCTFrnNNeELK87Wl2GkDNI2ubJ9yAz63GoKVHvPfHvDQxMQJxVPS
+	3lqe7Viimx4AmaOjy5U4aFDXJcQIQpJmlcn2GK0mcGelChtvwu5D3iV+P2qCTNU4PpoPO5mQL/q
+	RfcqVe4yBOQ5a/xUF1/T3CYM2XxurILmhqgMeNlKS3t7HrCf+ZzAn+vngFEQIKB4Vyo2/gRSb/b
+	v6j65tegkeEbIx56ox8Z3v/nMfJIZaRx7fembbJM1K9Dn9GUt2PcUpH3lJJGGl/2tY1eAiln0Ri
+	gvXPPgTpLrr27FDjE1fnoBuz2TRqGik4532QtRnIFHYtHadpoFTv1SjlDXZqcfiXHuEfzJJKoWf
+	YcOy35SJbf5vQ=
+X-Received: by 2002:a05:6000:178d:b0:4bf:2f91:dc71 with SMTP id ffacd0b85a97d-4d1e9b208e1mr10058490f8f.42.1796470047836;
+        Sat, 05 Dec 2026 03:27:27 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad349sm9993677f8f.16.2026.12.05.03.27.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:27:22 -0800 (PST)
-From: Arihan Bhor <dogestad24@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: ovidiu.panait.oss@gmail.com,
-	error27@gmail.com,
-	gustavopiazdasilva2102@gmail.com,
-	singhigeet1729@gmail.com,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Arihan Bhor <dogestad24@gmail.com>
-Subject: [PATCH] drivers/staging/axis-fifo: fix formatting issue
-Date: Sat,  5 Dec 2026 16:57:09 +0530
-Message-ID: <20261205112709.106964-1-dogestad24@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sat, 05 Dec 2026 03:27:27 -0800 (PST)
+Date: Sat, 5 Dec 2026 14:27:23 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Omar =?utf-8?Q?Yi=C4=9Fitcan_Meng=C3=BC?= <menguomary@gmail.com>
+Cc: Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH v2] staging: greybus: bootrom: fix firmware size
+ endianness in debug log
+Message-ID: <axP1G5oHNZeY6JiE@stanley.mountain>
+References: <20261204182526.414-1-menguomary@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -99,35 +102,35 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204182526.414-1-menguomary@gmail.com>
 
-The issue as reported by checkpatch -
+On Fri, Dec 04, 2026 at 09:25:25PM +0300, Omar Yiğitcan Mengü wrote:
+> In gb_bootrom_firmware_size_request(), size_response->size is a __le32
+> field populated with cpu_to_le32(bootrom->fw->size). Printing
+> size_response->size directly with %u outputs a byte-swapped value on
+> big-endian hosts.
+> 
+> Print bootrom->fw->size directly with %zu instead so the logged size is
+> always in host byte order.
 
-	CHECK: Alignment should match open parenthesis
+When you're writing this commit message the only thing that matters in
+what you've changed is the s/size_response->size/bootrom->fw->size/.
+The change from %u to %zu is really sort of an unnecessary detail to
+mention and reviewers maybe will see that instead of the important bits.
 
-	#249: FILE: drivers/staging/axis-fifo/axis-fifo.c:249:
-	+		ret = wait_event_interruptible(fifo->write_queue,
-	+			ioread32(fifo->base_addr + XLLF_TDFV_OFFSET) >= words_to_write);
+I guess where the line is, if reviewers are going to ask about why you
+made an unrelated change then you have to explain it.  But if it's so
+trivial like this it's better to not add it to the commit message so it
+stays focused.
 
-Signed-off-by: Arihan Bhor <dogestad24@gmail.com>
----
- drivers/staging/axis-fifo/axis-fifo.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+But it's fine.
 
-diff --git a/drivers/staging/axis-fifo/axis-fifo.c b/drivers/staging/axis-fifo/axis-fifo.c
-index 3aa2aa870ea9..13a4f329a2e3 100644
---- a/drivers/staging/axis-fifo/axis-fifo.c
-+++ b/drivers/staging/axis-fifo/axis-fifo.c
-@@ -246,7 +246,8 @@ static ssize_t axis_fifo_write(struct file *f, const char __user *buf,
- 		mutex_lock(&fifo->write_lock);
- 
- 		ret = wait_event_interruptible(fifo->write_queue,
--			ioread32(fifo->base_addr + XLLF_TDFV_OFFSET) >= words_to_write);
-+					       ioread32(fifo->base_addr +
-+							XLLF_TDFV_OFFSET) >= words_to_write);
- 		if (ret)
- 			goto end_unlock;
- 	}
--- 
-2.56.1
+Reviewed-by: Dan Carpenter <error27@gmail.com>
+
+regards,
+dan carpenter
+
 
