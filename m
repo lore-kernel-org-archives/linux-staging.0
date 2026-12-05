@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455701;
-	b=FmhWxMu2+goFODzYYXZvwZb9zi/udpTzHQYXy8QVMnIBxiCNKzUwIH+l9la2U90JgXn9
-	 NlOYUID5G3uXeKuFKplbajFEd91bCkykn3szjqS08cI36kGvsFAEcDTJwwhm3YJVEGCOV
-	 sCa687xliczw8C7iqCeALslfI9vAsiYbbqj1Zzzef/CPh2b31HXVTMQY4MylrN/2vpdfj
-	 egspdonCbJ4GdgDom7U3ZoLYd9R578vdzs3ZGgw76kKFZvs3LRNC/5QWaoI1G+hSr8n47
-	 Xrb/k9RiwUK2S5KxmPGTzVaPc0uj/s07YfFesgYlkss7E78XfMkqiuUeWo2UXAjK6cA==
+	t=1796462350;
+	b=GCMIq1qigWqIGM0gPmwup2WMI2zL1ajaLq+v5CuFD2dVrCVrqK0Q2QZFUDTJzIlJ7Th2
+	 b1SGYKiQa2bf3CfCPOQflbuR890V+RGHvTzl6S8jPd9mtP8GL0+e6nUDUshaOq3xSyZ87
+	 FIdTnMAlgUjuTERec1jNfRdxy72U/1vSXfCTZ0m21OEv49gpxS6b+rILjuT5b9uDuq/vY
+	 9Vw+Ko0bu2/6hCylVPU26WpQDo7jUDnDvYbJJDxBAaqGSDgaH6LEXK/1ZA+6A1miBgDH8
+	 DLzVJgpmPeAL8Jow9cvffx7LWkFMshuKeLJ6oiWmHtDo0G66xgR55358lqxuqiu/5lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5n9+v6j4/cnJLiAmRReb3TYynX3CkInUOqIeMUIVNfY=;
-	b=hQBsqfImdHq2IdCLLuwoYDLSaPZjJzZCOaUqxKBHi2JQtueA116x+TqsIRyN7vnwlqpL
-	 nRtFpl31dcYglkdQtOg9bRvBgyRzawFTQ0BuIdtmnmDwwNVypBVEsGgSs1vQpw5W2pQBb
-	 V3FJ1mQi3C/IzJO0YTR6Y62hVQincnfcw5xz4Gpf8rXj18xbR50Pzs6MbFlFAiB7E5djf
-	 qwiDwxTCGVWkoib/g9bTSxdeYNVLNJx0QKT+J4g0515ajPGhQ4yujwsh9c7/CyXlLep4i
-	 ZbO+/OGwQ5jiwWorCfJh87kvCrva1nwaFJ4RvIIvZgC6bB2woNyOlTkWhKLK1+EouQQ==
+	bh=Ahp8ZfeuBvTupN2GQIGyUl+i8wESidfHfe1O+69K+18=;
+	b=WFUnUz67B0rGFEzxFZLjhZ5v5e+bDkAoJVEVESOleWZFEmyfwalCa9j7oti7RRnDcGtM
+	 bqaT2f7GMuJvohG8sCoXOJHxFT/6/5o+K+Ac2emswcpsG/YxPc0zl4frqfvddIjZ6NUBj
+	 DDFKxrmEeHNGZsnSgc2QPQcEfmxpFm2fr3jlPF80yR5egSR5nF67KGLiv6s5MD9HJZJsf
+	 1GBUSaLZrhQrzYrOM5Xi0IDwJZQk9G9I5ONz0ntyYX3vOSVr6LLKlbglrZM0+b128vUX9
+	 wHvZm2Vulzf/hmFOZBQKwDzJQNaiyg/3ScBeJGvXqRUK9JaQH1/8jCJbjdREtqC75nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgtghgAS;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQ9daem4;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F182F606A33C
-	for <linux-staging@lists.linux.dev>; Sat,  5 Dec 2026 07:28:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F182F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F863606A330
+	for <linux-staging@lists.linux.dev>; Sat,  5 Dec 2026 09:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F863606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgtghgAS
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3820554eec.0
-        for <linux-staging@lists.linux.dev>; Fri, 04 Dec 2026 23:28:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQ9daem4
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so160193eec.1
+        for <linux-staging@lists.linux.dev>; Sat, 05 Dec 2026 01:19:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455699; x=1797060499; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796462348; x=1797067148; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5n9+v6j4/cnJLiAmRReb3TYynX3CkInUOqIeMUIVNfY=;
-        b=FgtghgASpO6ZkoiXIPJ81kSTeaYqziIyW69TfRJG/TAn7towwgZjU8/xa/Wyaqatrz
-         QXlXEqRUiQucNRLfvgbww65thOQ98BjhyvJ9/cD6KLVtV77xg25cc2QMnJuXtgZIuHba
-         tIYtPiYVdRD0j79dTXpdtt/UpVdl6h9j3rXpf5Erem6RfDo7oU1Ga99/DpQX2vZ9gbUC
-         lAA0boY5g4d8IXYH+MGr7eIpucwBG/7Si3HGx1UVF7ThOSL0ssMuuIuPywE/9tmCFlrT
-         n0Hjy+Rj27J9fN1rI9r7kIAsNnv8sMOqpMrpdUY9zfa9OTAsm3OlBzX7fTdO0OO5baqj
-         njVg==
+        bh=Ahp8ZfeuBvTupN2GQIGyUl+i8wESidfHfe1O+69K+18=;
+        b=aQ9daem4TLwFZhkgq2Z1c2knc0qHrh0/6DZMCZGQAd6u0jUtkUP6lR6Je3gSba2SPx
+         ulw9mknTNHeYhcCQvudd3LQAXztCRYD8bQzhLUFnxSa/uWV9mX3pr//p5LEpDXUwT/5x
+         AGGQVXBLWsF/JQt7YQrZf7MQWGQdo0d8sDKDDlARfIcHex1Qj44x5e9RTuWu6pWLzFaX
+         v21Sqg3g8I77HB/H1dw/lpIRup7v7fyOSmzokpZYGeHd3+qTpAPNTplwnqOqqY0HTA7H
+         LjF19beD5Aki2zita3N9L+mootMHLk5EgSH+Zb0cfZEPPV/S4XpRZHpG9DKCgecdkcZy
+         UCcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455699; x=1797060499;
+        d=1e100.net; s=20260707; t=1796462348; x=1797067148;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5n9+v6j4/cnJLiAmRReb3TYynX3CkInUOqIeMUIVNfY=;
-        b=h9lIOQsfYcbdPMLfELHr7rKIGh1mH20Vamajd21ih4D90v4TejhHzFn94TO9lJRNe1
-         5+YMlUTR8VEpf+z14aYTPXLWmsR+mb8jbSN+bltdtjZlCmBOEObcBLBSyr15WEKom1Pa
-         qIIkn/mq1G9F+pKQXkZOjg+GlHp1rAMGbWezb9Yhc9JybVgKlKUBFb2Wp/mck0E5lTKY
-         +JTwNZ6exvLd/mGn3YfKnNtN1SJr8qsyL2MpmCdBjXJDiuHP2aCFnDWGTML7fCb5Mi91
-         OsHqaFyGFd3HkW8BJPXPZYpP9yngDW45QRa8Jukzged6Dfkm6V3eBeCLWr3OIsXJ1bAV
-         ezCA==
-X-Forwarded-Encrypted: i=1; AL+hErHCOoQmHvP5LvetlOVlUGsAaAVr63zFyWE+dMKs9rEvxMOO22i+auS/V+1hbgJHWsowGQ34AjkrCg86ZuBc@lists.linux.dev
-X-Gm-Message-State: AB4q+uFKFlO37Rg2W0UDW2XMhHnKq5rPSTYR2izBA6bMdjp9BaepjkR8
-	ns46ZECQ9eq8U9vJLxBC3cmC8fr8F/217bF2RMimdmTk2T4Sa3mcOt5PjuDseQ==
-X-Gm-Gg: AZFdTZdFP+bq6VQRCHku6Y/Oe4/n1yhUlkow6UTPB9GAyh5WDBMo9qIKVta7TzNrQQV
-	05svmRP3MD2Pp/qNBiYqqPwgOt7s6eUJ6xpMJ0YSk/DH8BPijdmCsLaJy20/q/kZfDmaDNrdHO+
-	5mmZ/gLX2XKf8mttTyrV7Pb9SLTQUE4jDDtzHFB3283X74ZQpNgH/8KdnqvD7gBubpXOpmMAimb
-	tD7AJLL3GiEGdAY/dXF9D2ldkqSoBtGFAUoqBRDTdEaaueqofhB561iylu9R9s+5gmvm3wyKtbu
-	QWwaV754MghPZdhg44bEYs7+8b6tqVOK6v+FRNgB+td/WO/+5+OPmxxvWXY9AtpogdaQNLgpf+L
-	LwDstO/Q1CKYmRu8XXZ3KIXBNa5ao/Lv9STdAa/ZfNoUgDhrBAqi4s9JEM4MntnuADqSJUOykLW
-	M6GTiKXQM/tDfOgZroFBconzDh4ZETMAdYxwwxZgE6BRDzkIVpQExmtLcNA2bhRUpem0Fua2nn5
-	LAf40/o9T3S3Lg3sSdmVP4IaWk3EgtDQWspnUnud4iBXpmC+sVF6ugZrgB7aY+Ol4HFnjWEMKi0
-	n3Ezvt3f1vSQD9Nt31PcGOEadcIhyiAahaRcfVm87AaKly0iVRhqv7ytCDkmboqmcmgq/FZz3gZ
-	egvu21V/BzX3m9yoH
-X-Received: by 2002:a05:7300:e9d6:10b0:387:5d44:942c with SMTP id 5a478bee46e88-3875d449641mr2547088eec.16.1796455699073;
-        Fri, 04 Dec 2026 23:28:19 -0800 (PST)
-Received: from localhost ([2401:4900:1c2b:64e2:d6f4:d375:17b2:cd0e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm17698956eec.0.2026.12.04.23.28.14
+        bh=Ahp8ZfeuBvTupN2GQIGyUl+i8wESidfHfe1O+69K+18=;
+        b=1z/JRRLX9GIGmxWjKVYaq5VzBrJtG8Om9U9f9BxaepsuX/RTC2gzIvGqc6rQdEX86Y
+         r8RUudd2gd87qfnAztiIqDLsraMRi3b1Uc792HhMnZ6cOYkOjw7FFZqSx1RUvkgOM36t
+         ThU558rsTs/IK12JiJuSrIWK6C5HFefzBv0vOW3YRLWlld9khrzlB/CxpkKBwDQuLYgA
+         3kF7Ysq8GFwOrsftcPOI9+BeHoHXDq4YQ+KCUJ71+aS0TKooB12qHwmoIxGXcqMzolVD
+         VPXf1MTrDS1cUuqgyBRJuYcyUVONhcOimrZIKxiiI01JBLpvLTcoSqB5JMB3TdwLjr77
+         s0FA==
+X-Forwarded-Encrypted: i=1; AL+hErHEkkdygYVvD1XXr//l1NCojddI9hRcU/zaAM5N+Y9NEwEL3j6CNT1dNquNFWDNhRlSffK/yB6KOdprP9lX@lists.linux.dev
+X-Gm-Message-State: AB4q+uEi2lvAEN5Tha3eYYgl1Ue7J8oUgZ9xZO/caP2nPyW5a5NP7f+b
+	nwdEWMX4OXpDDblarEzFFtJW5Id/j2mOaZ2bAT8tWgBZS+m75g82MGospiDkWOCYap5dFw==
+X-Gm-Gg: AZFdTZc2atjij4CtlZkmtCVjrRYD0BjTtk1cNaaeeWbkry7gwZbZt9iL3TccrjIJzY5
+	NgXZRqSkPfnwjgXuINJUPJjgRFLdBuxqoVjeZ6RYfTYzn9rHZE5RLejj2vmfJP6BKlRERlpi9nD
+	ZQD9nQaMdNXTzI5BE2EAAzNuJY1moZF4oUbE0trwPQAzuDMJaAauHjR5vujeOSoPo3cKlNTNeMr
+	WOWVCYGQEkb7V+Mnymq0n6g8JTjBSnlkzTrbdFTo8rD4mpvCnsHWm/l1z2nOUlc1i9YvFBuPODb
+	liXLBT3kur3iFcDWTZMRurlvyjEHF7ZyIUeab5PUGe77Qrw3AmfbCODt/b6j8eobOjzzyEeQINh
+	wXei5SHocW0F9pel+heLz2kmmlqXDpOZEg/fF4yX08ytplGTlenQCfALoR14xmesNuLZ7IqWHkP
+	wAwQSSu2HpzyV120z5tJaogdRfHGTNuXqgRCotJRWEW8se4Q3r8KX+E/FrWHLOWEfRtRfXnETi2
+	+z9aDuSu1EEHrqhYDB7DTtjBiBLi8vzBqRsZh4fddohq1J9b39eGnUp4oJVUAqv66zheaftNfEq
+	gvtLx5W2X7pLATGYJz3SwpPT2tuIh2o6hv7ElGmnEz5tvGa2XqfzqMyHFcyjZQj7D8VhfCd4zck
+	QP5EmW6McVAZ5e06ttIi+ckoa+0a9em8pCjp3atpJHwJXzOsLrt0sMH36VZKksscDz7GaGR4Ugs
+	bKfDw1QmnvKfcCsj/WGrt/3CG7TTeLI4hOE256OFjdn8aUu+qxuFldG2MlOl3hHpQ=
+X-Received: by 2002:a05:7300:6789:b0:386:b826:3f9 with SMTP id 5a478bee46e88-387520e2571mr5029496eec.7.1796462347954;
+        Sat, 05 Dec 2026 01:19:07 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm16795178eec.13.2026.12.05.01.19.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 23:28:18 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
+        Sat, 05 Dec 2026 01:19:07 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	David Lechner <dlechner@baylibre.com>,
 	Andy Shevchenko <andy@kernel.org>,
@@ -89,12 +91,11 @@ Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
 	linux-iio@vger.kernel.org,
 	linux-staging@lists.linux.dev,
 	linux@analog.com,
-	Marcelo Schmitt <marcelo.schmitt1@gmail.com>,
-	Punnay Sharma <punnaysharma805@gmail.com>
-Subject: [PATCH v2 7/7] staging: iio: impedance-analyzer: ad5933: use masks for settling cycles
-Date: Sat,  5 Dec 2026 12:57:27 +0530
-Message-ID: <20261205072727.72026-8-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v2 0/7] staging: iio: impedance-analyzer: ad5933: buffer and sysfs fixes
+Date: Sat,  5 Dec 2026 14:48:56 +0530
+Message-ID: <20261205091856.59696-2-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205072727.72026-1-punnaysharma805@gmail.com>
 References: <20261205072727.72026-1-punnaysharma805@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
@@ -108,103 +109,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ad5933_store() builds the settling cycles register with a shift by 9
-and plain numbers like 511 and 1022. Table 13 of the datasheet
-(Rev. F) splits the register into two fields. D8 to D0 hold the number
-of cycles. D10 and D9 pick the multiplier, where 00 is the default, 01
-is x2, 11 is x4 and 10 is reserved.
+On Sat, Dec 05, 2026 at 12:57:20PM +0530, Punnay Sharma wrote:
+> Four bug fixes for ad5933, plus three small patches from Andy's review
+> of v1.
 
-Describe the register in a comment above the defines, add a mask for
-each field and defines for the x2 and x4 values, and build the register
-with FIELD_PREP(). Take the limits from FIELD_MAX() of the cycles mask.
-The datasheet only gives 511 and 2044 (511 * 4) as numbers, 1022 is
-just 511 * 2. No functional change.
+All seven apply in order to iio/testing, and checkpatch --strict and a
+W=1 build are clean after each patch.
 
-Link: https://lore.kernel.org/linux-iio/20250418163743.4f9379a1@jic23-huawei/
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Suggested-by: Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
----
+I checked the numbers in the commit messages: 32b5eecab0f2 did turn
+(1 << 0) into test_bit(1, ...), 30000 Hz at a 500 kHz MCLK wraps to
+about 14375 Hz, 15625 Hz gives exactly 2^24, and the 3.2 MHz and
+320 kHz thresholds match the code formula. Restoring the settings on
+any error in patch 5 is fine, since ad5933_i2c_write() only returns 0
+or a negative error.
 
-Notes:
-    New in v2. The comment above the defines adds the register layout from
-    the datasheet. The masks, the defines and FIELD_PREP() are what Jonathan
-    and Marcelo asked for in April 2025.
-    
-    clang builds the same code before and after (objdump -dr of ad5933.o).
-    gcc does not, because it compares the value as unsigned now. In a
-    virtme-ng VM with i2c-stub, I wrote every value from 0 to 65535 to
-    settling_cycles and freq_points. The readback and the registers
-    are the same before and after.
-    
-    FIELD_MAX() is in a local variable because sparse fails with "too long
-    token expansion" when it is inside clamp().
+One nit on patch 7, which Jonathan can fix up or ignore: the two
 
- .../staging/iio/impedance-analyzer/ad5933.c   | 26 +++++++++++++++----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+	val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, AD5933_SETTLING_MUL_4X) |
 
-diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
-index 00ac5cdddab3..65bb44c98ad6 100644
---- a/drivers/staging/iio/impedance-analyzer/ad5933.c
-+++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
-@@ -5,6 +5,7 @@
-  * Copyright 2011 Analog Devices Inc.
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/bits.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
-@@ -59,6 +60,18 @@
- #define AD5933_CTRL_INT_SYSCLK		(0x0 << 3)
- #define AD5933_CTRL_EXT_SYSCLK		(0x1 << 3)
- 
-+/*
-+ * AD5933_REG_SETTLING_CYCLES Bits
-+ * D15 to D11: don't care
-+ * D10 to D9:  multiplier, 00 default, 01 x2, 10 reserved, 11 x4
-+ * D8 to D0:   number of settling time cycles
-+ * The maximum is 511 * 4 = 2044 cycles, or 511 * 2 = 1022 with x2.
-+ */
-+#define AD5933_SETTLING_CYCLES_MSK	GENMASK(8, 0)
-+#define AD5933_SETTLING_MUL_MSK		GENMASK(10, 9)
-+#define AD5933_SETTLING_MUL_2X		0x1
-+#define AD5933_SETTLING_MUL_4X		0x3
-+
- /* AD5933_REG_STATUS Bits */
- #define AD5933_STAT_TEMP_VALID		(0x1 << 0)
- #define AD5933_STAT_DATA_VALID		(0x1 << 1)
-@@ -377,6 +390,7 @@ static ssize_t ad5933_store(struct device *dev,
- 			    const char *buf,
- 			    size_t len)
- {
-+	const unsigned int max_cycles = FIELD_MAX(AD5933_SETTLING_CYCLES_MSK);
- 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
- 	struct ad5933_state *st = iio_priv(indio_dev);
- 	struct iio_dev_attr *this_attr = to_iio_dev_attr(attr);
-@@ -420,15 +434,17 @@ static ssize_t ad5933_store(struct device *dev,
- 		ret = ad5933_cmd(st, 0);
- 		break;
- 	case AD5933_OUT_SETTLING_CYCLES:
--		val = clamp(val, 0, 0x7FC);
-+		val = clamp(val, 0, max_cycles * 4);
- 
- 		/* 2x, 4x handling, see datasheet */
--		if (val > 1022) {
-+		if (val > max_cycles * 2) {
- 			st->settings.settling_cycles = round_down(val, 4);
--			val = (val >> 2) | (3 << 9);
--		} else if (val > 511) {
-+			val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, AD5933_SETTLING_MUL_4X) |
-+			      FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> 2);
-+		} else if (val > max_cycles) {
- 			st->settings.settling_cycles = round_down(val, 2);
--			val = (val >> 1) | BIT(9);
-+			val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, AD5933_SETTLING_MUL_2X) |
-+			      FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> 1);
- 		} else {
- 			st->settings.settling_cycles = val;
- 		}
--- 
-2.56.1
+lines are 91 columns, and IIO prefers 80 where it stays readable.
 
+For the series:
+
+Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
