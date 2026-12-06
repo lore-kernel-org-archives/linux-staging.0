@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796572157;
-	b=pQJKetKcQhHiZGyxxfM72y9XJCOwW0oGOMxXTktCEDihjy4P+SYMAUQCzREBpSPgCb/K
-	 j91iCwP4tQHq2qWyYIT4EkGSLBjzI7AtFzxBoe5zSuG1xMNVELI2eMAdZyK9HaRF3DFfp
-	 1dlRoySuB4NcOv51yH+X+EPgcl8SyDZt6PlWMzaXXj14stf/mOesa6ApdJzWZLSKWe9Xg
-	 O7tJ0sWLtWv1djhqbfrJUMPaG3z/dQUhpE0+LZll4quVaN6Mzb7fElC69Oen7OgndvAap
-	 lB5p1qy+IPQ0GnG18efUqdSALx7gwwhbWLRVgboL145JZ+ph0EpZjOZLQawC1KqzNOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-	b=NbNO1IAkzIG1uJwSCelOmhMlQYM1N+TfUwS3kRZijz9tpQfKqc1hLMoi727BgfD3efPS
-	 4kHOUePbg1O65/OVU8w0duWm6iXxYDXio55s8cjAKLqw9Bjpk4VEavP7bKBP/xKZ5k2Bk
-	 QcrA8J/yd2ekN+ZfbPXH7rZSUzSC7p/fHFSULDM/azB+ovpV0FHXlXzAohtkGVVel6vQh
-	 iA2Q/qoNDh+m4WLFbmAm8JIk9BkYqNkuBh+AkRjmbRtS7miZ6FXQBSoJo2rq7Yho/cA8s
-	 t6G5vZk4X/+XoLS6Ul1L/KJsvGOJyRmHbr1mHEfWsShcNpBiNB0hgPD9uWKBEIcrvzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MH4YEHwU;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796589807;
+	b=cGYDeIrKFxZGT/5kLN5Uqi/vkt1+LwJezSDCK1R1cXdgwNWZyFNEj3IUGQWXqtvoMsVx
+	 XsPi41b2yrDCS0Ab/lGwHm6Y0wX31wWhdOBqVjgtfYWylbGvzFdbbIjih0L9h3VOK90sD
+	 iAebFYHGmwRIOdDbC81mCYcHTcUWREF0uzq4CQacdJqUSX8xCiRzA6kNQwvnjAKHiXr5o
+	 GJPX5a6F5cl8dSS3Z5kjIUS1kmenWca0bntrWkIxOCeTojQk6Ty8G2lkaHcqJpNd7f7jd
+	 6fZxNjtzLXODZMtPqMECJsg/uA4RKBikPaETwaUFG8dFOJQpckylkNnDXVWdy29wx4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796589807;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OqZ7sOfNRQ4rvqvrP1TEcs8+A10Ukc7Qb7GreLQv7cg=;
+	b=gK2MIHl+j6EoJbPi33T4Wjidb7O202pPxxGA5PmEy3+iBmMs82mqFqe6GjEoIDv1vLB/
+	 mNGNgaFY4XpFsDRyr7AMKBxa8xCtIWwEm3IXh6AVBD3DqS142+aqR3ob0XvDiPR5KZzhB
+	 KStajphHqM0MPAC0LF/EJ7+HPiI2Cn+wvcl7g1QhQ0p1sdsmVFqOKT1KW6qiEfv6lD3YX
+	 4wS7EHlKL4Cc1k4/FR1fFIeuv2u/YaK1jVWDOcLG3QAysQUO3taUS7MN/DMu+8dOff/r2
+	 sUBhTiQwik69cqoR2JTgemIWUgTmWclaG44g1kqrEMZZ8Z0d1xOojVhp9Gq4KBD/nMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD3wStDT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E351606A321
+	for <linux-staging@lists.linux.dev>; Sun,  6 Dec 2026 20:43:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD3wStDT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796589807;
+	b=ommbSjrWhCpy3dVQvNpGwnWrmGX5vFVKOihUDkXzXPi93elOLoqfxFiwoSxPYuzWfPS+
+	 SQYwUs8a99UnLwAyxuoZITlt5y8iKtoUxXw85gVbP+aNNcEuEjiXlaFfYJy046CAgeipd
+	 D/V3LKDwynPu9WpTEqGqeDw0cRE4SXqBMazaDNr0S2dT0keQQU/URdpjgm4ARSKRX6ZdM
+	 Gwg90iWPwBjOYTBeWtqfuzJ1kGGyYvR9dUUmuJ3fNuLIpbg1146n/xsimd9IK0KZl3Fi3
+	 z6H+44zQbAgMa5aj16p7medmohmSZLUPd7fgg7xGgLJPVEz4JYLzMYQR/Pj1H7UcYwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796589807;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OqZ7sOfNRQ4rvqvrP1TEcs8+A10Ukc7Qb7GreLQv7cg=;
+	b=V4wZWmpi+d5YESS2qUwbYeTq1sgAUhKYfFjsHFHdFg8D/jPObQfN0dMUuwPVXzNjVTU+
+	 wdwvpFs+PID7U/nBHlNb3iPhGMq11vOLxDe+X8QWIhTPHDygCzLrXpXJvcskz1C8c/G66
+	 n0Ji/JJ//c1E7fxPn77mnFn1QpGXasdrB9orKb8cvRrDL5m/Bcj4xwrk0jza1jfio7TDr
+	 IEMLG9SEVtqE20LTynHdAP/a/b6RAbbAVWekc9cUT29bjwcPeb29fhQ2ayJKIzsvVGgol
+	 LNvzYjtV//SyGIUaVBFGkDtCIhdV5hjYt8wQkC4gEdI3m2e8ExQOeK45l6u0w2XZEww==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C401D606A31F
-	for <linux-staging@lists.linux.dev>; Sun,  6 Dec 2026 15:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C401D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MH4YEHwU
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a3c08d6928so3763202c88.0
-        for <linux-staging@lists.linux.dev>; Sun, 06 Dec 2026 07:49:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796572156; x=1797176956; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-        b=MH4YEHwU4q9kQxGU5hajH5KpM25Ya8yd18BUplTRNW66pdLUrBeBgPObIO6TaPxx/P
-         fSYxP4Yk6AOU/muaEFImLvti7DqvckBkrzCX2i2iygXIEUsqVd7ZyH+VpVuFKxduWhbU
-         SR3jpdToWnHQ+B97JKgIztZ/BfO/2QFs7H+PBShz1Sc8czHpKezwTrzR9i667AwcARjO
-         748Weg6g4mlAg+yy7WZx0R3+ZkJpGgogqLdZ7HI4m/dwS3kjQ+qR3Cpd1K7qcD4FBjXn
-         W2YK9U2t9UWASVE5P1RHA8tiSm14f410O9q3Xu4KoiR1shnr0rjGB8APVWZeOOveMg11
-         rR7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796572156; x=1797176956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QCScOkNxLLmxGdI6h0NYobSrkWfisE5mcF8BqMOZur8=;
-        b=yQxlg7UI4f6k2LvyE0R8IN277Q0hOpLaMLda23nJJzFhHmxl1ygWndKOgG5wrQDtNn
-         0xLrc1RrY89p28D5fUE1y3X4FdXTw8fD4fSsTuoIE+eRBAgesqYaUkFCLZJruedMqgp/
-         vo/zoyeqOuBBQhzwmU/PhGHn3cvFkRZ0Ebdlb7N/Y6v9GZD3xrQ9xMRxn+P/QUzqixbe
-         hQtGyXUuF2W2KewoeRCWoir+8Zr3dUcUMIAMMDDN7hdquXS+osaJGCBmZKAgsjfT7DFj
-         okXMQ+PTNZlTvWbRRI//e3RfbXcb/8mxRula39bbAS8aYFpFYHn+Jnm/DIfuRdgnWkQG
-         BZXA==
-X-Forwarded-Encrypted: i=1; AL+hErEtlkFNhS+55IOU4yQ/u/O0iKBungGCZ4XLx6+BecElsPXUm3qkAtRx5SypyiQSHeLmwmWxTRC3CZ+C95bn@lists.linux.dev
-X-Gm-Message-State: APuU4Z80NZNvBYrQDov8Hw4ewTF2t9bTqWcMzguL0a9V7ZDv+99XRcbZ
-	81igfBpl8qw7D7j8TDxPqElLPcCugAqG9CgXeXSGz0eTgw0bWJkL9Gq2
-X-Gm-Gg: AZFdTZc4/0TjHXwVbuq2XwHTtKwjhSc3XqqooCvHwEc3lHQ7aoaC5atKe2zgGkFZfc/
-	A1GruE6TWfsx5U3guBDKTQVSPd8zdSNOCvpasRzHf7S0fAiS1IDm336Kk2OLdBGXg/iElRomKGn
-	DaaCGIE1PeBtEFicTgH4Mb4pGmzJZVJJOL/SW4RCERDLGcaqvSJOpJzypak4od9Y2X+8CWZHWGq
-	AI6nDCNrTMCr35XxtwzShNLMU9Rnry0xz06AuDy18Y83rrUCSNHqqaB0tYF5tLbb6o0ve4AZm91
-	he3SLGJK76oPnTsFP6QX0MuOeL6wa+gwdTre/6MXwycz95EkucaqV5B+wtimqsRyf9pPKR0kvGc
-	j87Bk247q8GV4guYdDHY6sT5ffUZm/ev3caHNmO0ryRrORnhbMgojcesMthOGRWHOaQ9uAUBDxF
-	TaSB1Nqc9f4ehuy6X0R6dEFL/jarFFIJx5vd+M7WafGrAaQflbuI4VKwx1MwZi6UF+KXDQMeoHN
-	E4hu7skyztz1HQg7RgDBP0dR61P+Q5dyT5QaZ7df3GcyaTZjPsuuuttM0WVXEBtKQK3t0WT2/i8
-	sFCQiMNh1jde7yGpG7yoHxlXfXO3LpD3bwFgmdA7p3cF9YJj/vwruQ==
-X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id a92af1059eb24-1b5d71035b9mr7310937c88.10.1796572155876;
-        Sun, 06 Dec 2026 07:49:15 -0800 (PST)
-Received: from localhost.localdomain ([106.213.86.251])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm25674480c88.15.2026.12.06.07.49.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 07:49:15 -0800 (PST)
-From: himanshu bakshi <himanshu.bakshi478@gmail.com>
-To: andy@kernel.org,
-	gregkh@linuxfoundation.org
-Cc: dennylin0707@gmail.com,
-	cenzhang@linux.microsoft.com,
-	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Subject: [PATCH] staging: fbtft: remove macro trailing semicolon
-Date: Sun,  6 Dec 2026 21:18:59 +0530
-Message-ID: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id B11901F0093B;
+	Sun,  6 Dec 2026 20:43:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796589807;
+	bh=OqZ7sOfNRQ4rvqvrP1TEcs8+A10Ukc7Qb7GreLQv7cg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AD3wStDTD4ji4WrCUd8jiZc93izZBSHu3JycI7/CEUq74aUrVUXKjzt7jZkuX/706
+	 Q3dgXOwbPU+VK2lpJt42kgWPUQAXSNZZ9pQ1hMTsWbnVklLU6LZ7gydGnZJ2iEzXvY
+	 UFdA7G9ICbjlcxE6+QUVzUPR0S4YkkVBI1zV8Fbi47GpQjKquN1JoJhApjzQiZdWNS
+	 RIW6h4cKYwxXr8ay1o7rQeOlOmUJuUBbuX0Q4Ni5HNJ8rSvIvURcxSSaYTletmhHQZ
+	 EfGMJp0f1To6c3LnXL0Vcs0S/bVhkyZ2i4a5ucjOZYfAUmfH5XhlYho1WBENDYyk8M
+	 XS1kyuh0P5Juw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 416D55090C;
+	Sun,  6 Dec 2026 20:43:26 +0000 (UTC)
+From: Aleksandar Ovcharov via B4 Relay <devnull+aleksandarovcharovcorpo.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 22:43:22 +0200
+Subject: [PATCH] staging: most: video: add comments for lock definitions
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -99,80 +82,74 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-staging-cleanup-v1-1-2461396736b2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDWhQspVxKKtUSNS0kEk4u6K5
+ Vv8fwFjIGRokgsCHsS0+Ig8TcCO2jsU1EeDzGSVy6wSvGlH3gk7o/b7KlDpwtS1KaVSEKs14ED
+ nd2y737ybCe32buC+H8JJrbJzAAAA
+X-Change-ID: 20261206-staging-cleanup-e8a3b99b5288
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Christian Gromm <christian.gromm@microchip.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev, 
+ Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796589805; l=1342;
+ i=aleksandarovcharovcorpo@gmail.com; s=20261206;
+ h=from:subject:message-id;
+ bh=XJoK1dfi9RrwrBtdNoBxXQlYbYiVy90gqNrCqJ00y8o=;
+ b=PgMosmifzH/vINHQOvp2hLBygJJV5cLBNhJVAtxcfDNmDrUJWnJ4UQthkOFbGVHcVem7maC7G
+ bkcGa9FmFfjBz4phNLA8ofLe27RDVi8170ELDpPYfXkExfvPkk7URhW
+X-Developer-Key: i=aleksandarovcharovcorpo@gmail.com; a=ed25519;
+ pk=fZh4C9I1JWYP5rT4JmvRNmiF0V8rjuEgvK0EJKRsRBI=
+X-Endpoint-Received: by B4 Relay for
+ aleksandarovcharovcorpo@gmail.com/20261206 with auth_id=1771
+X-Original-From: Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
+Reply-To: aleksandarovcharovcorpo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+From: Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
 
-Remove trailing semicolons from macros and address checkpatch warning.
+Document what the spinlock and the mutex in struct most_video_dev
+protect, as reported by checkpatch.pl --strict. No functional change.
 
-Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Signed-off-by: Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
 ---
-Testing:
-- Compile tested only
+Add comments describing what list_lock and lock protect in
+struct most_video_dev, as flagged by checkpatch.pl --strict.
+No functional change. Build-tested only (W=1, x86_64 defconfig
+with MOST_VIDEO enabled), no hardware available.
 ---
- drivers/staging/fbtft/fbtft.h | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/staging/most/video/video.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
-index 40a7567df1eb..dceadf052d64 100644
---- a/drivers/staging/fbtft/fbtft.h
-+++ b/drivers/staging/fbtft/fbtft.h
-@@ -277,7 +277,7 @@ static const struct of_device_id dt_ids[] = {					\
- 	{ .compatible = _compatible },						\
- 	{},									\
- };										\
--MODULE_DEVICE_TABLE(of, dt_ids);
-+MODULE_DEVICE_TABLE(of, dt_ids)
+diff --git a/drivers/staging/most/video/video.c b/drivers/staging/most/video/video.c
+index 3a0445ff6..f89e22e10 100644
+--- a/drivers/staging/most/video/video.c
++++ b/drivers/staging/most/video/video.c
+@@ -33,6 +33,7 @@ struct most_video_dev {
+ 	bool mute;
  
- #define FBTFT_SPI_DRIVER(_name, _compatible, _display, _spi_ids)		\
- 										\
-@@ -301,7 +301,7 @@ static struct spi_driver fbtft_driver_spi_driver = {				\
- 	.id_table = _spi_ids,							\
- 	.probe = fbtft_driver_probe_spi,					\
- 	.remove = fbtft_driver_remove_spi,					\
--};
-+}
+ 	struct list_head pending_mbos;
++	/* protects pending_mbos and mute */
+ 	spinlock_t list_lock;
  
- #define FBTFT_REGISTER_DRIVER(_name, _compatible, _display)                \
- 									   \
-@@ -317,9 +317,9 @@ static void fbtft_driver_remove_pdev(struct platform_device *pdev)	   \
- 	fbtft_remove_common(&pdev->dev, info);                             \
- }                                                                          \
- 									   \
--FBTFT_DT_TABLE(_compatible)						   \
-+FBTFT_DT_TABLE(_compatible);						   \
- 									   \
--FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL)			   \
-+FBTFT_SPI_DRIVER(_name, _compatible, _display, NULL);			   \
- 									   \
- static struct platform_driver fbtft_driver_platform_driver = {             \
- 	.driver = {                                                        \
-@@ -351,11 +351,11 @@ static void __exit fbtft_driver_module_exit(void)                          \
- }                                                                          \
- 									   \
- module_init(fbtft_driver_module_init);                                     \
--module_exit(fbtft_driver_module_exit);
-+module_exit(fbtft_driver_module_exit)
+ 	struct v4l2_device v4l2_dev;
+@@ -40,6 +41,7 @@ struct most_video_dev {
+ 	struct video_device *vdev;
+ 	unsigned int ctrl_input;
  
- #define FBTFT_REGISTER_SPI_DRIVER(_name, _comp_vend, _comp_dev, _display)	\
- 										\
--FBTFT_DT_TABLE(_comp_vend "," _comp_dev)					\
-+FBTFT_DT_TABLE(_comp_vend "," _comp_dev);					\
- 										\
- static const struct spi_device_id spi_ids[] = {					\
- 	{ .name = _comp_dev },							\
-@@ -363,9 +363,9 @@ static const struct spi_device_id spi_ids[] = {					\
- };										\
- MODULE_DEVICE_TABLE(spi, spi_ids);						\
- 										\
--FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids)		\
-+FBTFT_SPI_DRIVER(_name, _comp_vend "," _comp_dev, _display, spi_ids);		\
- 										\
--module_spi_driver(fbtft_driver_spi_driver);
-+module_spi_driver(fbtft_driver_spi_driver)
++	/* serializes V4L2 ioctls (video_device.lock) */
+ 	struct mutex lock;
  
- /* Debug macros */
- 
--- 
-2.56.1
+ 	wait_queue_head_t wait_data;
+
+---
+base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
+change-id: 20261206-staging-cleanup-e8a3b99b5288
+
+Best regards,
+--  
+Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
+
 
