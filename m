@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646016;
-	b=yDU8GXDNz2VSZkSxz7LSkVmMnBZyUt/LjC/iRJ4PwtmWu21VzZxQV98Jz2tIMS0S9v9d
-	 80iTYErQ2VxZ6bj3qotKugEa6NLRtI7ygogcgNg0M7TmLfU43agRVLgv5QxcGSp1x8Klw
-	 O/9+UFRwSkfx7mEOVhRTVgtBdcLV5fGRVb6dMrtY1iX2hDZwPhmEZZ7OeKFpgdKS+NKmu
-	 7UULM0rl8/hAdu++XuKuQ81/OmBAocvE9+CrhOaG3g70oIGwsqcrBJPLC2MIM8RyQOkZ8
-	 3c4ul3GPegxC1zno/5fQv0Ar6P2WCPNELg3EBvOaWmmta/qjfCQG4xah/Jh3ifJx7jg==
+	t=1796646365;
+	b=IFChpBCl2IaVdLaN8HRgqCdJQ3VToNwMDkZEKxNqlbrG1Fgmt3ILVD8gIpdgL+qWx1SB
+	 2LCKANckLjPaBMJExtpfXWdvW9pbNNG/cpfrtsGm5RQooS9+uXniEvpTidLaGfpe2bdRb
+	 dvAXUGvXvH7jIKOyJ12gIF3S163AGi1B+PLcXWduI7g91IROpdW/kH1i1IOEqdTB5PkdG
+	 66nUzP1jPfL2r7vk/XlHQW5QcYAtWKjKhTf2ZtUMSzimsvs0i4PxnftVriLnvBJGhxDth
+	 L9fR4RSYxVfDr1JZ4TRpI/4a0vvJPsgGfLJfmpGHfW41ucVYrOKte05+lS3g9bnzRAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646016;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=MiHEVYJZbAtLLMOQ7Di2gOEzHKgMEcIw4JUt/q4VVi8=;
-	b=053zKvjW60V03c4Rvz3s4bDB/sXl3zJCUbDRMtOL4mkNqiLjya/tP9iH+NI98V1bj/m9
-	 Gfxc4zpYpedadusY0KbwbJivUaWQZ/PVjhz7aZa6x4OlQkgZkQE+xUHbt1XtEaE9+Hv9q
-	 ebo9IyjqU5TuxkQhn34c538mymxZfkD5Qri5lTEQQP9No8kMxijYCp7pCjE/cn5bqFxsb
-	 KhAJTyMZLpfC0wIO2Wc52lbRuGlXYd6n1cfayea55AEuRcS9dkYMjHWJhGZhFa5QeOEvw
-	 NIH/wR75Cy75aS90XOCbq4y+1EKt8ElRco7UkfglKOGC+CSR3zcozKpuvuYN0MukEHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646365;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
+	b=dch/dPh2TIf3b0/Jmeku8FrJIP5+IRNFRLUYqKHiClUrakqXSbH3koL+4XfEpoy+trEb
+	 3lJuBmWXWF7Jjnt4gh5bRSnF/nQh6ZhTYVlOwO08kok8PL9Hs+frXmMTyCVkvn3I/j7Pg
+	 FPLARdMvhegDYt+YxdTyWK7DwrnvmA3z3uQNoq19IOmwftPcppbZqQESr2q1QOFUMBi6j
+	 +1nVVKkhKU4UHk2xcVnPKS8+Sd4ZEZ1ggVqFVgSmyrMpRBS0+zmp+MjYf4C8OnaXOEgHC
+	 c40fVmTxqEiebPgm6i3c0IrtMtXdiIDadZ8gdX+zgDap1EYwkxq5uhwoQ6K5uXmmt3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dF1iz0sK;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAF9606A31F
-	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 12:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAF9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BFC606A31D;
+	Mon,  7 Dec 2026 12:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dF1iz0sK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796646016; x=1828182016;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=MiHEVYJZbAtLLMOQ7Di2gOEzHKgMEcIw4JUt/q4VVi8=;
-  b=dF1iz0sKJzvKEe5n3WDw4y/N29WZ4WaqQz3FMMqDkLR4gujpMzKx3r89
-   CHEkq3+g2aqtSVMuFAV8J9TW5irlhMEhrww/iJVQTL57O+KfZ6gS6RYZw
-   MgR784nBMqXNHP4BAfjLDim/cVNgnNi3SfnxSw/mkxdhQuLNZ0KtcvEPJ
-   98DDh+OFnqK9/mJuEVUMxiqeku2VkAH4C2EKr/x8TidmTWozf8+Ovz2Ln
-   QKM9kZYr9wF1i000G8qQADm0/SrSmVEzX+FYKR+vHySrazhQBsg29InJR
-   CnnLOSjiwp/js5e3Hqhu0RpiXX4NmbBVNueKt24iOARfqJVacNimb03D5
-   A==;
-X-CSE-ConnectionGUID: L3Itl+BpQbCD3LX6gsWqiA==
-X-CSE-MsgGUID: V+6awN0ARVODiowwwOwm6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5574552"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5574552"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:20:16 -0800
-X-CSE-ConnectionGUID: 6McJ2sRbQRaoMJRZS+XjbQ==
-X-CSE-MsgGUID: 9LoEy8YSS+yjSSuKN8xKnw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14934530"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:20:12 -0800
-Date: Mon, 7 Dec 2026 14:20:10 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v2 4/7] staging: iio: impedance-analyzer: ad5933: group
- cached settings in a struct
-Message-ID: <axakeiUF1dsGhlor@ashevche-desk.local>
-References: <20261205072727.72026-1-punnaysharma805@gmail.com>
- <20261205072727.72026-5-punnaysharma805@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C451F0093B;
+	Mon,  7 Dec 2026 12:26:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796646365;
+	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=vBenCvGpYNuY9mG9jwFnlWpPzJ+rz1EZqXeiP/PPmsBJ5FCkia+CifrW7xmUKhZ+r
+	 OpIU/nxZ0xqzofb8cFQcM6FUffVs/D+Erx8TyJ52yG6NLb79G8sngBWMdiNR/VSfVy
+	 VA9YqxFq+ckKkmtvro5fCIJGHXXMfwHNtOTMozJo=
+Date: Mon, 7 Dec 2026 21:26:03 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Victor-Marian Albu <albu.victor.m@gmail.com>
+Cc: Dan Carpenter <dan.carpenter@linaro.org>, linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev, parthiban.veerasooran@microchip.com,
+	christian.gromm@microchip.com
+Subject: Re: [PATCH v2] staging: most: dim2: add missing Return: documentation
+Message-ID: <2026120720-lend-circus-22be@gregkh>
+References: <20261104205108.1041666-1-albu.victor.m@gmail.com>
+ <20261105202110.1081296-1-albu.victor.m@gmail.com>
+ <2026112048-dimmer-ravine-ae33@gregkh>
+ <CAE5KA-PZzGXhkqwx27LdEFxHv0gHN83p0k4gC1NW0TQqNRyTHg@mail.gmail.com>
+ <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -88,52 +60,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205072727.72026-5-punnaysharma805@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
 
-On Sat, Dec 05, 2026 at 12:57:24PM +0530, Punnay Sharma wrote:
-> ad5933_store() changes ctrl_hb, settling_cycles and freq_points before
-> it writes the new value to the chip. To undo that when the write
-> fails, the next patch has to save all three and put them back.
+
+A: http://en.wikipedia.org/wiki/Top_post
+Q: Were do I find info about this thing called top-posting?
+A: Because it messes up the order in which people normally read text.
+Q: Why is top-posting such a bad thing?
+A: Top-posting.
+Q: What is the most annoying thing in e-mail?
+
+A: No.
+Q: Should I include quotations after my reply?
+
+http://daringfireball.net/2007/07/on_top
+
+On Mon, Dec 07, 2026 at 12:00:02PM +0200, Victor-Marian Albu wrote:
+> Ping on this patch, [PATCH v2] staging: most: dim2: add missing
+> Return: documentation:
+> https://lore.kernel.org/linux-staging/20261104205108.1041666-1-albu.victor.m@gmail.com/
 > 
-> Move them into a new struct ad5933_settings, so that is one struct
-> copy. No functional change.
+> Is there anything you'd like changed, or should I drop it?
 
-...
+Didn't Dan have comments on this?  Why not address those?
 
-> +struct ad5933_settings {
-> +	unsigned char			ctrl_hb;
-> +	unsigned short			settling_cycles;
-> +	unsigned short			freq_points;
-> +};
+thanks,
 
-Have you checked with `pahole`? I would expect the ctrl_hb to go last, but this
-layout might be also okay.
-
-...
-
->  struct ad5933_state {
->  	struct i2c_client		*client;
->  	struct clk			*mclk;
->  	struct delayed_work		work;
->  	struct mutex			lock; /* Protect sensor state */
->  	unsigned long			mclk_hz;
-> -	unsigned char			ctrl_hb;
-> +	struct ad5933_settings		settings;
->  	unsigned char			ctrl_lb;
-
-This one might make sense also to move to the above struct.
-With that my above comment wouldn't be needed or followed.
-
->  	unsigned int			range_avail[4];
->  	unsigned short			vref_mv;
-> -	unsigned short			settling_cycles;
-> -	unsigned short			freq_points;
->  	unsigned int			freq_start;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+greg k-h
