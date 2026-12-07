@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646365;
-	b=IFChpBCl2IaVdLaN8HRgqCdJQ3VToNwMDkZEKxNqlbrG1Fgmt3ILVD8gIpdgL+qWx1SB
-	 2LCKANckLjPaBMJExtpfXWdvW9pbNNG/cpfrtsGm5RQooS9+uXniEvpTidLaGfpe2bdRb
-	 dvAXUGvXvH7jIKOyJ12gIF3S163AGi1B+PLcXWduI7g91IROpdW/kH1i1IOEqdTB5PkdG
-	 66nUzP1jPfL2r7vk/XlHQW5QcYAtWKjKhTf2ZtUMSzimsvs0i4PxnftVriLnvBJGhxDth
-	 L9fR4RSYxVfDr1JZ4TRpI/4a0vvJPsgGfLJfmpGHfW41ucVYrOKte05+lS3g9bnzRAw==
+	t=1796646866;
+	b=m8/jA7XGkyuUE6Nc2SlFY19PglA17sUBJ06B9wnmRRJreWlobsi/3PPVwbqGjNvuYw1I
+	 tav0CjfITFSsKDcDXK5y5qp4I8bgyv7sEDOKKBWivpdRFORcDRZgWtoTvq6dUrwXCChgo
+	 a4dDADvunTMRBuFJVLmPXZ5fEPyUgxnfRrJvrEiMrYwv4Jl5qp00gU/f9bMxPVARrm6iQ
+	 vxgXem04Pt60lbDETSb/eyYvjRNpQXBvgnUmB5YL1vx7gtiNXCswtCAaBYNWqYbjNxBaT
+	 AGb7Ou+GBx1+kto06x35PYhY+gdF+jmUrbGkZV6RN5505KWSchF3OUV+1ibh2OnNyIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646866;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
-	b=dch/dPh2TIf3b0/Jmeku8FrJIP5+IRNFRLUYqKHiClUrakqXSbH3koL+4XfEpoy+trEb
-	 3lJuBmWXWF7Jjnt4gh5bRSnF/nQh6ZhTYVlOwO08kok8PL9Hs+frXmMTyCVkvn3I/j7Pg
-	 FPLARdMvhegDYt+YxdTyWK7DwrnvmA3z3uQNoq19IOmwftPcppbZqQESr2q1QOFUMBi6j
-	 +1nVVKkhKU4UHk2xcVnPKS8+Sd4ZEZ1ggVqFVgSmyrMpRBS0+zmp+MjYf4C8OnaXOEgHC
-	 c40fVmTxqEiebPgm6i3c0IrtMtXdiIDadZ8gdX+zgDap1EYwkxq5uhwoQ6K5uXmmt3A==
+	bh=lrO3eQlqRQxAbubvnQ7TLUL6+V4MBrA8gKU2zT775w4=;
+	b=ReL8apliUKJu5EcmPhyPVJL9FYgGS9StKw0fUfzjNo/VDmtWGR+31pDknyh5d664drg8
+	 6ueaGw6aXC8Qayxh/tdAdyFkn5ZYWNEP2Sv+z2xnoh/WHuyuSPhuKsuMD3QlOux4Xj4Fn
+	 jOSJ+gZosl4l9eV/jSO/t4kGc3lUI4UJjRt7wgGZYKtsmj5enq7vu4Yr0EfE9VEMASkXP
+	 MQ0xIADzvRjXTguRE/DLIAZi+hUzguCB45tZPcbJq2/W92to24i4gqxmrSALPFpj/04Ey
+	 VLY1/nCmuEV5KEeaih2tdn31TXirIDQt0LUqnjEL+r/0y/VaImTmXp+8Am3//6LbjcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C1OFw1lw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BFC606A31D;
-	Mon,  7 Dec 2026 12:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63404606A322;
+	Mon,  7 Dec 2026 12:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBenCvGp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C451F0093B;
-	Mon,  7 Dec 2026 12:26:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C1OFw1lw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7EC1F00936;
+	Mon,  7 Dec 2026 12:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796646365;
-	bh=25YKhiNTEXQ+eqqSwIK+uQMOl+EY+WqCu6zSTqQxZhI=;
+	s=korg; t=1796646866;
+	bh=lrO3eQlqRQxAbubvnQ7TLUL6+V4MBrA8gKU2zT775w4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=vBenCvGpYNuY9mG9jwFnlWpPzJ+rz1EZqXeiP/PPmsBJ5FCkia+CifrW7xmUKhZ+r
-	 OpIU/nxZ0xqzofb8cFQcM6FUffVs/D+Erx8TyJ52yG6NLb79G8sngBWMdiNR/VSfVy
-	 VA9YqxFq+ckKkmtvro5fCIJGHXXMfwHNtOTMozJo=
-Date: Mon, 7 Dec 2026 21:26:03 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Victor-Marian Albu <albu.victor.m@gmail.com>
-Cc: Dan Carpenter <dan.carpenter@linaro.org>, linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev, parthiban.veerasooran@microchip.com,
-	christian.gromm@microchip.com
-Subject: Re: [PATCH v2] staging: most: dim2: add missing Return: documentation
-Message-ID: <2026120720-lend-circus-22be@gregkh>
-References: <20261104205108.1041666-1-albu.victor.m@gmail.com>
- <20261105202110.1081296-1-albu.victor.m@gmail.com>
- <2026112048-dimmer-ravine-ae33@gregkh>
- <CAE5KA-PZzGXhkqwx27LdEFxHv0gHN83p0k4gC1NW0TQqNRyTHg@mail.gmail.com>
- <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
+	b=C1OFw1lwtM4Ng9WDCg2UEIG7O7ME7eFJT5PEnQlS5+VL/YsykyroVRUStq/N3GuN4
+	 h+3slDFkgNeoA3mT5WiIm4XHsJkS0dyGz0F8VUDvSHzV281VB0tEp417/DJfknsHho
+	 pGctKi68ryapLD08hnaFwYoaNH2MwwVBOwMkZ55M=
+Date: Mon, 7 Dec 2026 21:34:24 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexandr Pogorelov <nert81i@ya.ru>
+Cc: andy@kernel.org, dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: fbtft: fix alignment in write_reg() call
+Message-ID: <2026120710-amuck-renewed-a493@gregkh>
+References: <20261207103934.2020368-1-nert81i@ya.ru>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -60,29 +55,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
+In-Reply-To: <20261207103934.2020368-1-nert81i@ya.ru>
 
-
-A: http://en.wikipedia.org/wiki/Top_post
-Q: Were do I find info about this thing called top-posting?
-A: Because it messes up the order in which people normally read text.
-Q: Why is top-posting such a bad thing?
-A: Top-posting.
-Q: What is the most annoying thing in e-mail?
-
-A: No.
-Q: Should I include quotations after my reply?
-
-http://daringfireball.net/2007/07/on_top
-
-On Mon, Dec 07, 2026 at 12:00:02PM +0200, Victor-Marian Albu wrote:
-> Ping on this patch, [PATCH v2] staging: most: dim2: add missing
-> Return: documentation:
-> https://lore.kernel.org/linux-staging/20261104205108.1041666-1-albu.victor.m@gmail.com/
+On Mon, Dec 07, 2026 at 03:39:34PM +0500, Alexandr Pogorelov wrote:
+> Align the second line of arguments with the open parenthesis in the
+> write_reg() call inside init_display() to fix the following checkpatch
+> warning:
 > 
-> Is there anything you'd like changed, or should I drop it?
+> CHECK: Alignment should match open parenthesis
+> 
+> Signed-off-by: Alexandr Pogorelov <nert81i@ya.ru>
+> ---
+>  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+> index afa8f1c74..d58b12472 100644
+> --- a/drivers/staging/fbtft/fb_tinylcd.c
+> +++ b/drivers/staging/fbtft/fb_tinylcd.c
+> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+>  	write_reg(par, 0xE5, 0x00);
+>  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+>  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+>  	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+>  	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+>  	fsleep(250);
+> -- 
+> 2.56.0
+> 
+> 
 
-Didn't Dan have comments on this?  Why not address those?
+Please read the mailing list archives for why this patch is incorrect.
 
 thanks,
 
