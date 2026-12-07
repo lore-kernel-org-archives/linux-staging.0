@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657871;
-	b=A3RU2nY4uT/n4zuBBssBsaozYUoLgC2VHRUSY18CfjaYM2rqv+05MUR95jBtJX65jked
-	 UmJtw0wuulwyWRkkb4VAMqKohwvv0huCFu2mgkTsXoo/kQHl+iO+GCS8DJ+9sHVXRKYfI
-	 Cwdt2mUQvNxG3AnlAp5hbxnkrdMP78KXHgIOZTuzdxBdKqIUF5Jui8gxZS84oz3VEklRT
-	 EmgGvjykchq71CGrVgH0xpJGc0ot7Tz3NIbGwprspIgQ5ZlcNmprr7TZHMWRSvgLw27V7
-	 XZ0gcwMtOAlQ+/awl0SmFLu5qC1bb6Z/XrLyyM5IMMTASyEa44I7/4gthoN4eTO8UKw==
+	t=1796663537;
+	b=azsMmyuxnAfdb4u6LdnkiOXtyxt9xugCEBRX8lPmGyiYLFaPlkWOALIR0gXczjDqSqoS
+	 9jLPisxcj0PJK94VakJk4f0VSncRD/dSJHSHI608rzbPpuNsBaFlelIUO3/jo9/ANxdnj
+	 F6683mS+cxjKMJ/97Rl6sxTA9jbrhQ+nRF32/ciG1X+S+NfmUF2g8hb1wKH7QNR4YZShi
+	 w5qcXkFKKWWQ04QZ1d4VxqGcbYX0IjH9BHh9xQ/sUHoeAiTQ4JyYoNO6HjsU9GN9Ttjsr
+	 h7SlEn0xlMVn/rKBfcQQhpMdfn3c6paRdo9O6wr30jETV0CupaU0cyjEF1HyhG5xJKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657871;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4BmUQUgTjjsZWRkFAI6Zg3Hl1Iid38M6x4PFksEEebo=;
-	b=0NpAEUO1lOh+e5Au5wkE1gqPf16XumJVZ60zNGU88koFtJwbbEPOxseZ55lsRgqXjjf+
-	 FELfVF5+qnap09ACPU9tGE313klvZXWF6PJKFsdWcartQ810Mi1hQDUGxK+2/2r32CHP2
-	 gx57K7R6BpTJcsOriu2Lc18Edcq2JwHF1vbEF0pQ087rht15E61QWS+kaSrVzHj5olffZ
-	 Yx6Vsq7qVFnxP9Cq0g60MT6H388ZTa+8MvA4CirJU+xFIatT2UP/TtNcht/pS3msMhqAm
-	 gzJuh00ymajZZlrxi1o2sNFbln5BEKXebsOLcOwt3CkrpO5Lv4F6T0QRDZcRrxAVlGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663537;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=QpJg+jhaBtx+A6NIdAzwZXFLVuzfxBzmnJRF/446Mio=;
+	b=W0cddxmgFv1AUx416KvYkIVX0WXpl7YxoJ9Bbd3ahoKvUU8MHattNx34d/YUygA0DHuF
+	 bkHftlsag5TA3WpTuwQ/BkryV7deApcZXROvfqNBP6+J5QB2njN7h5UlhSKHwsHtol1o1
+	 bKuJUwhfB+ztRMomQXvcow1jcZyXjaVygVCZ2t8JcRxWaNOg2m6C17iqbvLGNPbtkn6kl
+	 gCA9j1sqKKqltGU6yFDggmdd+HGM9xo4VEVt+wcJB+mvAIAOF5oe+br5BF8SRqG92eeo+
+	 B8urTpH6/TofcmPbCA013Sdbc1ZJcEQDS+0CJPlaR9IsaVNjAgkqkSB9JH41VoPdj+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPRSdQYg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N+uSX65j;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752E1606A31F;
-	Mon,  7 Dec 2026 15:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A6C606A338
+	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 17:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A6C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPRSdQYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198071F00936;
-	Mon,  7 Dec 2026 15:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657871;
-	bh=4BmUQUgTjjsZWRkFAI6Zg3Hl1Iid38M6x4PFksEEebo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lPRSdQYgH3BK15lDoC0smjbwaOvJFNjhTjPVxHj8RgPwLU6KwjhvQniPmm398X5Vj
-	 1tDX3Rfa3Zua8QVMi/+E6pzfCY+T/KhQKWL+51rc2gwCNh1LZ02u3jxBpBWyZqXEFE
-	 0gfsEtEexramRvxcQVUOsYNxNwFRSy/GSrozfs6tiZ8W1sun4afjwfGjntY8jEBlil
-	 9J6L3ueojymDuTtteJ643MKUJFEyrCTJogXb1lp32qooZdBKkXQpOcrPnTDVU/v/+I
-	 6iD55FBC7poDKWO7cO6vM+wjjx83OUH6YPRlq1XwraPVTPwuS+Ox82KrgFlAWta6qe
-	 Wt3rp/N0p4bhw==
-Date: Mon, 7 Dec 2026 09:37:49 -0600
-From: Rob Herring <robh@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	linux-media@vger.kernel.org, linux-tegra@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v2 4/7] dt-bindings: display: tegra: Document Tegra114 CSI
-Message-ID: <20261207153749.GA474919-robh@kernel.org>
-References: <20261125112613.237333-1-clamor95@gmail.com>
- <20261125112613.237333-5-clamor95@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N+uSX65j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796663537; x=1828199537;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QpJg+jhaBtx+A6NIdAzwZXFLVuzfxBzmnJRF/446Mio=;
+  b=N+uSX65jpKd/lh3ETJ/hNE8Bev+ONw0pbHwfZOX3BoJ8OmkBc02VX+mw
+   efhLNwg+JXkmVZRD1XyaraAaj2otqHS8D0ZfkhETEPMhun7YbaZalU9Jw
+   U/Wuk75jWcKRrEwF3laGi9WuKqzbPeHScx11PWn2fNXlpLECk9+LpCU+X
+   R3y4i58m9mUvcSPfV3CsxomZMR9sX9ifxTHntKTHuDtnvQYmVUZcMtPBx
+   Sh0IMEOI/506iOI9G/4pGvqmA6ev1t/AjqdwVe+g7yotWDOxDcIuA9VUz
+   13smq+ov33dPv4+ASX/QTXkbabeL2oTIaot6/kRQETmueadUQWmug0VzN
+   Q==;
+X-CSE-ConnectionGUID: k7IrIobPQn+/HNjHTdq6pA==
+X-CSE-MsgGUID: wJ5IKddtTf62S4B4qsfz8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491323"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5491323"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:10:29 -0800
+X-CSE-ConnectionGUID: 4Qbh2HxRRgWMLZMf7jlQkA==
+X-CSE-MsgGUID: LgSJP7RdTcafa78KzzQ2Dg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="14961234"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:10:26 -0800
+Date: Mon, 7 Dec 2026 19:10:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: himanshu bakshi <himanshu.bakshi478@gmail.com>
+Cc: andy@kernel.org, gregkh@linuxfoundation.org, dennylin0707@gmail.com,
+	cenzhang@linux.microsoft.com, dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: fbtft: remove macro trailing semicolon
+Message-ID: <axbogG0ak8Mwgtga@ashevche-desk.local>
+References: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -70,83 +81,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125112613.237333-5-clamor95@gmail.com>
+In-Reply-To: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Nov 25, 2026 at 01:26:10PM +0200, Svyatoslav Ryhel wrote:
-> Add a separate compatible string for the Tegra114 CSI, as it has a
-> different programming model, uses three additional clocks, and does not
-> contain MIPI calibration logic.
+On Sun, Dec 06, 2026 at 09:18:59PM +0530, himanshu bakshi wrote:
 > 
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> ---
->  .../display/tegra/nvidia,tegra20-csi.yaml     | 37 ++++++++++++++++---
->  1 file changed, 32 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> index a1aea9590769f..6296f3ab1d0ce 100644
-> --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-csi.yaml
-> @@ -14,6 +14,7 @@ properties:
->      enum:
->        - nvidia,tegra20-csi
->        - nvidia,tegra30-csi
-> +      - nvidia,tegra114-csi
->  
->    reg:
->      maxItems: 1
-> @@ -24,12 +25,12 @@ properties:
->        - description: module clock
->        - description: PAD A clock
->        - description: PAD B clock
-> +      - description: A/B lanes clock
-> +      - description: C/D lanes clock
-> +      - description: E lane clock
->  
->    clock-names:
-> -    items:
-> -      - const: csi
-> -      - const: csia-pad
-> -      - const: csib-pad
-> +    minItems: 3
->  
->    avdd-dsi-csi-supply:
->      description: DSI/CSI power supply. Must supply 1.2 V.
-> @@ -121,9 +122,35 @@ allOf:
->        properties:
->          clocks:
->            minItems: 3
-> +          maxItems: 3
->  
->          clock-names:
-> -          minItems: 3
-> +          items:
-> +            - const: csi
-> +            - const: csia-pad
-> +            - const: csib-pad
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - nvidia,tegra114-csi
-> +    then:
-> +      properties:
-> +        "#nvidia,mipi-calibrate-cells": false
-> +
-> +        clocks:
-> +          minItems: 6
-> +
-> +        clock-names:
-> +          items:
-> +            - const: csi
-> +            - const: csia-pad
-> +            - const: csib-pad
-> +            - const: cilab
-> +            - const: cilcd
-> +            - const: cile
+> Remove trailing semicolons from macros and address checkpatch warning.
 
-Keep the names defined in the top-level and just limit the number of 
-entries in the if/then schemas.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-Rob
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
