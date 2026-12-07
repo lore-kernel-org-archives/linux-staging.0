@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663537;
-	b=azsMmyuxnAfdb4u6LdnkiOXtyxt9xugCEBRX8lPmGyiYLFaPlkWOALIR0gXczjDqSqoS
-	 9jLPisxcj0PJK94VakJk4f0VSncRD/dSJHSHI608rzbPpuNsBaFlelIUO3/jo9/ANxdnj
-	 F6683mS+cxjKMJ/97Rl6sxTA9jbrhQ+nRF32/ciG1X+S+NfmUF2g8hb1wKH7QNR4YZShi
-	 w5qcXkFKKWWQ04QZ1d4VxqGcbYX0IjH9BHh9xQ/sUHoeAiTQ4JyYoNO6HjsU9GN9Ttjsr
-	 h7SlEn0xlMVn/rKBfcQQhpMdfn3c6paRdo9O6wr30jETV0CupaU0cyjEF1HyhG5xJKA==
+	t=1796667218;
+	b=KX64T7kwXc/oW+Va6KbVw4e6USpkbgTc88YwX9c+RXTC0XULV3JOjhautZDDbz/8p/eg
+	 Pyn9wx0bE8RNPc0iKlsHH07RXME0cH/wUeVJsFCbTOuooMYXzof0uMIAa/XepJ3NMbx+u
+	 4kEfK4qdFpo9s7QcCebTHAud+T+V2rCH9NACx6s2AAimyduL32USIYn+aUwiiWAPJ06+L
+	 qDKWmsFLSBJkc3JQlcIDYuxHNd1yMLozuGNVdo6oTgwW3zdiI/4y2GXv73h+89jzIQDLx
+	 rIhwEF5uuAHkriF72mXM1uH9bC1i/27MdM4ob92KVO60y4bF1jtovBYqbI0DLhyRs/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663537;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=QpJg+jhaBtx+A6NIdAzwZXFLVuzfxBzmnJRF/446Mio=;
-	b=W0cddxmgFv1AUx416KvYkIVX0WXpl7YxoJ9Bbd3ahoKvUU8MHattNx34d/YUygA0DHuF
-	 bkHftlsag5TA3WpTuwQ/BkryV7deApcZXROvfqNBP6+J5QB2njN7h5UlhSKHwsHtol1o1
-	 bKuJUwhfB+ztRMomQXvcow1jcZyXjaVygVCZ2t8JcRxWaNOg2m6C17iqbvLGNPbtkn6kl
-	 gCA9j1sqKKqltGU6yFDggmdd+HGM9xo4VEVt+wcJB+mvAIAOF5oe+br5BF8SRqG92eeo+
-	 B8urTpH6/TofcmPbCA013Sdbc1ZJcEQDS+0CJPlaR9IsaVNjAgkqkSB9JH41VoPdj+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+	b=iSjJZGlCW/EL2JUx7XRIeXeqPf1zhdqP6TdGGo0V6G83QLm5eVFb8j4N3TQEL9SMtO1y
+	 xULp52jJleb577wiwrDu5pa/PRowhDa0gLoh1+cPNV0SIQwAnukqIC7SnEEWQEZgw7tJo
+	 SwFUugbUqxQmuAqAO0ZuOF83+xJhLyf7R8rbmGeOVw7jWQVdTyxt8PZubKdJMqsiNQb8d
+	 IoULaZkocu1yC/3CnjDEi5GDdE5bit/O63eSDzxDMUuJz7R8qu21kMx4YS2W33uVYiR0A
+	 bQQ3OKPgwRafBYQ83jlW5+yxpHanG6cNmV73q8PveIw6j0WXs0gPTvOnDdOmRL7bPWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N+uSX65j;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIRVErmq;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A6C606A338
-	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 17:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A6C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF59606A33A
+	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 18:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF59606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N+uSX65j
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIRVErmq
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso3408344f8f.2
+        for <linux-staging@lists.linux.dev>; Mon, 07 Dec 2026 10:13:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796663537; x=1828199537;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QpJg+jhaBtx+A6NIdAzwZXFLVuzfxBzmnJRF/446Mio=;
-  b=N+uSX65jpKd/lh3ETJ/hNE8Bev+ONw0pbHwfZOX3BoJ8OmkBc02VX+mw
-   efhLNwg+JXkmVZRD1XyaraAaj2otqHS8D0ZfkhETEPMhun7YbaZalU9Jw
-   U/Wuk75jWcKRrEwF3laGi9WuKqzbPeHScx11PWn2fNXlpLECk9+LpCU+X
-   R3y4i58m9mUvcSPfV3CsxomZMR9sX9ifxTHntKTHuDtnvQYmVUZcMtPBx
-   Sh0IMEOI/506iOI9G/4pGvqmA6ev1t/AjqdwVe+g7yotWDOxDcIuA9VUz
-   13smq+ov33dPv4+ASX/QTXkbabeL2oTIaot6/kRQETmueadUQWmug0VzN
-   Q==;
-X-CSE-ConnectionGUID: k7IrIobPQn+/HNjHTdq6pA==
-X-CSE-MsgGUID: wJ5IKddtTf62S4B4qsfz8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491323"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5491323"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:10:29 -0800
-X-CSE-ConnectionGUID: 4Qbh2HxRRgWMLZMf7jlQkA==
-X-CSE-MsgGUID: LgSJP7RdTcafa78KzzQ2Dg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14961234"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:10:26 -0800
-Date: Mon, 7 Dec 2026 19:10:24 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: himanshu bakshi <himanshu.bakshi478@gmail.com>
-Cc: andy@kernel.org, gregkh@linuxfoundation.org, dennylin0707@gmail.com,
-	cenzhang@linux.microsoft.com, dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: remove macro trailing semicolon
-Message-ID: <axbogG0ak8Mwgtga@ashevche-desk.local>
-References: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
+        d=gmail.com; s=20260707; t=1796667217; x=1797272017; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+        b=lIRVErmq4gFs2RTjxvJFGDieFRzmdws6S54GHinpj0yRm3ymW3LXmLPYqy5eEpQC6M
+         nxVPkUdwr29F9nXEJ2E3u4gvW4Jk2UkUAVNXHlzn8P5cdfO1tqp+BS+N61z6DXMdyqGj
+         6VlVJiVuAGBUcohTsOIgdZ9wVgJXXh5Y9FPSDOdbLBxq7GvmTKo/qVa4xyfWeJGte3Ia
+         Px6Ch7ZrlIxDO/U4McJ/MzYQSkKB0HCV/ef9ol/TuVWIjYeZqCbCMzaSqujObf1uVCKm
+         vtGXOouXHF6MgqDUeLQ0XrZOJvwaWe4Tp3Pcn0Hxl8PTOnMVSChH1ssEni2uS3UBhdi4
+         yj6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667217; x=1797272017;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Q7D0BHbjqKHGEwUd2gJbhqjwB3O3iJq4Nja3Uw8d6k=;
+        b=ocHffHUxLKFGV5XJCN9Y/cg8wJXpTTBDVSvwByOUDK/fxmGB3TvyHNxYgoW82XumFh
+         a/gMG2fUY4EhMqiYZ5AsWVkm3TsUa2eO+Kr8BN/rgOE9tUlpwBwVZjOevfYBjI4Ejo4T
+         04Nw4B1y9NBRPHRm6esvG7+baZhWHGmpPbDyGQoE01NvRsQSRtQGUuoJdgMNqdbJ1zZO
+         GLjaGZlWsK5L3lfk6XWm0dwadb104hP75LieNr73P7bHvuVbU2z506o81Oz8gIA3nNRs
+         hLWDwnOtJIUFcafvHikWrImBHcCbGqdA4QuRRKQaVdILEalITdhhmKPNU+x5q91ie9Wq
+         T9eQ==
+X-Forwarded-Encrypted: i=1; AL+hErE23u9l7gDxJQ/Qlv+GHkoXCqPY6THBVNTUwqoFZjqBH/MYhLOhi93rotGO+NVj8YX7X/p8zKSNvO8nXkIm@lists.linux.dev
+X-Gm-Message-State: AB4q+uFNEaPv+HNe1Anz2K+GN9Sv5BOrq7UNcas/6oi3B8YRm6PPx7WM
+	LuyUgR8qJSfs0kRayDzcq/1fK0km7qjQsFi7zaZw3ji/JRDH/Ai8264s
+X-Gm-Gg: AZFdTZfwM8lvUibZIhOBXQcwF4N8uhCyJOPymyEfdI3mVmGpczF/Rj/CSx8MgKSZ5Nk
+	+AOoa/5P/JtCH4ezHq4fC3/k7Ky20u2To8FUdNzrPaBIxaA4KwSbHXOITUzPe3xleDn0q5m1kZX
+	UdsNvIbhNAJieGdcq8si9RnQWg9TI4ETkhynYPQEFEukBKqHmU+uryiabvfetzgVACXeuNsPSIn
+	5a8n3W6NbvViOWKKME9Y6wNihM5ZV3hNPE/eXW28JZyDTpmPIMEwyyUMfTF4mRWkcLqqECbFueF
+	EtEdApdgAH65G4okHaTMSvPoD0rtLBs0Xur6lS4IXjkHf+YaRqiixuzPsEUVoPlUVv7v8CtEG2I
+	ksjaJ3KQBRtjbOihMbdclUJz6ZX+VIkP5A2yQoqMmSbH82uKeDtTVDpSsPwrZEX8CfhXVmhl0zC
+	F/tCdZXg+NpzvFskrAvQ6hyUzDuG99NGLp80GHb8Wutzzz7tajYv97GfluXWC9+74RudX5cEbYY
+	cLjGLM/PINC+r0VQbfwoPeZVANBIojyxqW10k4zn0vbdzLSHqpsLrNuDv8Lh6kLFnLM23reK3VI
+	L4WjjRbRH1Mnizxu
+X-Received: by 2002:a05:6000:2308:b0:4a6:9f2f:414b with SMTP id ffacd0b85a97d-4d1ea1d5dccmr25196118f8f.32.1796667216560;
+        Mon, 07 Dec 2026 10:13:36 -0800 (PST)
+Received: from q ([169.150.196.161])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm2264613f8f.37.2026.12.07.10.13.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:13:35 -0800 (PST)
+From: Egor Rzhanitsyn <valtrec2@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Egor Rzhanitsyn <valtrec2@gmail.com>
+Subject: [PATCH] staging: media: ipu3: remove unnecessary blank line
+Date: Mon,  7 Dec 2026 21:13:01 +0300
+Message-ID: <20261207181301.308355-1-valtrec2@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -79,20 +97,28 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206154859.87489-1-himanshu.bakshi478@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 09:18:59PM +0530, himanshu bakshi wrote:
-> 
-> Remove trailing semicolons from macros and address checkpatch warning.
+Remove an unnecessary blank line before a closing brace in
+ipu3-v4l2.c to fix a checkpatch.pl check.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Egor Rzhanitsyn <valtrec2@gmail.com>
+---
+ drivers/staging/media/ipu3/ipu3-v4l2.c | 1 -
+ 1 file changed, 1 deletion(-)
 
+diff --git a/drivers/staging/media/ipu3/ipu3-v4l2.c b/drivers/staging/media/ipu3/ipu3-v4l2.c
+index 61fdefe78c3d..550dd8aa78b4 100644
+--- a/drivers/staging/media/ipu3/ipu3-v4l2.c
++++ b/drivers/staging/media/ipu3/ipu3-v4l2.c
+@@ -753,7 +753,6 @@ static int imgu_fmt(struct imgu_device *imgu, unsigned int pipe, int node,
+ 		} else {
+ 			fmts[i] = &imgu_pipe->nodes[inode].vdev_fmt.fmt.pix_mp;
+ 		}
+-
+ 	}
+ 
+ 	if (!try) {
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
