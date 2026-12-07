@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617210;
-	b=EpW9onXZTjlvzbQW/I5NOVRlYowvJgq0mjfZv7Oi7vBqm+GBo5hes4d1GBnMipBUy86/
-	 joxeN5OPaNywe1ZxCISgxAOpaCZlycu9gmfS2AslB7ojqO/hKiXHU1NQN8YS5BAQ5GsUj
-	 05Aa6vr5ILERD7QnHmtE0esALsm8YADVF1N4QVsDnaycTHwFxqngsscXm65mVtlqectVK
-	 fRcWK0H88M0N9DU4iZoyabDh1AOO4lYTIIXUeGPeBdmQDbA1+6fVCSXcbEUlcrDBcOXr7
-	 7SvJS+toNUzbQ4UEESqXTwFYVxGGGOxIEcnDk/FbBpcx/t2WhQhSTK66ABXnD3t31lA==
+	t=1796618028;
+	b=dzLSlL6ZQ/akddixHkY4vJvsHZ6/gRMlQtgiZozNK/JO0rEnqCKXS5+0glOsKuHh0rBF
+	 gJw2r2UtF1szR4SEwrBu96oCspyLAc/2QexTlrD/c71bDZLXhrVc12XodSKnffFXDjk2V
+	 loT4uWNpczsdn8on5zEIEO5nBEQHWKp/kPDvTfII4n9oJhtvjkReEakyxdPHsXlg6rQTC
+	 I+J56pBChNN83paz2VI07yqVKHT/FwFvGtZgEtjrqT7S2voa0cnrlhTew80uJTNWZwnv8
+	 fTRGj0gaKxj1cWhn5O+gtVne5+Qa0ia5EzEdOD1Oc8g1YCadJ9W4ytDeUaRV8mswPHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YRnH/7OCVfOX9EyA//AYyIXaf64OdfKUBZCs0Yemwm8=;
-	b=lWKj3D/dPYYqVcpuzUx4BDovrzt0us5k4/OQ8AOaspoIP97wbXERwq47W7eXnLndv+x2
-	 n5QWirhFWptMQrAiCj0sEhhLW0R8oBfETyJ10U91Yw9vzONccXo4g4jgqgOrFTCGBy3l4
-	 Q2zEWn2F6cvV1sSXwHNK3JUe5qsRYU4AE08imrnepsy7AqYc91lT1DyXZI1Hk0aMm5ONA
-	 TjFpWTUYhOJH3NuYySaGwb/D7qh9Jzc7BjyGATi4CYIVOFvvCtywyUdO0fy1FZMJbVufl
-	 XbI6U7OTY/8xPbDdFsck4OATl//KMHm5C2eFnG8nhCHpTcLKlMOkrcK/g2Fl4RRJF4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618028;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=dzWokFMo2ViAIz6jh6xDftp3kY2E4c7/qZi65X0N0RU=;
+	b=HhQjZKPN/n2zcVM/AOflSwegnF76iAZH5JTMtsSyPuUhNrre86J8rcRFBEjh95aBvlZG
+	 UqgNqzo9t/QahGkyFUI1EBxt/T1W6AQuJNuzdI41zzOxIDy5gAgtGqfVsKtDVmv2JKmiY
+	 jPnC3s8VYuAmvYdx6b3uI0Q5rPA5Pa93zn997vvgdG0OTZBF/gMfLY4LF1TUhSkXuesqn
+	 u8WVBh+t1KgPCZtaF3HULRRdY2qgiPAbzFRRMLjmF5+SQPex/4VfjYVlJC3LexKPY+1wr
+	 3+iOXENDB2cj1QGk8N+KQ4XMl8dmVIhR7UZ5EmQWI3XSU/F5f6wvRHcW06sTAd64Dhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2NMDNY0;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F83606A332
-	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 04:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F83606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2NMDNY0
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso162534c88.1
-        for <linux-staging@lists.linux.dev>; Sun, 06 Dec 2026 20:20:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796617210; x=1797222010; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YRnH/7OCVfOX9EyA//AYyIXaf64OdfKUBZCs0Yemwm8=;
-        b=f2NMDNY0FlPVMG3kUNwMxSJ/B5nvQZYFgVT45UAif4hHzLxZnY4DYXXqXcEfKKRpfC
-         cdG7O1Ugrx1SH3X2NQc92VieXeoAcSXLIqXRz7XwS/RTeyXw2xE/DgoZu5BiI7C+EodO
-         LhnYH42U0dbGV8lnRw38MS8lPO0xyP9uqYd6g9txmRy9k5z/O1sdKq8uxH43VZMzHYPf
-         AybhI1A2HDjgY9lbQMSbYdy5dq+sqauSc4EwGFMzW2hebNMwlNA7Tia+pry1MXUtAkWK
-         nVAgapY6b+1H+ge5lO6YyfPjUVXwv0rqNQOI/v2wrL/RbcKzdWbjfPMpSTAiiCnFxLQK
-         vYCA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DF5606A68C
+	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 04:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DF5606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4b2d1eb484aso3266950b6e.2
+        for <linux-staging@lists.linux.dev>; Sun, 06 Dec 2026 20:33:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617210; x=1797222010;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796618027; x=1797222827;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YRnH/7OCVfOX9EyA//AYyIXaf64OdfKUBZCs0Yemwm8=;
-        b=b8g9tG3g2H42wyxFQ+Po8w5oGaCVpO+MNHRoFrW7B0cZObLcB18zEQTNQ9xxNgOaQe
-         2sSNJjWOiBLS9vOebdk2yULtcoWhTXuaht2LZu5Sh+Wea85xIl+ucZ9S7EHgKQ1jZbOo
-         mU4X8KMVAfzZ4JLZ/kj7ZwG9NZQc2+IP3gDxzGZj/SAtz/XN5hNOqCsU2iWFX9B5XxM5
-         sEOX5FQiBOGrWW48+mB595A5EwEvicQ7G5VN46KLVqfsaPkDXNykMnN2p99W/LLaT3OU
-         KRil2uBVDGaNuggShL2SUB48vIYQxhK8Fc+RoZVPSVCuzHVOW6nHahnK8FEJUPYFJ0Tj
-         0d2g==
-X-Forwarded-Encrypted: i=1; AL+hErHp3tbTwVkK1gspq0fGppUe5sKwSVZQ+D1F3VjWarS3M9G/0HglQEp9CpqsVCtcJZK4d+liNN0rrvQU3eT+@lists.linux.dev
-X-Gm-Message-State: APuU4Z9AIq83T2+wW0WzFhDBGk6yqWJjjFpSDGETyDhAGhm8vaBk6+n+
-	vNPGfVqFjp3xExyerPg3oKfNAKGZOFsZdrEGQn92qEVKDzjnZnMJpNVS
-X-Gm-Gg: AZFdTZcfW7TzX9ZAbEelN7x39yzK9/cQlc8g9S26m0mDiXsx3C0Kay6fF0cjzMjywhI
-	rp/8fwiK/iA2s+KfDMkU2TlVLBdq/bqOcIkXO9j9tnSSA9U3dMel0um3XHQoMIzT8oHOHdmu04Q
-	HELYW2PGnPAZy9QtDBcbWA06JsQKBj79j9O/SjKuxlTyStoNiKZcsbX9sKGLPpISGY51pTQJGTA
-	7GU0+KX3gSdlNKlWXlRgo7xJq1i27F+0/I1SlVcKjyW6mWVbldG2un18MrmAtSeXNzvfcLd5vyC
-	BlgT+vuC9v3eBVmNBRASOAhyrC/klbhlmOM/xl11Zeb6fQ/f+4KoQa9zQtTNHtsFR6enUsbktWh
-	Y2y4nv2u6v+t7nJyoH5i0psxRNXKliREN+mb+QWD7x0uE7yzXBeNEFcAMgtaA/+BtYr552R3FsT
-	cknEYriiFaDdSUMGBv6izLZDM9l3/jHNRZ8yvwDqVoY5Hmd0NxOkxyT152Ap1WYWBlZjlKaxd5H
-	iZ27fQDkyfRj73FCN5GN/abo95N/WX9cXK9r5jg1B0zlzw3ezXzkBXlffU7JZU6Tfdsqv04wM+S
-	mwvmWUK8Xxd1jMLhhBEsiRiVkBUB2hSqAxWuHbWuKWdfrjKV0NfSbmlEUHGFmb835huOGO5Lfft
-	saw8IoMb8pHk5mn8lghHUn0EMzgV2hvkZSowqu+auujkeras=
-X-Received: by 2002:a05:7022:ea8d:b0:1b5:b312:1a59 with SMTP id a92af1059eb24-1b5d7102095mr9725508c88.30.1796617209475;
-        Sun, 06 Dec 2026 20:20:09 -0800 (PST)
-Received: from carmenere ([2804:1b3:a942:433b:579a:3158:e545:ed2b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm35355556c88.0.2026.12.06.20.20.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:20:09 -0800 (PST)
-Date: Mon, 7 Dec 2026 01:20:06 -0300
-From: Ellian Costa <elliancarlos@gmail.com>
-To: Antonio Arias <antonio.arias@gmail.com>
-Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>, 
-	Teddy Wang <teddy.wang@siliconmotion.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: sm750fb: remove unused v_cursor field
-Message-ID: <axYwBFxwKKtHABwJ@carmenere>
-References: <20261206211226.40162-1-antonio.arias@gmail.com>
+        bh=dzWokFMo2ViAIz6jh6xDftp3kY2E4c7/qZi65X0N0RU=;
+        b=GaBWljQVdtxAJvM3i+c244lUfZA1bEhZH46fUqC3NOUhoAFgFIrdmho/YISiFhy4NC
+         hHQMqOWnDtw0jBC9UVHQsjmBOR1MS+aZyEfnaJfQ51iJYll+ZuQvywuKoYmHumYW7DuO
+         RhZ0WczBWW9BAkCKIY1t5gJITrGST7X8/wX7zdVvuebafl64yCL4lOG7K/vfdTsJvrQG
+         XrbuTEjyULNM+hjm2ivjtqh+qE9aULMMAr4ejS906f8aMm3eHoVgjyhUbJ4raDOVqx1x
+         BCYbZeE+7KET02FS18/PrN8dwaEdgo4j3LyCjvcD2pkvvGCJMmZBgO42+mBk0yf+2gWb
+         zKmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvCc1rN+HfAY2Iovdu6PFlmv1uNno09JbXI+NVCisoU7lRJPgPljj2Y7zY1MIX5InKe/fEhkdjb5QR/NKF@lists.linux.dev
+X-Gm-Message-State: APuU4Z91x2vc8BXbB34pFXfA6UOG3F4lFwLdjqRW9ADaGkL4nDf2uuxT
+	xyXfLluEZcjezRxRO03aX7lJs3WG6Ctol4coyCXgi20a++CIFbH5ErrmtyrF61RmjQ1e8uGjr4u
+	koMhZ/bHpBZKnWoJ88c/QdSC8e5Lx881Hk3aW8QBedYbsmvZua0gbzM6McSw=
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -98,18 +58,48 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206211226.40162-1-antonio.arias@gmail.com>
+X-Received: by 2002:a05:6808:508f:b0:4e7:851c:23f5 with SMTP id
+ 5614622812f47-57f208d7d64mr8829471b6e.59.1796618027009; Sun, 06 Dec 2026
+ 20:33:47 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:33:46 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16372a.7375a9b9.1d867b.1107.GAE@google.com>
+Subject: [syzbot] Monthly greybus report (Dec 2026)
+From: syzbot <syzbot+list049162e410caaf3e0f97@syzkaller.appspotmail.com>
+To: greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 06, 2026 at 09:11:59PM +0000, Antonio Arias wrote:
-> Compile-tested only; no SM750 hardware available.
-> 
-> I am working on my first contribution, I appreciate any feedback, thanks!
+Hello greybus maintainers/developers,
 
-I git grepped the whole tree for v_cursor before the patch and its only
-occurrence was the declaration, so the field was never read or written.
-This also matches a0410d5bd11b ("staging: sm750fb: remove unused struct
-fields"), which removed similar fields from the same struct.
+This is a 31-day syzbot report for the greybus subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/greybus
 
-Reviewed-by: Ellian Costa <elliancarlos@gmail.com>
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 5 issues are still open.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 403     Yes   KASAN: slab-out-of-bounds Write in gb_operation_message_alloc
+                  https://syzkaller.appspot.com/bug?extid=2fd6aefc361af86911d5
+<2> 7       Yes   KASAN: slab-out-of-bounds Read in gb_operation_work
+                  https://syzkaller.appspot.com/bug?extid=0b456664585fa81a47f6
+<3> 5       Yes   KASAN: slab-out-of-bounds Read in gb_svc_request_handler
+                  https://syzkaller.appspot.com/bug?extid=693652ded53d3eb9cb91
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
