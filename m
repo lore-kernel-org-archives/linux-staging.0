@@ -1,105 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796655369;
-	b=pAchops3OSrYjfVjcfq+mgsUlPtGeTnmD7n2ytt1BdwFatV6i747Mddkk4HnNczndwaL
-	 zopPOtHU4W4exv+3OEemCyzvZJcSHsXObMs9lHaNtQonvlQb2ehIsLIfcSVrwb36iwaZk
-	 jEaf5+Bf0vcuUiHykGeldK+Mdk43iEmYC46UdkkhgF7S0gKL5XGyHZ7ZMkvFrvtPJazaJ
-	 Ft8F/dUYOcGeTOfgndJk9QF+dcNdfBvdMJVAyfhK3NqQcIaxLlWc+nVN38kqOZwllzpVI
-	 Uvk+hI1oXEDSX/ueydHu2tBKk2fx/GAf8P0OhtDbBaART8mbh7S/aLdNPa1CUL8BIbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=jeJgRs3dz+qU4qxuUhr4oO+CUXTS/4yE83hPiEjuTRE=;
-	b=bAeOLLqJyr4De6FRDyMqk+vNbyZWQ4fQOWkbB3Mi3MKkY3Ocq0ZPBAR2/YzvQ1b8N4Vs
-	 msatpy2PyXmkqPliQBmNr9+DCUAuylakbwKZCWl8wO3y8KXwdupLIT9ZvevyNoDyCQ2OG
-	 4MRvJB1RKR0kdfi1e87agjtTPICXs/nbqo/P/TXpLt0KLd0Y6IBO1MCc3u3wI0EtT9+Fe
-	 ErJlW9wPXIWeQnCLVvUKX3zLi56pA6CuUrx26OUwNVEOADx3YAj7mysNXMelKj2SZyuZC
-	 f0nTXUpD9V+E004KBQkEl5G0iqDk2LgZgbvJga7CoslTtKGJGYxXSvZBSCadNPQBh1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBBK1JZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657791;
+	b=ZBQ7MwLgARFeN9dwRINhaYzPKyVNcckteyOqic2ioLxolr8rmriSw9Gz0gco4KBWi5tn
+	 +WU9HTxjgD8t0fpHFg/pYcp/nguD6WvZfof12KQuDtBG9g+st2kmIgnIaEDI6DgPOUViY
+	 NyVnwHQfOdRW17K7loGTnqhYV1aOvznoljDe6PfX00YBmqOdnkeLcRcZp3MMQ/fZoYXiV
+	 2Ob+Sg+oyvz3Hgl8dKbkrMiq2gQ8R6oyea8WMF4zyWsiM5wizTvhjT+zQEbmZErz29Kjb
+	 bWJIZfJarNIGrEX51KruHx0YL+lEMQ/sWRi77sGzmUE0KTGxluL8NAl+asTTWEDd77A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657791;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kQiSZOp5v2EviKMuONX52ND+MDcmEplPqFdmbAjknPw=;
+	b=zMDbOZ+D4SX8vV7XikKbMjX4deKGLVGd2irbESmzAY2XmWO+IA+MDz3PL/ygaZLRjlLw
+	 AV9JFIMulok7X2sXVIRamlNSsmat0plf1yGuomr473gulY+10rP+ET9Jvrh46YUO4F1Y5
+	 BTeMuOry3h1WGjNwTN6y4/4ZD3Gi+Kuo9PKNg7KhkbiMpH6mwhywlJFANH6zoutO7XGcw
+	 odzdz534ISRQ085q2sf97xFHRKg6yJ/p2n8dVpydWxb6nJZJJh4QjpF4Ur/QfACR81POf
+	 DLlvs3if0A01sRPO0e9VKK+MVUG74GzjF6qkrn9ea6VEyTQonwvWpzQrGG6mTivgC4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPUkWaf7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81207606A693
-	for <linux-staging@lists.linux.dev>; Mon,  7 Dec 2026 14:56:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81207606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929D1606A338;
+	Mon,  7 Dec 2026 15:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBBK1JZ
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67ea52372f7so3710408d50.1
-        for <linux-staging@lists.linux.dev>; Mon, 07 Dec 2026 06:56:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796655368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Es97Jd+MHgsUH2y04AqgWH1v9k0LFCIjCeTtgSErhd+0SeVG4XZLHYe6uvWyZCfzCk
-         E8LTAJ++yD+YNvS4WPSsu5Pj/5qRBCrGLXiv3x2Oz1zWaeTeNvxTOaZVtmgUs9Emuk0m
-         aKptGYJw8l7A0IWptigCDB7MF0xAGWnoftksMNuCKHu83PyIbevI8GBM2YOkg4eoQ5Fl
-         5k7IIvA6bCcRw/88FiaNWXmEYOdnuPmgYcgr0XoZBxtMUI6Vekqt3bD1vO58phgnED2W
-         eZ7cES8XmNrsePzAs2bgn6F7ehdWxZVTlrMXqPdOG4qUhAr2CKlkGqS0aaI3rhCaAQ9p
-         lGBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=jeJgRs3dz+qU4qxuUhr4oO+CUXTS/4yE83hPiEjuTRE=;
-        fh=VmtInG0q+1BYHFmok3C9hpvEvqgG89Y5HDcFGovN90U=;
-        b=rWv3Dj+a2lC+2k9nNP3DLrE5naYvYcXSRlBzJefsCJxe1QRs2N1ptiTBG/31YzGodI
-         cVDATXQjP/yAAESeSYaaDq9AhQHSS0+RC+S1Ah9ZoB6RauU8g++Hh2vA6qwKbsIH085m
-         sz+L6oFUVonBfoDbwq7OU8RGEUDQ640XHQ/8VbT2flOxBHzAKU5uk1GgplK2JgzjVNTj
-         nEAi8oVohRUDNGSQ/YzwduYB4As+/1Yl8kDyxV2idY4HJ5ZumP7KPGVFlOLE/9oEilKX
-         0vO6I+ILFjgB6i4TNQ5uUUTEpGCdZ+ngu2uqmDorIPWWZee7HiknH4mZ9//rvW07t3jg
-         kEGw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796655368; x=1797260168; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jeJgRs3dz+qU4qxuUhr4oO+CUXTS/4yE83hPiEjuTRE=;
-        b=dIBBK1JZ51ilaN355+xDMHF1RqKhf56+rkr+HZZinXNuWlVbEKIYWdwO5yMJ4DMY+r
-         PRfLgCq0nLlnzBON5fVtp94HaNwxdVQzrWFPRmBr0/K5MU74ZVy07HcjSH9CUTW60Sim
-         PIIJ/RXmDHlrAsZ7+KAwAjCXGtllXVAZ9ys/OItH+hssIBlXR2Og+qzHqBEsq/VheEpV
-         57brdbJEQiA/Cs9N2XHWzkSAbn8J5JvaPS8UbYDSj3Rha/iLKvu9to9/ENr0Hsd67yCK
-         vXh2rrZlXouusrjOWUaIXk1rpDNLrIdCYUpSDeUvSObWgHXuxpXoUcSjD14IMK2/WZvw
-         wLIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655368; x=1797260168;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jeJgRs3dz+qU4qxuUhr4oO+CUXTS/4yE83hPiEjuTRE=;
-        b=Rik2sHioSwm8ex01aFDjxm5UNlQVj3jbHp5bCA4MkH8InD0kSRMGD9OhS+lH5c9mVh
-         8dan4GnMG/FgXoGEM8tidu/REFAILX+hP8pPt+x5ojq0VXqHyMyoV0hC8tf6sK/RCPso
-         3sZNc3ZXzmvqyqZXrHDpZaxEQ9ZS6WTwjZX7xJmbkCY3CwN6BKL/mdqPZpn8KzBMPXAO
-         0rHK9u6mH2u61gO6L/Qj9LGq90Igx0TGH1znYLa2tC12kFDYTvaOpCIvFtriHfUfoXtV
-         dhcCikXN/GKBZMbTGADTkGzLlBDslrcn1NT6VDnOcQ4STGF0ThO/WyyET7PaJ2C1Uj51
-         iNaA==
-X-Forwarded-Encrypted: i=1; AL+hErGfbw/6wZ6JMkIksS24sKp8DQR9em7eIFTFVn17Tjl+WKsqYXMz1u1rkhOc3xYnt8mMoZWmih8D2Ro3M9Cm@lists.linux.dev
-X-Gm-Message-State: AB4q+uF9pQAU9g60n7Qo0uXFokCP4D5LyeUft+PsbLcUKFVtUP3muDrX
-	UNAEARP6VCHpOcH5+MevNSKZOqWW2/s43NLOGilHG79Dld1elk8SM7hX5tdgPOxalKHNsddxotS
-	lcEWFI+FoZETOZPPV4AJZ1Gg8tyMO3Qs=
-X-Gm-Gg: AZFdTZfVQEYKHjRSY664FcPfIHcaiXp+z4G0I3Spu/uQA8hUs0cccExjqFQLk+asWzu
-	YnC4djfz7PxN+kbFLo5+3eHMWnZRl7EnigJu0ZL3118GFxHcabdwGzoGVQP8Owv1/hbw4Qs4t/+
-	XwLaCgzItAfmaTF60/bdsiFgGNQ1csmAB/LWlyDcI00ix+tpoQO3g6pHOpIt9058l7VNAcEhewN
-	fwl7Vhio0rkUadNPUPE3cyKS5I1LV+YDFyFvKl8VZDyvisNbuyf4/H10PhMqgqGjYKMK9bdlTfB
-	6EE0Sn1RA3lnd/AIMr/6AqDbaICzeNjRcWiTgivt/AOSbc8ooCpiS4o/u7o6qgdL0JwtQ+hLVWF
-	8TzAD3iArkKuBDGCLxCQyHmfQkMHDDWCgElm5xzjSG8IbpCZSlj1ZUBH9YcE/GjENPdQ6kAljGl
-	Zph5dptRYeCOhyJ1va7g==
-X-Received: by 2002:a05:690e:1689:b0:67d:a102:b8f4 with SMTP id
- 956f58d0204a3-67ecdd77380mr6549304d50.0.1796655368473; Mon, 07 Dec 2026
- 06:56:08 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 7 Dec 2026 14:56:06 +0000
-In-Reply-To: <axbFBNY59tBnQ-yx@hovoldconsulting.com>
-References: <CAE5crmTiX4GJ+BHry3G017r4U2t9VWT9Gw-cAyX13ZUrxDOkxw@mail.gmail.com>
- <axbFBNY59tBnQ-yx@hovoldconsulting.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPUkWaf7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED661F00936;
+	Mon,  7 Dec 2026 15:36:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796657791;
+	bh=kQiSZOp5v2EviKMuONX52ND+MDcmEplPqFdmbAjknPw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EPUkWaf7zs1dK9Vss25zNTCJG4ews1/8Xp27++zpBCNPqwYqkfk6+MMKh5e+rrZyi
+	 GuI7XiXx0UrtYhrZXAg+9mlGxiiNJucYtSDDefEmZ8SDH7k1dOuzW/YU8jZRb68cFn
+	 TlsFjQ66vh4v9p3o1qlfvJrvEJ9izuJ/QAiuXMv+zjW6xMb414f3hrLpbMaZtD6mGF
+	 2UfbIEHNEY4smIxbwLLnLbeJzBOb2gt1p/hB4VUgIZQFu+3Flw45keHULSwIxBJLHz
+	 kMnlJ1r/3CsE6HHXANzkwY89tZ7FSGK/8XMSdT/9RzHVGDaRYRpAWqr5xqhB6UG3hI
+	 0q4PyB0rexLuA==
+Date: Mon, 7 Dec 2026 09:36:02 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Sowjanya Komatineni <skomatineni@nvidia.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org, Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2 1/7] dt-bindings: display: tegra: Remove Tegra30
+ fallback
+Message-ID: <179665776230.448199.7285469555425837401.robh@kernel.org>
+References: <20261125112613.237333-1-clamor95@gmail.com>
+ <20261125112613.237333-2-clamor95@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -109,22 +70,26 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?T21hciBZacSfaXRjYW4gTWVuZ8O8?= <menguomary@gmail.com>
-Date: Mon, 7 Dec 2026 14:56:06 +0000
-X-Gm-Features: Aa3M54rafBCONl4nvshNC3VEDhOPA6OtT9LiQ2cXKd1fxA3dovUyxIo5z9tW6VI
-Message-ID: <CAE5crmTOADECX5NBY-+jKy_RC9KAVp4EoUb234AVjMsbG4i63w@mail.gmail.com>
-Subject: Re: [PATCH] staging: greybus: bootrom: keep fw->size access under bootrom->mutex
-To: Johan Hovold <johan@kernel.org>, =?UTF-8?B?T21hciBZacSfaXRjYW4gTWVuZ8O8?= <menguomary@gmail.com>, 
-	vireshk@kernel.org, elder@kernel.org, gregkh@linuxfoundation.org, 
-	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261125112613.237333-2-clamor95@gmail.com>
 
-Hi Johan,
 
-Sorry for the line-wrapped v1. I set up git send-email, verified the raw
-email with git am, and resent this as [PATCH v2]:
+On Wed, 25 Nov 2026 13:26:07 +0200, Svyatoslav Ryhel wrote:
+> After further investigation, I have found that Tegra30 requires a slightly
+> different programming model than Tegra20—principally, the maximum VI clock
+> differs by nearly a factor of two. Additionally, Tegra30 does not require
+> the APB_MISC workaround.
+> 
+> Therefore, remove the fallback compatible and add a dedicated compatible
+> for Tegra30 VI.
+> 
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  .../devicetree/bindings/display/tegra/nvidia,tegra20-vi.yaml | 5 +----
+>  1 file changed, 1 insertion(+), 4 deletions(-)
+> 
 
-https://lore.kernel.org/r/20261204182529.428-1-menguomary@gmail.com
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thanks,
-Omar
