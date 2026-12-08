@@ -1,84 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750350;
-	b=CT03Td4rtz7qgoB1oG6vIoVpc/ld+kMegv9hSgPt5P3/HvOqf8HrNZJoZ4upnkNBibtM
-	 oK3WDNF3ImzuwI3/DUh3k7ZPOoL5Qb1sIUcAFo7mME5j3PShOcIIJr3bHwL+u35LO1QC6
-	 DolUBCCMdn/0ost0Pvey4GgSoj3ozYanLdZx4yOwOSvBZhBzEZlu9+nlhwi/Aga+9Ks1J
-	 m77jBCqnk0y76vPxrZmMC8ppKKbn1+wYzo4svJZRTSL28FindW/zkr0I/gvSXVoXoL0ju
-	 FEzP6Rk7TNff0GmsdlOX5I7xA9tRFdPBv6Tyg/No4Q4nJiqlpgZVCs+5e0jLCWFdMBQ==
+	t=1796756829;
+	b=MGJZ4fp+C9KuNmXkBtR8xg7lIH9NE03XoKqf7o0FFP4fIijqmWchIkUMpJwpe88K7GsF
+	 rbGCMoJix8nVsxFehxK58GgnB/sb61KgKgUVsZ1af4KMsVT1PBf8H7kDTDMNGvSIHEb8H
+	 GZnHFJDiLwfgtVSNZ0Zgx5vZp7GTJ2i5bSxAwFRGD/w5nTIb+RgnbU+o8pcYrtFQcUQce
+	 N95g+sVt8piNyXlCIj+LG2X09WFQiyXFEgLThNu7+VYSYXhidgi+nVA8YSIDSJ5ppvT1/
+	 Eth26O+LgumkT2+f6zEr/zoNYhmHzLJpp+rYRGmsD71D/qFczwEIsCNL+cwuMOVoxGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=qcNK9hcAKY/A/q0efYMDf4xl0peq7MyeHgCze2C04bc=;
-	b=vuH7IJ1T/syVmZTDkXcpsA8Hfl55PmPg78rb4r/yAaJyrNk+K/9Ly/+jWFcZQyy/b3y0
-	 jxRIc+zN/43Il665IjIltsDJohldO0PD6d8Zj4Wx3chh2c75DwqPutMSfsbKYwiOOyIsN
-	 z8wGW6Ec6ejJEpwZp0Urh6LUdlgWSIhORi0GyzgzXrfDv1jle4QgYnTMSqqIaIoL6/voF
-	 58gOMEjTNumTn1O1mqxi2/iEKMXEKghVqS6ha8kxxFbp006yPRx8epLB57bC0KyOcxXay
-	 tCbNydtuL5MMT8vonATGFXYsnjQ80+H2HlmfPRQLJZxsGYAgWx3oAmF/Sd/Mlkq+Jgg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0UamCacUWILtBmaTGkFJtQ4UXdbe74M4oXOMNyfg3UI=;
+	b=Mduu58qSrvfUCk0LwolI+U5YmWqEzqvtFEo3TiZ2J89maRbhz4Knop3hsJAf8sBQ8sGt
+	 OHtAus6jOzder7F49HPO73xtS7YzVj2bsdYp+JBzoF6G90EVVehQJbNNWTtna5ZGhBOqC
+	 iBZlFIJfZAV+6Yz5DwGIn2NMC+pTOdF7r+aeFBquN2/4VHuwI103GhBlBZA8muGL8Io2M
+	 sEbbd7VeMFN3SVH0cn6o6QDyaYHHMWNmlztIQLQNS4R7Dcr3VpWBc0wUYPhXe2kiCib0/
+	 IA/a59DGxxmzqSwIHaIq4ZAn8l5rjJj1HLwda9vxD//FSPjHQBIKd3L4imuPltbMltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=daq7Bvn8;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdzyz8XA;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5524606A330
-	for <linux-staging@lists.linux.dev>; Tue,  8 Dec 2026 17:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5524606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605B9606A336
+	for <linux-staging@lists.linux.dev>; Tue,  8 Dec 2026 19:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605B9606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=daq7Bvn8
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67bee1f693bso56053d50.1
-        for <linux-staging@lists.linux.dev>; Tue, 08 Dec 2026 09:19:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdzyz8XA
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5198302d38so11517266b.0
+        for <linux-staging@lists.linux.dev>; Tue, 08 Dec 2026 11:07:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796750349; x=1797355149; darn=lists.linux.dev;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qcNK9hcAKY/A/q0efYMDf4xl0peq7MyeHgCze2C04bc=;
-        b=daq7Bvn8kLiF/vw0Vw+ZQa4d2i1AB+ulNzYGkZ2+zReRb7C+CZy9jAOWLJoGjxhsQm
-         Q8NfmcmW9KUMLZ9yw9aztIE31SQSZIemx41ewpmvvOsGhVHjHevASqKDHSwVxcHjvKha
-         PJI6NML1yKDES8kMW4vP6AsxRcasB7veFwkc4hafXsmoEidLfXw3jtdhhnW4ypEmAdN2
-         hWSwIVcjW3Xt5Ycdb6PtZnYmr/mcuRkxdqPq2u4dDTfe3IAoxOL/ZrRUGtydyONfvz4x
-         lX0Qy9q6ZSwz/U/4/7SVVDvU6WAYrXH6Urgeb7afqR3sBqT+ZMc8U5d7WinadeI4/CoD
-         jV9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796750349; x=1797355149;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796756828; x=1797361628; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qcNK9hcAKY/A/q0efYMDf4xl0peq7MyeHgCze2C04bc=;
-        b=jWYisk2uq+w9lE1Bl1xbziJOX91SieXCVBItmnCcJJMFUdEiuxm8X1AHiCFs49j6qb
-         pZnd3LQlxQDKDgcR/GivB9xx23dcIWu8TgUSqOdGV+syMOJHUSWvlDItRcfrdgwXq4p0
-         SxZ7r3LCJIS2WkTWV+GMHz1GP1TVq1KhjDfe//Z0RIBTe1Xy7IuANpr44FUuqV04AFSz
-         Y/ExXIQ0/TIQCuNPuFMTvhl+Ofvy4Qm9s3eNlenlHFlR9RCjKqxcFsGGuXHOZUdev+fz
-         JcuZf4SF8i2seY51AwAeGgApQyWW5auC4Wd6ir91GqQt70chQdoLWSzOYfePNmpxBRPI
-         CQNg==
-X-Forwarded-Encrypted: i=1; AL+hErFH6dvzLly2Wy1vS+A9gTu+nfcbK7wR1oZhtELOTqN7Nr3H8IqXz8J9Ev8nTv/Jjmpp/FiofVKy0j/TWJzV@lists.linux.dev
-X-Gm-Message-State: AB4q+uEsBQN377Hy4mh3CSfYmjvJ0Lj1Df+NRKHD63sKjHiap8Cii6k7
-	HJ7kQncZGpTosgClm7LkDQdho+dhJhVvHD+vTdcd+W5mTxSFQBB1/nuj
-X-Gm-Gg: AZFdTZcKXtn+n664t1W9AFYukVEB/NYMJnhyMCUxy+2GJsrvIPn7jZiMn8jX8EwL4x/
-	6+RCiWTniT2bfJj0kI7cnt4hiU5zmccVgUehq3PTtDsB5DEnTCRX6AJNVK7r0FsjyDOGVWsOnGp
-	SN2NYa3Z7bQAgbFJTUf/DKtRFM5XlwdPB/H51GS/Xeab4oZVHPIBt+O4zXqK9GRXyvcWYlaa2/Q
-	g4rXJ8ABSwEGj/lhMLuQcQO5ccYuKzhLV2qR5vSbhMXAmJfSaKsjST1uBbbNdB1Lf9/U4BpS6pR
-	0nP+ElbSpGghOkQsDjb7FRecGwDiR0eCW2tJJDKuN/3ToqsMKPi5GxRx9GX6tqQMg9T6VY5JMMv
-	gdCRajNfnlhK5XDwyJxXaJMdygS/8qk4xB/G2CerLkRbQRI/kwPYcxxphPXX00fTqunQlqaYTUj
-	GvCp4LSLvB5fDrSPMaCVMexHC5qO7cI3ShaxRIC9CHL5BGuTbpvGL65lsD9IPNKtFSlgTyk8Uh/
-	lFd+Q7I4En078W3/Ob40O3hX0UzVbPqzSWwkJLq6qsevfUEMV444pImYCq2ZCN8hF7IncLuzXIW
-	MuBAkWi34LRF6wjv1YzQdamsE++rUhYGK4R5BnBZ5ivbssOHbqgHLmz+FIirxMFVBl+nSm4=
-X-Received: by 2002:a05:690e:4788:20b0:677:dae6:51d4 with SMTP id 956f58d0204a3-67f7248be6dmr4888475d50.106.1796750348671;
-        Tue, 08 Dec 2026 09:19:08 -0800 (PST)
-Received: from localhost ([2601:7c0:c37c:5b10::b82a])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cac6b3asm67068d50.8.2026.12.08.09.19.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 09:19:08 -0800 (PST)
+        bh=0UamCacUWILtBmaTGkFJtQ4UXdbe74M4oXOMNyfg3UI=;
+        b=Kdzyz8XAPmIXA+bl4Kl2rTcTFc2NX/GfGhpbVsfnodohOQZG2PVZ/agZbLUOsf9F+1
+         aof/KCCP/HRHTqrlxqud8/EG3nbiYL7lzM8xyNz81jvVHbEFtfaAjDW+Wz97dtdsdrvB
+         BH7lOiZwgd26vL5/kAKY8chbOikOjRM6tUocs2A9QhoJgpUJ5GDFfSr6mNmSMR1kTQH0
+         YyWvBq444VaLlqRiguOoBtiVv2/3GV+6uV/lekyHplN3EPF7X4/wxGtJJlDTqzJ+rpbf
+         Z8fvV5bylFXOUriePpYB3I2dHEfHcEXvzXU439wHkjHuzGeK7vih1uPGDyWL28y1JQyn
+         jtUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796756828; x=1797361628;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0UamCacUWILtBmaTGkFJtQ4UXdbe74M4oXOMNyfg3UI=;
+        b=hGIKqtR381ItFNvaDfHL+DzbMjManTJwWaOmM9EiliQ/lgX5EN0nycgVFbd+avfV8s
+         OkUpm4Q1Qp9Sm95nfTnYy6Vy59mxQ6WHzAyeyMmyRTDe71nqqdKlQx/ypPivM2DC22iF
+         MiHlro6afiJKo+HenFAS+/u9cxE/1h3nzBfEItni8okeQc5Ox4Uk/dsKA7XKNGJgAhZu
+         yla2AuuWn/oPZuBP6hyqaBXPkwWgDjXbG4Ra1/ZMQYMPeEBKrVSXshy3xThBvir6iNMa
+         OaORYcOQ+rSv4Xc01ZKDfqC27pJNR19cz/tsx9pi9eiLJAtcG963AwJ2oVXW+bosfOBy
+         54hQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOum6k2P5Wo0c4fuBD6XgHjXIZAvXtPGjIEmUtu/IK6vlxkg/mqd/IGyq6AcGaU1pK84QRzVn1y9n9P96D@lists.linux.dev
+X-Gm-Message-State: AB4q+uEG3AZn55ibKyU3gj5X4Vy/2bI+Pa8zLpsrLee+peeMPv6hN7dQ
+	3ZfFRdyjx/6NL3VlqIASAGtkqkiAe4ClvhlspZ9MtRqv9g6TIc+UZYUa
+X-Gm-Gg: AZFdTZdj+M/dGYHAHwIgY0Pi6JQ7ZrDk84Y1aC1dS0ri3r+tPtzqXkwEbtgIdQM3wfm
+	1c1rw5/C7hpF4QTft063An9djpBOw56VteV9M/GF/5OgwB89q6KB6qx22zSi4rf2iYVl6WRKcoI
+	C+6SFsnARNGaSWBFjHPf29tGgwlqr3RRaNJ12YJoP+34yyK0+SJxF+cqKKhE+amRg7y15XdK/64
+	vWqCYZIerXtMqv2L7DNkz80NtV2q4QjXEeziBnZN1x3uafsVPHq173VwN16RHVfklpakv/PAqfr
+	IWbvnx2a/rZA3ZYtdk55dgyRblq3wDajsMxkAtCoCM5fXBd9j4ZbKVdVoKtaN68pW6beJ1/cdhv
+	5LRqwrAiAxw1k6OY65/H22A66n4ffYkTCP1ea7RetpLInxhbBU/cxAL1SprkATlQDdUCw7/D5q+
+	fUseZuu7NupLpLbBwR31MEHmS/cWxMBHL1czS1WBXpxeb+LMMm8AmoeYDy0MHX8UT39j4JJn3cK
+	PjUHcaaP3Se63/iEz941Y01NDuNlP2ZDfzgcasth+UFbNRrSyqconMNoAiOd8bByBVF56GDUyms
+	3l+j6Gm8YjpiWbxFGko32/gtT3DjYtnfu+UFDwSqkQb3gUJuUUsmzOM3Fx8t6RALm0OlngVIXah
+	K25AHhFR+SgwiFh8vrSoeFWA8BOtCpLs=
+X-Received: by 2002:a17:907:d27:b0:c2e:2252:6ddb with SMTP id a640c23a62f3a-c559644a38fmr34982366b.10.1796756827626;
+        Tue, 08 Dec 2026 11:07:07 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:07:06 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Sowjanya Komatineni <skomatineni@nvidia.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Mikko Perttunen <mperttunen@nvidia.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: [PATCH v3 00/16] tegra-video: Convert to media-centric pipe
+Date: Tue,  8 Dec 2026 21:06:29 +0200
+Message-ID: <20261208190645.69219-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -87,31 +105,128 @@ List-Subscribe: <mailto:linux-staging+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 11:18:39 -0600
-Message-Id: <DNFITXUDZFNS.19CDKETJOJFFU@gmail.com>
-From: "Ethan Tidmore" <ethantidmore06@gmail.com>
-To: "Egor Rzhanitsyn" <valtrec2@gmail.com>, "Sakari Ailus"
- <sakari.ailus@linux.intel.com>, "Mauro Carvalho Chehab"
- <mchehab@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-Cc: <linux-media@vger.kernel.org>, <linux-staging@lists.linux.dev>
-Subject: Re: [PATCH] staging: media: ipu3: remove unnecessary blank line
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207181301.308355-1-valtrec2@gmail.com>
-In-Reply-To: <20261207181301.308355-1-valtrec2@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon Dec 7, 2026 at 12:13 PM CST, Egor Rzhanitsyn wrote:
-> Remove an unnecessary blank line before a closing brace in
-> ipu3-v4l2.c to fix a checkpatch.pl check.
->
-> Signed-off-by: Egor Rzhanitsyn <valtrec2@gmail.com>
-> ---
+A minimal set of changes required to convert video-centric pipe into
+media-centric. I know that moving to /media should be last commit,
+but it may be beneficial to keep this history in the /media subsystem,
+instead of leaving it in staging.
 
-LGTM.
+All changes were tested on:
 
-Reviewed-by: Ethan Tidmore <ethantidmore06@gmail.com>
+LG Optimus Vu (P895) Tegra30 device:
+ - MT9M114 front sensor with complex topology and irregular pad mapping
+ - IMX111 rear sensor which has simple pixel array and a single pad
 
-Thanks,
-ET
+ASUS Transformer TF701T Tegra114 device:
+ - same MT9M114 front sensor
+ - OV5693 rear sensor which has simple pixel array and a single pad
+
+Nvidia Tegra Note 7 (P1988) Tegra114 device:
+ - OV5693 rear sensor
+
+They all work and produce images.
+
+---
+Changes in v2:
+
+- added VIDEO_V4L2_SUBDEV_API selection
+- fixed video device and tpg channels remaining if
+  v4l2_device_register_subdev_nodes() fails
+- restore vidioc_enum_input(), vidioc_g_input(), vidioc_s_input()
+- dropping bitmap entirely was switched to using it to sync
+  VI and CSI/VIP bridge formats
+- tegra_channel_update_gangports() moved from
+  tegra_channel_set_subdev_active_fmt() into tegra_channel_init()
+- switch to defining v4l2_frmsize_stepwise as part of VI SoC
+  instead of filling it via vi_fmt_align()
+- restored and fixed tegra_get_format_by_fourcc() logic, it
+  matched only first instance of pixelformat, though it may not be
+  supported
+- updated tegra_channel_enum_framesizes() to use v4l2_frmsize_stepwise
+  from VI SoC
+- upgraded __tegra_channel_try_format() to accept and fill
+  tegra_video_format struct
+- changed to tegra_channel_enum_format() dropped
+- updated tegra_channel_link_validate() logic to use active format from
+  tegra_vi_channel struct
+- in tegra_v4l2_dev_notify() use parsing of media tree to get video
+  device instead of blindly v4l2_get_subdev_hostdata() from subdev
+- in tegra_channel_get_remote_csi_subdev() added tegra_csi_tpg_ops check
+- updated tegra_csi_enum_bus_code() and tegra_vip_enum_bus_code() logic
+
+Changes in v3:
+- tegra_channel_update_gangports() moved after channel_host1x_syncpt_init()
+- added a fallback to the first supported format in case if default fails
+- fixed returning error and deffering if
+  media_entity_remote_source_pad_unique() fails
+- added check if tegra_vi_channel is available in CSI and VI
+- added v4l2_subdev_init_finalize() and v4l2_subdev_cleanup() to VIP
+  since now it has pad ops 
+- adjusted commit titles
+---
+
+Jonas Schwöbel (1):
+  media: tegra-video: vi: Match fourcc against channel format bitmap
+
+Svyatoslav Ryhel (15):
+  staging: media: tegra-video: Move driver to media/platform/nvidia
+  media: tegra-video: vi: Drop controls consolidation into VI device
+  media: tegra-video: vi: Expose all sub-devices in the pipeline
+  media: tegra-video: vi: Drop subdevice passthrough ioctls
+  media: tegra-video: vi: Build bitmap of formats compatible with
+    CSI/VIP instead of source
+  media: tegra-video: Expose SoC stepwise frame size limits
+  media: tegra-video: vi: Fallback to first supported format in
+    try_format
+  media: tegra-video: vi: Report stepwise frame sizes instead of
+    querying subdev
+  media: tegra-video: vi: Configure capture format locally without
+    subdev calls
+  media: tegra-video: vi: Implement link_validate for video entity
+  media: tegra-video: video: Resolve video device via media graph on
+    notifications
+  media: tegra-video: Remove remote source subdev helper
+  media: tegra-video: csi: Scope pad and state ops to TPG mode
+  media: tegra-video: csi: Add pad and media operations for own CSI
+    channels
+  media: tegra-video: vip: Add pad and media operations for VIP
+
+ MAINTAINERS                                   |   2 +-
+ drivers/media/platform/nvidia/Kconfig         |   2 +
+ drivers/media/platform/nvidia/Makefile        |   1 +
+ .../platform/nvidia}/tegra-video/Kconfig      |   1 +
+ .../platform/nvidia}/tegra-video/Makefile     |   0
+ .../platform/nvidia}/tegra-video/csi.c        | 309 +++++++---
+ .../platform/nvidia}/tegra-video/csi.h        |   0
+ .../platform/nvidia}/tegra-video/tegra20.c    |  10 +
+ .../platform/nvidia}/tegra-video/tegra210.c   |  10 +
+ .../platform/nvidia}/tegra-video/vi.c         | 562 ++++--------------
+ .../platform/nvidia}/tegra-video/vi.h         |   4 +-
+ .../platform/nvidia}/tegra-video/video.c      |  74 ++-
+ .../platform/nvidia}/tegra-video/video.h      |   0
+ .../platform/nvidia}/tegra-video/vip.c        | 106 +++-
+ .../platform/nvidia}/tegra-video/vip.h        |   0
+ drivers/staging/media/Kconfig                 |   2 -
+ drivers/staging/media/Makefile                |   1 -
+ drivers/staging/media/tegra-video/TODO        |   5 -
+ 18 files changed, 529 insertions(+), 560 deletions(-)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/Kconfig (94%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/Makefile (100%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/csi.c (75%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/csi.h (100%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/tegra20.c (99%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/tegra210.c (99%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/vi.c (74%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/vi.h (99%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/video.c (78%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/video.h (100%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/vip.c (70%)
+ rename drivers/{staging/media => media/platform/nvidia}/tegra-video/vip.h (100%)
+ delete mode 100644 drivers/staging/media/tegra-video/TODO
+
+-- 
+2.53.0
+
