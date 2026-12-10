@@ -1,82 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911921;
-	b=vS8siczDLoNAf2soOROI2d3XVpRJbfIZFMYEzfaiIb8yeHl/Eskrx7eAQ6BvUocaQEOa
-	 EpaJe/tyF/VyLizyPDFxk1Werp05f/6TibIFjDMu8udD2e+XUbR8M3CoADTnxyy0nfVCH
-	 MTCFU3HHgGszeKyIktSXXiqFhjayLtkkI7ecxvrW17zENmr6BYM4vSRaLUYKT2VYwv/c7
-	 YuUwHJFMap4k236A1MtiIsd7cifewDnEfajk2QZX2/lafKJRIGLeMBx4V/Cs+At892lDL
-	 8nondzbCtmdOpVVJb+LYPfg1nLxiuAiTcgrT++CrcwbXshHOdzUn2AuP4VdPVeN3SWg==
+	t=1796928048;
+	b=p3CT9buDxd4GGjUuxer/ZHIAX9CzKm6Bd6JzBTBW2RiIMA/2t6Cg7YTIhcwi/Tw57mi3
+	 DJt5ZCbDUUhKESCZNRbOgQdeUSugjITt1u4+aGx1d2typJM+eP0l1V0w1Xp/rrDMHoISK
+	 gOWi/A2u4ASAeD+3YBlevOPI326Cz/jmssM3wqZVt/zCO9hclsFN+8NIRf4tEt52Df1JG
+	 PyieKHUZYMN3LjJibvZRLibjxhGGBiBrgs1Uky2a5Zrqcvr78t2CXa29M0APkVJa/FMq+
+	 NJdOOHbyd7Il8p/Vauc6zHDNiDmSKxB8XD/SefkeO+vCmoiLsA9ybKPClCpgyBJCuCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911921;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=lg+bNCkzdMMDDkjlZgAgaMOKDrnVKYEK2P6pL6UkeCs=;
-	b=YF5lsJoxeY/odqNeoG7IHYPeRyE8IThnGc/Sth2WPwVEjBJ/Ju0jtDio1GbxkpveRmrS
-	 Sld4x8pHjVE1iPsas0mENWF81QaYV2cxW/A0MLS6vwB05rgTDfXB2EKPPry22LrNURmbn
-	 tA+o/fnZ2JJOByajz7sLCAtl4yU8NrmlIl3AzBvkNtMl9IQMzIV+1cEl/bJVrHj6hYAEg
-	 mma9qT8V714JAZlNgBofYF8sGam+iH8DzkIvDQQDN3hxklTupEvxGr1YCzarEh1xH/2Sa
-	 TSeSyPgK/7nt+LUNWNuOv5WaC8Iopbh2IbQtXJ2SZZ9PH5BLXmrLndp5PjkgRkmTAWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928048;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
+	b=lZLNGyAs4PuHHjAIvRaGO1H837vYZS9zycrK/P+2EeVX0ejBC1rinm8GDbtw2Sa2DljJ
+	 YBSvHlOVSSI7i0XW1VHNr1blL5zPzqNwEANCGFb6h70Z/MVqU8DhPMkQ6CplzLRTqrFbC
+	 QujyNFdMI571OSwasnRKrlw2updJ/KpZesV6mHRZnDIsgAqeM9gOV+PdGax/Xll1t8raQ
+	 nD9wUWopb9WsVdg9wrC1UrkOK8chYoP1O4QX+Mm8nWaj0RRxbsP7L2SPPnjqbnYlaMrX4
+	 nrbuVuEVbU6WrkLHG6LSMNAVYYQTyJQfa3DpR8OEZ2UnJuDuVV/nRSd6n6KQXK8DAJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mInXXoPC;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920E9606A686
-	for <linux-staging@lists.linux.dev>; Thu, 10 Dec 2026 14:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920E9606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BBB606A682;
+	Thu, 10 Dec 2026 18:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mInXXoPC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911921; x=1828447921;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lg+bNCkzdMMDDkjlZgAgaMOKDrnVKYEK2P6pL6UkeCs=;
-  b=mInXXoPCO08UvXbyjg9Kt1Sxpwl1tjgFTXb3NiDtD/1RrMKKS6J5oypq
-   uu7XA5Z/fh/5saX4cMLSm3fvTbon2kwKBodWTcBlvE2lxZ8Swdbmqd8n7
-   6Ig29D72e1KzJieA4zaFwRoc0OCBqayN8rZuQQjD1bVqMMZ0irjAtpIdx
-   XPJvpf+PGgdCEFAE3bjj5DWhuueXrzElUEyD4cax5ZJmdh43zn84NKHlj
-   GLwk7Rqq1zxGr+Sq0q/fDd8qJThNCQ585ZQ/jTqqcM9KqNlYFeYDZnKH0
-   MtOU0Skb7uze/NNTOi1aG+S1M2ZlSwl8OI9utX2LZUDfMz6QMsQmER4gm
-   Q==;
-X-CSE-ConnectionGUID: iIzDeEK6TiyTMFOOY5bk0A==
-X-CSE-MsgGUID: mReeQzqVTDyZkC0S+ueHSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5809903"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5809903"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:12:00 -0800
-X-CSE-ConnectionGUID: aLms6vM1SfOSRzpWGEaBbA==
-X-CSE-MsgGUID: 5k8t0DkpSiKTXFarfsK2tA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15406017"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:11:57 -0800
-Date: Thu, 10 Dec 2026 16:11:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18261F00A04;
+	Thu, 10 Dec 2026 18:40:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928048;
+	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TFC7+mhffwhf0e1xWSKj/EESrZtVtj6b/C4PCb4aRK8GmLbTAj3pRYiXrWrGX55yQ
+	 3124Zij5u8FlDgEIAKHxvgVXy9KYZvX77e4xEzbPkQCiW2qMGxtfa4oGr9F745+pLW
+	 YyM+xVqF9C9GFHJ79S6yOkLpmujlQHQa9k3/dMMiPDkQZ9JrInDzSf8++0R4SUPrDw
+	 l7ct6vp9zP7nbtX56JEWAnKBB3CfqXI2IwN1FAzDPRBcUk97mVkWQ0e59HOKROcOTw
+	 LwPP58FGFX8Qevm3PSj+zzvWG1AnaFvns76F7BF6+Gnh34wecVHi5VanqiJNBPBuV+
+	 ohF5Mv2Ziu7Xg==
+From: Sasha Levin <sashal@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 5/6] staging: iio: impedance-analyzer: ad5933: drop
- casts in clamp() calls
-Message-ID: <axqzKyaFvMqupa-p@ashevche-desk.local>
-References: <20261209122901.168754-1-punnaysharma805@gmail.com>
- <20261209122901.168754-6-punnaysharma805@gmail.com>
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jiri Kosina <jkosina@suse.com>,
+	Peter Korsgaard <peter@korsgaard.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Date: Thu, 10 Dec 2026 13:40:32 -0500
+Message-ID: <2026-12-10-1-daily-reply-0008@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
+References: <87tsklwiek.fsf@dell.be.48ers.dk>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -86,48 +78,29 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209122901.168754-6-punnaysharma805@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 05:59:00PM +0530, Punnay Sharma wrote:
-> Both clamp() calls in ad5933_store() cast their limits to u16. clamp()
-> works fine with a u16 value and int constant limits, so drop the casts.
-> No functional change.
+> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+>
+> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+> based).
+>
+> Any ideas?
 
-Ah, cool, already suggested!
-But see below.
+On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
+The June backport of
+2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
+went in first and kept the memset() of short reports. Then the October
+backport of
+0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
+(6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
+reject again. So hid_report_raw_event() on those trees drops short
+reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
+are seeing.
 
-...
-
->  		st->ctrl_hb = ctrl_hb;
->  		break;
->  	case AD5933_OUT_SETTLING_CYCLES:
-> -		val = clamp(val, (u16)0, (u16)0x7FC);
-> +		val = clamp(val, 0, 0x7FC);
-
-Why not 2044 here? Or actually 511 * 4. See my other comments regarding this
-case.
-
->  		/* 2x, 4x handling, see datasheet */
->  		if (val > 1022) {
-
->  		st->settling_cycles = cycles;
->  		break;
->  	case AD5933_FREQ_POINTS:
-> -		val = clamp(val, (u16)0, (u16)511);
-> +		val = clamp(val, 0, 511);
->  
->  		dat = cpu_to_be16(val);
->  		ret = ad5933_i2c_write(st->client, AD5933_REG_INC_NUM, 2,
-> -- 
-> 2.56.1
-> 
+Lee, Benjamin: could one of you send a fix-up for 6.12, 6.6 and 6.1
+that brings hid_report_raw_event() back in line with mainline?
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Sasha
