@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906713;
-	b=Tu+CDigQam/acFf34tMuE08ljC4Rka9jW+xbxXVaJEaFuUoC3A5bsW9QlWT6BdWr8c0A
-	 Nh+9vRgnie9y8Nt6oiZHxnR8W6T6vATDUU44NGRopPAkjKlHKVNbmz02OcLvBDwYrxRxC
-	 RVzeLsHKMrGGcgvq4/s9HWfdsCNwbq93+EoT6ReU4L+l+xfHwhCKEtfRGo4Lj88K3zi1p
-	 +ipcXeS0edfRN67LZgPZpOzqIwKVvOzJUNxM77Zp/pr34hmKk1pcSh4pL5K7fZbxklzC8
-	 +s9O3fGjCSTdNXUxtiYsd0BTbtajD5CjWFuu3xeHbxWboJl5J91M1riYnCXrnUi4BMw==
+	t=1796907405;
+	b=zRpzfzYVrKWB1KwPqaBI7Kym/kXRCXSyHnO/2cjk6qvsnMsVxRhtEP7+t3zWPoms3xPu
+	 9wh24PBgcb8T7XAbYYHiL5X1f4qFks2vuDoGcDAanYKfiwvKQxo/u0r3m/Z3op6CX4DN4
+	 qH5Vbsh7hl7Yp+jTNqoSlqVBBOhXoyPC/Xmz4oFBXaobdMbJKwNNtx5622DHE6HwYvNCd
+	 S+eHeVtBub6l7vtYcGSMauZkteL6yZtq2LaCLXEo38yxKZ38m+1Fm1iOR13O9xQOVN2CG
+	 nZrZZAAD7FkqcepK2PmKoM0gKLRmG2bVHz8jvf679wIkwgPMqjgHTlwmukjO1E1rnbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906713;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=kGYyhosBkqIA6Z1HQwRZzgBqXPfHvXhgtVxGB1CYAdc=;
-	b=4zgtrqadd1ATPKx7goaSNsQBxJ1EzNBM+X0jNCy3L/CEHI7+m6dVeCMfqaLXRCvvK30/
-	 WoldZCzdV+F1OYzbDTVA/970B3RC216fYJInSjBsjDIRtgW9MWSFzXq7tyUkAai1KftaC
-	 RVtoSFiNvglyt6w4p3F1YvoPNSq9C4UVPyf0aqXFuBt7nQZjUEsdlQERAKbLcQ6T5fZ24
-	 HWo0+rIS+jMQem0gvHrs/b5ukZ2JitbEcYoArW2DhGtJmGjxLprwXfdLaSn38pCDmdgoC
-	 FhsKWwrSAlr/r0VElAUt3Dbg0wzRH2ubOC8DjSkdwfsWvm6SXPvJpezr5+yoxKj24xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907405;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qsg3p6ZH6RqoiP8bPlxn31KYs0db8zg25du5RvWTVBg=;
+	b=ykjQ166XksalbwlpVrY6B60wUIn3q18nNoaPj5SbjrSboAbZ7U9qocGkYfV7FN+35yb1
+	 J5ROWnGTmybJp08KxbOvMEN4sIMP3VxYi970TDT6uYmll/+erXDsMAHK4rYnVyzDNIdG3
+	 6yxa4nn1xkLkYjPG6+OqrYOm6y/oaljEReweNQFlfTsVysrbdVyON6sysPw+5wJS4uHa9
+	 VhRCX0+RriG7KHjGZoeLAbhjDaLSbt3lEEKbuJfXvdLXGGukuG+6mfOPnluZAPVsl+jEu
+	 7LH9lu/c6ciks6wSZhxe6Mo3EaRWDUVSqNDpmhy0Lx7TK1PG7uM4yXQiIUNQU0How/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="RNTx+/Cw";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gL3Jhih;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FAD606A334
-	for <linux-staging@lists.linux.dev>; Thu, 10 Dec 2026 12:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FAD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C393C606A31A;
+	Thu, 10 Dec 2026 12:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RNTx+/Cw
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076a0fce;
-	Thu, 10 Dec 2026 20:45:08 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: andriy.shevchenko@intel.com
-Cc: andy@kernel.org,
-	hansg@kernel.org,
-	mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	gregkh@linuxfoundation.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: atomisp: Fix potential firmware leak after partial loading
-Date: Thu, 10 Dec 2026 20:45:07 +0800
-Message-ID: <20261210124508.151073-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <awP20Wbc1Fh2dWpN@ashevche-desk.local>
-References: <20261120173523.3923967-1-liguangshuo@mail.sdu.edu.cn> <awP20Wbc1Fh2dWpN@ashevche-desk.local>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gL3Jhih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C215D1F0092B;
+	Thu, 10 Dec 2026 12:56:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796907405;
+	bh=Qsg3p6ZH6RqoiP8bPlxn31KYs0db8zg25du5RvWTVBg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=2gL3JhihILsrmthhK3YdBv6oIhfFmxmZFg5F6RStZ+01krJbRDvP6lXRfZ1Z/7tbs
+	 q2cyjFgFYHur8bLT4PbwASHlqJrPxSVeP49cyfKpMLNxB3rJD7PVKNEDnefcLZk6Br
+	 ur6rjS0WlZBakcK/jFuJWw9m95i9PdSqEoXp3CeY=
+Date: Thu, 10 Dec 2026 13:56:42 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Cc: Chandana Priya Salva <salvachandanapriya91@gmail.com>,
+	Vaibhav Agarwal <vaibhav.sr@gmail.com>,
+	Mark Greer <mgreer@animalcreek.com>,
+	Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: audio_manager_module: add trailing
+ newline to sysfs_emit output
+Message-ID: <2026121011-legged-reverend-a393@gregkh>
+References: <20261207-first-fix-v1-1-1c4c61683355@gmail.com>
+ <20261210104056.3921088-1-ajay.nandam@oss.qualcomm.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -63,24 +59,15 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ffc6f7a03a1kunmb18f508693377
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSR9LVkwdSxlCTUJKSBlPTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=RNTx+/CwLJmoEJmPRVRNjcHvk3nsqF9RhIQFAtfd8LJwMNYa37aNv1d7jhi2BQYKIT4tXGidswf8Naxe+iQKwnMhhgmdPKV3mAnyoHwtdCAk/ZkgM9SiWotTRDEjCoJl5i8fDZ2FJQQleyUSxeaPh5COvyaae76+d4BTFyi2pPo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=kGYyhosBkqIA6Z1HQwRZzgBqXPfHvXhgtVxGB1CYAdc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210104056.3921088-1-ajay.nandam@oss.qualcomm.com>
 
-Hi Andy,
+On Thu, Dec 10, 2026 at 04:10:56PM +0530, Ajay Kumar Nandam wrote:
+> This exact change has already been rejected a few times before.
 
-> Please, test on a real HW.
+<snip>
 
-Sorry, I don't have access to a machine with AtomISP, so I haven't
-been able to test this on hardware.
+Please do not let a LLM drive git-send-email to send out patch reviews
+as you lost all context by doing so :(
 
-Thanks,
-Guangshuo
