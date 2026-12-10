@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909704;
-	b=lQ/+EIZuLvXTjAVYWg0jS5PTDIiVFTWxiqaN/EprzG0TSmuqrR0JoBaUfaiLJWRFT21n
-	 vLOUbCyoKTqFe9lmkYkTMSHM4/E+Hx87xJ7LLjf+e7mJNVlMNhKnMPgs0Mt4T25p2iuOz
-	 1Jp6mfeiLyQFZE+Jrdo8EdHDNX9pT2CH2ygqPHhHxFyvXRkunfDz0DaY1QmfTzCmWZRGX
-	 BFyzV3/ZiZNpfx4vXdzbvfZ2urcB+9tckt6Gi+rnqZ2+bEywGmpLbM3d7ZgcXNox/Ccos
-	 jip2gZZ0kiy86lYDBSvwfGQEC2nsSxfkmuVJHjg+YWFvOxBLBw4Y3gndy//pXWHmT8Q==
+	t=1796910759;
+	b=jk2Vp+yN5/eDIpo5KUYV1nF/FYCsv/pK1pVZnpD2khFgu55z7ywMuCCUPiPVctBuPB+s
+	 5VTWfexxzUY63uyLPRkgfTNGHtqGt90fqdvKxLzQ2hbNXHcj8IJ6YeNDflWjL3JBRiQ9H
+	 zkolrA1Uab64vACmEiwqiiL6AOcyM1vTLX1bDdl9wx79MEF7mPnJebqJAE05MTolxmqnz
+	 1G9qePXCcgZIU7MUiYkmzx4BbH6KOWlHUbyUVVa5tVER4X2TX9Cg3qd1EcwnQ2tSAZMOj
+	 jjVEJ6XexKY7wCYr8Jt4z1mBzWFiwI2MDejowGoCF4QUwGL1Ae8NgXV2VaJDxjOEqrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910759;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=DDiBazYa+fLZP2p+QHWVUpaxkjj1FF9trtuhCgcPjCQ=;
-	b=iU0tCY3NkEbWWygCDNDkHgumSsh6t1lKJNQhNHSYfUXphA5F6oTbbNV60cXQyKfjzPCs
-	 QAKjYi3/IEwMVICKwy+zAmyjcFdGW4/JdEJnbjnZ+esyfqb3lEkozhyquvr2b8k5xxIpI
-	 NiHkNKvtR4PzMhSPEHEpOdd6xvXMp2UhVbN0EwBrLH8NdLCzjK/N5V48C6bHVeSrsfkrc
-	 T8jP/Who5kzf/cMA/QT0IasHhYbLTDLdmA7mXUoW9pYNP7GdLTqtm5KDXW83ZXX0LLHK9
-	 rW8lhBHDn7OY77QqvDaZviKtUjhuVGlM+MySHpFNY5xuI3dZpGGXKL59QdZttWZ5zsA==
+	bh=C/XwQXaDCdMVWkVlNUHGjo/UX8J90DifOZWUTf7HzMg=;
+	b=fvgcKHogAkCBMjktvU9OtTm/jDByn3sttOezJuDlNR90F2+Ss7hIl7joNC3haFURYvCc
+	 GB588PChzfBQB+Gz7NepsyXHPLCNTJBgisCnvooVWTi2znjDBtn0jUwbmdpD9onGzjK4j
+	 kUAM5ejxtWnw6o27u8KoCjkl3tP2vZiBtdxe5Ony2hQPgaobjyJyr4W3g7NQYmwcuDERo
+	 /FAKo5Jrf8rbGFa3GJ9P+DQCj6A2L0cXFAa3+rHyqyRnTp48k9ZGxPzlRBs65JJQWc4eL
+	 47Fzsy5A7kaXYbyws/pC1nqrvVsxZCwGi8RdSu1g2K8G/BQAg8j47rOcKaAbM2UpzTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=km9zllCh;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LIuNh9NU;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446EE606A69A
-	for <linux-staging@lists.linux.dev>; Thu, 10 Dec 2026 13:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 446EE606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D190606A325
+	for <linux-staging@lists.linux.dev>; Thu, 10 Dec 2026 13:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D190606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=km9zllCh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LIuNh9NU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796909704; x=1828445704;
+  t=1796910759; x=1828446759;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=lCEAuCop3YwVCiOR6CHrUfy9MTEIsI9rTxOn5KEIwjM=;
-  b=km9zllChh36ycazXQjJS74Uvt3sxRzqUnZbPaXKj6dsrTMrNvqe0ILaN
-   Zfce3zf0ZOYoxmlFOnyXfqbHMbHfr2h/GSHTD5+QX+TdShuuqbAMHPAnd
-   VLJsHr1MzpSN2QaG9CRUzc/SbuNqmLPOGK3KjJkSDQh9HqEWPSLbRdO0J
-   JchSVFJ7zNAadLRHLW6AsHzbKs2Pz8M6OWBK1MRRI7Cy+SjOWg4jASgrs
-   8LR6ZkCzbxs8KRaJIfXDLBZuYzQr+/m23e6V5PKzrbe4XU9in4enK3rPE
-   M958GzZ9cPyADyYrYU2agHPTx0OI5bi03itiLcEvvzZQGD/Qqv3F6t0oz
+  bh=C/XwQXaDCdMVWkVlNUHGjo/UX8J90DifOZWUTf7HzMg=;
+  b=LIuNh9NUkTNSN1Ectql4takWFonGMsWFcmcJ289ofS6evu7JFVkvtY4e
+   Y03mjddpoo10p5HHjiHc57q2cBPTFG5h+hi1EmbXwDC9Y9Au/EOTUf/Me
+   QjwnjoZKzwrSUlrm8ia6f2eF/n9Mdp40DsDuK1uL8A72GaR1uVRNHscAH
+   +zQXYGyYxVAlN+Z5Jq7KOl71h3shOmVMoPl0T7cUFnpf6oQ7ZsEQ7DTDi
+   X2st0iAq/C0G+BZ1ImDacM0gA204M5FZv0qtVwUzH/6otMvmP/er+Addm
+   f4/F5mL31ZPxGB88k9owpngXsC+osyqKeNtMdpGsKuZdEVtaPCs7razd4
    w==;
-X-CSE-ConnectionGUID: +fIQUvgdR9ecyiTSidCyZw==
-X-CSE-MsgGUID: IXyb67RiQCGzH721o7BrFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="373259"
+X-CSE-ConnectionGUID: zV+nEkYLRS+XlpyonT6SnA==
+X-CSE-MsgGUID: Kh/Ms7YpSRaMVFiAfyWGzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5934272"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="373259"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:35:03 -0800
-X-CSE-ConnectionGUID: wZQFUB3UToWg2wk4m9Du4g==
-X-CSE-MsgGUID: /u0U28SYRxusUCKJKbczCg==
+   d="scan'208";a="5934272"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:52:38 -0800
+X-CSE-ConnectionGUID: Whnh8tBzSvWpBvRafuqLUg==
+X-CSE-MsgGUID: fb9MTutvQyacAgoT780QVA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15777494"
+   d="scan'208";a="7079752"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:25:13 -0800
-Date: Thu, 10 Dec 2026 15:25:10 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:52:35 -0800
+Date: Thu, 10 Dec 2026 15:52:32 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: andy@kernel.org, hansg@kernel.org, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, gregkh@linuxfoundation.org,
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] media: atomisp: Fix potential firmware leak after
- partial loading
-Message-ID: <axqoNoS5tBcITPCM@ashevche-desk.local>
-References: <20261120173523.3923967-1-liguangshuo@mail.sdu.edu.cn>
- <awP20Wbc1Fh2dWpN@ashevche-desk.local>
- <20261210124508.151073-1-liguangshuo@mail.sdu.edu.cn>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux@analog.com, Marcelo Schmitt <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v3 2/6] staging: iio: impedance-analyzer: ad5933: reject
+ frequency code overflow
+Message-ID: <axquoAKq1JHy9EUy@ashevche-desk.local>
+References: <20261209122901.168754-1-punnaysharma805@gmail.com>
+ <20261209122901.168754-3-punnaysharma805@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -85,18 +88,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210124508.151073-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <20261209122901.168754-3-punnaysharma805@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 10, 2026 at 08:45:07PM +0800, Guangshuo Li wrote:
+On Wed, Dec 09, 2026 at 05:58:57PM +0530, Punnay Sharma wrote:
+> The frequency code is masked to the lowest 24 bits when it is written
+> to the start and increment registers, but we don't check that
+> freq * 2^27 / (MCLK / 4) fits. With a slow external MCLK the chip then
+> runs at a different frequency from the one written.
 > 
-> > Please, test on a real HW.
-> 
-> Sorry, I don't have access to a machine with AtomISP, so I haven't
-> been able to test this on hardware.
+> Move the conversion into ad5933_freq_to_code() and use it in
+> ad5933_store_frequency(), which now returns -EINVAL when the code doesn't
+> fit. The 10 kHz start and 200 Hz increment defaults in ad5933_setup() can
+> overflow the same way, so fall back to the highest frequency that fits for
+> those.
 
-This kind of patch should be tested.
+So, these BIT_ULL():s become magics. Can we define them with good names and
+reuse?
+
+...
+
+> +static u64 ad5933_freq_to_code(struct ad5933_state *st, unsigned long freq)
+> +{
+> +	return div64_ul(BIT_ULL(27) * freq, st->mclk_hz / 4);
+
+	return div64_ul($NEW_DEFINE_BIT_27 * freq, st->mclk_hz / 4);
+
+> +}
+> +
+> +/*
+> + * The probe defaults can be too high for a slow external MCLK. Use the
+> + * highest frequency that fits in 24 bits instead.
+> + */
+> +static unsigned long ad5933_fit_freq(struct ad5933_state *st,
+> +				     unsigned long freq)
+
+Why freq is unsigned long? Do you expect values bigger than 4GHz?
+
+> +{
+> +	if (ad5933_freq_to_code(st, freq) < BIT_ULL(24))
+
+	if (ad5933_freq_to_code(st, freq) < $NEW_DEFINE_BIT_24)
+
+> +		return freq;
+> +
+> +	return ((BIT_ULL(24) - 1) * (st->mclk_hz / 4)) >> 27;
+
+	return (($NEW_DEFINE_BIT_24 - 1) * (st->mclk_hz / 4)) >> 27;
+
+> +}
+
+...
+
+> -	ret = ad5933_set_freq(st, AD5933_REG_FREQ_START, 10000);
+> +	ret = ad5933_set_freq(st, AD5933_REG_FREQ_START,
+> +			      ad5933_fit_freq(st, 10000));
+
+I would leave a single line.
+
+...
+
+> -	ret = ad5933_set_freq(st, AD5933_REG_FREQ_INC, 200);
+> +	ret = ad5933_set_freq(st, AD5933_REG_FREQ_INC,
+> +			      ad5933_fit_freq(st, 200));
+
+Ditto.
+
+...
+
+> +	if (ad5933_freq_to_code(st, val) >= BIT_ULL(24))
+
+	if (ad5933_freq_to_code(st, val) >= $NEW_DEFINE_BIT_24)
+
+> +		return -EINVAL;
 
 -- 
 With Best Regards,
