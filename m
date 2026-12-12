@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109708;
-	b=ZghCNgJX4TMRjHsK1pldquj9GBCSdsnHQfq6jdS1aCFxNIxkUnKIjDDVSXlOki5VHMfV
-	 KdpoU6IZS2rjbmS/6iwR1poPLGSW73/J7ZMpOAPYRq3O87AihPu7dy1TmmC0oOGRZDGl4
-	 tNYHSdiT9D6HwCywy9jk//TyYP9l0r5HysVut8dtnflbIVOgyIvTs/xuJCYYfbiIAclRS
-	 Q5AwglQzflQPYglqhW6iJfUKJz7gt1AHWNOq6YpA2IFa/lUJTyiGOqFm3gs9ah7pifXvV
-	 yooGBFjpBEDDMORBk9USJZT3yiq3EZY39jA1cjHzH2i0wMd+5q4JZejFk7916lqGeQg==
+	t=1797115585;
+	b=3vMvxZMD25cMCSsuqFvIJwh7j/jYl2vuk17lyliJobf4ok8s0fsCthb1zHzuDlAH61k0
+	 2WNrhoylazB7vH7aRD62pqlfxLoXH+oZDKzI5ejnwBiUDJr7ot+GzMTIv2/tdSBd2JiKx
+	 G/nRWhpB9kpXYyPnJyPgvOko8vHt3tUTpzNM2JTsg6GGnAMLLjmMp5LgYeP2BkEPmrmZU
+	 fsS/kXWrdWo/g4grSwJpdiTwjvhVccxjUHzqX958WQ/fsu+h1LjXcDAaN5pwpOCkbSpYs
+	 HJaDMF95PQAAxi7Ree3Gufft1108vKXhOtJ1dcE0c5IJhTBra0cxu+wvmk7xJFc5e9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109708;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
-	b=oLDcTbXeJflJaUlggHuo8yLkjka0QYSanXXALvZoOOyxNtYBKrsAx9jGRT2VNQrNFMqn
-	 AziNlxoZgZ2jt9AF2jPcX4ynABv+nezFn9Y3YmhtI4vL9Ljo6E15pHlSxEgTl3f9fIml0
-	 QFE2IkYVChcdwYHqerbI0yigVZVFatEvzLTsm1MzWDpB5d/H5pAHz22C7ImJsKlofnrJr
-	 bb01+CtPhlS/w/ADzwOIAPHEUXN6PLjw2BYV4hhOZ4xNiQvYqj+oBA7AfNW2vPEFzt4Gx
-	 i3iV5V74QaMLiXtr7kBjZg3oP5UkLDzlH9wRt75crS1qC0pEUC7X7tq3ne1DgY4U6pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115585;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
+	b=QqMbXJKiAzTX+tw1sRvr8XvzCiLVrCdM1AeltPby4wtslZD+WqSPCv3GEBV630Jcyxkw
+	 iUbIlPnQTaBQBAStEYcVyPsWC+1tJIifqtfkGLFMcxJvFH1MM9i0PUD5G7sOU3cWWjKIH
+	 Y5da+safXjpQ8c2+VZhvNW06Q63JE1hhS2gaLOwtHEwZ1CsgwhKxubUJNZpKxAzG0g2A0
+	 nE54ULVy/TFocMfelXEHva/8J9xXybNWGifQKhdME3PHJcgMmvhVzCQ5QMKQly8/yAngc
+	 7EJ/PvX6h/N2Lqg8OwyPY/y5F6U6LHSpuRHgpx7wXyXw3OUvqDlciP6k1xQOtA+3F6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A91A606A31A
-	for <linux-staging@lists.linux.dev>; Sat, 12 Dec 2026 21:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A91A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2EA606A31A;
+	Sat, 12 Dec 2026 22:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eZdl1E0c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797109707; x=1828645707;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tqwRruveUtErniV19U8wmlrfTsSleINX15dOSDqf9cQ=;
-  b=eZdl1E0cR5WnnIwZA9MQM/eM+Dr7Q6GSUZlEubyYaAz4TSehrTf2zI4u
-   19B7O/1WkiDlXBCVoEEuJnF9AUyBsDehVBFoqKn5h9/UFbWlUjz2XRLTs
-   dg/4lGxq3I/3lUDyUVg0CGMS7F+VCSNZm5IATCDusbmKGKVRlPir2BTVf
-   n/Jw/5jnP2bRTW66WwdlX8vzbaoOBu3eByTIFIVOU80I0Tys+LtE4IjrI
-   /7tSl6kcCxQnfHuMJzm8ftvN05U2eq9PgweT6K/TIIBVNJQSdyX/afDZz
-   yK7qu5jvPOL8D0Yj8RvJMTEJyXRsMvxtf77owk4ihrcV4zOTEY1Bf/SdM
-   w==;
-X-CSE-ConnectionGUID: BCbY3hgdRHiOvdgABd8vgQ==
-X-CSE-MsgGUID: Vmw7/7ZLQvayX+g2xZxLlg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6171539"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6171539"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:27 -0800
-X-CSE-ConnectionGUID: YKkVOnxfQJ6lKSobKYVlzw==
-X-CSE-MsgGUID: 3BxZ4y+MSLSrpxhSqpvZPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="17850282"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:08:24 -0800
-Date: Sat, 12 Dec 2026 23:08:21 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B183E1F00936;
+	Sat, 12 Dec 2026 22:46:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797115585;
+	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nBSppMzqa0umBAyJGeiSs4DiZMXy9wRTaVydQ+nc3t2ilJCCRfPH/k95FemAgVlH6
+	 5iDJ+ZK24X74w4j3PELr7khIKirtZR5bknLIydqUYpVOS1sYfxzxI58hAEUidH5zXt
+	 PkWdVyXRLuGTf5FsfCN5SIpPZx/3vnTRRLUePl0OIhyQ2SNGCoSfU1EPuIfkhuzK0C
+	 hFodu6nBfu+E2+LeG8AN3OkaMw4gF7mIX+GUeFQH1NYHktAEMiXoB6o0xLXTQ6suMJ
+	 EkxmNUyp/s7jlfS5W6NN2AIw9MSiEsXnx0GbvmaqsK+VsWwbfvcClxsYWUzgaPI275
+	 JeD8IB7YiHxUA==
+Date: Sat, 12 Dec 2026 22:46:19 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dan Carpenter <error27@gmail.com>
+Cc: Ashmit Kumar <work.ashmitkumar@gmail.com>, Mark Brown
+ <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org,
+ linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
  buffers in SPI transfers
-Message-ID: <ax23xaxI3gyR3EDr@ashevche-desk.local>
+Message-ID: <20261212224619.4d6845d1@jic23-hlaptop>
+In-Reply-To: <ax1FJUgJaZDjTYu7@stanley.mountain>
 References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+	<ax1FJUgJaZDjTYu7@stanley.mountain>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -85,30 +65,75 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> controllers may perform DMA directly on spi_write() buffers, passing stack
-> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> when CONFIG_VMAP_STACK is enabled.
+On Sat, 12 Dec 2026 15:59:17 +0300
+Dan Carpenter <error27@gmail.com> wrote:
+
+> Let's add Mark to the Cc list.
 > 
-> Replace both spi_write() calls with spi_write_then_read(), which uses an
-> internal DMA-safe bounce buffer.
+> On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
+> > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+> > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+> > controllers may perform DMA directly on spi_write() buffers, passing stack
+> > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+> > when CONFIG_VMAP_STACK is enabled.
+> > 
+> > Replace both spi_write() calls with spi_write_then_read(), which uses an
+> > internal DMA-safe bounce buffer.
+> > 
+> > Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+> > ---  
+> 
+> The problem is that spi_write() needs the "buf" argument to DMA-safe
+> memory.  Claude suggests that "there is already a helper function
+> spi_write_then_read() which uses a bounce buffers and that the usual
+> upstream response is to move callers to it rather than add a new one."
+> There are some examples of people doing this such as commit abf221d2f51b
+> ("gpio: max7301: fix driver for use with CONFIG_VMAP_STACK").  I suspect
+> that new vibe coded drivers are doing this for sure.
+> 
+> I don't like doing the unnecessary read.  So probably we should add a
+> bounce buffer version of spi_write() like spi_write_bounce()?
 
-But is it just about memory? The new call is asynchronous, right? It doesn't
-fill the buffer while sending data.
+It doesn't do any reading when size is 0 so this just a case of a wrapper to give it
+a more meaningful name?  Provide an spi_read_bounce() as well for same reasons
+if you go this way.
 
-Alternatively we can guarantee the buffer to be from a heap, then no problem
-with spi_write(), right?
+Jonathan
 
--- 
-With Best Regards,
-Andy Shevchenko
 
+> 
+> regards,
+> dan carpenter
+> 
+> >  drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+> > index 459dd7416b1d..92836075e2c7 100644
+> > --- a/drivers/staging/iio/addac/adt7316-spi.c
+> > +++ b/drivers/staging/iio/addac/adt7316-spi.c
+> > @@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
+> >  	cmd[0] = ADT7316_SPI_CMD_WRITE;
+> >  	cmd[1] = reg;
+> >  
+> > -	ret = spi_write(spi_dev, cmd, 2);
+> > +	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
+> >  	if (ret < 0) {
+> >  		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
+> >  		return ret;
+> > @@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
+> >  	for (i = 0; i < count; i++)
+> >  		buf[i + 2] = data[i];
+> >  
+> > -	ret = spi_write(spi_dev, buf, count + 2);
+> > +	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
+> >  	if (ret < 0) {
+> >  		dev_err(&spi_dev->dev, "SPI write error\n");
+> >  		return ret;
+> > -- 
+> > 2.43.0
+> >   
 
