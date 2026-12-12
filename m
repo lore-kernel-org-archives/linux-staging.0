@@ -1,76 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063952;
-	b=sMFv42MW5wSVE9SMgdNwTb1hDHSgv1x+/XywKNlNCVdcTBVbxlj655v9x4Ue3NLFe6nm
-	 1olMvfd7HZmpsf2pOSqUoOG5Z2DtNcju1u+ekLa0f5MDAccCXfCDvaik9ci0+ojN7mCnf
-	 voRRWmW2htYJPPSgc2CSh6C15ij3IYCtDAKIJZHIklTMtGKGvWS5w1kxGGLjDVsDIs9lw
-	 ARajrw4cWcFTDJH4xAmWdzQLvkfgVmXXWcEwM/q93HEeSIhPwjN/q0E4k6OqJZ8gLtHg0
-	 9f0phkuKWYHyzh3JKYB2FQiuWrjkut7sxq9eErkIVphOvinwenfHkc9Siy74W+tJQsg==
+	t=1797076929;
+	b=W/XKhmu2MJC6goKaGi2R0lKxdLdueHwP71Yhw6K+yVEG5atuGiH3gevucIzwf5vwtMap
+	 ltLSne/zAaXnXyFODg2occmycfZDMr084euGfK7fL4memDizcBENYuo6gNhdnOMmPAwlj
+	 7/NhvQgBaSkfD/axOmpzV0uBWKSnTEjmzTPm0atsrnxq7E13LmYxuz8A/73S4Opp5uuNZ
+	 IXyFXoeKhlPKRLg2K62bDRICZH2FMCxaqc/e73rdOEYYxSDoOVZnR9GIU6jDne7O99HXa
+	 Y9TefIAKbug/pCc2qfCyaWsDeWY+wQYKP/BDHE8gmnv6cCrpo0QM8M0G9vpGDMu3R/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063952;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
-	b=MNgZirmBcEt/Pr1U5fOlJ5xiKV4KW8B/JRZb/l8lCZOBVYeM5ANDKds94NKj+qqns9r/
-	 4X+bOKeY6RVvCjN08Fd1jDnYp+5lcecFnvU8aH0nA2wQNzPl9fLQZ0ku2ZWJXtELXegvw
-	 o+xQz6QTCIigvWnqG5Bzi48pqVvDKxvLRNvteXBQlc9APA3VpRhjnplg/2oBC/mwuwZgU
-	 Nh5E/TCj1ByBPrTkPVXijKWJqfIcFtxsoGfdX8DAV/K16XPrYkEVM222xzka/nuVUoom2
-	 r8O2on69yQNxOzX+kGe7kKhqGHb8zmZtKH6FMVQn72iURiwpoM6gwvvEGD8WkHKnUlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797076929;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+	b=GEujFJkylrh7xzP67hJFPmtV+vpQCruwS3pTFdCDDRnKKMdRzPlDY3gEY7ZKxFyaajmL
+	 9FNiO/S0ZSf8nTKwoqIukSUfeQ7rzDOKTUhO0mCO4pTEy5qC5zAWhD/rEoVIHjioZXEga
+	 ESsrWN3+4nmVJ7yI78tlngElOJMIBkOVdPbqmi5pyGT4nwMcCeMVxEYVbklZFn/JbgC9Y
+	 ZFRiX9dDao2LTRMa4rMw1c8LOrsgm2EsjJavpjE5bVFsRgMM9ZxeybD0IWQYOX/2AJ8DX
+	 Cc9mVv0TddW6bWarGS3FDizbFkERkn15TtumTwk+EhbBsrH5egp+VScgifjT9fO9DXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YjitzfFf;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274E0606A31D
-	for <linux-staging@lists.linux.dev>; Sat, 12 Dec 2026 08:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274E0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76552606A31D
+	for <linux-staging@lists.linux.dev>; Sat, 12 Dec 2026 12:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76552606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYUytbd1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YjitzfFf
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02f04a426so15880935ad.1
+        for <linux-staging@lists.linux.dev>; Sat, 12 Dec 2026 04:02:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797063952; x=1828599952;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ehyovCCFKSFzmzHugzPDT0ixBgAqi/jk2EiYcvphNkM=;
-  b=PYUytbd1hSjJp0jsV/WXHJxu504RdUc5YTSi3Sdqnt+pKKl6wDbOaNJn
-   /3qx1bhHMN+D5zPnCbKL7eklX7UeW7soFTEqqJDd3ww83HBRIdxwpIuGb
-   QywXEl/Yf+Rp1kvjDjoP9BbteYmNe2WWe5yKhnMtrpGCwAtYaxx2/fGN2
-   VxGdGVqSHjemTnjbv/D79NzlS8lWCNddDiwal56y1l7UvlWq+v8/tuwhp
-   aXCxZeOHPMPvmFlRzPUOHjlwn4jmsUNXYmsOx2ydLlcEGZkGJuOKpkmj1
-   495DeXu+bR1ZqLH/YP+4IBTnH5vYg5aWJH9sj5p36tsB+2SmgqJUnJQaz
-   Q==;
-X-CSE-ConnectionGUID: asxoeyYeSU6Oy+j6BIOxnQ==
-X-CSE-MsgGUID: CT7Ocss4R2q49RQxLUQOmw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084536"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6084536"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:51 -0800
-X-CSE-ConnectionGUID: 6sp42VP6THSq0I3OXCshiA==
-X-CSE-MsgGUID: 0fjiwnHJRyqkFucySYJ9Sw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16042499"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 00:25:49 -0800
-Date: Sat, 12 Dec 2026 10:25:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Zongqi Liu <13343032355@163.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andy Shevchenko <andy@kernel.org>, linux-staging@lists.linux.dev,
-	linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] staging: fbtft: fix unaligned access in
- define_fbtft_write_reg
-Message-ID: <ax0E8UhBC7YHx3ii@ashevche-desk.local>
-References: <20261212025700.229039-1-13343032355@163.com>
+        d=gmail.com; s=20260707; t=1797076929; x=1797681729; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+        b=YjitzfFfCwrT7abblvJynjLYtlmENbzXcvYE5C5yh6HOvRuFtkBobhVXHFdP/HW3kG
+         YjEABSFGh46/MneoVoLDUZ46A52Y63EmyU47jvTK6wne+KTmh9DuX+W9NFqVOcBAmG4b
+         +b1UvGsRBn7VYZRoacuBIT98vP4ex7QnvrmYvSg5TnfvbTICEZu0116WfDVqhw96b4NP
+         oPUquxKoe6o3UnDDG2tJAb4S95EM7WAsnBiYktGyDvVTfsyEXClyKdJNOADDL3nIRSlk
+         bccM5jHnuBMwjDqSQwD+PRvCdYywk4H3U+7zvzQEshLfsBY5iFPH2kx+/L/PH2cBqpbO
+         HyIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797076929; x=1797681729;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k7kt+Uh60VzZs56UVsH1uPg6YqXWuVRC1XbyNyqLFbA=;
+        b=ksqQ9k2l4WJ3dRof1vOoH3Bdkj1nPQcmt6nmJC6zh9wnScFi64mqVSKsGgsaJoxM0g
+         2W+7mPyPCqpXMw1kWa0SzNgPwAYK8BfN7FXPYFGKFfVb/OQmT0+g0anjV//R4T2jK73+
+         YksVE1bBuDEgX2nAMFydtYBwHYKYW9v0wWHFzPHv2nxG/5jzIwNJx1lyKEJgkLfp6Cjh
+         6dDTidxTQpTMpuqxvpmKr3YAzpucNf2NVtN7H4PPjk0ckNKvKBHXmq6WuN1oXMcDqbIQ
+         GBpbUvODruDiKkj4ZlCPQIr25adjk1/7PsY6AZfNKtiQBBqxPz/xQ7vzHaWxd/GUJ1BD
+         y1UQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSdnikuukJFwA+LirBRQw8xGgbMwWusmXDfQ7V6ID4qA46KT0VzoHBBoTqKknSk9VAaG4zOAfHk+8jgb9S@lists.linux.dev
+X-Gm-Message-State: AB4q+uGzzAae+xntON0qOjPNU4ncKwL/0gK+rIukcUD+YLLe+qrTD4lj
+	m1kckISttj20aESXz0hU3e+UZmIe08pwytJTvuwfURNI39NbBhUDZeR3
+X-Gm-Gg: AZFdTZffA+kGERO0m1QCT0pBo/SZHOwW88IBi5aVTlKQOYGx7czsSLvJ15fJMskw+TL
+	/DMcEnXja4ToZfsJaAeadpg38cZvwON73u9YnGebZpKzfM/DtfcmVYPIfVsfrMYsOvENcXhahbn
+	UXZ/9oVcqAuIIw2nx/7C+zSPPEPv8yyBEZ8xHS9947iQslCMvb1XgkR9bzmh1mf9G/fE/3wBo9s
+	NeHmIBN3RsmuWkId+TdZNxTR/xT5yh0mm7GawI4eWPTEGKn2nkNJ4UWcqHrYqcNyCXIOQXHMkuc
+	mnFCnINW7vdZsloWcUtmRAPO1908UqhwR4z1+agdp52y5PoE1oBVO4WRSSxg6+HuIhynSACVkGo
+	Y/Yco8wWHO3HFMiARaF16P8qyFQBbxHd6HG1bUjuSFU1EIvlAlDiYMVTGFRLGHLt+3mvHyZAUKh
+	45zZKVKrkj1iSsd/q5qFR2I4C1UbG9iLcBUPWyi7kUo+DGF89qQgUuPvZPRWbUg2I3xchEoSmkU
+	XzgcFIUypP76FTI0+8CfX4EsSSsWfCcRmdBw+l+23b6pGKeYX0tZt3QBLV+gAPAI1S7SXd7yuiM
+	kh1MdROqLbMJ5sKdkr1rV2L2JRueyNorsCig13d8RoXLWsB4ew8ejRdyn9iikpOvHo/IgQ==
+X-Received: by 2002:a17:902:cec4:b0:2ea:192a:13b8 with SMTP id d9443c01a7336-2f49f529827mr12827245ad.20.1797076928729;
+        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
+Received: from Vicious.localdomain ([103.37.82.147])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078e42sm1922175ad.22.2026.12.12.04.02.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:02:08 -0800 (PST)
+From: Ashmit Kumar <work.ashmitkumar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Ashmit Kumar <work.ashmitkumar@gmail.com>
+Subject: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
+Date: Sat, 12 Dec 2026 12:01:43 +0000
+Message-ID: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -80,43 +102,44 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212025700.229039-1-13343032355@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 10:57:00AM +0800, Zongqi Liu wrote:
-> When 'startbyte' is enabled, the buffer pointer is advanced by one byte
-> (buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
-> an unaligned memory access when dereferencing the pointer.
-> 
-> On architectures with strict alignment requirements (such as ARM),
-> this causes an alignment fault and a kernel panic.
-> 
-> Use put_unaligned() to safely write the data regardless of the pointer's
-> alignment. The pointer arithmetic itself is left unchanged.
+In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+controllers may perform DMA directly on spi_write() buffers, passing stack
+memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+when CONFIG_VMAP_STACK is enabled.
 
-...
+Replace both spi_write() calls with spi_write_then_read(), which uses an
+internal DMA-safe bounce buffer.
 
->  #include <linux/export.h>
->  #include <linux/errno.h>
-> +#include <linux/unaligned.h>
+Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
+---
+ drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Preserve reverse xmas tree order.
-
->  #include <linux/gpio/consumer.h>
->  #include <linux/spi/spi.h>
->  #include "fbtft.h"
-
-...
-
-Still there is no explanation how this was found and no confirmation there is
-an issue IRL. Please, provide a backtrace or other type of the description of
-failure and describe the HW you are using.
-
+diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
+index 459dd7416b1d..92836075e2c7 100644
+--- a/drivers/staging/iio/addac/adt7316-spi.c
++++ b/drivers/staging/iio/addac/adt7316-spi.c
+@@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
+ 	cmd[0] = ADT7316_SPI_CMD_WRITE;
+ 	cmd[1] = reg;
+ 
+-	ret = spi_write(spi_dev, cmd, 2);
++	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
+ 	if (ret < 0) {
+ 		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
+ 		return ret;
+@@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
+ 	for (i = 0; i < count; i++)
+ 		buf[i + 2] = data[i];
+ 
+-	ret = spi_write(spi_dev, buf, count + 2);
++	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
+ 	if (ret < 0) {
+ 		dev_err(&spi_dev->dev, "SPI write error\n");
+ 		return ret;
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
