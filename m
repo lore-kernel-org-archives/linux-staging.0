@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037142;
-	b=Z6ukTBLg/gAcyqYNnDeuS0IseARkxEh8wgl7erLKdZ03ezbCj30K0tUSFob3ozcHpju1
-	 zhu6epPMfGEFI1o5ONWVvl2GRp32vrgFBN6m6MP77KEFFQJJSMRspSFw6PlJBITZh3uDm
-	 WCbCqCbJ+Frd9j+8tLcT7ekTZ2JDtA4hsWphFy34GD3bqUDWTK74dwmJkVySf1/UeqFF7
-	 E5r+mC7Hhr7uVAXsCLQ8SKFQsVLkuciiVzfpqOAEwq/Wais6S1N+AE9tFntvWXjgLGbjU
-	 gS3/EzOLc+Bh4GDl//SVeHXTYtTPEqlmUmsNMC3nR4ODThIUphdqq3zMw4vIgKGuZZw==
+	t=1797044261;
+	b=2MZRmdcs9WiktDFb8Lp6IuZtUgDhKHtsgi7pgmhvDpl1IWb5zdS8GmBtnXkSPPLdv8Xd
+	 uSPNlztHJrXzB2CXclHfC29/80K/G26DjEvJLFPNf4edixDUha+Sus5+nPuNsd3a/+H5b
+	 CPrmTpEs6hQnkkneeNPiMYgm2bavas5BO0fVLWWoXOvw6Dd1Tsu6VLXTIMMwuCRwhxMZW
+	 34yISnhoecWdkTsQqGVN8qKgpKPutzLF2G264df3Zdgf+IpLQTuvny10wiTr9vSCCbKdA
+	 /jyPx+xFQ8vBa8+T41nTsuG95GEtliX/+Z/lsJXfFuHpST+IGO7h/+brzhXgu5XoJwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797044261;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=u4AQnd6PX80VzO+A1KZ9VhEm3cENBgXpQtBwSXNKyk8=;
-	b=skAEZqVjrU7qJNUjSmbas8KMN4c4YzJLDZnY3cTy+ctVpUluGWJXgMZ/qzj/eUONqH7q
-	 OIj370RBBulcNyYIeIKi2Lyr0tODxMNQEKMHQjZ1ZA0qT6BzYKCUXG+tGFTshHk7r6zGc
-	 lzM0ypl4tWuzogQwjQryPywbsrNk7FjedG71xBBgO0LplOXlfFbeLZL3Bsoo3apJAh/WN
-	 f3T/XGNjpHGvlsrDT3H4jOO4bLjfWAt9UR5Dpb/stbMRyQHlm61Ca48/areb0c0cwP85K
-	 BfJizV7e4CJGrKMxSA0RsDfC60+iUPLFX6CVHMHpe49Ysk3vPSD0G4hn36LHtA0fbLQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=EeHPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=;
+	b=XQ/yc4CMSYdUO92rb+hTaDaZc5E1q5tSogagN5xG1pWWPgX/w1Hacyly32lI1C5OoMIJ
+	 kKP03LSjHd7jwPcAJIrICznJa0C6NMJC+6OCc5Ir09ktmeu2h1PE2K96xK9Xnn0gMegq6
+	 h/+HCOb9UW7tOCUW4ov+jFMvEREBd7g7gp7sNHoJHVtJ0lnIydCVCEnJxfBBz8na7QNuo
+	 rl4VQgKxQsfHt89pofH/wQlMurnXVvULT6SfkAkMvhkBkzT97UYsDTsXz9pbJoIjBsSfB
+	 jwr4h7fmzGRIqNLPX7rlrCC1heHu2lWshYotRIwH6hZTKcQduprPIZ4qCO3Zu5zkNHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DLQbkLC4;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67375606A31D;
-	Sat, 12 Dec 2026 00:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67375606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A1A606A31A
+	for <linux-staging@lists.linux.dev>; Sat, 12 Dec 2026 02:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A1A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DLQbkLC4
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MfBN1jsl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=u4AQnd6PX80VzO+A1KZ9VhEm3cENBgXpQtBwSXNKyk8=;
-	b=DLQbkLC4IflkYvvYaQU85jB9BqlMS7KY9h9te9z73VJiG/Osg6Y66sWCEAzhZk
-	O3tS8FJoZjBaobECQZXxa8YgJLRSLDYJHlRzOJRjrZPWs2al1Rgp5HZ2V/iEtjWP
-	ynaC0qfpxwuj/QJPU3BvbmNTxccR+LEcCq8rq/O8inqgg=
-Received: from Ubuntu26.04LTS (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHK4xCnBxrAUdiLQ--.62434S2;
-	Sat, 12 Dec 2026 08:58:43 +0800 (CST)
-From: Jiaqi Shi <shijiaqi_develop@163.com>
-To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Cc: Jiaqi Shi <shijiaqi_develop@163.com>,
-	linux-media@vger.kernel.org,
-	imx@lists.linux.dev,
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ee
+	HPCDm0eJnvdOC8N2VG2iVCqGkZlWXxsSonn4R3r00=; b=MfBN1jsld+bnrwozUN
+	HjTtfQF7aXZgur4djsHwtWfCUUX9YXGmPO972HYIcV9YKjv0jhrsdTWc3PCFFHbg
+	NtW2HnnFh2gSAwrXN0Feht/Sq/yfDis0au1yzvrabS6X2+foB/hwD9kLZmeNqvNi
+	hCPressS4Yf+iSYFMzLN5Lq/c=
+Received: from 151-fedora (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3t0wPuBxrE1LbPA--.59700S2;
+	Sat, 12 Dec 2026 10:57:20 +0800 (CST)
+From: Zongqi Liu <13343032355@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andy@kernel.org>,
 	linux-staging@lists.linux.dev,
-	slongerbeam@gmail.com,
-	p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	gregkh@linuxfoundation.org,
-	Frank.Li@nxp.com,
-	kernel@pengutronix.de,
-	festevam@gmail.com
-Subject: Re: [PATCH v9 0/3] media: imx: staging cleanup
-Date: Sat, 12 Dec 2026 08:58:41 +0800
-Message-ID: <20261212005841.979610-1-shijiaqi_develop@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204103009.481083-1-peng.fan@oss.nxp.com>
-References: <20261202171827.867089-1-shijiaqi_develop@163.com> <20261204103009.481083-1-peng.fan@oss.nxp.com>
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zongqi Liu <13343032355@163.com>
+Subject: [PATCH v3] staging: fbtft: fix unaligned access in define_fbtft_write_reg
+Date: Sat, 12 Dec 2026 10:57:00 +0800
+Message-ID: <20261212025700.229039-1-13343032355@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -71,23 +62,66 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHK4xCnBxrAUdiLQ--.62434S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfUblkVUUUUU
-X-CM-SenderInfo: xvklyxpdtlsvxhyhz0rs6rljoofrz/xtbCzgMZbGscnEMMvQAA3h
+X-CM-TRANSID:_____wD3t0wPuBxrE1LbPA--.59700S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8CFW7pF
+	WqkryqgrZ5Ga1jkw4j9F47ZFy3u39rJFyUGrWft34Yvr9FgFs5XrWkKFykKw1Fk397ur43
+	CF1aqr1UG3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_zVbUUUUUU=
+X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbC8RAUKWscuBCPHwAA3T
 
-Hi Peng,
+When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+an unaligned memory access when dereferencing the pointer.
 
-Agreed, this is not a small change and a build test alone is not enough.
+On architectures with strict alignment requirements (such as ARM),
+this causes an alignment fault and a kernel panic.
 
-Vladimir offered to test the series on his i.MX6 SabreLite + OV5640
-hardware and I'm waiting on his results. I don't have a board with
-IPUv3/CSI (the i.MX6ULL I have lacks it), so I'll rely on his run and fix
-whatever it turns up before asking for anything further.
+Use put_unaligned() to safely write the data regardless of the pointer's
+alignment. The pointer arithmetic itself is left unchanged.
 
-Thanks for the honest feedback.
+Signed-off-by: Zongqi Liu <13343032355@163.com>
+---
+Changes in v3:
+  - Fix the commit message to match the actual fbtft code changes.
+  - Fix duplicate Signed-off-by and changelog placement.
+---
+ drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Jiaqi
+diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
+index 30e436ff19e4..4e1d7ba58d01 100644
+--- a/drivers/staging/fbtft/fbtft-bus.c
++++ b/drivers/staging/fbtft/fbtft-bus.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/export.h>
+ #include <linux/errno.h>
++#include <linux/unaligned.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/spi/spi.h>
+ #include "fbtft.h"
+@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 		offset = 1;                                                   \
+ 	}                                                                     \
+ 									      \
+-	*buf = modifier((data_type)va_arg(args, unsigned int));               \
++	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
+ 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
+ 				 0);                                          \
+ 	if (ret < 0)							      \
+@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 	if (len) {                                                            \
+ 		i = len;                                                      \
+ 		while (i--)						      \
+-			*buf++ = modifier((data_type)va_arg(args,             \
+-							    unsigned int));   \
++			put_unaligned(modifier((data_type)va_arg(args,        \
++						unsigned int)), buf);         \
++			buf++;						      \
+ 		fbtft_write_buf_dc(par, par->buf,			      \
+ 				   len * (sizeof(data_type) + offset), 1);    \
+ 	}                                                                     \
+-- 
+2.56.1
 
