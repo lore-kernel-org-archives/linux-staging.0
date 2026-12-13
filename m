@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115585;
-	b=3vMvxZMD25cMCSsuqFvIJwh7j/jYl2vuk17lyliJobf4ok8s0fsCthb1zHzuDlAH61k0
-	 2WNrhoylazB7vH7aRD62pqlfxLoXH+oZDKzI5ejnwBiUDJr7ot+GzMTIv2/tdSBd2JiKx
-	 G/nRWhpB9kpXYyPnJyPgvOko8vHt3tUTpzNM2JTsg6GGnAMLLjmMp5LgYeP2BkEPmrmZU
-	 fsS/kXWrdWo/g4grSwJpdiTwjvhVccxjUHzqX958WQ/fsu+h1LjXcDAaN5pwpOCkbSpYs
-	 HJaDMF95PQAAxi7Ree3Gufft1108vKXhOtJ1dcE0c5IJhTBra0cxu+wvmk7xJFc5e9A==
+	t=1797132899;
+	b=YJBbd/nPpsDbrCbxy6au+AmcLyu76xzaTPYyTZiynEbAPGHACUae/SxlSMb6pLTLeSL8
+	 WwGCF00tySMf+9Qe4cUyfy9E9uEiIoBaKX11muoRXymkdB3+mWwdASb6cIdaopRRfhEc9
+	 Colahi4eHSnkXRj1O+AUp9UHfsTNstODtYAhrFtIUc/Ruj2Vl3fSpEHiDGjOwP0NYCWcB
+	 qD+Oo+IAGWT34laemmudUQHWdCB+MlsLLVjRsCGQVhLY5vCtskMxZH0/igznpnsSVbpp9
+	 UQvgcbzzZBJ6blnVRqb6lXwyxdt2YQsfuDTIAo1qdL7qifc2nxSlnDFx71YhiQQRQMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115585;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
-	b=QqMbXJKiAzTX+tw1sRvr8XvzCiLVrCdM1AeltPby4wtslZD+WqSPCv3GEBV630Jcyxkw
-	 iUbIlPnQTaBQBAStEYcVyPsWC+1tJIifqtfkGLFMcxJvFH1MM9i0PUD5G7sOU3cWWjKIH
-	 Y5da+safXjpQ8c2+VZhvNW06Q63JE1hhS2gaLOwtHEwZ1CsgwhKxubUJNZpKxAzG0g2A0
-	 nE54ULVy/TFocMfelXEHva/8J9xXybNWGifQKhdME3PHJcgMmvhVzCQ5QMKQly8/yAngc
-	 7EJ/PvX6h/N2Lqg8OwyPY/y5F6U6LHSpuRHgpx7wXyXw3OUvqDlciP6k1xQOtA+3F6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132899;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=mRovn0Q4f2P9tepTA//z0Is4dXCByqzYDABfiAcQNN4=;
+	b=mejz7IiEwmGQq7Sl1fD3rEn7lSP6yDjubpdH+le4kXTfEFp9JzUi5kYB2kTOLccJb6GZ
+	 UVcG2aMuh0fCxK1rAphRJSqWD5/usvOSv4nVuBdRjwii4kunbs4T3N/sUybFuie7OtFPf
+	 gZxURBubW6enu1j2ORFKKPWbmLDIf+pw/9+uy0qisO/oHHVXAt4+y52F7EFQOY49YT6Sk
+	 qWZIhuDMBFawbdmr8bi74+ewXh1Ym4HAwwasSmmt7/Fzb18A1Lm8PAnqp9dmKDXwomu1I
+	 pXv8/i7LD5h2Na9ClYlvSFM7ko8PnYBfYViJ9Ie2uhMFoJSuWjGeX8FmlrZa9nvEZLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="FoKtI/03";
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2EA606A31A;
-	Sat, 12 Dec 2026 22:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46074606A31D
+	for <linux-staging@lists.linux.dev>; Sun, 13 Dec 2026 03:34:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46074606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBSppMzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B183E1F00936;
-	Sat, 12 Dec 2026 22:46:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115585;
-	bh=bzL382/N2/riTI83oziCv8oX6GkM+A6eCZuPmKZJTCQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nBSppMzqa0umBAyJGeiSs4DiZMXy9wRTaVydQ+nc3t2ilJCCRfPH/k95FemAgVlH6
-	 5iDJ+ZK24X74w4j3PELr7khIKirtZR5bknLIydqUYpVOS1sYfxzxI58hAEUidH5zXt
-	 PkWdVyXRLuGTf5FsfCN5SIpPZx/3vnTRRLUePl0OIhyQ2SNGCoSfU1EPuIfkhuzK0C
-	 hFodu6nBfu+E2+LeG8AN3OkaMw4gF7mIX+GUeFQH1NYHktAEMiXoB6o0xLXTQ6suMJ
-	 EkxmNUyp/s7jlfS5W6NN2AIw9MSiEsXnx0GbvmaqsK+VsWwbfvcClxsYWUzgaPI275
-	 JeD8IB7YiHxUA==
-Date: Sat, 12 Dec 2026 22:46:19 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dan Carpenter <error27@gmail.com>
-Cc: Ashmit Kumar <work.ashmitkumar@gmail.com>, Mark Brown
- <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, linux@analog.com, linux-iio@vger.kernel.org,
- linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
- buffers in SPI transfers
-Message-ID: <20261212224619.4d6845d1@jic23-hlaptop>
-In-Reply-To: <ax1FJUgJaZDjTYu7@stanley.mountain>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
-	<ax1FJUgJaZDjTYu7@stanley.mountain>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FoKtI/03
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mR
+	ovn0Q4f2P9tepTA//z0Is4dXCByqzYDABfiAcQNN4=; b=FoKtI/030+TZf/KiMt
+	wctZPzMcJ3FTkgYH44uHCF0UiZ30MboqbfQ+QWweegUfH4rtUwi0YgMKf4QutM1G
+	8Bs+TqOSJ4KfIFZU7hBHjS6fF+Ld5rt9PeZiwSCiWJiDksJizQJTFcP6PxXIpWxg
+	kYHUEW6L7EnQBBhn5HsjCYzL0=
+Received: from 151-pc (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3965LEh5r0sstLg--.22446S2;
+	Sun, 13 Dec 2026 11:34:36 +0800 (CST)
+From: Zongqi Liu <13343032355@163.com>
+To: Andy Shevchenko <andy@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-staging@lists.linux.dev,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zongqi Liu <13343032355@163.com>
+Subject: [PATCH v4] staging: fbtft: fix unaligned access in define_fbtft_write_reg
+Date: Sun, 13 Dec 2026 11:34:33 +0800
+Message-ID: <20261213033433.62324-1-13343032355@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -65,75 +62,62 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgD3965LEh5r0sstLg--.22446S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7Gr4UuF4Dtw4DuF4kZwb_yoW8AryxpF
+	WqkryqgrZ5Ca12kw4q9F47ZFy3u39rJFyDG3yfJ34qvr9rWFs5XrWkKFykKw1Fk397Wr43
+	CF1avr1UW3ykAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_DGYrUUUUU=
+X-CM-SenderInfo: jprtjkqtqtjjivv6il2tof0z/xtbCzwz5D2seEky6RQAA3h
 
-On Sat, 12 Dec 2026 15:59:17 +0300
-Dan Carpenter <error27@gmail.com> wrote:
+When 'startbyte' is enabled, the buffer pointer is advanced by one byte
+(buf = par->buf + 1). For 16-bit data types (e.g., u16), this results in
+an unaligned memory access when dereferencing the pointer.
 
-> Let's add Mark to the Cc list.
-> 
-> On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
-> > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> > controllers may perform DMA directly on spi_write() buffers, passing stack
-> > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> > when CONFIG_VMAP_STACK is enabled.
-> > 
-> > Replace both spi_write() calls with spi_write_then_read(), which uses an
-> > internal DMA-safe bounce buffer.
-> > 
-> > Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
-> > ---  
-> 
-> The problem is that spi_write() needs the "buf" argument to DMA-safe
-> memory.  Claude suggests that "there is already a helper function
-> spi_write_then_read() which uses a bounce buffers and that the usual
-> upstream response is to move callers to it rather than add a new one."
-> There are some examples of people doing this such as commit abf221d2f51b
-> ("gpio: max7301: fix driver for use with CONFIG_VMAP_STACK").  I suspect
-> that new vibe coded drivers are doing this for sure.
-> 
-> I don't like doing the unnecessary read.  So probably we should add a
-> bounce buffer version of spi_write() like spi_write_bounce()?
+On architectures with strict alignment requirements (such as ARM),
+this causes an alignment fault and a kernel panic.
 
-It doesn't do any reading when size is 0 so this just a case of a wrapper to give it
-a more meaningful name?  Provide an spi_read_bounce() as well for same reasons
-if you go this way.
+Use put_unaligned() to safely write the data regardless of the pointer's
+alignment. The pointer arithmetic itself is left unchanged.
 
-Jonathan
+Signed-off-by: Zongqi Liu <13343032355@163.com>
+---
+ drivers/staging/fbtft/fbtft-bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-
-> 
-> regards,
-> dan carpenter
-> 
-> >  drivers/staging/iio/addac/adt7316-spi.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-> > index 459dd7416b1d..92836075e2c7 100644
-> > --- a/drivers/staging/iio/addac/adt7316-spi.c
-> > +++ b/drivers/staging/iio/addac/adt7316-spi.c
-> > @@ -34,7 +34,7 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
-> >  	cmd[0] = ADT7316_SPI_CMD_WRITE;
-> >  	cmd[1] = reg;
-> >  
-> > -	ret = spi_write(spi_dev, cmd, 2);
-> > +	ret = spi_write_then_read(spi_dev, cmd, 2, NULL, 0);
-> >  	if (ret < 0) {
-> >  		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
-> >  		return ret;
-> > @@ -65,7 +65,7 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
-> >  	for (i = 0; i < count; i++)
-> >  		buf[i + 2] = data[i];
-> >  
-> > -	ret = spi_write(spi_dev, buf, count + 2);
-> > +	ret = spi_write_then_read(spi_dev, buf, count + 2, NULL, 0);
-> >  	if (ret < 0) {
-> >  		dev_err(&spi_dev->dev, "SPI write error\n");
-> >  		return ret;
-> > -- 
-> > 2.43.0
-> >   
+diff --git a/drivers/staging/fbtft/fbtft-bus.c b/drivers/staging/fbtft/fbtft-bus.c
+index 30e436ff19e4..fa4bfcae5433 100644
+--- a/drivers/staging/fbtft/fbtft-bus.c
++++ b/drivers/staging/fbtft/fbtft-bus.c
+@@ -2,6 +2,7 @@
+ #include <linux/export.h>
+ #include <linux/errno.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/unaligned.h>
+ #include <linux/spi/spi.h>
+ #include "fbtft.h"
+ 
+@@ -39,7 +40,7 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 		offset = 1;                                                   \
+ 	}                                                                     \
+ 									      \
+-	*buf = modifier((data_type)va_arg(args, unsigned int));               \
++	put_unaligned(modifier((data_type)va_arg(args, unsigned int)), buf);  \
+ 	ret = fbtft_write_buf_dc(par, par->buf, sizeof(data_type) + offset,   \
+ 				 0);                                          \
+ 	if (ret < 0)							      \
+@@ -52,8 +53,9 @@ void func(struct fbtft_par *par, int len, ...)                                \
+ 	if (len) {                                                            \
+ 		i = len;                                                      \
+ 		while (i--)						      \
+-			*buf++ = modifier((data_type)va_arg(args,             \
+-							    unsigned int));   \
++			put_unaligned(modifier((data_type)va_arg(args,        \
++						unsigned int)), buf);         \
++			buf++;						      \
+ 		fbtft_write_buf_dc(par, par->buf,			      \
+ 				   len * (sizeof(data_type) + offset), 1);    \
+ 	}                                                                     \
+-- 
+2.56.1
 
