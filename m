@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259994;
-	b=cWHaPaGMLj2sJYykeziIrusgBNt94jEudcBitTbpBG66p6jfYYexsYu3jP34GgXMadOl
-	 9FSAxZdsnnMzcZnMYsZ54lP8lDzZSOPsZwDaYkkVeYlx/NxTWscBfesnJPIhZWyi0oiag
-	 7T9Odw51jxEaDRieLCf5RShuQSYnzhHWfKe41o8xC7OLOZ7frdpdJkPyL2o/MioLz0YZI
-	 l4rWZkjDQ4Zitv3GetJzlId79HVFx22lXvs490Yr8cV9ej26UvR9o3tQjLzs3m+hOadWH
-	 I2dNf6k0U0Bhu9gae/gvB1zeEmK7HlKvfzJSxmpkFCUV+4HOwy2H486w9cxnLPPKFpQ==
+	t=1797259999;
+	b=C4WP67TTd2Mig2h2PkoyF/bdGyT93wc2UIGu9gCYB3Tm6GmVRmjvSQLf7BSIu80mUm4s
+	 2fXou5vd5jeDbXq1b1gduYHOnYCozrhwzU7sPqwUdcPYK/vW/opBHUQYGjs4LLbNViUbr
+	 pqW6Z60kBTTvS2udSdbIxyybd27Vsue2aVi3Tvog4TnT/GN9YTJ5lG2ORXkbo7JZisWau
+	 4z7mFvLiX5M1HOtJ6CnJLY7Y18enM1lcfwD3QDqO+Iur0UzcLhzZbxkt/VJbGr4IZzLa6
+	 B2zNMyE/TJAyzQosVIXzSVIWM8EINP0Lh9xnIMucFmJmQ6yvbecqQIrIBh97+wL8ncA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259999;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lGm0cIacC13xPgzwal8CZXUHnhgh8yZ3x4fZw6ywNOs=;
-	b=TYUsWOcg+mx1ZOtwM56kI/fjeF8rmhf1yYjy8jYAYrOQ8MOJ+/BKZw+c71U1iB3nwbml
-	 ERTXMMqoQ/0pnUzFavW2ts7nCrgInXMMu3VLah4vbzyCRP7axHL8L2CiHQHLUhghtkFte
-	 oeFaTCJrGTXMkeggcav1iSX7uj0kfFRtB9Pag00f6c/WANzCRKXoQGVw3uYc1RxxQIwSu
-	 3eWjnHyW5WbHzBmpZIk2KEoc+jZZ3DnenWfeFDx5O/bvw7Ct8eW5RHeiEWSI8We+XiJI4
-	 6xiLlYNEWpvL4FRKhiql1GYE0/leQq0U0MBJw3HlNWmAm73BUZz9sNXFmUTz/dxziIw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3U+nm5JpNRFuJMc1zZ1oJd8g4m8ujQJQIEZliakW6CA=;
+	b=csoRVRKmpAmPJq0o7d/HoCpCR1HtBZ5Vd4ciC5yS7gcasj1vWjLHqFrtmqlxyTbhnjqv
+	 YWB7On1XMRf0iQenyypxpw0eY2spf9VtBbPsuCjtZCmmSOiLgoZNnCHYqv6DTgSmVZWBf
+	 Sr3aYWCnJz2zEY5+38HSIpShzHb46ZucU6TQv1+fkS4YQ/e3Dir6uCbBtWkvVB53XBdz7
+	 RiDYc13ZLc0xyL0JCnApo3TpjXw9zhLBoiV1f8bxt5ELsnyjzInfGW+QuQBBJgb96T0Z3
+	 s6uEn5TbvPwlHbQ9WNgRk5kEdGlUL+JyDBDnlgSBRwePwhj7qBzL7nwucGtNMU55WGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IogalhtZ;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8M+2EvK;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADF2606A32C
-	for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 14:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADF2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2FE606A32D
+	for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 14:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2FE606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IogalhtZ
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f4b1592265so10571775ad.3
-        for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 06:53:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8M+2EvK
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f3f8e00920so577545ad.1
+        for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 06:53:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797259993; x=1797864793; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lGm0cIacC13xPgzwal8CZXUHnhgh8yZ3x4fZw6ywNOs=;
-        b=IogalhtZUDqBUCLMhgMs9QaewaO4kYD4dvpz3Fs2xkZod7xG4WI30EypdCPBJYtHH2
-         qMgS8UWmlOcb5URrzI2kXHZVu8K7InuCyO2VVVY/Pcze6eziNKV0iQ3QK+ADQy6ju01U
-         RXiXiuVumrHSa8R2MFXLpVA5F5TLjb7i/1qS1r/vyimbZc7uOSeDQrriYF2ixgCn+JVU
-         T952TBftYb9jHxMe44HwRGDxBOLzFuE0bCWu/qzPjbTJcZtT9ONsp7Eq6nAhc2BIKUpi
-         ZZWtloo9Lf2Dohj+bQX9h6juU8l0zDS/pf0Exd22Y3KTp1L8E3LThhp5vaSC5EV1TFXn
-         P0Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259993; x=1797864793;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797259998; x=1797864798; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lGm0cIacC13xPgzwal8CZXUHnhgh8yZ3x4fZw6ywNOs=;
-        b=N8nEcEW26J2Tns+N2n6td65innbawr7jkS7EJ3SKefkAwWs99H+W/aI9I0spZoQ9Af
-         ks0D4XxZDorOHYFKaXqF8FP9igiiZlG5mWpLuRMyPhw9wYhIkoa0A/6egVyecQ4jm9Ot
-         kyCqWaHNhW9NClY+MtTwc16V3bpdxEmRXoz6ygyvJbv0Ziu6FIq5j2HbtvXzd3z5RB8W
-         YFbuCd1NuOU5sici/g71xQ5qNUQk2eAaXv20tFF39cGX3t4v8mJbtOENTzvPCnwf7AHS
-         9m6RtlGf9SFBc077DQrmzSOtbaHZi3YZwYe0gsRrhVpwSCkSCJmzLwZAqJuriWFVW1Qr
-         g/aw==
-X-Forwarded-Encrypted: i=1; AL+hErH4OkdJlrVcw/hvuDgW0IlnsM5IcTAoXNOradDzwSgrapz9ClVWKjPvbzNcUgg6gvCsKzJRAsEXvXPkTPmn@lists.linux.dev
-X-Gm-Message-State: AB4q+uG1N8HvTlRlENN0SzTZ3JCCJ1/zPfxs3Qaz6gug58yGBvxNDq5u
-	8xoCbVhQbzwmc8vOQLwFC0tXVRRFrwoN3jV3MgAvav7CQydOjcxACVSb
-X-Gm-Gg: AZFdTZeQsw890BqXtX6L5v4uSUtkYEozgOWYWO4roGiRvZzc9aUsBQB1SVWCBsY+8+d
-	BqDfP2jqxWRZ8OaXzqU89iuM/thBrCA5YR+2KLGEyscFt9mGYozZRfnCw+5LWwvaEA3raC41Sa7
-	wKcJ1hMq5tBDI5oQOw1ipTepJ4w/cvf8quwPG7jZPimE98/W2XrYwuplcnGQpApbDlh9Zbtdpgh
-	7tuBYmooLEpGkuWZ8/Nj1jdUGRoxv6kM1A6HIEKhqxcFOXnBdDHb/BcdGgSGTOZllDIHOimaPCz
-	YQQO6drGS2JjZTUZ8cRMZRgqL+iRm/Q4BblT3iZcKhLo19Ls/OXdgSBycGLfuNtfYN82SSSDank
-	aGXVJZQhtQKetTg3/f2vI0/l8UClvkYxHeJhm0TCIswyOvVaC/r9I+aLpeiVlTDTlv9U8RjxW3/
-	EeIS6cU/pt3pHeXLP4gEy7zxg398Ii7A0oN755TPU4qBjhqiFVvTc5CDU84K6xPvDre6CDnvncg
-	XM6IVhY5ugnzbv8C0RjrhJTVQDEAxk7dU63ImCAhcgSu0h4iY9o8YQm4fX8pPnTGkrJ6zFwKx0a
-	q2Dp4Eehel/9joXCsXnYADl6SU2AOKn4owtnOJK287CcN9Q0d9UF8OnuXnhmcmR79T0yHXlBvA9
-	8Igs6kNiBmVqnLDwW
-X-Received: by 2002:a17:902:e787:b0:2f1:8c0b:891e with SMTP id d9443c01a7336-2f49f5286d5mr50643885ad.15.1797259993035;
-        Mon, 14 Dec 2026 06:53:13 -0800 (PST)
+        bh=3U+nm5JpNRFuJMc1zZ1oJd8g4m8ujQJQIEZliakW6CA=;
+        b=b8M+2EvKRPp1tHiroutz9p8jJg0pCPL7lG8GK1WVImzQT13bBsWjaBQcHq1hXy6GQf
+         XFoz2W36RxEN6wbj42zzZ3fPqkA22oTb0teTWXe8VKI2xDATPjCcydxmzK1N/9KQFMaD
+         AjHCR4cr1vpTzhIlL/964NOf5CJ+cN2VRGtc9awkpYXZQLtQSvmTjsnnkfe+kdbnCtHu
+         PjDiUfnd9fX0b+TgJXLnBcN0YN2daU7iiMKv/wqRkZi51h3lRwuJi26xcWh7LmROvDud
+         PSGi6sQm0etgkNeDCAnRiVP7pM/fvcHP975IlGH2jdvk8GrWD2OQ1v+/AMZ1J2j+cskY
+         LXag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259998; x=1797864798;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3U+nm5JpNRFuJMc1zZ1oJd8g4m8ujQJQIEZliakW6CA=;
+        b=EnEb1Eway/fwxnH4cG0MQ4am8lfNWnU7+kEQ55Pl8c/LdlcSgE/TZ3PRGEz2/22G2Y
+         /hSfQCnlZKiOP6jGkOxnLQx9jZ/xesDQOIZXbP6bZP6ioC5l78zIJ4qXtoRMWlbpiVBm
+         H3ynLsEhMMxEzC5mgcZXbxHVtz2b/RgG1vkwFSnYeQoBGUaDKiTh7wwU/5CcEoMbsOLO
+         Lm8oI8SOR0Hx0Y9Cbsj4SaMv1QtjZI88Ep44XEItTN+mNACv6Wv7Ra634GP6Ow62Pv9h
+         IhtB0VFpamc9XqbpzNEig1yEMvm2vBvOMPB4r8dRp/hcG2iF16iz0Vjd4NUUSBKuoV5a
+         0yCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwWW+ulRVBfnzWOFjkdwaob82um5gu9tUdaR8kY2R2OAFQPcwTJ7PIcu3+UBetOkCKnGoHqekjzWiPfXV2@lists.linux.dev
+X-Gm-Message-State: AB4q+uE6YL/EUecasJ5rCbshAlNXM1savwYvVx+of/bBBIyIUi3oplkY
+	3vw7OTb34XmazwxI+t3SNJpsRVg1XQAMBLSnyRdqh6wAZR38EncY424z6hMt1idR
+X-Gm-Gg: AZFdTZdWxSO9kUZieqkCEh9IIY8UQK8m4Y7JoeEEwhwtRTrnaGB8LvTCmzvPPbRLGnU
+	lE1jgvUWckPNgxNtdUgGzwfZyo/2mTIqJQz1YIot8/hdEyYF3qoU5MVX+crnomMqOc/4eWxBwe8
+	dpDZzPP3k7eaQLM8zd6TvHR9XVRb7R9R4MsnuPLX13Uhrw03vSxSQU1VgkvO4XoDHwSPMZ6zkFT
+	Hh5xGbju/nYWVi6Ge9wjXUPVoAA6/59iIDs94SBUIMTB1dQj/NFq0+X67DMjP1P0qjyseEP8h4+
+	ffl7kp0X1d3aS7PySelTCv0yppMsq9JASNzQDO3vRs0aeiK7mFAoAbDicjs74hkgLFaaJmVxS9t
+	VLgyjp2AafAzixqwKe7beE411cw9GvvESMYdomFkdv7Qmf7UK/4OQtC84Xx7qSbEEASTLQ7PYXH
+	SSiGMEiySThfazwb546pJMgS2mikF1XRpeTdTqHlbUw9K9RZl7N/zJrG68v3qg+Ab80RpTPlxJ1
+	0KN6af5G/yJAQkGlE627NMqtpHIL1FK87GzDiz7zh2AzrjI66IaOvFKLFRA3l9CfYrWoHVkFpIJ
+	LGfucL8SJejYjAz0Uj872QDbKXUqMeoqMxWo7lWRBhdJBKz7b6xyyRM+Nq4fzRsayV5LZUxXS5h
+	6odoEBrNA7+DBkot05eeSME/T7qToQfcUIvLJIQ==
+X-Received: by 2002:a17:903:f8b:b0:2f0:5a4a:2d9d with SMTP id d9443c01a7336-2f4faf74468mr1830265ad.19.1797259997929;
+        Mon, 14 Dec 2026 06:53:17 -0800 (PST)
 Received: from localhost ([2401:4900:1c2b:b6e3:8617:d4dc:874d:91e2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71e28sm47389805ad.53.2026.12.14.06.53.08
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71e28sm47389805ad.53.2026.12.14.06.53.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:53:12 -0800 (PST)
+        Mon, 14 Dec 2026 06:53:17 -0800 (PST)
 From: Punnay Sharma <punnaysharma805@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
@@ -90,10 +91,12 @@ Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
 	linux@analog.com,
 	Marcelo Schmitt <marcelo.schmitt1@gmail.com>,
 	Punnay Sharma <punnaysharma805@gmail.com>
-Subject: [PATCH v4 0/8] staging: iio: impedance-analyzer: ad5933: buffer and sysfs fixes
-Date: Mon, 14 Dec 2026 20:22:48 +0530
-Message-ID: <20261214145256.196744-1-punnaysharma805@gmail.com>
+Subject: [PATCH v4 1/8] staging: iio: impedance-analyzer: ad5933: fix swapped real and imag data
+Date: Mon, 14 Dec 2026 20:22:49 +0530
+Message-ID: <20261214145256.196744-2-punnaysharma805@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214145256.196744-1-punnaysharma805@gmail.com>
+References: <20261214145256.196744-1-punnaysharma805@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -105,120 +108,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four bug fixes for ad5933, a small rounding change, and three cleanups
-that came up in review.
+Fix inverted choice between REAL and IMAG when reading channels.
+REAL has scan index 0, IMAG scan index 1, but the code assumes they
+are the other way around.
 
-Patch 1 fixes buffer data when only one of the real and imag channels
-is enabled. The driver reads the wrong register, so you get the other
-value and no error. It's been broken since 2011 and the fix is one
-line, so it's tagged for stable.
+Fixes: 32b5eecab0f2 ("staging:iio: Switch the channel masks to bitmaps so as to allow for more channels.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
+---
 
-Patches 2 to 4 fix sysfs attributes that don't match the chip. Patch 2
-rejects frequencies that overflow the 24-bit frequency registers, which
-can only happen with an external MCLK of about 3.2 MHz or less. It also
-lowers the probe defaults when they don't fit. Patch 3 makes
-out_altvoltage0_settling_cycles report the count the chip actually uses.
-Patch 4 keeps the old value in the driver when a write to the chip
-fails. These are less severe than patch 1, so no stable tag.
+Notes:
+    v4: no change.
+    
+    Tested in a virtme-ng VM with i2c-stub. I have no AD5933 hardware, so
+    there is no real sweep and no real ADC data here. The stub holds 0x1234
+    in REAL_DATA and 0x5678 in IMAG_DATA.
+    
+    Before: with only real enabled, the sample is 0x5678. With only imag
+    enabled, it is 0x1234.
+    
+    After: only real gives 0x1234, and only imag gives 0x5678. Both enabled
+    gives 0x1234 0x5678, before and after.
 
-Patches 5, 6 and 8 are cleanups with no functional change. Patch 7
-changes one value: 1023 settling cycles now gives 1022 instead of 1020.
+ drivers/staging/iio/impedance-analyzer/ad5933.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I don't have AD5933 hardware. I tested in a virtme-ng VM with i2c-stub,
-KASAN and lockdep. The stub can't run a real sweep or give real ADC
-data, so the tests cover register values and the sysfs and buffer
-paths. Each patch has its test results after the --- line.
-
-Each patch builds with W=1 and no new warnings on x86_64 (gcc and
-clang) and i386. sparse, coccicheck and checkpatch --strict are clean.
-smatch only reports the ERR_PTR(0) line in include/linux/iio/iio.h that
-every IIO_DEV_ACQUIRE_DIRECT_MODE() user gets.
-
-I used Opus 5.5 to help me fix bugs.
-
-Thanks Andy for the review.
-
-Changes in v4:
-- "reject frequency code overflow": add AD5933_FREQ_BITS and
-  AD5933_FREQ_REG_BITS and use them instead of BIT_ULL(27) and
-  BIT_ULL(24). ad5933_freq_to_code() and ad5933_fit_freq() take the
-  frequency as unsigned int, as it is never above 100 kHz. Put the two
-  ad5933_set_freq() calls in ad5933_setup() back on one line (Andy).
-- "fix settling cycles readback": include <linux/math.h> for
-  round_down(). Nothing else changed.
-- "clean up frequency handling": new. Use the new defines in
-  ad5933_show_frequency(), drop two u64 casts that weren't needed, and
-  take unsigned int in ad5933_set_freq() too (Andy).
-- "use x2 for 1023 settling cycles": new. Split out of the masks patch,
-  so that one has no functional change.
-- "use masks for settling cycles": pick the multiplier with one fls()
-  call instead of three branches, and add AD5933_SETTLING_CYCLES_MAX
-  for 511, so the max_cycles local and the x2/x4 defines are gone
-  (Andy).
-- "fix swapped real and imag data", "keep old values on failed writes"
-  and "drop casts in clamp() calls": no changes.
-- Keep the fixes first, though Andy said patch 4 would be smaller after
-  the settling cycles cleanup. Patches 1 to 4 have Fixes: tags and
-  patch 1 is Cc: stable, so they need to apply without the cleanups.
-
-Changes in v3:
-- Rebase on current iio/testing.
-- Shorten the commit messages (Jonathan).
-- "reject frequency code overflow": if the 10 kHz start or 200 Hz
-  increment default doesn't fit in 24 bits at probe, program the
-  highest frequency that does (Jonathan).
-- "keep old values on failed writes": keep the new value in a local and
-  store it only after the write succeeds, use
-  IIO_DEV_ACQUIRE_DIRECT_MODE() and guard(mutex), and return errors
-  directly (Jonathan). The note about a failed second byte moved below
-  the --- line.
-- "group cached settings in a struct": dropped. Jonathan's approach
-  above made it unnecessary, so Andy's pahole and ctrl_lb comments on
-  it no longer apply.
-- "use masks for settling cycles": wrap the FIELD_PREP() lines at 80
-  columns.
-
-Changes in v2:
-- Rebase on current iio/testing.
-- "reject frequency code overflow": use >= BIT_ULL(24) (Andy). Fix the
-  example frequency in the message (about 14375 Hz, not 14374), and
-  say that the 10 kHz probe default also overflows at 320 kHz or less.
-- "fix settling cycles readback": say in the commit message where 511
-  and 1022 come from (Andy). The code is unchanged.
-- "group cached settings in a struct": new (Andy).
-- "keep old values on failed writes": save and restore one struct, and
-  keep the new declaration in reverse xmas tree order (Andy). Say what
-  happens when only the second byte of a write fails.
-- "drop casts in clamp() calls": new (Andy).
-- "use masks for settling cycles": new. Andy asked about the plain
-  numbers, and Jonathan and Marcelo asked for masks in April 2025.
-  Add the register layout from the datasheet as a comment (Andy).
-- "fix swapped real and imag data": no changes.
-
-v3: https://lore.kernel.org/linux-iio/20261209122901.168754-1-punnaysharma805@gmail.com/
-v2: https://lore.kernel.org/linux-iio/20261205072727.72026-1-punnaysharma805@gmail.com/
-v1: https://lore.kernel.org/linux-iio/20261127123303.144052-1-punnaysharma805@gmail.com/
-
-Punnay Sharma (8):
-  staging: iio: impedance-analyzer: ad5933: fix swapped real and imag
-    data
-  staging: iio: impedance-analyzer: ad5933: reject frequency code
-    overflow
-  staging: iio: impedance-analyzer: ad5933: fix settling cycles readback
-  staging: iio: impedance-analyzer: ad5933: keep old values on failed
-    writes
-  staging: iio: impedance-analyzer: ad5933: drop casts in clamp() calls
-  staging: iio: impedance-analyzer: ad5933: clean up frequency handling
-  staging: iio: impedance-analyzer: ad5933: use x2 for 1023 settling
-    cycles
-  staging: iio: impedance-analyzer: ad5933: use masks for settling
-    cycles
-
- .../staging/iio/impedance-analyzer/ad5933.c   | 140 +++++++++++++-----
- 1 file changed, 99 insertions(+), 41 deletions(-)
-
-
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
+index 51d73c5ab9a1..bd85cb37ca4b 100644
+--- a/drivers/staging/iio/impedance-analyzer/ad5933.c
++++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
+@@ -624,7 +624,7 @@ static void ad5933_work(struct work_struct *work)
+ 		int scan_count = bitmap_weight(indio_dev->active_scan_mask,
+ 					       iio_get_masklength(indio_dev));
+ 		ret = ad5933_i2c_read(st->client,
+-				      test_bit(1, indio_dev->active_scan_mask) ?
++				      test_bit(0, indio_dev->active_scan_mask) ?
+ 				      AD5933_REG_REAL_DATA : AD5933_REG_IMAG_DATA,
+ 				      scan_count * 2, (u8 *)buf);
+ 		if (ret)
 -- 
 2.56.1
 
