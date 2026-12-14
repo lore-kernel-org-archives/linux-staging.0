@@ -1,102 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260032;
-	b=U4QKjATfmzfkDL1QIr8KrFEOmZaFJLbwcs2Q6GFmWaBWKd4++io6IW/sYF9xD2m3XYK0
-	 8IDJa8VzWewBhhfGBVoR13G6hFCDLsoZbq8nDnFKU3Yw1jTog1BjfUUupma5yRkam5OH0
-	 uDkSuORS55Cj6iMUQ4Bn8UKn+uEteJYk8Wdxle/bvqv+1//C/etK6Tg88e3V8bitP8tKg
-	 52wRJVI89zvrV79IVG2mDBVfuEacGGR8XKE7z2llXngVtA2WonNymwgvZf6tmsl9Kt8wy
-	 BpueR8Z0j/b6TvSK+NW8z3Y0jdusxV9AWWErWF7HyqGvx8QRVV1W4ErrlcVKPOJSAWQ==
+	t=1797262136;
+	b=AJIB8cTFgyfgDyP3Egs4fiFY2T/3rRQRlQkS0ItOzvsFEoWYY1SAYlh6daKeke5I8EHr
+	 4ozvB35Nggq9UmujMfpwP2xk0QpBNrzQHoswYMLxvr43DcF2IGgJT6TJa1U6hjto+y+7o
+	 3kAHtsDYE5SUd5zuPd2E5K/n42ULEmrp0wV5JDD3M0mUL+J+MKuqhLGUv+33NLZS70cez
+	 xepBKjK2dEDsDtNYZyUMJ8Nf+Pz+5RCPugOWn4eDwV1Hfsn9Cis0mxLZ2H2PR5kF2Mng+
+	 ogXGQnhkrhFWJnYMARPtC7IyaAiZHXEnMpmc0sC6VPp/PVL3MfqwiaP60Ay+jKHUPFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p0fY0ZyifsG9fPUdUDtIjlUlxMDU82nB1c8yPqrhQsE=;
-	b=Jumt40mEv9vvyi8DSTMGHTilo7gkYXeHZ6gFk78nVN1ctG9u5WrXLyHiTi0fnDBK3/BK
-	 lSThCJMkKnwwkgQ3nK0HSOP6szaii5RiifnZgt41TlCDLJG/7pT/bNC9yJ0cnlsestNOB
-	 y+rXG+AilMpVNLExdBe6qlpbkAUPrvPBxtAyRR+55U7l2qSFbgEhq0/X9XiBJacBaAh4m
-	 YnJXzmRoSmIDlxUKCCdurdCaEvIHPtpnT7/qhVav75bbM7zzDkZS6x6hlBOadcjGFKyml
-	 fxooWQZ8WkiaukU0Jpk5e1BzvJxxPM1Qg8bswL4+GHRCO3AmvxU1P33QnBM4u0ZuK6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
+	b=uq/r4hKBSMhb3ObpPj/lkVEBjRd7HDsMbM56KrG1VKjuSs1rsC4Hfr78eap/9NPeZ5UL
+	 2HehTukodbUqB2DaPFLrv4sdrBWWZHtbdtZV15g+gayFyazSUuQuneQ26pWwBP5x57/nR
+	 8l/0OyA/wIES7eOEOfQMkl6uTQvTGdvkHuLp7QsTaWre932hg6RQWyW9nTRnshFojuN5g
+	 TZspe8M22Mg92I1aRT+seZaQaQvv0QpdyAJQy7IsAutY0Ndwi2fiHjhAYOIgX2hQq6znt
+	 FXpSogHlcs90f8sO4OWX9iq3hsgyTbEW7hZge7MEXO/67Oz1jpQCS/xqH32uDFwA0Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OkjTbvlC;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6656F606A69A
-	for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 14:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6656F606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CE1606A31D
+	for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 15:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89CE1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OkjTbvlC
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03eeda984so19220045ad.2
-        for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 06:53:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BBcetOvz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797260032; x=1797864832; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p0fY0ZyifsG9fPUdUDtIjlUlxMDU82nB1c8yPqrhQsE=;
-        b=OkjTbvlCPgGHuZwDv7TtP1hp3Mr9xXuFWilHLC0ezqr1lO61OG3F7PRiOoNXdDj9p+
-         SpthJgKoLLcTF/CScw8Ba1L/i6AbnFURckyv1eA79X32S41A/rLGV1msgYlqQoZ8G6+e
-         0QhBBwbGb+D/R27W8reTyrG7GgOn8jq++FkKOYQflPiBwgv+eYspBfXr6KQXgzEYKNhT
-         o1AFoK1GeHci5oUkyufJ2YhPgNaqbdET0zQsdByH+/s0zpLoUrz1P02AvaqlxOR76pgc
-         kJyDV7sZ2VUiQA1k/dO2OmySZ/H6IbTznZ7haC5q1SYzLUOhHoeknOppRIs7Mo+t+gu0
-         1wQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260032; x=1797864832;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p0fY0ZyifsG9fPUdUDtIjlUlxMDU82nB1c8yPqrhQsE=;
-        b=jT7CG+jTZ0zww23Njf34PoAP9SeT6js4pqAzOsxtfHVOSfS6PE2bf7ImjOCSmt6mVn
-         VABEinZTLvACHIdOvP5HEVAMRMoSVDQLnTRhaHJ7KudG6mOWaSG1HUD0MBrdOefspTEg
-         fTz15ghfVqZug750cBQmNvWBQXTTWVxxcjZDKHn9PflRe90D+CPbyZHzFEDvMtVspE4/
-         KkGC9amtZucpkoby4zL3TwgKRTI3l+3NI8uVnnODnTGxKbBmUlzKkjSd90AzWHRvyV0s
-         0Ppu22sovb963vJe9Q7d/kSyTOh9ZBs0+CFRLW3JJGtl8KxCrqNg/eDKfjcVoRsXaZXH
-         swRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFeN5LIOhWEIdqa96UItXLm52eunNCD8SHMsxvYmLlzy4aUTKBKQGRKvNTRz6CkJmAjx4waWL4nUTuTumd5@lists.linux.dev
-X-Gm-Message-State: AB4q+uEQ4t3o+C3aGMBv43X4+oCogeAq8RcwcWmFOcO05K5+UZc+15Ds
-	vWZ2JEnxGfy1wXtYPNf7rGgad1E/F7Ur0elw4NjCO4lI9TbfFpG0h4uO
-X-Gm-Gg: AZFdTZf1tMoVvczAz0RRnEKn+kpmV9dHvNYKEu9B6g5kRTYZWb6JKTskG/IiYTw3Lke
-	YeQulv+6MzwMqjKSPxZ+b3AzEKjrGCvs9IttueI2XUn3tpu/ArFh5ETmZjo2xTSTCYTgwLQzLGq
-	Do2vGIsV6MgVvhRERKMpkLNa5dFes2azBUnBN1jk+AKh+ZS2H4jIuGFqIStw8vTmbCYhZEZ9KEr
-	p1vE5pSEqoZP3GTy9/aZTxeDfy4zCItB99gTwp+TaRnE6D6D93bQm/iqSbGNh7OBe7HvD8BPyHj
-	UldBV4xJnrHsnGn2LpAP7iILabLrfri3LWgHh5Ogy9B9GLbaiLsGWieEI/TguXSUKavG1wwVny9
-	kK9wr6k4UYsvgYW/Egby4Y9oDbFKoBCDXjmm7lNUmB0rv02AoQUsEVojbSfB9h7832/lLMYasc3
-	bbOKrdrGTjDqFtKpPWJXYlSrs8oKfK1WLqXrSSpFddpbFuQuHv4qCNES6zPXz89uBm1d6fQzN0v
-	MOnpGCDYzbo6R9qfWBkpm9RMDHW53Uz6YfX9dUbZOeeQvCGpSkiLEfime6CfoGvEOQ4IWXjiUgx
-	6EDjsEDaG9D5DS8ySqR5LSrAuFlv+BaHKx8XjmAy2X7/rZAPT73Gkzyn9Zmp9gXmx7VizAtLwl8
-	mc3GHw1h2QxBkpfhHSTZcjWqVk2NtM8mc24PPvg==
-X-Received: by 2002:a17:902:ce8b:b0:2f1:70a4:7ce with SMTP id d9443c01a7336-2f4a93e15e4mr53117435ad.48.1797260031659;
-        Mon, 14 Dec 2026 06:53:51 -0800 (PST)
-Received: from localhost ([2401:4900:1c2b:b6e3:8617:d4dc:874d:91e2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b71e28sm47389805ad.53.2026.12.14.06.53.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:53:51 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262135; x=1828798135;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=IUo/yXWFA6aWm36eOLDqXVP1AijB/ErdVUdWpuCwy7c=;
+  b=BBcetOvzrsvpKCg2RYmVmY1jN9XY/5JEI8tuzcXjNCCqHFooR4FTO2ZF
+   kySoEapeqZNdNhdWqdZSkIPQsWCH6Bb90IHFeJ4IElDzTbMxXhPnMl7VH
+   QP0k+axtG2F0WBId8BObN9/tKCV43LawkI62wRzVlo0SyLCpJ/KlR5fmd
+   ACdMEM378PPbvr17sati995Bz+W9Et59HprKnb+JOH/3voBSebPnKEwl5
+   EfE+SkNd+xPVV8gNeO0qsOIvrBQ6uFcK+sOpvGVL3N7S8sL/e9OjSea5v
+   lp14TwHygW18xDq0u55LvodRpx445e++zNMjYcU2s3cmfsX9xWMTbyV0j
+   w==;
+X-CSE-ConnectionGUID: dNF19GnOSbeDuwyM+71LRQ==
+X-CSE-MsgGUID: 4ZGHQAPrTkeixEEFlL/d6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6311726"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6311726"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:55 -0800
+X-CSE-ConnectionGUID: k8w8XPccRbm8erRrgN9iFA==
+X-CSE-MsgGUID: E2s6blbbTWezz3zknIazYQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16878825"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:28:52 -0800
+Date: Mon, 14 Dec 2026 17:28:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ashmit Kumar <work.ashmitkumar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux@analog.com,
-	Marcelo Schmitt <marcelo.schmitt1@gmail.com>,
-	Punnay Sharma <punnaysharma805@gmail.com>
-Subject: [PATCH v4 8/8] staging: iio: impedance-analyzer: ad5933: use masks for settling cycles
-Date: Mon, 14 Dec 2026 20:22:56 +0530
-Message-ID: <20261214145256.196744-9-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214145256.196744-1-punnaysharma805@gmail.com>
-References: <20261214145256.196744-1-punnaysharma805@gmail.com>
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, linux@analog.com,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack
+ buffers in SPI transfers
+Message-ID: <ayALMunRgiV-kpcb@ashevche-desk.local>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+ <ax23xaxI3gyR3EDr@ashevche-desk.local>
+ <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -106,102 +88,60 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPDQrT_L4ipO14A5G1W+t1tqmdC0xd23YhOZzV4hDL7etmiJjw@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-ad5933_store() builds the settling cycles register value in three
-branches, with a shift by 9 and plain numbers like 511 and 1023.
+On Mon, Dec 14, 2026 at 07:38:29PM +0530, Ashmit Kumar wrote:
+> On Sat, Dec 12, 2026, Andy Shevchenko wrote:
+> > But is it just about memory? The new call is asynchronous, right? It doesn't
+> > fill the buffer while sending data.
+> 
+> Both spi_write() and spi_write_then_read() are synchronous: spi_write() calls
+> spi_sync_transfer(), and spi_write_then_read() copies txbuf into its internal
+> DMA-safe local_buf via memcpy() and then calls spi_sync() before returning.
+> 
+> > Alternatively we can guarantee the buffer to be from a heap, then no problem
+> > with spi_write(), right?
+> 
+> Yes, using a heap-allocated (or DMA-aligned) buffer with spi_write() would also
+> be DMA-safe. I used spi_write_then_read(..., NULL, 0) because
+> adt7316_spi_multi_read() already uses spi_write_then_read(), and it avoids
+> extra kmalloc/kfree boilerplate for small transfers (<= SPI_BUFSIZ).
+> 
+> If you and Jonathan prefer switching to a heap-allocated buffer for spi_write()
+> instead, I am happy to send a v2.
 
-Add masks for the two fields and AD5933_SETTLING_CYCLES_MAX for 511,
-with the register layout from the datasheet in a comment above them.
-Pick the multiplier with one fls() call instead of the three branches,
-and build the value with FIELD_PREP(). No functional change.
+If there is a private data structure that is allocated on per-device basis,
+it makes sense to use part of that to be used as a buffer. There is a twist
+with spi_write_then_read(). It's a single operations for *all* devices in
+the system. It doesn't scale, it will have a local lock contention. So, its
+preferred not to use that API.
 
-Suggested-by: Andy Shevchenko <andy@kernel.org>
-Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
----
+> On Sun, Dec 13, 2026 at 2:38 AM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > On Sat, Dec 12, 2026 at 12:01:43PM +0000, Ashmit Kumar wrote:
+> > > In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
+> > > buffers (cmd and buf) are passed directly to spi_write(). Because SPI
+> > > controllers may perform DMA directly on spi_write() buffers, passing stack
+> > > memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
+> > > when CONFIG_VMAP_STACK is enabled.
+> > >
+> > > Replace both spi_write() calls with spi_write_then_read(), which uses an
+> > > internal DMA-safe bounce buffer.
+> >
+> > But is it just about memory? The new call is asynchronous, right? It doesn't
+> > fill the buffer while sending data.
+> >
+> > Alternatively we can guarantee the buffer to be from a heap, then no problem
+> > with spi_write(), right?
 
-Notes:
-    v4: Andy asked for one calculation instead of the three if/else
-    branches. fls() now picks the multiplier (x1, x2 or x4), and the same
-    two FIELD_PREP() calls build the register value for all three. 511 is
-    a define now, AD5933_SETTLING_CYCLES_MAX, so the max_cycles local and
-    the x2/x4 defines are gone. The comment above the masks says the
-    multiplier field holds the multiplier minus one. The 1023 change is
-    now patch 7.
-    
-    In a virtme-ng VM with i2c-stub, I wrote every value from 0 to 65535
-    to settling_cycles and freq_points. The return codes, readback and
-    registers are the same before and after.
-    
-    gcc and clang only change ad5933_store() (objdump -dr of ad5933.o).
-
- .../staging/iio/impedance-analyzer/ad5933.c   | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
-index cfd5be67d284..fa7afb66c1a9 100644
---- a/drivers/staging/iio/impedance-analyzer/ad5933.c
-+++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
-@@ -5,6 +5,8 @@
-  * Copyright 2011 Analog Devices Inc.
-  */
- 
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
- #include <linux/bits.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
-@@ -60,6 +62,16 @@
- #define AD5933_CTRL_INT_SYSCLK		(0x0 << 3)
- #define AD5933_CTRL_EXT_SYSCLK		(0x1 << 3)
- 
-+/*
-+ * AD5933_REG_SETTLING_CYCLES Bits
-+ * D15 to D11: don't care
-+ * D10 to D9:  multiplier minus one: 00 x1 (default), 01 x2, 10 reserved, 11 x4
-+ * D8 to D0:   number of settling time cycles
-+ */
-+#define AD5933_SETTLING_CYCLES_MSK	GENMASK(8, 0)
-+#define AD5933_SETTLING_MUL_MSK		GENMASK(10, 9)
-+#define AD5933_SETTLING_CYCLES_MAX	511
-+
- /* AD5933_REG_STATUS Bits */
- #define AD5933_STAT_TEMP_VALID		(0x1 << 0)
- #define AD5933_STAT_DATA_VALID		(0x1 << 1)
-@@ -398,6 +410,7 @@ static ssize_t ad5933_store(struct device *dev,
- 	struct ad5933_state *st = iio_priv(indio_dev);
- 	struct iio_dev_attr *this_attr = to_iio_dev_attr(attr);
- 	unsigned char ctrl_hb;
-+	unsigned int shift;
- 	u16 val, cycles;
- 	int i, ret;
- 	__be16 dat;
-@@ -447,18 +460,13 @@ static ssize_t ad5933_store(struct device *dev,
- 		st->ctrl_hb = ctrl_hb;
- 		break;
- 	case AD5933_OUT_SETTLING_CYCLES:
--		val = clamp(val, 0, 0x7FC);
--
--		/* 2x, 4x handling, see datasheet */
--		if (val > 1023) {
--			cycles = round_down(val, 4);
--			val = (val >> 2) | (3 << 9);
--		} else if (val > 511) {
--			cycles = round_down(val, 2);
--			val = (val >> 1) | BIT(9);
--		} else {
--			cycles = val;
--		}
-+		val = clamp(val, 0, AD5933_SETTLING_CYCLES_MAX * 4);
-+
-+		/* Use the smallest multiplier that fits the count field */
-+		shift = fls(val / (AD5933_SETTLING_CYCLES_MAX + 1));
-+		cycles = round_down(val, BIT(shift));
-+		val = FIELD_PREP(AD5933_SETTLING_MUL_MSK, BIT(shift) - 1) |
-+		      FIELD_PREP(AD5933_SETTLING_CYCLES_MSK, val >> shift);
- 
- 		dat = cpu_to_be16(val);
- 		ret = ad5933_i2c_write(st->client,
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
