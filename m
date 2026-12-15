@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341258;
-	b=JQnJDNMY45eOZ86ySYklEN5LHDm8q2ytL1lETbvnP0dQ6NHCPdX5gOOhBYHvyRuJ/cDX
-	 f6mil7EPMKqe95Spg/5FKQsWzrR7VJHKGghmY4YF0GNMe18Ji+fkTsQtXJ3G4ws5+U93P
-	 dD/mflBKYbsG2cjdEGJV5mAtHTgUjHFb5MxJLuAluouJ3KxEHjyJqmmVd7uolEk/mlaBY
-	 gF9H7OV2cUn04q1erZpCxNr69k7K6syMMuDWv/dP0hB2c6hXQgSRQgSSQswNwauqp217p
-	 TiiqqhUsU0F/0C6K/7jJt4RJiv+PXmvq6cykM2k9ute3Ec7z/lLDWfVN1Nxe5tz+NUA==
+	t=1797341843;
+	b=OhRLyEG4DmadcHeAPfJc4Lwysl/H7FzqzY2ImTdKMkXhywPWRcZbaZqCOwUuVElIPCz7
+	 uiHMdlGsLTLSmktHIvNS2GnI5CqVQbZH2nGDj5q57iSTxhY+IRa7+PT6Dr8koOEnwZzgT
+	 mePsu8kX8cagDe62CXIWgBG/ravH9fUvNXmy45XzwrbXYkySMlne2AooPsFyEALH9lsQN
+	 Y0ekg6gTHJyfAk60rO9eWWe8B4DpJ8FXXzuhNlnzWjtrIlpVk7d7Hplam52yEBLLiKtSq
+	 JMc2VhglIfHKm++JRLAyhCIIl6CdEb1mInt4OLe615++8nCxS8n0sjoPBqfFmL7ubyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341843;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=AG7jPD4L1RW08Zv3UeHtzFxd7hEVgkDaC5IsXsCscRs=;
-	b=ZtO7CvfhotorXKty1GGZnBrl5nA/yl1y8/Sze4ZM8jhiN21JFHnGj9WMenstjSjmQNCs
-	 FTAjq6wx8mlqE1onIq1sNBgTI4/pxm3EDuX6fPDPPcoze1Cjc7FGc2Ruo+fJUKY+cGdup
-	 uPtjCWRqHdjxQLCc8qelj/Dww1rlOg24zkHDSprgUDT2L2Za0NgMwgQay77lc/WeZyHr1
-	 0GA8Mu4hxjn8dyUY8Q0pf2/+sO8+fiRZ6O24UHxxJ/VTNZa3inc3PgD7EjXlJI+mEhApW
-	 9Oj6KXWVL8h2HkYCzvPQ0o4/pDEAFjWy+LYhIkTmZX17P8dlO9Nby9/1HB7ckzwluTA==
+	bh=bdeFKvupc7t6nNNQeD9wYlXBZVRtNbK0excWSXnzwjw=;
+	b=hB/TVPyr1fyyS1YgrfmwUxIBwyYvMcUVemIrXy6p5fah1luxecidQQt6VF3lSTVJueyy
+	 FBNZZD/uZFmnQIBK+6XeyIF4hxZb7FQ+xpepV/DuoB5tjk91a3RNVYLm4KIhCsVESLCmn
+	 6OURsPmKRKH9/yBhSl+jx1j8ci3xfWpxf2fVFTEq3sc7gfeJ5/pkyJryDa4lmC+EKIxgb
+	 TsqlowqRW7Hq6j6rJoifp6v0VH0woT7FCPKKtpcLAcGmm+SohIqBzvvzQDjNTw+41K6Pc
+	 9ZbQNZCrNTSNJ+jSOQ2fcKLaB+ggD24i2jnKIzwWXyAJLU+ghbeXqpIJYvU4pnlsswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NSW8LEKy;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D87D606A31F
-	for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 13:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D87D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B779B606A31D
+	for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 13:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B779B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NSW8LEKy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341259; x=1828877259;
+  t=1797341842; x=1828877842;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=LpKeVP+y6exMd4xBCcnoG9+zAiTjKFA3LECRlXhnPsI=;
-  b=cXyaECtEEvNs+mUMvzPr+/Q7bRQ44/rsXPT7AcTcg1r7B0CJYMG10EHn
-   1Hk5i3io43VGNki/sgVfm268Gx9F+ExPPU0IpxWHBvEHobguiKTP8OW4J
-   srIbGaLxK633dES8sDh43KebBAdQoUxEGmhOgJ8ukG1fo/W6wt0KZrw7X
-   cTiLFL9nRk5kVlAU0AhX0YNz0tqFZNqc8I2xOr6DBBEBAL8H/ak0X86Hm
-   J7bistwhlVK296PDtwazRQWAaQf3m6ucozJXBM0p+h4ry0GmUXkP988ok
-   CfxsuqMFJUGp+Hib14UxB6dg/cQVOp1/R/H6THsmagvAHoBDwSNI8BWxX
+  bh=bdeFKvupc7t6nNNQeD9wYlXBZVRtNbK0excWSXnzwjw=;
+  b=NSW8LEKyaLSqlyQQnXrI2P56/waWjXwh8Z1G876W+L4jFos5d42t87Z9
+   XGPKuKDLEkfvdEEW1caJ+p+rGzo0sbQn5kRcANQMxJ2eZNEZ44w4dK2aK
+   aRU63yKZ9zAmk90TtT8B4y5pLKB9lhIOa9NYNyq9eGgFHtIIid/PBtkLB
+   A2cHDd8YuMjfxk2PCHAFpmWDhzu5YX9ufjaplvcHZnoACkOu5nv7hLK6i
+   B0jHloOdole7HSHNDtUFrQ9gVJxQtVx3ELtQmw/6uVwvgdcWIYbefb9DR
+   KxM3xJPMtrCrCMVS6v1i88CtQzpjECnEbVZ5ZZz81+LdKrjpXgnK2DWr4
    A==;
-X-CSE-ConnectionGUID: QPZ5gzdITsO+WH1eaULxqw==
-X-CSE-MsgGUID: dQd5bcjWQGCUWlB0EcjeCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="654696"
+X-CSE-ConnectionGUID: 6a0/QyzvQIyR4mnemrG6eg==
+X-CSE-MsgGUID: 1Vxnwca7TEy72CEPT4tsFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6393856"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="654696"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:38 -0800
-X-CSE-ConnectionGUID: UTMq76DpTSi9CmiZ4UmMKQ==
-X-CSE-MsgGUID: BglaUalpTQ+ehxyHOdoi+A==
+   d="scan'208";a="6393856"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:37:22 -0800
+X-CSE-ConnectionGUID: 0u2TcvocR0G3AB2HnfwtMg==
+X-CSE-MsgGUID: uqyE7QOkQBGVCdpOiLQnEQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16915136"
+   d="scan'208";a="17252490"
 Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:35 -0800
-Date: Tue, 15 Dec 2026 15:27:32 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:37:19 -0800
+Date: Tue, 15 Dec 2026 15:37:17 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Ashmit Kumar <work.ashmitkumar@gmail.com>
 Cc: Jonathan Cameron <jic23@kernel.org>,
@@ -75,7 +75,7 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v3 0/2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
  SPI transfers
-Message-ID: <ayFARL0flO3H7UMH@ashevche-desk.local>
+Message-ID: <ayFCjVtUqUwAv2_a@ashevche-desk.local>
 References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
  <20261215130347.3369-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
@@ -97,22 +97,8 @@ On Tue, Dec 15, 2026 at 01:03:44PM +0000, Ashmit Kumar wrote:
 > This 2-patch v3 series fixes DMA-unsafe stack-allocated SPI buffers in
 > adt7316-spi.c and removes the remaining spi_write_then_read() call in
 > favor of a per-device DMA-safe buffer.
-> 
-> Changes in v3:
-> - Split the change into two logically isolated patches:
->   1. Fix DMA-unsafe stack buffers in spi_write() using a per-device
->      struct adt7316_spi_state with devm_kzalloc(), IIO_DMA_MINALIGN,
->      and a per-device mutex (keeping Suggested-by: Andy Shevchenko on
->      this patch).
->   2. Replace the remaining spi_write_then_read() call with
->      spi_sync_transfer() and explain why rx_buf is cacheline-aligned.
-> - Drop the unrelated #include <linux/interrupt.h> reordering.
-> - Add the missing blank line after st->spi = spi_dev in probe.
 
-You ignored at least one of my comments. There is nothing in the above
-changelog about that. What's going on?
-
-P.S. I suggest you to limit use of AI.
+Can the driver be converted to use regmap APIs (SPI and I2C)?
 
 -- 
 With Best Regards,
