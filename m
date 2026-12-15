@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331765;
-	b=vBtYVLrk2Gx1RLFghhXU3ttM+7H7CjJmNhUgmsb6qYPMZgYP2sYN+V70HPCBVdE5kjzq
-	 OxjkN2a3t2BUihECfgO0ZshdbxOS8Evy0AsMm0SkNjpGy+I6WIUMsBEhot/wEKwxQ2d5n
-	 M9VHVuZxXmGm8aR76eoXsniFjYLYw0cmrTChO85TBySsmttNHtXsmy0VjX+epU/WwIlQ1
-	 Z9NFf5s5ZckVd1AhMcGPMyUZRLW3dJ9qXD5I0rF+6L7KgoMok8HOrJEohBkR+ptLCOnTw
-	 OSTPgWAw+ibIHTOD9Q0LXGLmpj/88oYzl9Y/qjhXR75poBFmzAsfFCnkOMIpQf2vMkA==
+	t=1797338931;
+	b=CLt4kAxxAjsodVRp6RO5hpKHEoD1DrSo7KO2HtwRlM0yzMYTCTgSNkaUAmAq4LR2qTCu
+	 IYBKAaZqWgyu++9+o17GM/vFCfodAzf1BtcLTNOJrGdUdOLRpRYD2ORAkw9M2gBkz5e/L
+	 Tx554F92aduof/TuQ0Gh101p0SiYyBBy+2YsxkrNmGqID9BhUjsDrZCAfFVF/bixLzwVY
+	 YixwwxOIOIAlrek7kn1spHnBEO6Ys7KDHMpHN8DkfmkBzxtKEt8RReGir13CaHyO2ODOe
+	 ueB1kVaDvlG8teBwdAJ1om06D05JNG+aM95qpZTcuRKi3oH8jV3Qyqlv3mw9NnrkO3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=568te08WmPsGHLs/tVvFP01O7iiTLN3FuVzL6p182qs=;
-	b=Zht/yekhPIA0NysThjEcj0GVU8J/1mchKHo7KnNGf8tQKvQ8E8P6bQotfbMh/p1UvyJT
-	 x4mJQIFB2q6YU8voPYqnBtSJhKbc/O7CcSdKCdpV6yafE7EoSaFJpBdIDusTYzyvv8XEq
-	 Z5c73lm7OcEhzLvqRAH8BvhuGnbi07mkXaJ/W++E+lYbJPJfTQacrROhzrJO8lhpGTWJb
-	 MKp62pNcAiG/U7pQJ/bd61RSBI+KQIjGbCeNkyHsol4DFXtfHKKG2JZgBXLNGo2YOGEZZ
-	 1GIdIAgJqnUDBExqbsYzCdrsh9yplb3ch7dOJzLrdjpwwFaVNCjtWr/vbsBnnzWbxOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
+	b=oCZXvkPZBG63NlVD539YM8is2xBdJqT+3s8prz5PckL2DeJVFYEuy/N5Xe6VD1o9ICYA
+	 NOq972w5PbSF0CUTo491oALGrjTXzUbaDY/c9XUpD3fVDP0l+fsrEs/xshu4/7ccyYl1z
+	 Q9gr24u6rmnIQKILgVA5YkIx/0757kbtXNiNmCp7Mf9pk+fyHlFjGYAHYddTKPspEAyf9
+	 07p4qgdRk7E5Q+hp8p4pm8Hz7yX9xKq4BsAYproHs92bA4TBErCsq4pRc4TYv/3rqoQXD
+	 zSaOMMiyrWBSMhd0RKw5eKjgRH6fWNoBGZSsDgrJJuKbX+AVsZMHoU6FMbUknFXrjYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q0g6IO3K;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIJBC+pw;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBD7606A31F
-	for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 10:49:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBD7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D87C606A324
+	for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 12:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D87C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q0g6IO3K
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mIJBC+pw
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso426544a91.2
+        for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 04:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797331765; x=1828867765;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=568te08WmPsGHLs/tVvFP01O7iiTLN3FuVzL6p182qs=;
-  b=Q0g6IO3KOI6JjuYXystPyBxqeRD+HM8ZS6tJTa4ey16GpjWAvnBDXW+a
-   KF7iF4yQTEUfo6qtpBQkYpbuZR4XgDRkH7rKolJ+9kEMhGGYEF7fkOMst
-   61ZKDX4gxaOr3JLVimi+Ay2qEO9WRT+x1Ye0R0foKQWTMTIej8R/8OB9s
-   TXfrOEhd/Lv4cEhI/QG2Afh3M12432WyF9/s+BbTziyznp7LtB9zZpzsw
-   pVSbtVQcjfsoKIShmfZlXDl0O8hvdSO4UtsOxamuBJBfV6ZiKNgbCGwhU
-   aIHyC1Gm0e/cG6Kg99xHRFq2RDsNyWpL/mzdFQPZECFfzbqYAYTCGeaDm
-   w==;
-X-CSE-ConnectionGUID: Oz2pYsYfS+yOg6gtWiGLqw==
-X-CSE-MsgGUID: YppIkCqCT06W1vlehx+q4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6403807"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6403807"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:49:24 -0800
-X-CSE-ConnectionGUID: FQT0Adq9Rre198GERQHNIg==
-X-CSE-MsgGUID: Hj1q7zS4RaeTq1qBanGNsQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16775081"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:49:22 -0800
-Date: Tue, 15 Dec 2026 12:49:19 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
+        d=gmail.com; s=20260707; t=1797338930; x=1797943730; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
+        b=mIJBC+pwZ9g+wKn2GlVW4vmk3OSfcVVtYKjI6MhjeyMDFm/gMzG+mrbhywa/0qvCcY
+         7Xoo6rNn5+jBE5gW75zXuyzLyjlOU8ZTmkRr3I5uvAZyTpQaQFN0M/exdtDxRrsA/SOg
+         2vWCgJGCtYm9Ay3iEz/y/+VJG7s2+OoKwcKDBeNCobZwsehPLf+kEJV2qFfXgPqmEtcQ
+         dZS/2A1YMK0wcrq9ncS6YLBxKb6CwqTNKWYVfw4mnnOLYamhTObFJvDsHF9KVY9PwmHa
+         OISX/p/v9oxQLA49yHbl5/NV0U6I7Dqy9WkiOR8v5/WQ63KDtBI27/SstGJwh5JZOfaW
+         matA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797338930; x=1797943730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KNOm/qR86K/FA+ipy6HnaDJdJgtDS4qx6AD3f6d9byE=;
+        b=GYQ190JmDbO3Av5B7X/Wc6FZmWpzeQoNuq4YbDpxSiVnPQWYp0S0kfk8wo7kwR1WvO
+         iVMeb5t80/bcmfXh3N5MK2uBPoz3QWvSJFtSkavB1rlgjB940v73TZXWUYt9dCBqWBeG
+         DD7yAeNI/fJeg5j86WRM1FPzw2lc7Kj8BbDNYHvROI+/UUVnLjMFjjwZ4jvQegQOcIUc
+         +VDohWUFVk5MZR2FDtD0jOX7kJPFteMzwLJklDge30ZDrIxsojUDvIuAuFG6REKN3kK9
+         iSFpyschWkAeGTNQDZ3NpBr4Pg9TDAeaSYkN0E9j65j6g7HvHJhKQgH0dQaFFR5jl+MX
+         RFHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEeMqmkQhVwcI6IGPHfL+vOKEWZxKS4Vs0Hrf2ctbykHJuABCr2u47QfBPVdqT3bNhNjWdyzkClQbDVnCE6@lists.linux.dev
+X-Gm-Message-State: AB4q+uGvIveiffXxwNODCjPfY4uCi7kv7hHfPnG4oCiC5S+y1ib7zO25
+	CDPlXeh/l4uW9TDEJvDqHsR2z7qBXqKtO3uGgEqM70FA9XKg94p2ORzAMpdKP62l
+X-Gm-Gg: AZFdTZf8Vb5N30QajZTQMMS3qd6X5X9++Q9Jp/koN3sOJpTS6/lITPQah45rUuCXT6m
+	gO+Q4mRAi4bAWU004yytEDTyNr0q+hDyOkfHns3X36DZ7vqi99Oq6dUB2+b3MjT5+AnP47rTjz0
+	UD4AbSQbFQSvYW0fhtg9sCJyHXCILvOeqvCYb+4lIgNhQSQ5v6Qtm16ALBtpt0RRdzLLHEtd3Ba
+	vlWE4WUnh7lfHsfBqq0qFGwagXx8Xz6GCSPCc7CKUAOSrd2ulBcUYVJaYHEG40GCcOuXAFVT6Ax
+	K/+z6UCZ+O8HSqUvp/FzC/Z6yIPbMF7iT9btj6l5IE+3RRWFjrE8w3jTYWnoP5H+xnn4+lqUChl
+	8Sbl2i+VM7vqkg9ScKJEZmpI1A6NuRHZ0PJTzSA3nGXJLINbYi/2+NN0scn/nkttKCb0cTD4gXS
+	VlI8hx7JwZpIBXRYzXL0hEALPuiQ1uliPAZrrVkY12b4+iESHm1u8PioNJyz6CfX55ui2yNwTJ/
+	0CtU7sUbUMCUVZEMuRkxae68TA4Jq8tW2xUT4gQFyu4zKqdk9gl/9K5ImK4OA3rFAIwSbt4kw52
+	r4mqOxe5PYIeGnByHc5RDm4xJzcqgk0=
+X-Received: by 2002:a17:90b:5583:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b8e9fdd183mr7665746a91.19.1797338930359;
+        Tue, 15 Dec 2026 04:48:50 -0800 (PST)
+Received: from operator.. ([59.152.121.5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm13917395a91.0.2026.12.15.04.48.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:48:49 -0800 (PST)
+From: Ashutosh Yadav <yadavxashutosh@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Dan Carpenter <error27@gmail.com>, Mark Brown <broonie@kernel.org>,
-	linux@analog.com, linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
- stack buffers in SPI transfers
-Message-ID: <ayEbL7YFWf-7Ui_B@ashevche-desk.local>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
- <20261214210039.6309-1-work.ashmitkumar@gmail.com>
+	Matt Wardle <matt@mattwardle.net>
+Cc: linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: [PATCH] staging: media: atomisp: put trailing statements on next line
+Date: Tue, 15 Dec 2026 18:16:37 +0530
+Message-ID: <20261215124644.41395-1-yadavxashutosh@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -87,90 +100,30 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214210039.6309-1-work.ashmitkumar@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 09:00:39PM +0000, Ashmit Kumar wrote:
-> In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-> buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-> controllers may perform DMA directly on spi_write() buffers, passing stack
-> memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-> when CONFIG_VMAP_STACK is enabled.
-> 
-> Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
-> with IIO_DMA_MINALIGN-aligned tx_buf and rx_buf buffers, protect buffer
-> accesses with a per-device mutex (devm_mutex_init() and guard(mutex)), and
-> use spi_write() and spi_sync_transfer() instead of spi_write_then_read()
-> to avoid global lock contention.
+Move trailing return statements after if conditions onto their own
+indented lines to comply with kernel coding style.
 
-> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
+---
+ .../media/atomisp/pci/hive_isp_css_common/host/input_system.c  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I believe I suggested the idea for only one part of this change. It seems to me
-that you need to split it to two or more logically isolated (to some extent)
-pieces.
-
-> ---
-> Changes in v2:
-> - Replace spi_write_then_read() with per-device DMA-aligned tx_buf and
->   rx_buf (IIO_DMA_MINALIGN) in a new struct adt7316_spi_state allocated via
->   devm_kzalloc(), using spi_write() and spi_sync_transfer() instead.
-> - Add a per-device mutex (devm_mutex_init() and guard(mutex)) to serialize
->   access to the shared transfer buffers.
-> - Add Suggested-by tag for Andy Shevchenko.
-
-...
-
-> +#include <linux/cleanup.h>
->  #include <linux/device.h>
-> +#include <linux/iio/iio.h>
-
-> +#include <linux/interrupt.h>
->  #include <linux/kernel.h>
->  #include <linux/module.h>
-> -#include <linux/interrupt.h>
-
-This is unrelated to the change. If you want to follow IWYU it has to be
-separate patch(es).
-
-> +#include <linux/mutex.h>
->  #include <linux/spi/spi.h>
-> +#include <linux/string.h>
-
-...
-
-> +struct adt7316_spi_state {
-> +	struct spi_device *spi;
-> +	struct mutex lock; /* serialize SPI transfer buffer access */
-> +	/*
-> +	 * DMA (thus cache coherency maintenance) requires the
-> +	 * transfer buffers to live in their own cache lines.
-> +	 */
-> +	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
-> +	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
-
-Why do you need an alignment for the second part?
-
-> +};
-
-...
-
-> +	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
-> +	if (!st)
-> +		return -ENOMEM;
-> +
-> +	st->spi = spi_dev;
-
-+ blank line.
-
-> +	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
-> +	if (ret)
-> +		return ret;
-
+diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
+index 68b0ad27615d..a9b493fb8ced 100644
+--- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
++++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_system.c
+@@ -421,7 +421,8 @@ static input_system_err_t input_system_configure_channel(
+ 			return INPUT_SYSTEM_ERR_PARAMETER_NOT_SUPPORTED;
+ 		}
+ 
+-		if (error != INPUT_SYSTEM_ERR_NO_ERROR) return error;
++		if (error != INPUT_SYSTEM_ERR_NO_ERROR)
++			return error;
+ 		// Input switch channel configurations must be combined in united config.
+ 		config.input_switch_cfg.hsync_data_reg[channel.source_cfg.csi_cfg.csi_port * 2]
+ 		    =
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
