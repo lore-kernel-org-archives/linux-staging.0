@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797320558;
-	b=h0PKzlS/cBY+FxdKzYDtR4EusjfXDu8jW85XBoXVLBglAhwpBL/MROqDNeufVJQDSw1B
-	 NLx72TRJjqjHOK1kreZJYCaZHx6yLE37T7dClybAFRVpHDVN87RQgHxwlEcf12efybWH5
-	 8uePB6YyPpBSOWOlKGegQfrIcxeCmr3As1tIIAtUW62ojYpHqSh5HcVoFKyiWjs+GQdnt
-	 hrUMg6PwDnDZa2FJU6+1YWHiuSH/XR7NMXyzDn+q/0v/NXnmAmh8O6oJx2A6q+/SZ3KkO
-	 WfBha6T9/34hU0Advp8SySwjb1KOVLyB9qfA34PCc2nN6nMz6cBgYQ+EUtr8xP8+LTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320558;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M90SZF8curWU8vTILVYq+VRsyTTPkLYcXwvmEcFPIcE=;
-	b=mBfRfPM5YrkOKUTgQo5cCdGUIMPx23i1sj/cSYWQ/trtVCVifZDHyQ5rbvzBRcaoGRRZ
-	 En39XnRkYTrCu2fLNnSd9YfdiyPJDCrm409/WZ/c1nMrfYBlLV4pO+K6GN77gAAeq6AZr
-	 oJJRHAjPQEnsgjlySBYQifTZmkcUJnLynOcIVVcbghzFAUSb6Ek9A4FEO133JwViiPDzu
-	 9SogsFY0AZhnj82GQ+yWvh32sDMt2ALHfm2Gx5RTA9VFITHQcCpGUABcnMfVTM7Lg3Tgs
-	 No3EzbcDWuFW/lsLKrVzJOqcq/+L2SzG3I8Bn+tI71W7Jp/HQXP3BZeFv7fyds0kkqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Aq8sn/de";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCA0606A31D;
-	Tue, 15 Dec 2026 07:42:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aq8sn/de
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797320557;
-	b=Vjr1WazAlYIVq4noWuF5bN8VlijzC9vnEdc6Wo0lYrR9DXqMZ1CYNhuoXpJeGKASOoYD
-	 6avXuQABr7xTmQVVDPx+G4keLzULRh7eMp/jxaOo49CITP+Qkdq2RXJgRXS4Xz7Tc4U2R
-	 eN6ew37cD++yrQsnyxcNnuDMcycMTZKDwG1h/3uTfAz61e25Oi5BunxPNgSP0hxq5I3bl
-	 2l6c4KLQuDXQ3Ia0FBXSuuhJwvOqbHrkWp9Ev262WP/Q8lDSdymGxbLUHshz9Rr3fldjd
-	 72uTcDoouNfzd171DFlt/nKo70mBGJon6rCFjyOwuUXdMH7GRrVDSZUfXUpzGNvQHJQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797320557;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M90SZF8curWU8vTILVYq+VRsyTTPkLYcXwvmEcFPIcE=;
-	b=aKQDx5kO62Go8iiUCaTvRmoNY4SWDHjl7vC53Uw8UOG6x2hgByztVi6nZ7H74zcFbwM1
-	 G7NcDxdjN9/NIubZbCx3Sp3+bn1b/A5iqr3Cotv19Dyq/YQ8ZaFqqfF34FnK/iOtPA+ml
-	 nE/koxRPgkmYNP8+QcS41+Z+wbQv3MMCcJWhyBJwyHUzNQl6m+j8vvDtT+KoOgygdSQ2H
-	 yUXjDsdt6sEYlZ9tgZQNFYSULilZxLnzHul/Qdz8tR8BI6hY1QEU2eJPFfkEn359Ew75s
-	 XgcSHCazIyUDCVQbYsqM6O6No1p0czOm/X6o3KVlbJSMKclFWFODQnBN1crCU6c8fJg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797321119;
+	b=r32LrPle0CdKiBxTkgrz6aqsDaNcdmFZ12RgWG+4t7Na68iJIKuK7NQhnSUh9dNAhyPs
+	 1W8HndIk3c0YSq15Kgh+1RrLipOcaGB5rR/8+SoJI/1qfMp3czqIhU3xlDQSHaFUcDm6o
+	 34PrY38zyo07Rn5xk+maR9oAMGYd1Yy1b/qVE4WtYtoU8XgIJ+YvwUBA3jdQ0Ca+JLWZc
+	 aeSH8V0QWOn1i3QQvZ3tJEJ5rjdQzM/xCeivDMBF+yeX/eFolmSh5+SWjDuIzaRbBoRrG
+	 FRszcpxy2OMqkuFst0eMsFpxk43RyZaFO3MKqhvdnsqxaL85fQcgM1yZXymt0RNrz3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
+	b=DE3Gb9YHawJ3G3nnIHd26N10CSjjdMSQzHVVkvPlqLx1OZUUGUeF0elBIP5ExcXPWLrZ
+	 0yq7hA89kiOolBS2OJsDyIrs86hJR/DkCTmMqwOT7U1CPmnF47wM6v/NwMDaMjwfr8i67
+	 nbpvxAlB/vBks1EoFE32JO0hljXMWTqexiDtM5EgYJ3+6+J8/1kdzKLd8eTCL70BwNS3I
+	 Hi/gRDJVZS/dJTojk+NynqjZ41E7pjaO/Uzr5vZr6yzqvlqHuaB/ZBA18n5ChFKw9NnF5
+	 QK9X0/m24IvNP8ozFaOyAtkpsqwSM5DVI4lRkpZIDKjs7bnHYaSAZYpfXuIHGF1pTlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWDjzlnB;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 104E91F00936;
-	Tue, 15 Dec 2026 07:42:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797320557;
-	bh=M90SZF8curWU8vTILVYq+VRsyTTPkLYcXwvmEcFPIcE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Aq8sn/deHYBC0n2ywRnYrrD8b94iA28zWvSzZnoYKPvDmTTB5oE3rOj/Gti6U69DZ
-	 PNypVJPTe34w7F3Ej8xkj2bI3JcuY4LNYtapy+Xd9xf9Sj3TLyHhT275bh8XzakOLw
-	 teuvQWFAQqY/MtN5k/dcZnosgjBOEOyMiCExZNsGU4URyyQ0VFXK+B6VvH6OR1sinQ
-	 JomatHKCwC0h+0l3F1CEkU9cI94NOqQJ99sFzvtZ86Qqn+ph0QJRFvVyGXXCitUPX4
-	 ZDirPBJVVs/5Y+mKPBrFxK6UEjbD3OcMAlDta6G6XZun7GIYzMJdzcyBiVUkiCPDaH
-	 Rn5DQLu6w9TsQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5CFF85401E;
-	Tue, 15 Dec 2026 07:42:36 +0000 (UTC)
-From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 08:42:02 +0100
-Subject: [PATCH] staging: iio: adt7316: rename CamelCase show and store
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47949606A31D
+	for <linux-staging@lists.linux.dev>; Tue, 15 Dec 2026 07:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47949606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWDjzlnB
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so4364035e9.1
+        for <linux-staging@lists.linux.dev>; Mon, 14 Dec 2026 23:51:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797321118; x=1797925918; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
+        b=hWDjzlnB17W/8neYWpjuW2eoL9GhIkqYWem9vkWM7cZCe7PpsyIznFqq4cMhVNp7A0
+         P4rk897SXqfRSNBiV4FwhriWdaLPvvEdTQYdsQkpgPSMzerPhUjEj/hXvp9WCYwRa94G
+         4+t9wPMi9oscsgOgPDDgDtYpXgEf+1+JgARKwZWG5D3kmjMdWIw4kFzjCQPi2toYyuUe
+         dvJflDp4Iw7HlSGAfIxUu2viRH0hWX9Nru6G2uWRfihXiCKYa+lUOvVq50IJUuyoGiEl
+         3YeyfZei44S92UR8Zz70h/h9MXQkiyAIbIHjPhp+Vrapq1MNYyo7rDpigG1IsCKAwhdL
+         VWKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321118; x=1797925918;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S/GMwiBMhp/Dc5XbaXYnjcCJiC+Z2QqTga0x/4PzHnU=;
+        b=mdL+fv02t6CBaEsalsEVlwh0yVka17eRm0+ucYJVAqia34XCuock6rA0LDbmvG3M6k
+         wTgqH053AFNnYX2hufNmnhETa3nANOK6uch1oBq3awyaQH0tC89KtFNKT0RVqMptw08g
+         mpwY4W0BItQKluxSjyIhnwo9GnuRyyFwsopC72GNveZMs21W8F0JxtDd2B9ou6iR7uM+
+         1D1N7x2ggv1b02MMlQi32lRLu6a0h8T44sLLfGb9PE+/iq5eQUB54P/9lF1VgW3bSlZz
+         nl6y/TiAscJ60rR3eO7nMjoJMs4PjNhuQmdLlv2KbluPeSBywXO8UWo+CjZIfG/DnWDR
+         q7zA==
+X-Forwarded-Encrypted: i=1; AL+hErGQ82GnSI7BVOKDAQcVHbga8pl0PVLaQ++2xAouUidxgu68g0nET4N+3FwOyxjxKbCFl9v/BOMmGKoFuxqs@lists.linux.dev
+X-Gm-Message-State: AB4q+uFF6lx4FQLgTtSk/KEZwRBYUsMqj8B34c8SL9V3iiGe34WE5OPu
+	XrmejboMSriq67Ef/JEeD5cJIKTiaCpBBnwGbnrPNd0sYCTlaad95TEorve1eAc3eDYAGqzV
+X-Gm-Gg: AZFdTZejL4jIVwVP2BEz28eY7wpExxvhcYnUXjAxn48kBsYIpQbQZ+z7JC9o9pvpUtw
+	OezwR4UUu4TyT8hP9mY+36+tu8RlBif8FNJdGLpOP6WnAIq5NNWYDD64bJc0Dk0FX2MftaeLB3g
+	L4g+5fVY0u7jxDxBEK30/hr/WCKrQDEr34ZiTN1Dd9vPGzQhDrVMCgkwIGRFLAexD9HdjqxqTc8
+	aTBqN/GdFJbzkfJOOG1jyPJE/zrIzO8ez4B45O8tE0rn7Yx4/KGoXHGglqKf/sDFNdPQ0Th2FnS
+	5Nhi/p4yTN4MjLYBAKRWqZTauCdZR0BX7pr4QjHJQYmbduEAmM4lqrZCkLLzWtcvzKm7cU3TfWG
+	B3FOosuWroC+5+86NuV0Z1Q7aYPzJLjWyNavH7aeG5uvF18q5fjBSnsH6rwUNAF8mJjExKm4R1n
+	qeYuR9XmgragR+lG22De3OIFA+kPpbVtaCJSTcMS5JFqtCC0ZAuFHFTwqtjEwLPpus0V/MvWsbR
+	n1azRKjMSoi4inD/Mi7oKgqq4TlRyV2MjEPxyFyENGjiXxaZBTActKPXyRBBVWnnCkz2/8Vl4/9
+	f9DBiAtAVIP7fd/JdVUPevKoJ7F6gOKeVgb6m0bi0c+cC6EYj5lmfNrRCJxOcDZxzwhLEMZduC6
+	o70/2vza5pu+JvZ+laqvxWNVP+lj/i/bI6EZLYbdXp/hC3lxz8l2VXHpDVQw1r50wt4qfWNFemg
+	AMJzldln4UaEnkPE/i1yDR9JXXO4f8QaBr40Y=
+X-Received: by 2002:a05:6000:2002:b0:4d1:90cd:c422 with SMTP id ffacd0b85a97d-4e557100a8bmr14768384f8f.3.1797321117652;
+        Mon, 14 Dec 2026 23:51:57 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm1896334f8f.10.2026.12.14.23.51.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:51:56 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:51:51 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: thedirtypanda001@gmail.com
+Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux@analog.com,
+	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: iio: adt7316: rename CamelCase show and store
  functions
+Message-ID: <ayDxlz-ZGSVHN0lu@stanley.mountain>
+References: <20261215-kernel-fix-camel-case-show-iio-adt7316-v1-1-3bb2b4096f7c@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -83,192 +105,23 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kernel-fix-camel-case-show-iio-adt7316-v1-1-3bb2b4096f7c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAEnvIGsC/yWNSw7CMAwFr1J5jSWS0BS4CmJhUkPNJ0Fx+UhV7
- 46B3ZvFm5lAuQorbJsJKj9FpWQDt2ggDZRPjNIbg1/66Lxr8cI18xWP8sZEN1uJlFGH8kKRgtS
- PXXAR/Zq47VY+hk0Ak90r2+UX2u3/rI/DmdP4tcM8fwBcs4QdigAAAA==
-X-Change-ID: 20261215-kernel-fix-camel-case-show-iio-adt7316-28ae57426393
-To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux@analog.com, linux-iio@vger.kernel.org, 
- linux-staging@lists.linux.dev, 
- =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797320555; l=6087;
- i=thedirtypanda001@gmail.com; h=from:subject:message-id;
- bh=pKnAUXWHFa7I6z/EUHKoffugI7jCVK+cXsG4QK+k3Pk=;
- b=xJ+wUNVxsa/ysMqM0iDK0YOtUz4asbW3wfAWPGWYqWeQ3rtsJdWoaIP/czXsMR+vQoH/5g5hh
- uM1LipsP4WyAOvMLhHYJZZ8Rt0/IHLj/Z1j1ALCFdJ5LWp7MPgx0hYU
-X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
- pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
-X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
- with auth_id=1840
-X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-Reply-To: thedirtypanda001@gmail.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215-kernel-fix-camel-case-show-iio-adt7316-v1-1-3bb2b4096f7c@gmail.com>
 
-From: Jessica HÃ¶ck <thedirtypanda001@gmail.com>
+On Tue, Dec 15, 2026 at 08:42:02AM +0100, Jessica Höck via B4 Relay wrote:
+> From: Jessica Höck <thedirtypanda001@gmail.com>
+> 
+> Rename the internal sysfs show and store callback functions from
+> CamelCase to snake_case to comply with the Linux kernel coding style and
+> fix checkpatch.pl CamelCase checks. Keep the sysfs attribute names
+> unchanged to preserve the existing userspace ABI.
 
-Rename the internal sysfs show and store callback functions from
-CamelCase to snake_case to comply with the Linux kernel coding style and
-fix checkpatch.pl CamelCase checks. Keep the sysfs attribute names
-unchanged to preserve the existing userspace ABI.
+This has been discussed before on the list.  CamelCase when you
+capitalize the first letter of a WordLikeThis, but here we are
+capitalizing it because of other grammar rules.  It's not related
+to CamelCase.
 
-Signed-off-by: Jessica HÃ¶ck <thedirtypanda001@gmail.com>
----
- drivers/staging/iio/addac/adt7316.c | 40 ++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
-index 20f6052cc7fb..2679c7b93273 100644
---- a/drivers/staging/iio/addac/adt7316.c
-+++ b/drivers/staging/iio/addac/adt7316.c
-@@ -663,7 +663,7 @@ static IIO_DEVICE_ATTR(da_high_resolution, 0644,
- 		adt7316_store_da_high_resolution,
- 		0);
- 
--static ssize_t adt7316_show_AIN_internal_Vref(struct device *dev,
-+static ssize_t adt7316_show_ain_internal_vref(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
- {
-@@ -677,7 +677,7 @@ static ssize_t adt7316_show_AIN_internal_Vref(struct device *dev,
- 		!!(chip->config3 & ADT7516_AIN_IN_VREF));
- }
- 
--static ssize_t adt7316_store_AIN_internal_Vref(struct device *dev,
-+static ssize_t adt7316_store_ain_internal_vref(struct device *dev,
- 					       struct device_attribute *attr,
- 					       const char *buf,
- 					       size_t len)
-@@ -705,8 +705,8 @@ static ssize_t adt7316_store_AIN_internal_Vref(struct device *dev,
- }
- 
- static IIO_DEVICE_ATTR(AIN_internal_Vref, 0644,
--		adt7316_show_AIN_internal_Vref,
--		adt7316_store_AIN_internal_Vref,
-+		adt7316_show_ain_internal_vref,
-+		adt7316_store_ain_internal_vref,
- 		0);
- 
- static ssize_t adt7316_show_enable_prop_DACA(struct device *dev,
-@@ -787,7 +787,7 @@ static IIO_DEVICE_ATTR(enable_proportion_DACB, 0644,
- 		       adt7316_store_enable_prop_DACB,
- 		       0);
- 
--static ssize_t adt7316_show_DAC_2Vref_ch_mask(struct device *dev,
-+static ssize_t adt7316_show_dac_2vref_ch_mask(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
- {
-@@ -798,7 +798,7 @@ static ssize_t adt7316_show_DAC_2Vref_ch_mask(struct device *dev,
- 		chip->dac_config & ADT7316_DA_2VREF_CH_MASK);
- }
- 
--static ssize_t adt7316_store_DAC_2Vref_ch_mask(struct device *dev,
-+static ssize_t adt7316_store_dac_2vref_ch_mask(struct device *dev,
- 					       struct device_attribute *attr,
- 					       const char *buf,
- 					       size_t len)
-@@ -826,8 +826,8 @@ static ssize_t adt7316_store_DAC_2Vref_ch_mask(struct device *dev,
- }
- 
- static IIO_DEVICE_ATTR(DAC_2Vref_channels_mask, 0644,
--		       adt7316_show_DAC_2Vref_ch_mask,
--		       adt7316_store_DAC_2Vref_ch_mask,
-+		       adt7316_show_dac_2vref_ch_mask,
-+		       adt7316_store_dac_2vref_ch_mask,
- 		       0);
- 
- static ssize_t adt7316_show_DAC_update_mode(struct device *dev,
-@@ -948,7 +948,7 @@ static IIO_DEVICE_ATTR(update_DAC, 0644,
- 		       adt7316_store_update_DAC,
- 		       0);
- 
--static ssize_t adt7316_show_DA_AB_Vref_bypass(struct device *dev,
-+static ssize_t adt7316_show_da_ab_vref_bypass(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
- {
-@@ -959,7 +959,7 @@ static ssize_t adt7316_show_DA_AB_Vref_bypass(struct device *dev,
- 		!!(chip->dac_config & ADT7316_VREF_BYPASS_DAC_AB));
- }
- 
--static ssize_t adt7316_store_DA_AB_Vref_bypass(struct device *dev,
-+static ssize_t adt7316_store_da_ab_vref_bypass(struct device *dev,
- 					       struct device_attribute *attr,
- 					       const char *buf,
- 					       size_t len)
-@@ -983,11 +983,11 @@ static ssize_t adt7316_store_DA_AB_Vref_bypass(struct device *dev,
- }
- 
- static IIO_DEVICE_ATTR(DA_AB_Vref_bypass, 0644,
--		       adt7316_show_DA_AB_Vref_bypass,
--		       adt7316_store_DA_AB_Vref_bypass,
-+		       adt7316_show_da_ab_vref_bypass,
-+		       adt7316_store_da_ab_vref_bypass,
- 		       0);
- 
--static ssize_t adt7316_show_DA_CD_Vref_bypass(struct device *dev,
-+static ssize_t adt7316_show_da_cd_vref_bypass(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
- {
-@@ -998,7 +998,7 @@ static ssize_t adt7316_show_DA_CD_Vref_bypass(struct device *dev,
- 		!!(chip->dac_config & ADT7316_VREF_BYPASS_DAC_CD));
- }
- 
--static ssize_t adt7316_store_DA_CD_Vref_bypass(struct device *dev,
-+static ssize_t adt7316_store_da_cd_vref_bypass(struct device *dev,
- 					       struct device_attribute *attr,
- 					       const char *buf,
- 					       size_t len)
-@@ -1022,11 +1022,11 @@ static ssize_t adt7316_store_DA_CD_Vref_bypass(struct device *dev,
- }
- 
- static IIO_DEVICE_ATTR(DA_CD_Vref_bypass, 0644,
--		       adt7316_show_DA_CD_Vref_bypass,
--		       adt7316_store_DA_CD_Vref_bypass,
-+		       adt7316_show_da_cd_vref_bypass,
-+		       adt7316_store_da_cd_vref_bypass,
- 		       0);
- 
--static ssize_t adt7316_show_DAC_internal_Vref(struct device *dev,
-+static ssize_t adt7316_show_dac_internal_vref(struct device *dev,
- 					      struct device_attribute *attr,
- 					      char *buf)
- {
-@@ -1041,7 +1041,7 @@ static ssize_t adt7316_show_DAC_internal_Vref(struct device *dev,
- 		       !!(chip->ldac_config & ADT7316_DAC_IN_VREF));
- }
- 
--static ssize_t adt7316_store_DAC_internal_Vref(struct device *dev,
-+static ssize_t adt7316_store_dac_internal_vref(struct device *dev,
- 					       struct device_attribute *attr,
- 					       const char *buf,
- 					       size_t len)
-@@ -1083,8 +1083,8 @@ static ssize_t adt7316_store_DAC_internal_Vref(struct device *dev,
- }
- 
- static IIO_DEVICE_ATTR(DAC_internal_Vref, 0644,
--		       adt7316_show_DAC_internal_Vref,
--		       adt7316_store_DAC_internal_Vref,
-+		       adt7316_show_dac_internal_vref,
-+		       adt7316_store_dac_internal_vref,
- 		       0);
- 
- static ssize_t adt7316_show_ad(struct adt7316_chip_info *chip,
-
----
-base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
-change-id: 20261215-kernel-fix-camel-case-show-iio-adt7316-28ae57426393
-
-Best regards,
---  
-Jessica HÃ¶ck <thedirtypanda001@gmail.com>
-
-
+regards,
+dan carpenter
