@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451058;
-	b=KJbE8wPj3mNbc7tCjGnn6PAHmxaLBHoip4dWW1QQTn2e0NcvX3VaCBzscj4MumQWRv+J
-	 ugSIuBPTde2lfJrKU963O8znz7vGD9LOf9fwI83uvHOMXyAJl7aE2FfP0aLonzZlWu5qQ
-	 d6H6VkOB9vh0lSqMDWJaXfCHnwUeEH9/R9TR7OLHN5tMEOiWQtI6jhbt7mJ6p91oFEDQZ
-	 d20I/SlEVrb1sDt62U3l825yKdfYDLTNyQHRw51Llk5p3C4/o0AFlJNWRYHuKhNKPHycO
-	 lUvecm3BjddvEvbtoD/Cnh/i1jagvYGoxe29w15KAmbvUCYgC0QI7+izwHOjjsqw6pA==
+	t=1797462900;
+	b=j+bGhNzSNzm63vD0xS64NjmTtbedRzFAC+HyCoONRzHf2sATVAHAKn9ra3/a7gbHHZUn
+	 2yWk/lYzByY5BwEssNdvWZFM4ezfhHJ9usTQoxW3gPCpMmiKXeob4xQ1MvJICJ9nIhBJF
+	 9sK8XInqWwt3XBeNQNoCMwNSA2tVN95Sn56AgK6u8dLYjG1p/DbuOzxJ85XT3j/FhWGJG
+	 nr8S0anqahTd29CmymEWq8x5qA1wb/bAKcTTjNQG7mLL3g121J8eo6li/cdILbU62EjLQ
+	 TStKxN8w9qQ5VQ9sWfubhNRfKUaySK/EOvsH+p6AJb4aohVchzfD/gq9as+ezEvomiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451058;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=v98HqBQgttdYNR/r7o2vy5Cz9q90L7xOJ0ElCu28Vhs=;
-	b=LytfCS/5MWzDpUbClprghSJ+J3DRm4waSAW0B+q/h+J6pxI08EqOhpSStlnySRQ1JLZ1
-	 q9I8/taK84YmrmTKo+//K2/b7G6n6ZXzu/NvrZCwnpsPx4dg1fEoKcH0WtgCBILXHThrS
-	 C37ln4qKcYAs05unJh/cUGOF3vgdeqVuPlqnbp+WwdHKmQNnfFE2uWO+2HZJ5gu5vZwp7
-	 QuPk3RsPFJWifO5MjQdavYrG8Pi13cmyU5T/LNP6UsPVrESPnWwcPR6hqpI9/wkZWYtnC
-	 GiGz0im3NCnhHL47hn094Dh1He4MsVU9gz072L1T/xUcq9StWFlh2xnmfV2Ra+mlwKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462900;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6IwDZt4O17KHw8sC9DaSxkSAtSqoXxS+8Zdd+i0W0eU=;
+	b=z5RXgdc15EaZhHz6jx7EiOfsIcEUb4zKwXpVlkfIk4PiHlm5eb5+0t9+q4dCYT2NviD4
+	 zRnXlEyH8BMN6xxVqu9yO7ENvirfbt+UzYF9pC0jUH7cXk+pgVSIUZGHx1QIbWRfIxs6C
+	 7KS2W39evygfJ1x5pHcM439d8ojvv8QR/2OUJC24EMIo2RmQlyf7oYHy5cc52O8zJEjnG
+	 XFIl+oXO6P94eJx36MJAJg2sz0lVk31FWSsPkOVGdDjjgC/WGTXajBD3csjcEIF49DMLt
+	 zjPXISwuKAkQJJZSpx4U8fnwqWPz3IOMgoIkH0Ee5iU9+4C3CP/+PsXYorrhu/fpI8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/VhmfDn";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=innora.ai;
+	spf=pass smtp.mailfrom=innora.ai;
+	dkim=pass header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=XgO7kVCv;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73256606A31D
-	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 19:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73256606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF90606A320
+	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 23:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF90606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=innora.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=innora.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/VhmfDn
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so3713505e9.1
-        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 11:57:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797451057; x=1798055857; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v98HqBQgttdYNR/r7o2vy5Cz9q90L7xOJ0ElCu28Vhs=;
-        b=B/VhmfDnkgrm8JvPGcUOBx79D6raS1dtMVx5ioL7a/1vxdgc7lMzn8lWVxi74+rsIl
-         Ugz5xWORrIeu9p+c8HakeABWvTX+/GN1sQrjS2/JsyBNEqjWThnB9jaUWf4PNkPwuShW
-         FssowqJEBxSNTmI7R90LmrAQ4r92/xhWZAqvRiQliUr9D+m5BG4k6MgABq/EpSY8kNuq
-         rQlGwSO1nqGcj6Fj/go1ZrmQlPIkvDvtSHTdfPp9+mNDgZop4bpA+D/h9Ge8FzZIEIos
-         kBT6hi/gZtONgjyoJmHmm97o2aBzbpf2ZtxgOsqcA0CjuYqFJaQJc15rQMFMJWgqNeD1
-         SM/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797451057; x=1798055857;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v98HqBQgttdYNR/r7o2vy5Cz9q90L7xOJ0ElCu28Vhs=;
-        b=bncZaYzaz1dsbfBrjjzEqRCgpX9HNiooSVw1BR+JQEx8MdhRdrZeddxemYWVSqShqL
-         SS8U5eDS4aLdvVDfxoW2bN1AcVU3sU5Di3MNzt3MShDc4YCr89Rh5uVKwJ8NeN0+iq0f
-         xcGb19zBuYKDwx4EkvUShhHekNXkhLkMNUbrcMoDOVVDrTwPoo9AWNBcFf6He1RoNV7y
-         EE2zQPjjpy2Q8xdkXy6BlcyH3OmY3MZJ0eCpU18DUtbA4z4nNo+0IIhhBWcdEgfqPNZQ
-         JI4t66inZDwtE8h3nUR2BXnBcukHHtxL3hkJygQWHRaB2DTAK9DlvorNB7k0C+vwEJ7n
-         Z0TA==
-X-Gm-Message-State: AB4q+uEh6nmDyPOqLP6IiAT4/1aJuI5QRBpUOhPmTS4uMvY+RAJI375q
-	r1jYJ6IWntNak9QTikHsTw0p4fmgMAHj254DarOHbOVFo5k2z4+j4fIEuY+Y9Kve
-X-Gm-Gg: AZFdTZecK7GqnManaCakrwjdcvSB4di8gpB0iuOrI+PkAty3jRG1MvbqDAU1AJYfK/E
-	gTmgtU1BgYuv3jXVxPCCt/mHGLxaSSn1Sv+DOPhbrsyASd3PAZKcGhvW73jOAMVWB6Uo7wKEo3c
-	VQWffNlEorp+GgiG+lua6r4qVFRXPtmLQhVD43W43ptJyGhpzxrWXEAi9AZHSe3BjSt1A6FC+/U
-	qPKIdVd6ov+Yuve5bUQTaEh0Ywdg2MBThFuKXqt5lThzHYRKaT/YT/1vLa2DHVKCtygnhU1fiVo
-	3A5QV1ntLi0+gGQddp6D/+puMg4UB8BHjxSsf9WTWgLEYwEt8PedA36ODAQYov76/5fEc5pc2B1
-	OYODbz5XV8IcE5krWQ5FKdKvxj/zCoMqwU8Req61Is0s4hr3stvTgGhdPuzaXa3evV4pZKdJoHF
-	H2a0KQW95hYclYIzd2nCKRZ2oBKq+K0bFhjCeEs1tbhzzqxv+aK249+sJao0OC159fMp/ix7thj
-	CXhcBRV2g7tj2QjaVCXIUxGBMN7q/eezSfW83onsmdJ6dmga74ndlscnU3/gUko1N6I2Ke/RQZn
-	d9zqkRRpQEJ70ksr1HwHKvgMDfMb6NcZodCjvq49GZ00qDe/OvHUPcYSgjwS3l/GswGGUfvd7w4
-	Qc8HiKFFozuT2NBa2rvF+0E20YnvlzJjAd6RA8Q27QZa9sD5yeGkacJ8=
-X-Received: by 2002:a05:600c:8b16:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bd98fd8587mr21321055e9.16.1797451056726;
-        Wed, 16 Dec 2026 11:57:36 -0800 (PST)
-Received: from localhost.localdomain ([2a00:102a:406d:ea1b:94b3:efa0:9711:3601])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm191672595e9.10.2026.12.16.11.57.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 11:57:36 -0800 (PST)
-From: JustDrven <petr.nemec11111@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-staging@lists.linux.dev,
-	JustDrven <petr.nemec11111@gmail.com>
-Subject: [PATCH] chore(octeon): create function to register interface name
-Date: Wed, 16 Dec 2026 20:57:31 +0100
-Message-ID: <20261216195731.51251-1-petr.nemec11111@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=innora.ai header.i=@innora.ai header.a=rsa-sha256 header.s=protonmail3 header.b=XgO7kVCv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=innora.ai;
+	s=protonmail3; t=1797462896; x=1797722096;
+	bh=6IwDZt4O17KHw8sC9DaSxkSAtSqoXxS+8Zdd+i0W0eU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=XgO7kVCv9M3cszf/zPLc3cskCr/aCdR9eQ2Zhq6PIKpMKQWHg7kuZXAqtySxRdlOt
+	 YpRs2cLcciUIvNGZ2OpnA0uVX5CDvcQRqWsYg/RE/BGuB49l4Gu19NPuT7fT+5m4WG
+	 hdqc37wEgkUEmeF0VhHue4ouLrfqjaSA1/vEJpkl6zex5271Ku2C1L9OwTSCSbg+tF
+	 Lm5CpgtmxqWEFgrS+DdNPzXfUMnJ9ZPg8vB/MU4M2Lsjd/9c7zknWyMqpp2OQu6I28
+	 vz6vHp6HA4YmN0wnQSmLxMl60Vd9/0SlGBwqzaqp/yHtJ8zOiDf5tJdxr6zbPIjhbe
+	 br+lyy0/8EEXw==
+Date: Wed, 16 Dec 2026 23:14:51 +0000
+To: Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
+From: Feng Ning <feng@innora.ai>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-media@vger.kernel.org, linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org, Rodrigo Gobbi <rodrigo.gobbi.7@gmail.com>, ~lkcamp/patches@lists.sr.ht, linux-kernel-mentees@lists.linux.dev
+Subject: [PATCH v5 0/3] staging: media: atomisp: use kvmalloc_objs() and drop redundant OOM messages
+Message-ID: <20261216231438.58998-1-feng@innora.ai>
+Feedback-ID: 140578448:user:proton
+X-Pm-Message-ID: a70579b03a2e16d8a91190db0b01003f5d36acb3
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -93,109 +61,75 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
----
- drivers/staging/octeon/ethernet.c | 34 +++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+Several allocations in the atomisp driver still size their buffers with
+open-coded multiplication, e.g. width * height * sizeof(*p). When the
+dimensions are large the product can silently wrap, causing kvmalloc()
+to allocate an undersized buffer.
 
-diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
-index dea5696a6642..fcaf78e84a20 100644
---- a/drivers/staging/octeon/ethernet.c
-+++ b/drivers/staging/octeon/ethernet.c
-@@ -684,6 +684,15 @@ static void cvm_set_rgmii_delay(struct octeon_ethernet *priv, int iface,
- 		priv->phy_mode = PHY_INTERFACE_MODE_RGMII;
- }
- 
-+static int cmv_oct_register_interface(struct net_device *pdevice, char *pname)
-+{
-+	if (!pdevice || !pname)
-+		return -EINVAL;
-+
-+	strscpy(dev->name, pname, sizeof(dev->name));
-+	return 0;
-+}
-+
- static int cvm_oct_probe(struct platform_device *pdev)
- {
- 	int num_interfaces;
-@@ -800,7 +809,10 @@ static int cvm_oct_probe(struct platform_device *pdev)
- 			priv->imode = CVMX_HELPER_INTERFACE_MODE_DISABLED;
- 			priv->port = CVMX_PIP_NUM_INPUT_PORTS;
- 			priv->queue = -1;
--			strscpy(dev->name, "pow%d", sizeof(dev->name));
-+
-+			if (cmv_oct_register_interface(dev, "pow%d") < 0)
-+				netdev_err(dev, "Failed to register interface name for device");
-+
- 			for (qos = 0; qos < 16; qos++)
- 				skb_queue_head_init(&priv->tx_free_list[qos]);
- 			dev->min_mtu = VLAN_ETH_ZLEN - mtu_overhead;
-@@ -863,6 +875,8 @@ static int cvm_oct_probe(struct platform_device *pdev)
- 			dev->min_mtu = VLAN_ETH_ZLEN - mtu_overhead;
- 			dev->max_mtu = OCTEON_MAX_MTU - mtu_overhead;
- 
-+			char *dev_interfce = NULL;
-+
- 			switch (priv->imode) {
- 			/* These types don't support ports to IPD/PKO */
- 			case CVMX_HELPER_INTERFACE_MODE_DISABLED:
-@@ -872,44 +886,48 @@ static int cvm_oct_probe(struct platform_device *pdev)
- 
- 			case CVMX_HELPER_INTERFACE_MODE_NPI:
- 				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
--				strscpy(dev->name, "npi%d", sizeof(dev->name));
-+				dev_interfce = "npi%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_XAUI:
- 				dev->netdev_ops = &cvm_oct_xaui_netdev_ops;
--				strscpy(dev->name, "xaui%d", sizeof(dev->name));
-+				dev_interfce = "xaui%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_LOOP:
- 				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
--				strscpy(dev->name, "loop%d", sizeof(dev->name));
-+				dev_interfce = "loop%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_SGMII:
- 				priv->phy_mode = PHY_INTERFACE_MODE_SGMII;
- 				dev->netdev_ops = &cvm_oct_sgmii_netdev_ops;
--				strscpy(dev->name, "eth%d", sizeof(dev->name));
-+				dev_interfce = "loop%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_SPI:
- 				dev->netdev_ops = &cvm_oct_spi_netdev_ops;
--				strscpy(dev->name, "spi%d", sizeof(dev->name));
-+				dev_interfce = "spi%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_GMII:
- 				priv->phy_mode = PHY_INTERFACE_MODE_GMII;
- 				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
--				strscpy(dev->name, "eth%d", sizeof(dev->name));
-+				dev_interfce = "eth%d";
- 				break;
- 
- 			case CVMX_HELPER_INTERFACE_MODE_RGMII:
- 				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
--				strscpy(dev->name, "eth%d", sizeof(dev->name));
-+				dev_interfce = "eth%d";
- 				cvm_set_rgmii_delay(priv, interface,
- 						    port_index);
- 				break;
- 			}
- 
-+			if (cmv_oct_register_interface(dev, dev_interfce) < 0) {
-+				netdev_err(dev, "Failed to register interface name for device\n");
-+			}
-+
- 			if (priv->of_node && of_phy_is_fixed_link(priv->of_node)) {
- 				if (of_phy_register_fixed_link(priv->of_node)) {
- 					netdev_err(dev, "Failed to register fixed link for interface %d, port %d\n",
--- 
-2.56.1
+Convert the sites in sh_css_metrics.c and sh_css_params.c that still
+compute buffer sizes from run-time counts or dimensions this way to
+kvmalloc_objs(), using array_size() where the element count is itself
+a product. Both kvmalloc_objs() and array_size() use size_mul(), which
+saturates to SIZE_MAX on overflow, so kvmalloc() returns NULL instead
+of allocating too few bytes.
+
+This continues the work started in commit d178c7ca8fef ("staging: media:
+atomisp: use array3_size() for overflow-safe allocation"). 2/3 is my
+earlier patch [1], which Rodrigo rebased to cover only the sites that
+commit left open-coded.
+
+While here, drop the redundant IA_CSS_ERROR("out of memory") messages in
+alloc_dvs_6axis_table() (sh_css_param_dvs.c): the memory management core
+already emits a far more detailed warning on allocation failure.
+
+Rodrigo is short on time and agreed to let me take the series over [2],
+so I am reposting it on top of the current media tree. There are no code
+changes since v4, and all three patches carry Andy's Reviewed-by.
+
+Compile-tested only (no atomisp hardware available): built
+drivers/staging/media/atomisp/ under allmodconfig (x86_64 and i386 with
+gcc 14.2, x86_64 with clang 19.1), and ran W=3D1, sparse and smatch on the
+touched files before and after the series, with no new warnings.
+
+[1] https://lore.kernel.org/all/20260413112904.98864-1-feng@innora.ai/
+[2] https://lore.kernel.org/all/aa66ac2a-e51a-45eb-92a7-ec914eccb0c3@gmail.=
+com/
+
+Changes in v5:
+- Rebased onto media-committers next (fe39b5f05004); the patches apply
+  cleanly, with no code changes.
+- Added my Signed-off-by as the submitter to all three patches. 2/3,
+  which I wrote and Rodrigo then reworked, therefore carries it twice;
+  checkpatch reports that as a duplicate signature.
+
+v4: https://lore.kernel.org/all/20260714225235.47134-1-rodrigo.gobbi.7@gmai=
+l.com/
+v3: https://lore.kernel.org/all/20260623221028.40238-1-rodrigo.gobbi.7@gmai=
+l.com/
+v2: https://lore.kernel.org/all/20260622224402.34001-1-rodrigo.gobbi.7@gmai=
+l.com/
+v1: https://lore.kernel.org/all/20260609215110.118860-1-rodrigo.gobbi.7@gma=
+il.com/
+
+Feng Ning (1):
+  staging: media: atomisp: use kvmalloc_objs() for overflow-safe
+    allocation
+
+Rodrigo Gobbi (2):
+  staging: media: atomisp: use kvmalloc_objs() in make_histogram()
+  staging: media: atomisp: drop redundant out-of-memory messages
+
+ .../media/atomisp/pci/sh_css_metrics.c        |  11 +-
+ .../media/atomisp/pci/sh_css_param_dvs.c      |   5 -
+ .../staging/media/atomisp/pci/sh_css_params.c | 101 +++++++-----------
+ 3 files changed, 41 insertions(+), 76 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+--=20
+2.55.0
+
 
