@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410942;
-	b=tja6CzD+BKWz0xobPjHQ+vn6IuQ7WKsn4xTv8AJBal3Mkh3VZ8clQUvVUBQFvc7qA+bg
-	 6AfcOebbj+C0+XJpWmldWRc0cVUOJsejYXGbHnejHPtPkbGdoSqa61zKJSmI8O9a1mwkG
-	 mXdI8chqnCGQ9Dbf37Zy/wiW/4hgxHHqKteJlr349jjTzr2lPgfrauzkb+2DpgFUyWftT
-	 06kzGLTywUC03JwNVE+Gz+1Vz4iwlSVEfsOMWyEzn6661PoI4tVxYcrZJ/UjNAQhJpDYt
-	 16oshQTUFqoxTn/GO4Uo8f3GoF4XvAM4bG3CSI14w47v9TNDH0Eo/3g3Wb6alxqNyxQ==
+	t=1797413515;
+	b=mT8vgkh//Su4LAHu+vsGfx5wuM7QIfWLHvUfOrUzL15tz4nAKfunlQqupQQDj6D8hDAB
+	 qkudXwxiuL6acVaJY33HLQIwlSXZ12bhRla2MLsNTq7K4VXC+LvXDgNh4TPv9Maa3/i5l
+	 8UyD0jRDYQO0feE2wTZr7XoMQXaM79ZLh+gZmoE1/E08AcWnIJBKcPHa+pWz2g9LRE2PK
+	 p4ps1RWK8vDPsFp9W4Mn2u0cI9w5oop7nUQ/3EhTmf8Rq3VhtU7ukyGyhR9I/PZtxry/p
+	 2T3a/MQLTgFYHpPO4Kt8luc0SkVR+5E9zoVJyiD/V7BKDyyj+Sk3Y6iInvWoDFHrOVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410942;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=TAJP8yRkNtje7DTV5IqzmR/UFvW+Fv/Ei0vmEaf2kQg=;
-	b=dnVbakyMYJyy296xiNpSLqAYU6Vx7XeGoTU3lpNtbo1jMgwfSRqtOqmN87EpilXtewbV
-	 ixTlcwyWRbceLcWl9SLtydLsfzMMYcu0jNkUHLhKkrUSIIHiGUyg67Dqh3YK8KxfhXJ8o
-	 JDrIueImfPTRsGgwpc6deOl98LVGx5MaFlrH4sfUeq54buUQMsLJ0QIUqKT1h95NxxTyy
-	 2qGZgDRzfvtegFQ0dW0Piiweaw4h3PmWigFALU39btzVdHH561Oqbee4ClOUgYiuOb/3E
-	 l6pSr0UA92Kp07XSGGO4AlngEIiDNvXtSqLBNFE6VH2Q97LTdCHTXfHAUNN1Yxy7JPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tIdhQeaUPgust8ePVLF/8Fn3hJDpBcDBBFBcgrJYWPQ=;
+	b=Dw5QRl46K1sj5CN3VTM0o0HwPjQ+1Zncu1/JA9nTFRgbxH2nhd4jC1lERy4SymL/x+3m
+	 uUyAuol4D6VUgA/cDvGtKnmtMWys9RmVpxMhC45K2j2SeF34kliwoAKoq0aGS7vwYXJ1k
+	 E3wk0U1cy1K+MtdbOJaushvqHoCpzN3rX6c2m7/SD8knPsgMsvJIJfhdWNDYpt8BuirGJ
+	 eyYtjRublnblquKy9pw47WNOOrYfUVLkER0/ielSw3c0EcRptPfcOIH3/k4pW9ldl8Blf
+	 fz3Q4ll64OwV7LqdREW7dJDXHydsYqIxHJVQJANbMq5wy96AIiKAjodAcCXrRQLPVgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NotFJwH+;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a38gh88l;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A215C606A320
-	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 08:49:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A215C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA90606A322
+	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 09:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA90606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NotFJwH+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a38gh88l
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5198302d38so287666266b.0
+        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 01:31:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797410942; x=1828946942;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TAJP8yRkNtje7DTV5IqzmR/UFvW+Fv/Ei0vmEaf2kQg=;
-  b=NotFJwH+FDvfE6e+QVVx8+Tc507xlMsAS32246zZYeLw0H95DNRbvowR
-   WgeoU+S1HSACNg5hBZtOC7qbvQgGQs+eMZF0+5JdTaLmlDISuC4piwCyP
-   26EE6pAQKxRAk6bbOoDn2iIH2okS6oaTc03cbjQ+xpBhrdRrGQlF5/1NX
-   EbVujUrIZUNsrsHGJugroWLuMQfjwAbmp195kBzuxX0Zr0m9p7rHYlnsb
-   WtatsE7tfcFWRMRuksggi+ZOcF0poGl2bOxsRvsqz4dTSa+EgWFZE8c4e
-   PwKOaaZfT6AhT23Gvpm5U4/Qbza+Fe2Zu59d1IG1BxSrfBKJ3rMPQ3yqq
-   Q==;
-X-CSE-ConnectionGUID: GVpcJI2dQu2KPhefxtn7XQ==
-X-CSE-MsgGUID: djkyLwHdR8u1oeUo6geemQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6619450"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6619450"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:48:54 -0800
-X-CSE-ConnectionGUID: 5xx335zKQ3OFHrmYxD3QMQ==
-X-CSE-MsgGUID: pqGamtCNSyaQ7j7M1VQlmA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17045445"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:48:52 -0800
-Date: Wed, 16 Dec 2026 10:48:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Dan Carpenter <error27@gmail.com>
-Cc: Guanxin Li <202635561@mail.sdu.edu.cn>, dawei.feng@seu.edu.cn,
-	hansg@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com,
-	andy@kernel.org, gregkh@linuxfoundation.org,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH v2] media: atomisp: Fix scaler descriptor leaks on setup
- failure
-Message-ID: <ayJQcemfnN-cDYDu@ashevche-desk.local>
-References: <20261216055001.353549-1-202635561@mail.sdu.edu.cn>
- <ayIzHX2j3tzhE4tZ@stanley.mountain>
+        d=gmail.com; s=20260707; t=1797413513; x=1798018313; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tIdhQeaUPgust8ePVLF/8Fn3hJDpBcDBBFBcgrJYWPQ=;
+        b=a38gh88lfL9qvOKDI4juIuZxJEmVoe6cQtZD3R2HTisPF2rOQF3sq0wYgHZpEJjvxo
+         NI93Ko/8IFy5ogr/dtiH7lY4MB0SZl6ua69Il00kS5lTlZdNE528v68gzDTTVs19Dqmp
+         xtzK3ow5oHPAuiaieETN4U2aOBp3NSRZQtwgxNCYVhM/DFoXVK1LK2DPe7kLGkNUenPr
+         wL3rPW1rUjVqwhnHRy7mGTMj4vt6bpKZNnyy484fCWBywExyBstGacSjW01kkDlS8whY
+         Y5YWeCvDXUSjTfuLuNJepIlpwGk5YXTMyzNn8p0JYorDq8ee8lxv2hPigXQMxHCRxUHQ
+         zXlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797413513; x=1798018313;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tIdhQeaUPgust8ePVLF/8Fn3hJDpBcDBBFBcgrJYWPQ=;
+        b=pjPquV4wIgyuDgo9dFmhia7sCYHZZBewp/i8bomaATK7tvuXeT/++Bw0+6m6cBWsKC
+         5ke1fGJJFQvkSUPdJ0wKKtYKbIRYTp7Kt847YduXpPRP5oTWLqHh6doT7tPsxe6+xaZ1
+         jviTbVC0pUmF9AOIlgABEv7yQLThT5kf/KPEJuTtCmmH+NDywkXVIcEZLwNReBfJzDmu
+         Wot8R4HdYy0q93G/Ngpc5sjbyAKNsrWGTEFA7dRgSZ4IQ6fKELT4uXg0V1hnjhphf9FK
+         cl2c422W7z79HNn6HOBqO7qm8XOjpVtbqNluB2A2T33aUPqo1qDTITmoX21a4fli6yXc
+         LcQA==
+X-Forwarded-Encrypted: i=1; AL+hErEHuTuVkDmH7lQ1mvdxXQcMihbIr6jifp4eygsLX3R8lY3h1whvTvATdMNYjmZ07Tbdfuva2Yi173TEs8cE@lists.linux.dev
+X-Gm-Message-State: AB4q+uH0yGAu9pWEHObp50+AV2D4R91MFxwCtRzK3C8Hw1YzgqZWNruk
+	Zl7y4ZBTCL4znO5UIuo1LuYZr6FY6R8Pq2Wb5viGX5YqnAhxgCmS1xwf
+X-Gm-Gg: AZFdTZfYBeE8Ccqv+WvBNYrUtoNCDlHX6K+t1Sv0zmyWGxENn5JLKcD/XkTdoHlI/Ik
+	e00VkbDCmYMiEjzTxyEe0hcmV67oNVr+G0UBVZrMHHY+SCv2jfH4i0vLEwA3DbTzWDdwggh/L4X
+	yyp4uRCilM36caQ/tJ4NBvDNroQmqDaae96U39t6grm6rlUBVmzZYS79fD/LljBTzSdFzne7lhL
+	1LDS09IWxabTWoYia+QQ0oA3a0PvxTz6Qs/ru+ozgJJBxo8jgD1mt5S9/ukxKs38n4UOucE+0Et
+	HXC5Gg8GvShaxAPwOqBqj1ju4H2OuivFwdypKKj0BYs969yLtxAbiz0DmiWkHgjvDFypb6DVhOT
+	36l2RvEl/cXNKQAuKlBUc4Vav/qdiW4Rcfwb5LK6QpCjqCPeVZuqtW7KQ73M+5BaXRHNf819Hb2
+	caxsrwv7kwtfkef12rtJADG1VHddAdLrj04Axj6Yc7ssXfFsG9tzQUDSNIpkNO4QSJ2bbkxHIj9
+	L2DZTf7cvytpwGYjfbwcxOssQUiI2QtHmwNeGuWztPJ1hCEgHcvLnqhlfdAIdadJcm9zYPwqYlt
+	V/So+kUPvq531dWJwNx3J/Zscwp+aaM3fYtCHSDD6BUPGDWnsuruOj5wQiRtRZiinN1sag+OH1l
+	1Bvi+JskSEKlc6/smxH13EM1GoVTpUQA=
+X-Received: by 2002:a17:907:fdc1:b0:c55:f3a0:42f6 with SMTP id a640c23a62f3a-c566e4656a0mr187677466b.18.1797413513027;
+        Wed, 16 Dec 2026 01:31:53 -0800 (PST)
+Received: from xeon ([188.163.112.69])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae31csm63761366b.12.2026.12.16.01.31.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:31:52 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Hao-Qun Huang <alvinhuang0603@gmail.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-tegra@vger.kernel.org
+Subject: [PATCH v2 0/3] staging: media: tegra-video: vi: fixes before moving to /media
+Date: Wed, 16 Dec 2026 11:31:30 +0200
+Message-ID: <20261216093133.148097-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -83,34 +104,31 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayIzHX2j3tzhE4tZ@stanley.mountain>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 09:43:41AM +0300, Dan Carpenter wrote:
-> On Wed, Dec 16, 2026 at 01:50:01PM +0800, Guanxin Li wrote:
-> > The single-output scaler descriptor is local to the video and capture
-> > loaders. A failed allocation in the constructor leaves earlier arrays
-> > allocated. After construction, both loaders can return on a scaler
-> > allocation or binary lookup failure before destroying the descriptor.
-> > 
-> > Destroy a partially built descriptor in the constructor. In each loader,
-> > route failures after construction to a common ERR label to destroy the
-> > descriptor and clean up, and clear the capture scaler count if its
-> > binary array could not be allocated.
+Sashiko reported possible preexisting issues in my patchset that
+converts Tegra Video from video-centric to media-centric. This
+patchset fixes them before migration to media subsystem.
 
-> It really is always better to use normal kernel unwind ladders.
-> https://staticthinking.wordpress.com/2022/04/28/free-the-last-thing-style/
-> 
-> The name "ERR" is bad and vague and doesn't say what the goto does.
+---
+Changes in v2:
+- added Fixes: tags
+- added vb2_is_streaming() check into tegra_channel_queue_setup()
+- added commit, fixing tegra_channel_setup_ctrl_handler() calls
+- removed video_register_device() comment
+---
 
-Li, if you go this direction then I prefer to have a prerequisite or followup
-to change it in the entire file.
+Svyatoslav Ryhel (3):
+  staging: media: tegra-video: vi: Run channel_queue_setup() when
+    *nplanes is non-zero
+  staging: media: tegra-video: vi: Setup controls before registering
+    video device
+  staging: media: tegra-video: vi: Reject HFLIP/VFLIP changes while
+    queue is busy
+
+ drivers/staging/media/tegra-video/vi.c | 49 +++++++++++++-------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.53.0
 
