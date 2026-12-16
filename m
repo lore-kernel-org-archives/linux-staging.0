@@ -1,86 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443372;
-	b=HPJdxAwIY78Jz7Ab/cUZApy1qHy8X3YB7LOrG/3VfO52GeTmSoOA9o4XWSxqy+jk2oen
-	 PhpHKU2lDuT4zoXO6ggx0G2FwM174YDw6zAQtiGXT43gcp1xqnwsF7xcw56hFgjw4qZtx
-	 djNJd5Ctcvtrp31LXs8xRzNKWT/o99U8g64a/EQf0hV9JKwGBhHxYJH5xMjq6RpUum5Pb
-	 zuhorg7acpqD8cFdm0O7vBcsVzM/JZoiLhOvPUAGc6ui0OXUJHrYRl2Ojrr94ogVieYNL
-	 s+o0vh33GZRKGtxQUBc5Yf3MepHOqDx6FGrcWDhtASNLJ/g76ewL8yuDEulx8x0y/4g==
+	t=1797450514;
+	b=nHliCVwn9CA0fx6Dym+n6PA8tlQG/JXI5AEqfBW4LiQxKERVt77GENyzyQ4I79/JtCf4
+	 Rui+Q0y/WfHfntxbRy0MQAEhcEVSKnu/lpt9H6R2jBnXM2RHLFPWm0UJrol9APcVeWRdI
+	 9+Tq/O1Odg78TP9qD+TTMjFqKL/MVZOdGcM3tUutVQ/3bC5G8Qf4ZsAVNFPR9otJ7jsl2
+	 gds7++zvWo1ByfhyPS98WbuTIBz3z+bOzCIWRvJakyXcoftIM84kB9h9HyfcXlZPB9KAa
+	 DQzuabowt4eYX9q0oVr3cDfBlmmALWclwUpMBxx3DEPXtm16RyUPNwTJKIq14VoS/ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443372;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=0kDXKXhz+5rEEBvIef3QjD244ubm2e2OtzrYwmPRPaw=;
-	b=t/FMh7Omag45jAqfWXGm/uDH1C2jebTl1l2SBtX0/wsccLSVR8px+2IGKatKIHwot3Sf
-	 ilr9zlFzveH6IH1C6V5KPXjOV1Bl5MEa9ZqJhJwnkM4rfeek6/LAtQtAruuWrAJgESDHd
-	 WAq6/NQvRqmwii+sMCBnrk2T8GCtr8U2jd45EI3DJGXT+ntiR/NIimB9gNAJo+59Fe4fB
-	 MK5Q9+OUG3azmr7X6OPkwmbaS9RA3PRrYMe2IhnMS7vpTIkASrbBkWujUlm7wNUa90HXC
-	 rIu9t8VK3btRF0iHcjN7HvxH6xYB/UfitBRWHdOuYZFd+mMoSkhnvEpP7MiH7ipvXtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450514;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
+	b=c0CIjKqeXu8ZK+GpIzKyxMRO2gBdAjs914PMPteGq0DhcSexi9i/WiwPiLW3fxYO4qUC
+	 B5rUIVYu5h1Cjynav9qGxNyWXX5Xu3sEfX2vKOVeyvpjaop+qJJvNy9187nw9K55/meei
+	 w9AJH/fur/mB3dgG3zGcgUxN1HNyorFF3WAWQFpQVR3lDEv+aLWG6jseKmx3JL3Mzs6iD
+	 JqsHyVlr5q0YoMnMAuvLFM/OuMpENn0D70OOAIFkoMgoMTCFoeBKPVUGqmjKR1b98cj/Y
+	 +lDqqNWHrQT27jS+oAlriM8yV6hZ5TmfEJDbKeRIAxwS6AuWp5S91WEb2RAKoT4u40Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gT9/3GNu";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leySTx+Z;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F950606A31D
-	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 17:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F950606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEC9606A31D
+	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 19:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEC9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gT9/3GNu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leySTx+Z
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1589680f8f.2
+        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 11:48:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797443372; x=1828979372;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0kDXKXhz+5rEEBvIef3QjD244ubm2e2OtzrYwmPRPaw=;
-  b=gT9/3GNu6vNbnO4a6snDqs+EhTK5G6dvwJrs+Tq4z+0ZvY4cEBN9/IPT
-   yfzTl7qvDwKovxZGe7SQPH3X2VPn4CJmw9lKeQPwVmJo0yJTf3qdutcjr
-   42P/+ZnkvQYSmAJHOdY2k2aLuAjSLzMgBZNJiSCF1FhWS0W2fKMxmQxxH
-   IHhnQ1uidYlHdfb1qb4h4DlKmv70y3Lheg10gWDSZxTwSYRAWiDEsTwTm
-   8PgUY53noreBgpB9vQaJ+1+U0wKobEoTfdqg7gzoVhZiKvJap3CWWSAyA
-   Xg49eCi+5CyFTIfQ/xMIESJSxlKjmdLqHhU5PjM3XUB16zqvNdh8Am6Mj
-   A==;
-X-CSE-ConnectionGUID: rhEmWglgTreDiYyvxKdW/w==
-X-CSE-MsgGUID: O+NhwRB9SQ+c7xWrK5YIhA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6566595"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6566595"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:49:31 -0800
-X-CSE-ConnectionGUID: yxYm4XfAQzqQEZgSS8j6Rw==
-X-CSE-MsgGUID: 7ODjJ0hNQr2QhGXQ05xGwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17931699"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:49:29 -0800
-Date: Wed, 16 Dec 2026 19:49:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Dylan Liu <pxyforeverlove1314@gmail.com>
-Cc: Dan Carpenter <error27@gmail.com>, Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Mike Frysinger <vapier@gentoo.org>,
-	Sonic Zhang <sonic.zhang@analog.com>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	nihil-sum <dylanliu050903@protonmail.com>
-Subject: Re: [PATCH v1 2/2] staging: iio: adt7316: protect chip state and bus
- ops with mutex
-Message-ID: <ayLPJnuMyPHPBy9e@ashevche-desk.local>
-References: <20261216111122.166865-1-dylanliu050903@protonmail.com>
- <20261216111122.166865-3-dylanliu050903@protonmail.com>
- <ayKDdhCShSnVmU7_@stanley.mountain>
- <CAPwSWOUUNehZAPXksRuBLAhCeuS-1sLaTSO9T+heLhyzVx=BSg@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797450513; x=1798055313; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
+        b=leySTx+Z3FHwKKGad8NwOUokIK/T/B9c2iW+rdlcmSlSXjYuFUJAY8dmJVNr9lJ9wR
+         DJxZTagshM9F3f2w9jE/cbP1P9M3C5oPVZUXV4uEcNI1cSsFCMGdvJSSKzCos8gv1DdN
+         l+1u1gLFvJUJOSNuz0B0zhgQaDqux4jpE+vC5EvCHc2C0/qxD3Rpe6fvEzHPdChkscmU
+         Y/hLlT96dtpN73r6iEuv7Q+qs/4/76NCY73hlGphg5mTlsshicGW0moxBXHs3r0jBZ9k
+         XNEu8vjSRbauu0/n8vEeOOEsBT3ZfaascWRN/c79cPhj9Zlk5K/hZKqhxnXC33e7uRC9
+         SS0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797450513; x=1798055313;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
+        b=FtOMLUZniDbb7FfV4VAAdX2PObvCvxDzSIModJRqC9WHyIAGf0TQVxrdKvL00PokFB
+         ETIGuK/rZrT0JxHzBvphPMdEEAS/JhLjMuQSvBH2e0YQfSqm7GakfC9AZTNkiUSzKvcd
+         lfQlMjobtw6qYq7Nj9iFRfaZeeR5/rbVN74NYB5NFAju+zA1C39EsGCqH5dz6YBf+7Oy
+         Es8aj4QXhV4Lcoe8CUuPK1GkSXKpw/m3UrjZd+ntNzEWYmV1FlDXCcGmkV2gbLLZ0lpl
+         1ut/P6EcD9ePyBa/tCf/qoWiPIOmDeP131YGnL4KBpt34gehOo47rr3xffw5XjQ+ZpVy
+         dtgw==
+X-Gm-Message-State: AB4q+uEXE+bRSv76YLxuLyEFhY3bthZRxcLCBnxoWtcEuwtrJD1hKik+
+	vrfrwRCOMWOEZEsrNEhkRAkPOeJusN2KOk7NxS+9rdXlY4PLr/BiApp+
+X-Gm-Gg: AZFdTZeamvqxmEWf9IR9Be7Kr3/HmhA9yXNV84uOaK/JnvQvMNfy62mRVF/X/B+X5+U
+	mcY7DHNTIRjqZwP7edL2HS2ivrwZmPU6M2Bww8z5zGvnMkL3kRS1DCj2WdhRKXFXPlJUw+00qgT
+	Uf35Tr19ghDHa2UQ4Fio2znMRzbqRZPtBwEv/Rgqxii3H80F71o8cTp5vQs8QfZQGnR4+2dqWr9
+	yVhN7p0qKoggiaY72ITN4N8qsHWPUQQy4xPTa3dioFSqvoT8nKf9n5VCBc7ebBvhP4rVePvjnib
+	XAQ5dVDhDtoj8RaSlUwvK1sWl79V7hw7YKXRgPGVsdypLmVSMJhz4l24aVOY/J82MxFZO62APVN
+	sB8Fo++lUxkyHhJ9u3nu23tWgt90aPThUFnP5iyvnZT6PjLWdPhJsKgmpSlDvhkTwM+DdnRoPFQ
+	0ynz7iNF80JQSTMFzoC+K0kOecfwXyag6MP8xZGqU4MT2JYufnL6F52zdn02x3MDJLCa4N2HBaG
+	BN/jeB4ufRpn1bkBHxOtx0JYiAu0QOOaCzhCNnojv0HxmVaP+nk+3JGTlhJty6Zjxc91amfCwxt
+	O842jUiFKGkDH8IJ9Cr5wVtIX0wiZcK/K++KlIkYxWO2S9TKe1JZnP33GFj3R9v8z7sbqV7ZVcG
+	Go6/kV/eAOgkHp/Q0db7HPCgvTg6KLB/EAi+XFIeh3yRpA7gNb1ayMvQ=
+X-Received: by 2002:a05:600c:4f44:b0:4bc:8888:bee6 with SMTP id 5b1f17b1804b1-4bd936d21d5mr65920105e9.30.1797450512683;
+        Wed, 16 Dec 2026 11:48:32 -0800 (PST)
+Received: from localhost.localdomain ([2a00:102a:406d:ea1b:94b3:efa0:9711:3601])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm189548955e9.12.2026.12.16.11.48.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 11:48:32 -0800 (PST)
+From: JustDrven <petr.nemec11111@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-staging@lists.linux.dev,
+	JustDrven <petr.nemec11111@gmail.com>
+Subject: [PATCH] chore(octeon): fix style
+Date: Wed, 16 Dec 2026 20:48:26 +0100
+Message-ID: <20261216194826.42686-1-petr.nemec11111@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -90,24 +93,29 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAPwSWOUUNehZAPXksRuBLAhCeuS-1sLaTSO9T+heLhyzVx=BSg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 08:45:44PM +0800, Dylan Liu wrote:
-> Thanks for your advice it's truly my silly noob fault.I should consider it
-> twice before I decide to make any change to these serious codes.
-> Do you think upgrade the current code with modern iio_chan_spec a work
-> deserve a try?
+Signed-off-by: JustDrven <petr.nemec11111@gmail.com>
 
-I suggest you to buy some sensors that are not so expensive but have not much
-changes for the last year or two and try to test and get them working first on
-real HW.
+- I have added functin to register interface name
+- Remove duplicate code it message for your changes. Lines starting
+---
+ drivers/staging/octeon/ethernet.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
+index d8546c469a70..fcaf78e84a20 100644
+--- a/drivers/staging/octeon/ethernet.c
++++ b/drivers/staging/octeon/ethernet.c
+@@ -684,7 +684,7 @@ static void cvm_set_rgmii_delay(struct octeon_ethernet *priv, int iface,
+ 		priv->phy_mode = PHY_INTERFACE_MODE_RGMII;
+ }
+ 
+-static int cmv_oct_register_interface(struct net_device *pdevice, char *pname) 
++static int cmv_oct_register_interface(struct net_device *pdevice, char *pname)
+ {
+ 	if (!pdevice || !pname)
+ 		return -EINVAL;
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
