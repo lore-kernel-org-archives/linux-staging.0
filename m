@@ -1,104 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423998;
-	b=4BmDueWdkt4JzHcKjdwS3vXrvF3lPaHBOXqNpEb8L+Q+IAXu0CAaWgsiGLQoTj6SlX9c
-	 TfOBFb3leEgOTMUwxSnoV4tYtg8RaM0OdzGKQ4N85zXJwtb2n/0PywXLCdAt7rNq1Eoqx
-	 XfJVQb5JOiI1cjPdiGtXVyD6yAAMUFptogocxwQoEkQxzbpauntS58cDHxKKtWkPn/9at
-	 Uh0BdpmnmT3N1XkClTjjPZH7Pu5JxS48f1xznaiLd0EdjTIAA1/caLQiVpyZwRISwUB1Y
-	 HXrLaowKQl06tObuwqbgm7km4Nqj1wAIU1k6FPBlqZ0qz3aggewK67SykVtitMAgoOA==
+	t=1797427567;
+	b=0f/VgYCbHR+OVaVgyuNYPzecNuq8TTgRw8pHNWs5P+sXrm29VzMKNOemafNtKuR3POi4
+	 rs4O9DZDisSbRrpz7AXvzTvBxpvEzXwmRzTfWGaY2aLdj83Wv2lCVxo9h9KoaBtZCMzjM
+	 T2a8WEpQwz7f0M3KL+7YZBWzRWUoJiP7P4vVcDConv1/FpRTZbg6mmVjOwBUORgPsn54J
+	 NBavt76MMxXpZ4T8RzQgv1YuNBhCWyJurNtGSAvpI2C+Id0EB5/ayJc3fdqLKaUqJR2LF
+	 Hsr4IBMLVY30rrpya2LKVDnjLKeQuyGzPZMi+maocy/gtUKKg/iLw/Slq4UFscSOEFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427567;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-	b=S/5AwVROUmRd9CpJkRDUKiD84ELqteYs0WL6RFe5qnmv6dcItbZav9xJbg/vSQER/SDa
-	 dTM1Vk4F/O0Hw/6fNNKM+udxyPnMwwQaVbEczsTgueNnje812H2sCOIVOoI2iHDq8kqlz
-	 O39lQpDKUpmgPQKDqn9tCUp452LFaiaOKyBVxAtj+M7zSGZ+y9jaZqbfDq1u+7RyclDNA
-	 nTw1S1oxxVKG37pZeC0akeisZWYEoGWmrHdzhYrB1q3N/l342Nj24IXrf5HjsPIFueLET
-	 83iHe3GlR5GAFYQnLW9CiFP/LivyGqi6xjZIOgXWHxcYUbxWQm1M224nhE/wfe7xtug==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
+	b=vRyRAlicJ8eiU5OCOh7Rr67+I9Pv1LvII9eIsxDDbFxDnvfLqeRl3kcIhWa1iv4cpOEn
+	 GUph2ph5Be/AlWwRHgcmQqQBVKwna7htUSiegrRNVzpPSRt6ZhRygLToSJu30Zm2qZhVk
+	 FaXawX70ZaC4t++jkkGn/4aQ3lIyPmDxe7ZWpqC/IbZTHFG0AvQ9xe9ICsgw8s3IDAuKa
+	 VGbTguUjoJhSOlnMyNDEWnukbyMJZfWtDtKvLMJpgeqc3jQAmSX0rtRv3+qvF56JeN16L
+	 XpsSsarqm61kup1Ys85YsNSl873yelUMQazykYEFhajg1ik7U1r6NdrvoghzE/HejNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqCwkHGC;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzfdcRIF;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99A8606A68A
-	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 12:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99A8606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE8B606A324
+	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 13:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE8B606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqCwkHGC
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1334063f8f.0
-        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 04:26:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzfdcRIF
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f0bb67c65eso556755b3a.3
+        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 05:26:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797423995; x=1798028795; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-        b=gqCwkHGC6M2w5jQOE2wAUoc7oXIep6hEHiHzh0XgkFw7Bth2eN9daUE611O1pEyTNn
-         yld2Orae//u5p1lBUyJhfxbXeQpcFcExKz235WrSyNS5gQpZaaThfGzqvkyP+GDIZA9x
-         nrsj1pZIqq1tL6/M3se//L0UrOSW0Rwxe2qpJ8EOlu0pi6iAYyetH8URvIK0zmGZZ702
-         8fsY4o8cr86HLhi9z6a5t9hYML5MGAEZK+q9+fD95YKs9Fk/C2yUZusP0LanajLLQsEp
-         mjpF2T0yYSu+PmQOQKV+xWvCg9hnroK57e1mQOWy5PzdnwDkxyNx6DXkUQk57XYD8TGG
-         uC+w==
+        d=gmail.com; s=20260707; t=1797427566; x=1798032366; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
+        b=vzfdcRIFP9mX68YShILgRaWsY/sBpH7hwbNbDGVEXWUs0ANBopIiFLe2VMaErHNDoK
+         yOg7gO7rAIr3WTMDF5KIFPbj0/Mzv1WB2OO6427jUh+QXj1ij/MNSh3GPHC0/Kf1UHa7
+         FPhlvvEXS5Xhl5E/mVQxlU1vWw8+GiNMQHanJn1lvmT1wf6778E63HPhaIaFVt+Dpg6A
+         7xLUdIpp8WYg+SB/5SmleZTKseV5zLASRZqiJv1OUSBj70sTVsGFcSEXGxOcLaU+hxKE
+         Q489Y3689DhCX7gXyiii5t9D/UqOG4nmV5jD9aIVFGSoMzNGzpk8r2Oto8zGFq1/8O2e
+         njKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423995; x=1798028795;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T1cumo0Z0vsaCMaf/4QVPz6gznHoa5HjKFbCCi9N0yY=;
-        b=dhblS0jp1fE55W5p6JLDZ4QfoF/ikkDYJPVcsfXnNvTJcwM9MUGzEqr+hc1SZQB7xJ
-         axlBYCkKNH85wtcGbrRG/pFNe8G4nv1oOlKetgrxNHVTwS7am7vg7QdsKjF5dvqDJZty
-         EVy8VFhxya0otefbyOF3IbwG7J/AG7E9BlbvW2lWfJmGNcfU/d0sHkfwIL/R9g57QcFD
-         Qdagb0K7rbDjdp4mnhOVuthrfOQjANG3HgjK11PmxPf8t7yarwJp/LloHyg7/TNrh+yN
-         drGu/3lyfyAz+fMTjOQgoUezr18hefO+vcrWin8iOX4BYJqWLewkwZe5EVuJZPRgHIXD
-         DYOA==
-X-Forwarded-Encrypted: i=1; AL+hErEKtfw478UKb+GSyNRRPUO17jEHUfxmYD1oaCRFd2qLqOPR9q61W6s5Go8caCWKaY6h28TgFmtU1U+4SOuw@lists.linux.dev
-X-Gm-Message-State: AB4q+uH3ZZSPPYHFCkyAZ0tbfxA4KKEDFUYxEJO3bKOrqoBTdSVgM1yx
-	z2Q8EXa3dsZ+zClmJmO9p2k2uybCGDlzmO69vbork80rdW/YcBnX4BUg
-X-Gm-Gg: AZFdTZcbYX/7C8a55KzOJF9YBcqaslQo0gTsjcKiXF21lejxS/90wRltPiUJHia7gBP
-	CDJOroUcEat2Ubvv6cnffzASP0wLq/8Z8XAfBMU1PSVin9kSFfjbemLSKKPgLW9YXZ52J3KCNNs
-	GsAXvE9f/FrFpyQBcQAaz60Ces1Z+GYyeTzZoBBnYXeXS8p0ixYQW6jwBFsse81W37Ikn2F/crG
-	Ydl5ObJPzp4wZ669STElo8HH4vqgRGGG5NhGGd2AwhOl1VJBaMyAhsFCZdhDO0pnrG8Uf8a1xuV
-	naoHhzUQtdxYKmcj32ysB66JT/MEKMan6ONL6/qT32l2APt0H1nCOCio71asKFz+WDhQWqzAWxu
-	S48XMVjliJXR+GYOW8/BNUoUgXgcrGxe6Rf2gY8y0wRckcAn7JidtE2Hn+ETLDZPQzl0aAfZuIA
-	EsDpVcQa7+OKpBldZHhatvSwVBzxxGOVzV6VCP6R2Zwh7fOIpcNmV6hYgJOOfmCIGpepjda4lRp
-	CLhYEK5uvetiju24qLt2VGgrd0JZpTNF4fjUVw7I0vMxO1u+q2kl1s8i/zTDudQqcbJlLwIb9ni
-	QwGZOv9bm1oGsgcHlQq4+HR6mamy0c9JYbbuQXG55//zrvvzhRzX0nyLFXmL4MBnsPebgtXZH5k
-	p0Q3NW3afcGiFJ6xLuBBH5OPIAQTzD+UG+aKM6Er5AqnN6KHbg7ze7Tf7Yk0rqoXdNwFLdwF91i
-	nNsrPfH5Wbcrp7dg==
-X-Received: by 2002:a05:6000:178b:b0:4aa:842f:5f78 with SMTP id ffacd0b85a97d-4ea7de5ef81mr3763441f8f.46.1797423995251;
-        Wed, 16 Dec 2026 04:26:35 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm5651567f8f.59.2026.12.16.04.26.34
+        d=1e100.net; s=20260707; t=1797427566; x=1798032366;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uc7b5OPh+97UFm6Q11r0yfKhXshES+lab0zEs0HwNhI=;
+        b=zBEe1CNsekD8c8VgBv3Qm+pySiWNj2VtiuDRtI/hxNz53+Xx2z6SNeLjxo9XQr2JC0
+         nECg00YUhkNXBWJJ79T62BI+MCr8DkhWKMojEaDziZYDSkgmbfJSXXJa9t0JptwMI9zU
+         v6lMr65GGynBxxiw4dQx0uQKw5a7QuRbGV2mATqX+zLdU3rqkIry6iaJPgh2LGV1tXkO
+         mcu7TT7vY5RGQbVvvvDrB1FsTtlH1WoWNG6ZbYtMvHq38j7b9MrwNRJindOsxxJIuaBu
+         mKDnU2fHBWJWlmxvYypHyNYW/2VwLs0ACbdjo4wyJLTd+IKwiPibChPy6ToNr6Wxvx2c
+         RP7g==
+X-Forwarded-Encrypted: i=1; AL+hErER/OzdE+TLJNuzQqIglxoC/W+UDNP7+pMPXyeK4vwyb7Sk2ZIqmAIIsoMDb7Z4P/FzCZ/PZQePfqmMuxT1@lists.linux.dev
+X-Gm-Message-State: AB4q+uEOxC6www8RE8knB1+17vaofHquwaLWURMbV3tdYuH7wbqK8sFY
+	34KJBPwa/2sNXSLP+US7yZxgA/Mk5hWg720elOQegm1VijMW/Kg/896gK0KPWHqbDc0=
+X-Gm-Gg: AZFdTZfpMDKTlbIRmcT8ME3AlXp98Uabz9iEIQYzz1IhJadWeerPC8UqlVcTf9dZ93g
+	czczHlTX/oSt0mMrOc/xm+7kt7jJQc99a2TJwswaW1O2ZPnsVFehkeZcyw+w50It9jHTrZqMD9q
+	6MdTtzhIF4/nV2m9iIZPVmmAX3FK31Xj39xhfJ4RysCqoKHZ3o9U4yTqVUY0wtiP8y+BJoCwaFL
+	pBuuxO89wRirHQX3fSjNLOBzsmjuh3Z6G4plb+2rlt8/dfV9HTn+ia8Xj12c3DO4IlU/Ot/QisK
+	QSu+t88F+fjK1tTYQ26NabeGU8mZw3z6fRL6PqstOEco1+nnFqgk8/7DODxnjr6fr45bqJ5xh1h
+	V/LM3h6OoZT8Zu/SkLC+QeQx6DcQUxq/Ko+uyHJyLMbQkXIDdI5lLb4MBHdkW0Uzmaai28bDKRh
+	RzQJXEKu9jByxCLW/1PhWNdE3zG/o+lXs0bPASfxjwy21sKOnMftkav9OXlO1GVEPx9oOCTBdf5
+	nS07ZP9+Je72M9o5qQRSXEmPQ8tIHvdZAP8fIlzJK7y3VBylaR5XueR622QTjlqFJ7vLJyrX+2A
+	AY1vli3qHM5GvVxcmOsvb0ObIa/oeLdkk5H/Ejwo8E7wH0Ky2Q9PDP18s2cLAkadxBGY83S0gvV
+	Klkyx+I7Gb47pEDpWBc9dDPsRy7qu2WXuzDgNF/mMuzOAN8WMXR7AkDiQ1yVO7+ZpbzRbiki8ur
+	wDuSK5SsqBM9SgXC/9yyh/XSJxbxB5
+X-Received: by 2002:a05:6a00:2e04:b0:8e4:311f:4f3e with SMTP id d2e1a72fcca58-8f0a45af29amr2079973b3a.52.1797427566076;
+        Wed, 16 Dec 2026 05:26:06 -0800 (PST)
+Received: from archlinux.am.students.amrita.edu ([202.164.151.178])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a2b0f34sm5407089b3a.41.2026.12.16.05.26.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:26:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:26:30 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: nihil-sum <pxyforeverlove1314@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Mike Frysinger <vapier@gentoo.org>,
-	Sonic Zhang <sonic.zhang@analog.com>, linux@analog.com,
-	linux-iio@vger.kernel.org, linux-staging@lists.linux.dev,
-	nihil-sum <dylanliu050903@protonmail.com>
-Subject: Re: [PATCH v1 2/2] staging: iio: adt7316: protect chip state and bus
- ops with mutex
-Message-ID: <ayKDdhCShSnVmU7_@stanley.mountain>
-References: <20261216111122.166865-1-dylanliu050903@protonmail.com>
- <20261216111122.166865-3-dylanliu050903@protonmail.com>
+        Wed, 16 Dec 2026 05:26:05 -0800 (PST)
+From: AnandajithS <anandajiths2006@gmail.com>
+To: hansg@kernel.org,
+	mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	andy@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	AnandajithS <anandajiths2006@gmail.com>
+Subject: [PATCH] media: atomisp: Remove unused version header
+Date: Wed, 16 Dec 2026 18:55:14 +0530
+Message-ID: <20261216132522.10586-1-anandajiths2006@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -108,70 +102,50 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216111122.166865-3-dylanliu050903@protonmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 07:11:22PM +0800, nihil-sum wrote:
-> Add struct mutex lock to struct adt7316_chip_info (initialized via
-> devm_mutex_init() in adt7316_probe()) and guard all sysfs callbacks,
-> PM suspend/resume helpers (_adt7316_store_enabled()), and the threaded
-> IRQ handler (adt7316_event_handler()) using guard(mutex)(&chip->lock).
-> 
-> This prevents concurrent read-modify-write races on shadow registers
-> (config1, config2, config3, dac_config, ldac_config, int_mask), torn
-> multi-register LSB/MSB ADC and DAC accesses, and interleaved register
-> pointer transactions on the I2C/SPI bus.
-> 
-> adt7316_event_handler() runs as a threaded IRQ (primary handler is NULL)
-> and no code holding chip->lock waits on or disables the IRQ, so locking
-> in the threaded handler cannot deadlock.
-> 
-> Compile-tested only with make W=1 C=1 drivers/staging/iio/addac/adt7316.o.
-> 
+Remove the unused version.h header and its include from hive_types.h
 
-Why are you doing this if you can't test it?
+Signed-off-by: AnandajithS <anandajiths2006@gmail.com>
+---
+ drivers/staging/media/atomisp/pci/hive_types.h |  2 --
+ drivers/staging/media/atomisp/pci/version.h    | 12 ------------
+ 2 files changed, 14 deletions(-)
+ delete mode 100644 drivers/staging/media/atomisp/pci/version.h
 
-> Signed-off-by: nihil-sum <dylanliu050903@protonmail.com>
-> ---
->  drivers/staging/iio/addac/adt7316.c | 113 ++++++++++++++++++++++++++++
->  1 file changed, 113 insertions(+)
-> 
-> diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
-> index 86aeae66f5af..4336af6f46ce 100644
-> --- a/drivers/staging/iio/addac/adt7316.c
-> +++ b/drivers/staging/iio/addac/adt7316.c
-> @@ -17,6 +17,8 @@
->  #include <linux/i2c.h>
->  #include <linux/rtc.h>
->  #include <linux/module.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/mutex.h>
->  
->  #include <linux/iio/iio.h>
->  #include <linux/iio/events.h>
-> @@ -180,6 +182,7 @@
->  struct adt7316_chip_info {
->  	struct adt7316_bus	bus;
->  	struct gpio_desc	*ldac_pin;
-> +	struct mutex		lock;		/* protects chip state and bus */
->  	u16			int_mask;	/* 0x2f */
->  	u8			config1;
->  	u8			config2;
-> @@ -216,6 +219,8 @@ static ssize_t adt7316_show_enabled(struct device *dev,
->  	struct iio_dev *dev_info = dev_to_iio_dev(dev);
->  	struct adt7316_chip_info *chip = iio_priv(dev_info);
->  
-> +	guard(mutex)(&chip->lock);
-> +
->  	return sysfs_emit(buf, "%d\n", !!(chip->config1 & ADT7316_EN));
+diff --git a/drivers/staging/media/atomisp/pci/hive_types.h b/drivers/staging/media/atomisp/pci/hive_types.h
+index c5c5ce3f2228..471b09bf391f 100644
+--- a/drivers/staging/media/atomisp/pci/hive_types.h
++++ b/drivers/staging/media/atomisp/pci/hive_types.h
+@@ -7,8 +7,6 @@
+ #ifndef _HRT_HIVE_TYPES_H
+ #define _HRT_HIVE_TYPES_H
+ 
+-#include "version.h"
+-
+ /* boolean data type */
+ typedef unsigned int hive_bool;
+ #define hive_false 0
+diff --git a/drivers/staging/media/atomisp/pci/version.h b/drivers/staging/media/atomisp/pci/version.h
+deleted file mode 100644
+index 90688034c491..000000000000
+--- a/drivers/staging/media/atomisp/pci/version.h
++++ /dev/null
+@@ -1,12 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * Support for Intel Camera Imaging ISP subsystem.
+- * Copyright (c) 2015, Intel Corporation.
+- */
+-
+-#ifndef HRT_VERSION_H
+-#define HRT_VERSION_H
+-#define HRT_VERSION_MAJOR 1
+-#define HRT_VERSION_MINOR 4
+-#define HRT_VERSION 1_4
+-#endif
 
-Like if you hit this bug, then you deserve it, right?  "Ooo, look I
-worked really hard and I made the file show 0 instead of 1 depending on
-the timing but now I have changed it and it shows 0 instead of 1
-depending on the timing."  The before and after have exactly the same
-chance of being correct.  What's the motivation for this change?
-
-regards,
-Dan Carpenter
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.56.1
 
