@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450514;
-	b=nHliCVwn9CA0fx6Dym+n6PA8tlQG/JXI5AEqfBW4LiQxKERVt77GENyzyQ4I79/JtCf4
-	 Rui+Q0y/WfHfntxbRy0MQAEhcEVSKnu/lpt9H6R2jBnXM2RHLFPWm0UJrol9APcVeWRdI
-	 9+Tq/O1Odg78TP9qD+TTMjFqKL/MVZOdGcM3tUutVQ/3bC5G8Qf4ZsAVNFPR9otJ7jsl2
-	 gds7++zvWo1ByfhyPS98WbuTIBz3z+bOzCIWRvJakyXcoftIM84kB9h9HyfcXlZPB9KAa
-	 DQzuabowt4eYX9q0oVr3cDfBlmmALWclwUpMBxx3DEPXtm16RyUPNwTJKIq14VoS/ZQ==
+	t=1797450868;
+	b=Dy5s6fXH5rEx9CqvoNVAHVZjkHdksknPfq4ZG/SeUPWAXfMA8TYW2Tpw6vOPMhKV/a6e
+	 lAkIfa7u8jogG21s9smSvCETEXvM5CmJseFQr7QQbfNsRgkMHU8/8tY3yE1rDHqvq1sGe
+	 DsKyxFSHVH+WN/DxdfnOzVIvjatZebffEelCf7sLHWUYY5AJ5OYYhSXHQWOGQX4Z+0DlO
+	 mQsQKMzX4H8LD5MFTvq0wgcOrtY/ULHFrsAmDofGf3RWp3uToWJj4Tvzx6PQ+Jf5oU1OD
+	 ASC20qkhf/SxCqHsVtt8SVrjFTchlgIVMr8CaXKa3PS6JIZAXqZGToCQi63bgKMbi+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
-	b=c0CIjKqeXu8ZK+GpIzKyxMRO2gBdAjs914PMPteGq0DhcSexi9i/WiwPiLW3fxYO4qUC
-	 B5rUIVYu5h1Cjynav9qGxNyWXX5Xu3sEfX2vKOVeyvpjaop+qJJvNy9187nw9K55/meei
-	 w9AJH/fur/mB3dgG3zGcgUxN1HNyorFF3WAWQFpQVR3lDEv+aLWG6jseKmx3JL3Mzs6iD
-	 JqsHyVlr5q0YoMnMAuvLFM/OuMpENn0D70OOAIFkoMgoMTCFoeBKPVUGqmjKR1b98cj/Y
-	 +lDqqNWHrQT27jS+oAlriM8yV6hZ5TmfEJDbKeRIAxwS6AuWp5S91WEb2RAKoT4u40Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sf4P2B0vdYKCCXFZyHfNZfM+nu6LxZBcVEEbqHd6kWY=;
+	b=hkjmC+P4jqYw7TvnuALVpIHQBEAtY5aG6Jt9ZjbgwwgvnPnq037FcKUZzFrPuDMNFrQS
+	 IOI0CmYgcGUM8EjhKgigKoCQInDxtcXhFFnfr/PzAHv/u2e7gUBiCkzNT6pM14k87O2ei
+	 /IkFxQGpHt/hcqb2Ki016wMP1pogR4pC2XDOjuu+GTN/134h28zLbDSN1H4BUSGkr2iAO
+	 e0Itt7w4OlFlhvPBjmSGzgAOCeU9sLuCewdqfPuiJLj8d/1Nxp+OqgwYmKFk95K5brphh
+	 AwbkoiGEXcE/c0BO9eugSYEzyZFPsuiTJmLPJB8iOpsZ/T2JUwYkQ9AsGr9EJAfOLWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leySTx+Z;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSu1+OOU;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEC9606A31D
-	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 19:48:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEC9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80669606A31D
+	for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 19:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80669606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leySTx+Z
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1589680f8f.2
-        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 11:48:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cSu1+OOU
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1106021b3a.0
+        for <linux-staging@lists.linux.dev>; Wed, 16 Dec 2026 11:54:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797450513; x=1798055313; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797450868; x=1798055668; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
-        b=leySTx+Z3FHwKKGad8NwOUokIK/T/B9c2iW+rdlcmSlSXjYuFUJAY8dmJVNr9lJ9wR
-         DJxZTagshM9F3f2w9jE/cbP1P9M3C5oPVZUXV4uEcNI1cSsFCMGdvJSSKzCos8gv1DdN
-         l+1u1gLFvJUJOSNuz0B0zhgQaDqux4jpE+vC5EvCHc2C0/qxD3Rpe6fvEzHPdChkscmU
-         Y/hLlT96dtpN73r6iEuv7Q+qs/4/76NCY73hlGphg5mTlsshicGW0moxBXHs3r0jBZ9k
-         XNEu8vjSRbauu0/n8vEeOOEsBT3ZfaascWRN/c79cPhj9Zlk5K/hZKqhxnXC33e7uRC9
-         SS0Q==
+        bh=sf4P2B0vdYKCCXFZyHfNZfM+nu6LxZBcVEEbqHd6kWY=;
+        b=cSu1+OOUV+BdPZPGN9DKGlEIwMPh+6nqKUwe9t0Uh8m/ibzEc7nTQq4tTDq4pmPy2U
+         LoZ4C9sEKsJvxPJD1nxfhWshFyH5HDeKd6NhoT5FeWvFYHTBe+2ZGVaQ5NSTXEWt1jex
+         LGFt4CfTGFLvyft57liaAd/A6uTqYmTEWdpkHVU+ltSgDTsT6nwf+zp2xwtLLPf/pp4R
+         aTleF4rgJcPR11qPBOy0F66Nctbi1kBN3DH44z9CutD1vC5FG0X8LiTSetP2NVerYlym
+         bG9oufwMOC+8ndL//ILkFTnu9uD0wYhzs1lkGIg7oPBpYI0lwRWY1pCaL5nlzbAHxS8k
+         OpRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797450513; x=1798055313;
+        d=1e100.net; s=20260707; t=1797450868; x=1798055668;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GtYVhxijoQw/GKaFilLCX3CZO2ooPKqrO3nWR0NH9a4=;
-        b=FtOMLUZniDbb7FfV4VAAdX2PObvCvxDzSIModJRqC9WHyIAGf0TQVxrdKvL00PokFB
-         ETIGuK/rZrT0JxHzBvphPMdEEAS/JhLjMuQSvBH2e0YQfSqm7GakfC9AZTNkiUSzKvcd
-         lfQlMjobtw6qYq7Nj9iFRfaZeeR5/rbVN74NYB5NFAju+zA1C39EsGCqH5dz6YBf+7Oy
-         Es8aj4QXhV4Lcoe8CUuPK1GkSXKpw/m3UrjZd+ntNzEWYmV1FlDXCcGmkV2gbLLZ0lpl
-         1ut/P6EcD9ePyBa/tCf/qoWiPIOmDeP131YGnL4KBpt34gehOo47rr3xffw5XjQ+ZpVy
-         dtgw==
-X-Gm-Message-State: AB4q+uEXE+bRSv76YLxuLyEFhY3bthZRxcLCBnxoWtcEuwtrJD1hKik+
-	vrfrwRCOMWOEZEsrNEhkRAkPOeJusN2KOk7NxS+9rdXlY4PLr/BiApp+
-X-Gm-Gg: AZFdTZeamvqxmEWf9IR9Be7Kr3/HmhA9yXNV84uOaK/JnvQvMNfy62mRVF/X/B+X5+U
-	mcY7DHNTIRjqZwP7edL2HS2ivrwZmPU6M2Bww8z5zGvnMkL3kRS1DCj2WdhRKXFXPlJUw+00qgT
-	Uf35Tr19ghDHa2UQ4Fio2znMRzbqRZPtBwEv/Rgqxii3H80F71o8cTp5vQs8QfZQGnR4+2dqWr9
-	yVhN7p0qKoggiaY72ITN4N8qsHWPUQQy4xPTa3dioFSqvoT8nKf9n5VCBc7ebBvhP4rVePvjnib
-	XAQ5dVDhDtoj8RaSlUwvK1sWl79V7hw7YKXRgPGVsdypLmVSMJhz4l24aVOY/J82MxFZO62APVN
-	sB8Fo++lUxkyHhJ9u3nu23tWgt90aPThUFnP5iyvnZT6PjLWdPhJsKgmpSlDvhkTwM+DdnRoPFQ
-	0ynz7iNF80JQSTMFzoC+K0kOecfwXyag6MP8xZGqU4MT2JYufnL6F52zdn02x3MDJLCa4N2HBaG
-	BN/jeB4ufRpn1bkBHxOtx0JYiAu0QOOaCzhCNnojv0HxmVaP+nk+3JGTlhJty6Zjxc91amfCwxt
-	O842jUiFKGkDH8IJ9Cr5wVtIX0wiZcK/K++KlIkYxWO2S9TKe1JZnP33GFj3R9v8z7sbqV7ZVcG
-	Go6/kV/eAOgkHp/Q0db7HPCgvTg6KLB/EAi+XFIeh3yRpA7gNb1ayMvQ=
-X-Received: by 2002:a05:600c:4f44:b0:4bc:8888:bee6 with SMTP id 5b1f17b1804b1-4bd936d21d5mr65920105e9.30.1797450512683;
-        Wed, 16 Dec 2026 11:48:32 -0800 (PST)
-Received: from localhost.localdomain ([2a00:102a:406d:ea1b:94b3:efa0:9711:3601])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm189548955e9.12.2026.12.16.11.48.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 11:48:32 -0800 (PST)
-From: JustDrven <petr.nemec11111@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-staging@lists.linux.dev,
-	JustDrven <petr.nemec11111@gmail.com>
-Subject: [PATCH] chore(octeon): fix style
-Date: Wed, 16 Dec 2026 20:48:26 +0100
-Message-ID: <20261216194826.42686-1-petr.nemec11111@gmail.com>
+        bh=sf4P2B0vdYKCCXFZyHfNZfM+nu6LxZBcVEEbqHd6kWY=;
+        b=1sLp+9gHppR27mYwEAX3zF62wkVEmCFQ4+DyWPO7ZQAfu3sLipRXAfifYRUmDjY24M
+         ADwTHHc7gCFk+iS99w5AXQHnMjxBlUIzOYa1ECXP9FKAVg+7mAphrx7RLrcy2KPUxQls
+         v0/u+rcDIUQQbLW1TBTiskZv1BreMI7oi4rhfXAIlQNDSTXtsZpUo3g93NIXP+C8wcvH
+         UZJ15wzIsepUlayfwhk9NWtx3pVGuu2FKZzLsZfyvCekK/M3aVeXN2jEITIvx2xzjVOd
+         2JFcSloV+eGSg3jRJOnFbPtqgPR4BRW24TCq3X6vndS0tTrgDGEjvrBxMpFOAtNKuWvn
+         Ck1w==
+X-Forwarded-Encrypted: i=1; AL+hErGnye3NfrzaKkhcbipDLmssIXC6pA2cRJ5vFaE962MAN0S6ubpdS/hrJwCu5TNyt9A/qcChV7UQFTHvnzsQ@lists.linux.dev
+X-Gm-Message-State: AB4q+uHhzTMnYNwr7z/0FlY+acYKcGnq6xWyhjya9H+Dv1icnLGF8SQi
+	1SsYfD/tzxTtXO8ZdG+5dasDimj5Ul+JgxhRkOOxvzYotGEtJtvsx6Wb
+X-Gm-Gg: AZFdTZendpdPjzHlHchJzb+YiNvaYAMNQRrjE77TuD+U6MwOSWZ3RVciq6kU3gMHbEE
+	492trJfwvPJxS6W9mmni/p426EfT6I31AAYkyb3mSttc9nt5NhH2U5MYVyrZLYTmVnwryGf/r/H
+	Pc4+eF0raq9lsAeKxfjtwdlKf12dF3kRCH6u7HJVUT595eE7p2s3ZjWnK1n3ZVGiGYBKzp8JLFK
+	6K6+c51aopnyf4rweX155WodCteeaiINl6zKtkWntAJ0owRA0BxhuBvjD6Ibm5r9l5oFYIFpre0
+	cAAid7nVBltrF56wFQBERKUyl9onXbsH71C8K3eh7g1JsypqjSoFRo27DZ4ECR81CPWpRM59rca
+	evXqWKCY0p5ZYGQEKhlDwJG70F3RjjqlSZCttTOtfDyUWJgcOS27nvlP9ZEuTC0IfETbdAh3RTp
+	uzgKWQdeC76bkvi+wWR0hsaA8JgIO/5ddCdgXV+tjo1pj+wgtZUbbL4nrRFpxQemliOVkOJ0BiM
+	U6QSTdXJ+LgqN/vNNkEvgaQk3WPXgFYNg2Unb7DwastBbjJH8hwq5Fcnm+RdxBMESumZWd4NBJE
+	oSs4E0dUWtkjhBbJ7rsLnq5fMbEhA8j7SVIZH9ypL2Y+HB9HF/4Q9Gm41SBRZovkEhMC/k8O25D
+	RQ7YODX6S2g7KWUkeDPI3MK5vM13TtBQrnYJaaPQAuJBbPwduOGS8ysVwCfowPGhZLMc/jk3s4J
+	w1P6w1Y3sKEtuz8w==
+X-Received: by 2002:a17:90b:2645:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b94ca418c3mr2921655a91.56.1797450867770;
+        Wed, 16 Dec 2026 11:54:27 -0800 (PST)
+Received: from archlinux.localdomain ([223.188.117.216])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563b0sm54106225ad.29.2026.12.16.11.54.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:54:27 -0800 (PST)
+From: AnandajithS <anandajiths2006@gmail.com>
+To: hansg@kernel.org,
+	mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	andy@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	AnandajithS <anandajiths2006@gmail.com>
+Subject: [PATCH v2] media: atomisp: Remove unused version header
+Date: Thu, 17 Dec 2026 01:24:05 +0530
+Message-ID: <20261216195414.7382-1-anandajiths2006@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -95,27 +104,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: JustDrven <petr.nemec11111@gmail.com>
+Remove the unused version.h header and its include from hive_types.h.
 
-- I have added functin to register interface name
-- Remove duplicate code it message for your changes. Lines starting
+Reviewed-by: Andy Shevchenko <andy@kernel.org>
+Signed-off-by: AnandajithS <anandajiths2006@gmail.com>
 ---
- drivers/staging/octeon/ethernet.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Add the missing period to the commit message.
 
-diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
-index d8546c469a70..fcaf78e84a20 100644
---- a/drivers/staging/octeon/ethernet.c
-+++ b/drivers/staging/octeon/ethernet.c
-@@ -684,7 +684,7 @@ static void cvm_set_rgmii_delay(struct octeon_ethernet *priv, int iface,
- 		priv->phy_mode = PHY_INTERFACE_MODE_RGMII;
- }
+v1: https://lore.kernel.org/r/20261216132522.10586-1-anandajiths2006@gmail.com/
+
+ drivers/staging/media/atomisp/pci/hive_types.h |  2 --
+ drivers/staging/media/atomisp/pci/version.h    | 12 ------------
+ 2 files changed, 14 deletions(-)
+ delete mode 100644 drivers/staging/media/atomisp/pci/version.h
+
+diff --git a/drivers/staging/media/atomisp/pci/hive_types.h b/drivers/staging/media/atomisp/pci/hive_types.h
+index c5c5ce3f2228..471b09bf391f 100644
+--- a/drivers/staging/media/atomisp/pci/hive_types.h
++++ b/drivers/staging/media/atomisp/pci/hive_types.h
+@@ -7,8 +7,6 @@
+ #ifndef _HRT_HIVE_TYPES_H
+ #define _HRT_HIVE_TYPES_H
  
--static int cmv_oct_register_interface(struct net_device *pdevice, char *pname) 
-+static int cmv_oct_register_interface(struct net_device *pdevice, char *pname)
- {
- 	if (!pdevice || !pname)
- 		return -EINVAL;
+-#include "version.h"
+-
+ /* boolean data type */
+ typedef unsigned int hive_bool;
+ #define hive_false 0
+diff --git a/drivers/staging/media/atomisp/pci/version.h b/drivers/staging/media/atomisp/pci/version.h
+deleted file mode 100644
+index 90688034c491..000000000000
+--- a/drivers/staging/media/atomisp/pci/version.h
++++ /dev/null
+@@ -1,12 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * Support for Intel Camera Imaging ISP subsystem.
+- * Copyright (c) 2015, Intel Corporation.
+- */
+-
+-#ifndef HRT_VERSION_H
+-#define HRT_VERSION_H
+-#define HRT_VERSION_MAJOR 1
+-#define HRT_VERSION_MINOR 4
+-#define HRT_VERSION 1_4
+-#endif
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.56.1
 
