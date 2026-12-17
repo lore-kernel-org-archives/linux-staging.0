@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514458;
-	b=ECKkqO+hGqx4pseN5jYG/t0F5e5xWwN4GVCPLUV8sY0EPoHJKzX2tnDKgdbbVYv3Inbk
-	 QQftRhK3C3Pv3nLTNHr6MZ4txzBNTXtyxCbkuBw520G66yNyljupO4HuyJHcg7+ipDO4F
-	 9EfwTqIX0BUkfQS/4d9YxXI6vKT97bDB/fjEEvOqwDBwwfmvfaVMJjbxDPRMSCkpnHvbN
-	 052dTQ9EDYvPT9xRltCEaDlpTQSF8SrPScdMycqAMk1AJC3PiL+z2y+hwnqyHcHgr962T
-	 +/5ML3+v/xhqvgi8sWcHG998rsdB6FT+7xE4C4V0TaJ1rUAihsRbf6teFgjERdGf6ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514458;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MPIW6xGlQQcHB23ORJqkigAR9gRIiNSNyXeGyU1hxPU=;
-	b=nCX4waq55sBeti2krj6fA09qaEdeJ+wD4t85y7Zf+fs6Ttz/YHM84eQp7lUTZ2zQX5Xc
-	 Y7XY0VRNUHKU4zAZBwefSUHbZ39kLsLXzCOzt3ya+a9DRtD4loIuBMDIk27M1V2Kw88Lx
-	 SG/yTHZ1ZUo3r37jaWoz2inBpyE2VboNCny39P2V6bDJcIlOX7egIhIlJmizPvbUBrbKd
-	 hEerGQ2SllR+UJSzIsQedTqEjcI//j2Uul/oAadBFII83wE/xCYfExEEjlNt82Ep77N/5
-	 Hon7DaCRXSbFfVoXFoQVHqANRlLitszyzXo7fyxNISOjmmp0sfTG3THgdy7l4tXiY+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jqq6tMIm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F4D606A31D;
-	Thu, 17 Dec 2026 13:34:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jqq6tMIm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514457;
-	b=uSrHDke8bi51wMB+RwoaCAtr5e6t7xIkSAk9/9oGTTvVjULh23d69ZamXcHgty5ysuau
-	 36ejcKBfpQCD653d8BveZ9mLAkJmWzYXoosmLf9XtPmKDTZMeQx4pWsPjnpfgxshmKnVN
-	 qYACDT4ftKEVp88McNFG4z9JHsEhGKlDQfhWJ0wFNnnCHm4MFED8p6cuZTLdm04HgXzkd
-	 JIaS7oTU4xxsGX45mhsOowpvQjfZpoJ3oWIksrQGbwLmkPhj7Ioyu5qJVWFss+d24vENt
-	 CyGV3+UA5Js7x2lghmtJqGDmCFGrrcCAKZut5Xk0li+Qrs1U8/j4roszRV5E0bu+ekw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514457;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MPIW6xGlQQcHB23ORJqkigAR9gRIiNSNyXeGyU1hxPU=;
-	b=wSG50vNxt9QEc8vZPvd4ycod9Ptav6jKZXxJ150hGPra1OL8eXUeSnapB8sDUSWW5DcE
-	 wLjgGi/gBbc9+FACp8uDv/d71clxpnJMnoa18Hqir4h7Ekc/qZwo1O8jVpKsj8gtuuTQx
-	 YRky/PM3sM3PAmE/jUV9EwMraJEpbfhRdbrWWVFAFMQpfWd2DL/G/XQSP2WeNThocHKNq
-	 VJOtiOufgLU2l07Mc4rBSjlBTtprLHL89oJDnFRwLaJIcZTbJGTsGw9govCkzfqwm7x4c
-	 Qbm/jTJNzoFBW9lAmNaPCN7IJL0bjejH9282rlY0ZRrn2hTrXM6xt/1Ymj2ERreJBNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514604;
+	b=WYMpbqYrTRJ4clYE63cBGpHkstl00xUauyfLQZYD9VzybOuGijFxPiiYhFU8URw+MnLy
+	 9tLMC5vL3/pvhJA/h9RCTXeR2ZxWkfyYVlIymXNKU4y3U5Mx+L92XpQ6WLIm1D+hgUGh+
+	 +Lq/LZVrRmHhATN66QUWgEEAskQC0E2hy+WnqLJKwbs2YpYQ8mfkAIpSyXHEcG7nPq2YN
+	 QLbkYOl4zSUeChWFiFc8EcxXlKtXhcgJP+3qsOUAO5gUFR0cH8UEx0VQea42g+qUx1tEA
+	 7Z6pK9Zf6FqKejK6TulqwGiC159eKHJgY80Wh1tw3qBPp2kLcvkHhtp3usHuTeMgFzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wF3vkF0xLFqYv73ebVTn8G0ksYc6h6tTygEMMAn8guQ=;
+	b=LBpa+q3RjzU8f3CBwmeLwIwEXGMS813kUe06vnzfnqP/faiiXgWUzSYWWFoqgjVNuMMa
+	 9T9r+uBr/MYajTSudf1NyIaFtwCjjXBQewbdByTTxQDRJdopBDNWnWK09NGJzlwuIisIa
+	 L8yZ7ag1oOrzBrYAC3+wHibVK0SMY8joiKNuWf4SmU4V8xu7SK8mR1FZjGUxyeOho3zlq
+	 XuIxWXJ9LvelNMz5lSVZRYa0Fe037K6uNOhyPnuZSgAKeaI+QyS5RLuTYjx3Dvc8uyN8l
+	 ERRnTxxZgu9G2Yzt+/BeJU5QVgTVlPMfUcWxCGMRAAAoJd1RtgZm6YH9+OrKD3L/rLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j5ibOTTs;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0DC8F1F00936;
-	Thu, 17 Dec 2026 13:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514457;
-	bh=MPIW6xGlQQcHB23ORJqkigAR9gRIiNSNyXeGyU1hxPU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Jqq6tMImYShiwshHeeqdfjAMGCU9TcZqVX0F7/D2VaArzK0kLyGoCG/x1sxjTNjRx
-	 siS6rq8p0/eHglms1as0AhoGWV4KR2GQ1XAXKbG/F0+lNVcAqgh0s8j9B1bDKQ8MKW
-	 N4aOrJD1FfVoWipPqeaEigKVyOLYfP9Mi1lX66I8mdSZVEzU/vxMj5AOWFKks3LAiB
-	 vQSV91ecV60mXUZwWQO7fiCOGr9DzQHXV6rvEJ2bs/icz+AOSX+BukIaQ2SAQQXEK5
-	 gjGwNCJdx9Y0/Mo0ZIBLKhUAVQccYbYYRFVDmmqSTCbsxnTtUBzss9T6Urz0621wFG
-	 b8Zoh2xeeyirQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8418D54CA5;
-	Thu, 17 Dec 2026 13:34:16 +0000 (UTC)
-From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 14:33:57 +0100
-Subject: [PATCH] media: av7110: rename enum av7110_osd_palette_type values
- to UPPER_SNAKE_CASE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F60606A31D
+	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 13:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F60606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j5ibOTTs
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so9974595e9.0
+        for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 05:36:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797514602; x=1798119402; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wF3vkF0xLFqYv73ebVTn8G0ksYc6h6tTygEMMAn8guQ=;
+        b=j5ibOTTsQ9UgGDyA92W0x31fBedIWLbeyVS/7hdmKAMOOx5KfOIehccudBBZGjPCkV
+         L2ojaRtQ/jwOT4mW+Q15aSZRfpNyS9nPQICBI5uYIdX5q1adW2vBPtFWFsGnhzGTaHDU
+         PVuFsfl2ynaLqaK4rm8ffMcoeccp5RLuiLlx1BxKdd0G8JUK8MaXZXx449S70rxNQ1mE
+         6dDIklazt9/d0wmbjEcl0r8SHxFsqvhkoUEo5K/iJfegUU2ZFRVoDFGWf25Q+2yo/3vs
+         I+sfBD9XQUpRyBkjdqn/M7+RjdoLzeaWMuoVsFwmTX8Swbcp2fxuwZhx2Twl0cSvJbvd
+         my4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514602; x=1798119402;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wF3vkF0xLFqYv73ebVTn8G0ksYc6h6tTygEMMAn8guQ=;
+        b=F0/CEuU1ki06iVv7U20TA4JAZsAy64cAHnbS7USLXawx5wZ/of/egF0yt/L+CBzA5B
+         gj7E2da1+GskZxPbc9ENK5Uxe6mFwgwfn4SA4czdJF1806nxT5XgHbed4NVnip8ZeLHS
+         xI6QOhSqwSlH1b4GEjzXVnYk7blJHQ3eOx9L9I00Un5HCbuxWjFncMqnHkQqPzpc2PbU
+         Io2ZkdL8ntUjBncCeET8mi+iqa6aRcC3XUCuwvOEvqfMXNtJhqB69wMo/wSYPxb68XU6
+         MrXGVzc7TwUiDZzsxXZTIMi+BlCBB7BVsGvuD5j5Tk2yyU61ibn941IPiGYWNBq9IMPV
+         8CHg==
+X-Gm-Message-State: AB4q+uHE3VfRAjPRuur/hA0gmeRuCHhuSxUEA/rW+lD71IKKfLjlYvC3
+	/UdeQwDrsTpA9pmat8G9ooIlkPwtGxIo3+myddbIMLwTG0HfJ6ZysMjg
+X-Gm-Gg: AZFdTZclnfR9mLlvCJNzOtTbUT+7GYd+tCB631Lvjv1xoLs+XjC+c39PmTTTWpBEpZS
+	EQSJ0COc3UYEepu8GaUwzw13xq7Kve/7k9v7Mvhr6I4OBcPCR8HV/rbpBBmlfJKFrlaBr+dkT3R
+	OlRt7yKDc7Z+pT+Dnv6xDupBOcTRK9yvHGH2P5tdcKA4b+uGnBJHflTzRQhZ/Ura8aF4RCjLbvc
+	3VSQs5fF3r8GpzA2ippSgUoEjMFoWg4MjOfIeIZ1NOuu+ZjNVoKSXY1ebVqVxJlmWXLzlkZknOo
+	N1RQvnlPs9GYEhy/VwnYfiT43AZVx4l55o61exmCqiDhSue2O8vK/fRbt76kSVaU2V94Kliotik
+	gXqmWFTsYNSo7TBrmq9bqkxvHbPYip3Z1s8YQnpTHC+T9MVMAjZT17yvHQc5cMxdLEPXX+VemPo
+	ns2gy98wzv4mDpOGS1jdZfJcb6dFbdX+72iYY1AxDX4KucccUXKD/OovBSJhtZjxGuALHjuWpNK
+	CYNP+grm4wBeFBS1IpXBOx78zIlyFPqIWQzCi9VXJ0anWJ0EkdDVe31pSGMEtttm6FoCd/p3AkY
+	AyaaDEIOYGCZ+9zArvFDkqYpztRWJYcdphay3eYCKFDrA+xcIftpPUQvLHZo+Nptc8mYCmjij34
+	N+CBKrrnNfD/uoZZG8M15GYqX8jb5HXzMFQxjnYiWSLMj3qS7JhhKaD0=
+X-Received: by 2002:a05:600c:4708:b0:4bd:9148:8525 with SMTP id 5b1f17b1804b1-4bd9e0f3413mr35017295e9.6.1797514602102;
+        Thu, 17 Dec 2026 05:36:42 -0800 (PST)
+Received: from localhost.localdomain ([2a00:102a:5071:aa1a:f452:2063:8cbe:6982])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm187064045e9.4.2026.12.17.05.36.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 05:36:41 -0800 (PST)
+From: Petr Nemecek <petr.nemec11111@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-staging@lists.linux.dev,
+	Petr Nemecek <petr.nemec11111@gmail.com>
+Subject: [PATCH v2] staging: octeon: add interface registration helper
+Date: Thu, 17 Dec 2026 14:36:30 +0100
+Message-ID: <20261217133630.94763-1-petr.nemec11111@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -83,92 +93,113 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kernel-fix-av7110-osd-palette-enum-v1-1-2d84a92cbbd8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMTkI2sC/yXNwQrCMBCE4Vcpe3ahm0Mqvop4WJupRmtasmkRS
- t/dqMcPhn82MuQIo1OzUcYaLU6pQg4N9XdNN3AM1eRa58VJx0/khJGH+GZdO5GWJws864hSwEj
- Li0XhHQY5BvVUQ3NGnf9Ozpe/bbk+0Jdvmfb9A77XSt6GAAAA
-X-Change-ID: 20261217-kernel-fix-av7110-osd-palette-enum-1ae62ef18da6
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
- =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514454; l=2421;
- i=thedirtypanda001@gmail.com; h=from:subject:message-id;
- bh=M049MlOzVX3Z3XwmM5+80fZpOFWySzqPYTuNTkGOlzE=;
- b=befOC4e0N+iD3Lq9E8B60iW8AkHaQuD/QWaMVdrxFkYi26eij8tdTZrs+fSSy5uL95Vd3KD40
- acgIKdgTtlCDbWiI9LSANHldl1vUeMDuXpkYxPnqlWx0F7Y1UDSuTcZ
-X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
- pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
-X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
- with auth_id=1840
-X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-Reply-To: thedirtypanda001@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Jessica Höck <thedirtypanda001@gmail.com>
+- Add a common helper for registering OCTEON network
+- interfaces to avoid duplicating registration logic.
 
-Rename the values of enum av7110_osd_palette_type (NoPalet, Pal1Bit,
-Pal2Bit, Pal4Bit, Pal8Bit) to AV7110_OSD_PAL_* to follow the kernel
-coding style and avoid CamelCase warnings reported by checkpatch.pl.
-
-Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+Signed-off-by: Petr Nemecek <petr.nemec11111@gmail.com>
 ---
- drivers/staging/media/av7110/av7110_hw.c | 11 ++++++++---
- drivers/staging/media/av7110/av7110_hw.h | 10 +++++-----
- 2 files changed, 13 insertions(+), 8 deletions(-)
+ drivers/staging/octeon/ethernet.c | 34 +++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/staging/media/av7110/av7110_hw.c b/drivers/staging/media/av7110/av7110_hw.c
-index b0bd7666d48b..af308fe2fe41 100644
---- a/drivers/staging/media/av7110/av7110_hw.c
-+++ b/drivers/staging/media/av7110/av7110_hw.c
-@@ -769,9 +769,14 @@ static inline int CreateOSDWindow(struct av7110 *av7110, u8 windownr,
- 			     windownr, disptype, width, height);
+diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
+index dea5696a6642..fcaf78e84a20 100644
+--- a/drivers/staging/octeon/ethernet.c
++++ b/drivers/staging/octeon/ethernet.c
+@@ -684,6 +684,15 @@ static void cvm_set_rgmii_delay(struct octeon_ethernet *priv, int iface,
+ 		priv->phy_mode = PHY_INTERFACE_MODE_RGMII;
  }
  
--static enum av7110_osd_palette_type bpp2pal[8] = {
--	Pal1Bit, Pal2Bit, 0, Pal4Bit, 0, 0, 0, Pal8Bit
--};
-+static enum av7110_osd_palette_type bpp2pal[8] = { AV7110_OSD_PAL_1BIT,
-+						   AV7110_OSD_PAL_2BIT,
-+						   0,
-+						   AV7110_OSD_PAL_4BIT,
-+						   0,
-+						   0,
-+						   0,
-+						   AV7110_OSD_PAL_8BIT };
++static int cmv_oct_register_interface(struct net_device *pdevice, char *pname)
++{
++	if (!pdevice || !pname)
++		return -EINVAL;
++
++	strscpy(dev->name, pname, sizeof(dev->name));
++	return 0;
++}
++
+ static int cvm_oct_probe(struct platform_device *pdev)
+ {
+ 	int num_interfaces;
+@@ -800,7 +809,10 @@ static int cvm_oct_probe(struct platform_device *pdev)
+ 			priv->imode = CVMX_HELPER_INTERFACE_MODE_DISABLED;
+ 			priv->port = CVMX_PIP_NUM_INPUT_PORTS;
+ 			priv->queue = -1;
+-			strscpy(dev->name, "pow%d", sizeof(dev->name));
++
++			if (cmv_oct_register_interface(dev, "pow%d") < 0)
++				netdev_err(dev, "Failed to register interface name for device");
++
+ 			for (qos = 0; qos < 16; qos++)
+ 				skb_queue_head_init(&priv->tx_free_list[qos]);
+ 			dev->min_mtu = VLAN_ETH_ZLEN - mtu_overhead;
+@@ -863,6 +875,8 @@ static int cvm_oct_probe(struct platform_device *pdev)
+ 			dev->min_mtu = VLAN_ETH_ZLEN - mtu_overhead;
+ 			dev->max_mtu = OCTEON_MAX_MTU - mtu_overhead;
  
- static osd_raw_window_t bpp2bit[8] = {
- 	OSD_BITMAP1, OSD_BITMAP2, 0, OSD_BITMAP4, 0, 0, 0, OSD_BITMAP8
-diff --git a/drivers/staging/media/av7110/av7110_hw.h b/drivers/staging/media/av7110/av7110_hw.h
-index 3afe474da871..808a2125f3b8 100644
---- a/drivers/staging/media/av7110/av7110_hw.h
-+++ b/drivers/staging/media/av7110/av7110_hw.h
-@@ -30,11 +30,11 @@ enum av7110_type_rec_play_format {
- };
++			char *dev_interfce = NULL;
++
+ 			switch (priv->imode) {
+ 			/* These types don't support ports to IPD/PKO */
+ 			case CVMX_HELPER_INTERFACE_MODE_DISABLED:
+@@ -872,44 +886,48 @@ static int cvm_oct_probe(struct platform_device *pdev)
  
- enum av7110_osd_palette_type {
--	NoPalet =  0,	   /* No palette */
--	Pal1Bit =  2,	   /* 2 colors for 1 Bit Palette    */
--	Pal2Bit =  4,	   /* 4 colors for 2 bit palette    */
--	Pal4Bit =  16,	   /* 16 colors for 4 bit palette   */
--	Pal8Bit =  256	   /* 256 colors for 16 bit palette */
-+	AV7110_OSD_PAL_NONE =  0,	   /* No palette */
-+	AV7110_OSD_PAL_1BIT =  2,	   /* 2 colors for 1 Bit Palette    */
-+	AV7110_OSD_PAL_2BIT =  4,	   /* 4 colors for 2 bit palette    */
-+	AV7110_OSD_PAL_4BIT =  16,	   /* 16 colors for 4 bit palette   */
-+	AV7110_OSD_PAL_8BIT =  256	   /* 256 colors for 16 bit palette */
- };
+ 			case CVMX_HELPER_INTERFACE_MODE_NPI:
+ 				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
+-				strscpy(dev->name, "npi%d", sizeof(dev->name));
++				dev_interfce = "npi%d";
+ 				break;
  
- /* switch defines */
-
----
-base-commit: 75ac49dbd67ae4054bc6e9ec7174b1fa9f0372b2
-change-id: 20261217-kernel-fix-av7110-osd-palette-enum-1ae62ef18da6
-
-Best regards,
---  
-Jessica Höck <thedirtypanda001@gmail.com>
-
+ 			case CVMX_HELPER_INTERFACE_MODE_XAUI:
+ 				dev->netdev_ops = &cvm_oct_xaui_netdev_ops;
+-				strscpy(dev->name, "xaui%d", sizeof(dev->name));
++				dev_interfce = "xaui%d";
+ 				break;
+ 
+ 			case CVMX_HELPER_INTERFACE_MODE_LOOP:
+ 				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
+-				strscpy(dev->name, "loop%d", sizeof(dev->name));
++				dev_interfce = "loop%d";
+ 				break;
+ 
+ 			case CVMX_HELPER_INTERFACE_MODE_SGMII:
+ 				priv->phy_mode = PHY_INTERFACE_MODE_SGMII;
+ 				dev->netdev_ops = &cvm_oct_sgmii_netdev_ops;
+-				strscpy(dev->name, "eth%d", sizeof(dev->name));
++				dev_interfce = "loop%d";
+ 				break;
+ 
+ 			case CVMX_HELPER_INTERFACE_MODE_SPI:
+ 				dev->netdev_ops = &cvm_oct_spi_netdev_ops;
+-				strscpy(dev->name, "spi%d", sizeof(dev->name));
++				dev_interfce = "spi%d";
+ 				break;
+ 
+ 			case CVMX_HELPER_INTERFACE_MODE_GMII:
+ 				priv->phy_mode = PHY_INTERFACE_MODE_GMII;
+ 				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
+-				strscpy(dev->name, "eth%d", sizeof(dev->name));
++				dev_interfce = "eth%d";
+ 				break;
+ 
+ 			case CVMX_HELPER_INTERFACE_MODE_RGMII:
+ 				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
+-				strscpy(dev->name, "eth%d", sizeof(dev->name));
++				dev_interfce = "eth%d";
+ 				cvm_set_rgmii_delay(priv, interface,
+ 						    port_index);
+ 				break;
+ 			}
+ 
++			if (cmv_oct_register_interface(dev, dev_interfce) < 0) {
++				netdev_err(dev, "Failed to register interface name for device\n");
++			}
++
+ 			if (priv->of_node && of_phy_is_fixed_link(priv->of_node)) {
+ 				if (of_phy_register_fixed_link(priv->of_node)) {
+ 					netdev_err(dev, "Failed to register fixed link for interface %d, port %d\n",
+-- 
+2.56.1
 
