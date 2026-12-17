@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495006;
-	b=vfHT/WDh4MUT/90BuWQ4cbr6ibyRkOk/7y6QVVuIAvStgbNbmarK5TaELnD0Z4H0FU6E
-	 pyJ7tuT79Kz7XJaTPouydcqFq+00RqxDJ70O8YvtdZeMWUe65Rb24OP48XEDeT2w423Nr
-	 mqtYCBWz818zaHHDRa0/VyaSccIWDDu8VpebOlgOoN8+pZ+L33obD0rB0JM76hNK0nAEW
-	 pkkpvJtfqU2BcOpAUTSK4+7ZjNc/T2TxvgeSvp/BhT4PEV+MwkijqRy7pBpy5uLfYZljw
-	 oKtahXB9st5SGnPcnMAGtRogIoc4epypIB0KNMH6nj0G23+RLm/Y0P4Zdq1brgl3QRQ==
+	t=1797495009;
+	b=sClJC+6FR6jYH1fwKQVjQShpJQLyruLcm8wXexGUT6MYPA9v5BJHaKjAExUh4CC/h4c1
+	 EPUN0QNVkHm4AE/X2B0p7OfvBM0/8CQHEpqFLbyan/hla/VHBsTDwxGtDjU85g7mo9L6B
+	 KI5dJ8QXD9tqsvf/aYe571woEo1R71CsL7yKCoJpWGGKHBFENBo88L0+8BKwj8mW/Q0Sg
+	 YHZxDNhMhE86YWx5JepY/uzFGnxpk1pfYInUh49w8dwgnypoAFzDCGNBrTbyiIW5PwNNu
+	 pqY22as1vojmKPj/wMK2w+JM1bZrQyhl18zrNJY2OEcs/92n3IzWUPbzhnpWyyzs+gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495009;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oBHK6p3Sn+bTI/6VOEUxpuLVLId+VPiZXBIunZGXS8Q=;
-	b=O2N1cygucx1jm3um93FxJBYWU3S5yzR2yPfRznRNzWb2CmbyPfni+ALn4F3rX6pvR90C
-	 gPkKaRW0uFN+Fs5F/B+v0BtGS3ViXFbUITLtMHieKkkGol0smenTmQLUHvEtXgk2Mz4DA
-	 v4B8FIq90MPyqx/PSh1oM9kSv3H98rXU1ZSyO6FSlF0aR9BTxCyClV5viiPsu+kNR/ToI
-	 +K4w2YG5QFtXaLcBgNpa6CTu6HjE+EWuRydai7+lc0FfVIZUULOqTYeQUougu/C24tGNh
-	 +YzWT0uB3NwVTEHOL8ioDSIv0zmUHN/CqbGipOUYtSOBKeEBgHxiNSjsGougKR9pSBQ==
+	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
+	b=rksd6bZMoqobxFe+30okTrUy+CbK1UWKZoRWHZGWxWe+KApDGn7PubXgsc9V3eh1EcyY
+	 v5IiMlFkhOpa0ueV49E53aPTLJqOipoH+mycdOGc6J+uj6KUxuA1a/TlWj7ZJwpThaiwV
+	 4cbt4Qfg+4FCwPchtCpRyxSC9L9gzgZ8wJgJdofV0VU1F2iK0LsRV4OL3i+lY/DDWhxWB
+	 ijZ0i1d55h111DwdMYZa7+6CAxVkqL5Xr4UzUre9k396Ia0L55Qcw66n5UIC4KH9AT1ho
+	 heqcI/CLGTHmxDitpAII0Sylrrh9g96I9QENrwDsgjzB/LLkG2jmFh9tvqli4msmyWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tVgU8AhF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870D1606A31D
-	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 08:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F240606A31D;
+	Thu, 17 Dec 2026 08:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tVgU8AhF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940A51F00936;
-	Thu, 17 Dec 2026 08:10:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764881F00936;
+	Thu, 17 Dec 2026 08:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797495006;
-	bh=oBHK6p3Sn+bTI/6VOEUxpuLVLId+VPiZXBIunZGXS8Q=;
+	s=korg; t=1797495009;
+	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=tVgU8AhF/fjbMSwHZ9fuASslX1uTRKbOAFOTN9YlUmyow2X1cpVdhsLsSy9r2E+K8
-	 IKXhZW7KSRSj/usyyPmpwygv1M/TDh9QZiwS8JWyiA2NzuasfxglyRUjleW6Sl4ew+
-	 iiiuIN6+ULEOeFHxi3q3md9osM+cezYkCUdqozVU=
-Date: Thu, 17 Dec 2026 09:00:15 +0100
+	b=Xt6eCF2W6WH0Z2khSWDWOlqyKrtKMjTEpl0nWLDo9XkQt8vrMDzpj9qAUZhYnhT6T
+	 vtWRmz0MG6CYK2AMqc3IjRujW3/3ONBgw3bonNUni3c6x7LGw/qeynA1XdTrilLp8w
+	 xmwwh4LsXt4BTvO2vRdlN404GqVp1pmIthfVaxb4=
+Date: Thu, 17 Dec 2026 09:01:21 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Adarsh Chaudhary <adarshchahal5998@gmail.com>
-Cc: linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: axis-fifo: use mutex_lock_interruptible() in
- read/write
-Message-ID: <2026121707-much-numerator-b1e1@gregkh>
-References: <20261209115827.17887-1-adarshchahal5998@gmail.com>
- <2026120953-blasphemy-pouring-30bd@gregkh>
- <CAL=2cVzZRVTLon5AbBVbZDq0nEzXYLrHY-dyPMi_SYxZfeDrKw@mail.gmail.com>
+To: =?utf-8?Q?Rare=C8=99-Mihai?= Vladu <vladurares@gmail.com>
+Cc: linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: octeon: replace printk_ratelimited() with
+ net_ratelimit() helpers
+Message-ID: <2026121707-clique-improper-6755@gregkh>
+References: <20261204160722.3749740-1-vladurares@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -59,39 +57,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL=2cVzZRVTLon5AbBVbZDq0nEzXYLrHY-dyPMi_SYxZfeDrKw@mail.gmail.com>
+In-Reply-To: <20261204160722.3749740-1-vladurares@gmail.com>
 
-On Wed, Dec 09, 2026 at 06:44:22PM +0530, Adarsh Chaudhary wrote:
-> On Wed, Dec 9, 2026 at 6:01 PM Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > On Wed, Dec 09, 2026 at 11:58:27AM +0000, Adarsh Chaudhary wrote:
-> > > Both axis_fifo_read() and axis_fifo_write() hold read_lock or write_lock
-> > > across wait_event_interruptible(). Using uninterruptible mutex_lock()
-> > > prevents concurrent blocking callers from being interrupted by signals
-> > > while waiting to acquire the mutex.
-> > >
-> > > Switch to mutex_lock_interruptible() and return -ERESTARTSYS when
-> > > interrupted.
-> > >
-> > > Signed-off-by: Adarsh Chaudhary <adarshchahal5998@gmail.com>
-> > > ---
-> > >  drivers/staging/axis-fifo/axis-fifo.c | 6 ++++--
-> > >  1 file changed, 4 insertions(+), 2 deletions(-)
-> >
-> > How was this found and tested?
-> >
-> > thanks,
-> >
-> > greg k-h
+On Fri, Dec 04, 2026 at 04:07:22PM +0000, Rareș-Mihai Vladu wrote:
+> The rx, tx and rgmii code use printk_ratelimited() without a log
+> level, so these messages are printed at the default level.
 > 
+> In tx and rgmii a net_device is available, so use netdev_err() and
+> netdev_info() guarded by net_ratelimit(). This also prints the
+> interface name, so the "%s: " prefix with dev->name is dropped. In rx
+> there is no net_device at these points, so use net_warn_ratelimited().
 > 
-> Found by code inspection of axis_fifo_read() and axis_fifo_write(),
-> where mutex_lock() is followed by wait_event_interruptible(), leaving a
-> second concurrent caller uninterruptible while waiting on the mutex.
+> Note that net_ratelimit() uses one shared ratelimit state for
+> networking, instead of a separate state for each call site.
 > 
-> It was compile-tested only (make W=1 drivers/staging/axis-fifo/axis-fifo.o
-> on x86_64) and checked with scripts/checkpatch.pl; I don't have the
-> Xilinx hardware to test at runtime.
+> linux/ratelimit.h is no longer used in these files, so remove it.
+> 
+> Found by grepping the driver for printk_ratelimited(). Compile tested
+> with COMPILE_TEST on x86_64, with W=1 and sparse.
 
-This requires hardware to test, sorry.
+needs to be tested with real hardware please.
