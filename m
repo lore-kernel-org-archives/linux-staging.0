@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538080;
-	b=xgsu0jraP8gnfyQh+MZcA+LTP//cke0WhOu64+1TTnhUD+U0WmKM1rs7DV1F9IUnjIjh
-	 igsgVuGnnNTRZnAPVlWRKXaQQw9I4uBvQJ5uieB8LC18pAnkzIejh+oH1EBln3HW9s7I+
-	 SAtUZPwPYYSlaqiFOOf9NkVbGfdL9qEi788xdo/L0skCy8SR49t2rCm1+vzBVaLKoOKQ1
-	 /Sgx5EWgJ/mjHWt/mhcX47WPBVXDYNMnDYv82FoPRChqTzN/aBCJiPHQpe+6dusDUgGo5
-	 k5fEI44YRO7TQIUGRRCQUPMKGfBjRYc4wbJ/2Ku9XjIIUBDhSRLYdI0iSvnqI6BSWlA==
+	t=1797539705;
+	b=hz5J2kRGCJ36NQk3xekoWUMDQfGl+0XLssoaSLZUOjrTVNi4YTDdImZeTBL9JuqWiNg4
+	 TuKF5M5xkrw07IyzMQYoBxQIGeRqUdq3c87HLMiyY8JWsMedt1QmzSRC9a3F5XZV5PO7h
+	 4YKErS+D5Q97ZPsyDEtBoXwNY/nXKrQz4chj6YRIO3wr+TEwLV/V/D6LzlstwUw8td19L
+	 ea1P0iostc/k44Kauc5XVP+uDB+daPQ0qkZtIzJrd3VGNTpe7ZTwMIPz/+0zJRuc486HV
+	 Vdj0RQO1ixR1jVSEp3ZTAqBu2qX8sNFsjED0sNz9pK0crREK/JxQzlpmKVWE9DQjpLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
-	b=lkv3JbEkZ7ifbJrkZ2z3Myju6brboXAE+36CdMnq2sugiQ6kkKfO1suoae/uMBRZd9pl
-	 6PCY9099cxzYDSUw3g5pmrP1F/RWYd2OgxJlYIhbpV252qpmsMpsNOYrSiKzDYWA/FNUg
-	 d5QYYu7BNkGSPKYEVxX2tWKJVKtU/5XbVGIJyLouPJOtrrj5drzNyjlvyDuKyQ5uYBV8U
-	 a0PD+gEMrf6fDtFOiTtLK+Vz9YGfYQA1Bv/TLSEfcOOK0OBGMtb5d6AIWC4bfTD/na6xm
-	 b2BD11/tIXPr1fwrY1KQr7w55y19UL4t2qJNMwiWLe0mgFjiIzRZuAmVMDQXdPI3lfA==
+	bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
+	b=LN5nnilFwyFah6Vs1u0hfdYJXR8D7NrXXkHjiORlGd6E+chSIJpyaVKnrtGRsmnS4Fkk
+	 dlwK4Nz1ceI8L/spRhxOokUQIaxZeEc929764kqLrYGkOeM4oh2G9uxUvklpCECXrEMSz
+	 xAOSR3XiyfCOeGTxZXY2WMmrBAlY9ZSYwvYz1kG/nGo2945WZGXgNPZhdTTOEnFgg9rKt
+	 UN39hNkaVaim4Zi+WkNYyh6gYfJk3IqLtLkXVjBabsK/L3i+jzvDir6yzjfYX65EpupQH
+	 GV6ChADfPtjTfIMKOc1gj9s8aa2W7r+Pj/fwnauNfxXqWDJXI52L9Cuvq/gj/SNiVuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sffb1xnu;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtXVdLho;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE58606A323
-	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 20:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE58606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C21B606A31D
+	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 20:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C21B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sffb1xnu
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so683477f8f.2
-        for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 12:07:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtXVdLho
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso10883915e9.0
+        for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 12:35:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797538078; x=1798142878; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797539704; x=1798144504; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
-        b=Sffb1xnuIeelva0IvMMRki9k/yCAPMm9JChBbaFVXbau36ZJLZzOhnTJbEwNIPk8PI
-         UgRXymAjIO7vO21/lioFbJfa8Cq+/DBNukWvs7rHQS8AdL02Lg39SJGXy8Bo/wR/6L/9
-         cA9tdic0oIj4XEaYObaA8fUozVIXBgrNVR/YlFXnfMfu5eZ2E/LdJBhi1NrbjHc0CeCE
-         1ZPfgdzxXVa4LtV7D4qgaMCwHaGLpyrkIbjkuqp7ywNpwBXsz2DWFJLcDWKEwmicCwpH
-         p8OpIrfNtgkl4JrG4pwnfXlLoLIHW88/s61rcpzOZzqP8cIR8AnLf7hJyO1hYj2sVL33
-         7WEA==
+        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
+        b=jtXVdLho3fng22uBhF803fiKglojDtD1L5bFG3La56BfmWmA5DrpjkqrqdBI39JVEK
+         cGN+R0qdHyLROpotQxu8AFpEGuKaxK21RsVIyLWpH/MHH/qfJTujNczaRmEMcmOAFO9O
+         BXTg51gdarXkEn24ThAbZGRS5MQdwfMQd0zSpG/rEHQH81iAODGnx7hcscfuwkCy9RLa
+         5xsSkqCoi9xw/ffJRN+SVnnjh3LdyRd3iwjhyGzgYwohrXydNmBmdporo3P4ZxUmdB7n
+         iTZpyXgnHl02syaOGEm2BYuq9idrJloiWywQI4npMZYhiO3GRq9tIa8eeA0l/EVaHKuM
+         5UUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797538078; x=1798142878;
+        d=1e100.net; s=20260707; t=1797539704; x=1798144504;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
-        b=CXLMWezSTZWyxxTukg4h0kEzHO0q4NucszF8f8d69yUlKT2fwysEASrXy/2c7t0v2K
-         RlV3fespWdBn9FFX8Fm/6iJxNiJzl2kLXxXoUeAD/0yfByWrMtELMjEx38hzJcFYkPOm
-         TvDtwx/fCe+pm+1bCDhC85HRnrZ8ahzJUGtcqAhR4mcmTqF/7udEHNO/UNN1cmOwx8nw
-         iSSjfoL2AZVq417CjuUntQbPwyMLYQGY+8zkR+YaRbY1ShQuDfJTYvi837xpHm0zegoR
-         Jz2xxmYTG/hTUIpem6f5/B/Ahbt5H6SLaeaInyobirpuecDfo2N/qj1mtUo/uDm+SkW3
-         bmzg==
-X-Forwarded-Encrypted: i=1; AL+hErHi4F90AMPZ4XHo4EWljCxsigf9LZwC3Ulw1yEHjHjEtDZ9yRMeN2Bp1eOmE2YNe7Ol6cLxAzevDoIp9W98@lists.linux.dev
-X-Gm-Message-State: AB4q+uGvXaWHkcKhFF46F+dePnhqMGrZcmEVwzCHhFie3UhNLSnjmNJD
-	UT17jTFhX5LN1I4wKHEaBfB72qNtMpGW0i83hG46MZvAtdj7EDFVDuVO
-X-Gm-Gg: AZFdTZeZKfJKi8qZ6PERqvLAr1dzxoBhfD1YBZ88RtfJdHSn6fQbcKJ9zM+x0uZWKz9
-	oCTjvClreGoYT3F3FRtSYoVKWjwoSA3nfb6NAU1D5thLx8ouJaZgCpJXFvout4AXzfmRwUvC3JN
-	/oSCObYn0I5mblfiT5KHssSNm8Z69K4vZHHjzmea4aUOHIZfFPWGNKLUJsSfpocRenIQVIUH2kf
-	zp1zCN5RDcJFTJ/TerAW4tXwlxg8n+RTQ8zJw4Tp3/zvXAhd4NyDRqB3ZXaC3fNMMxnDJlTPVo9
-	JmJjT2lF/uwaNSgjvJCcZ1qLkEgNMv2S5VQy6bDB3QvLmoiI9WCGQ9pzbgquApw49CUCAwrv+Nw
-	i66st2eD4JpZIuFt0huJeHfIwIWJtO54cvTpCPaNc8nF2hUKNab3gfN9qqkNjURXDFj3t/gqDLg
-	3KfhNflftBkCtWeu1r5KZb4lTcGNubVJwXvLBju9cUYgQfGaPx4bBXhgJh6drUmuMMtzY/9fkB5
-	wf+7EHcQrf+51OmVHFZAppELJdO8ODuAnHwJeDrYIRXYx7M3iR3eF7kpiIsoHdQoKeenqaHKoVz
-	lYhLWqaK+w4a58unDnwUCZWb4ozF1OYplFKN3nFUNL6G0VgRjOjonroUTHPiXZ/4FHc=
-X-Received: by 2002:a05:6000:40c8:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4ec1f1aa4bfmr5846352f8f.34.1797538077912;
-        Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+        bh=EWltVGc39HYDrMJT4lfOJ+1bSz2EDeHn7IrTuXhxuoA=;
+        b=WJLQz98GLZ6qVlaHNrQsStaNOli1/O7ZNoX93wLnNZ73SxyAjq4urIjRvy5E69FRhl
+         sDsEfPRTxoTYHiXDIqLZsM8B2hL57nxPzBDAYEEUI/0kf0w8jLoGJ7lbqBQfkQOML1Zp
+         K75Fi7jKmUVcaNW9GhB7l71++IWYsVbrd3R5RJP+8HgkxMY+9B33m/iS5iJdNBi7vTWM
+         7wXRABmpT2GGS0EHaBSv3HqlWWTNKJQY0Dz0mgY2NC3Pj2ImWS67QTZMPuhRb2MCRRrA
+         mrb/qIPxRdTzIOFdTN4Ye46jRnneLzifmeCOX6TVm7mv00fo6uYbTKFh5DHI91i93NxC
+         pOyQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJQ1k+9IbaVQ2kuhKOiJi6QVuKj3XSpn1++ZsfOaLIjrCBZ2pGBKmPzqMvAV1Z2PlvPsRtU4rAenSoRXlI@lists.linux.dev
+X-Gm-Message-State: AB4q+uHvGIG1Vaw7NSx31mAQlS6MIRMWmkGMoHl1ESC2x2XT5woDueOo
+	6n0L1mBYz0RrXCtyoQRFky+s9VLwtwwmpE3FAQFea80KSeSNBbFd2GKg
+X-Gm-Gg: AZFdTZd9gtVsAaImWj+Q3VaL8L+WYUwN63GUph88AZSdp/G2y0x1VSaF20YMv31eXZ8
+	csM6eVJRSM2Uwww/TPfFmdPV5mExm27h4lTkBj/VgkAwjHQJib6zkhD/lhyd0iTLZBIY0s7FJBc
+	F8fiXNq+uj2skeoV/JY7ybpbBxVOEC8TXsDYdHbVPh2OEkhEDDzMpljtmrehBCMuelEUzGGgfC5
+	6YdAt31dWnHqoEx1vNupVk7dltua6hMFLlfE7Sdl3rs2MXW+voqGlIgwgSOm3YHTJakGzBjn4Sg
+	aStHCY5lWeE4AnuUccV5KaluA3RwYlBy1Mn4YY92qvxWutpI0zgabo1Gs+s3vbFfJ6+5zIuBYP3
+	2kQ1b1BXO4raqSOa040aHtKy/vmyDvBV3LaoAbqX0qarsI4c1AV0Y0tVD9dvNmZxtGdvIWFA3rE
+	YaIJYlKNM30p79eKFsGV9QyuD2zPbN9fBOuD0wUGnR1Ds/wJOosS49TJlWozDfo8uAK6RujUF3y
+	NDcRecv7xAix6XryRxjrDBZvQsqY46vCSmDmd625PAnxslCEMNnox/EhAvCLQAbXA14UhEOc9N3
+	8taB7s7lJ0RonQqfEfTUIEcW4zJneGBFg1V9t6aKiw0tJgHzYU/CkG72ADeEr0GvX3A=
+X-Received: by 2002:a05:600c:3f07:b0:4bd:9166:4634 with SMTP id 5b1f17b1804b1-4bd9e0bf808mr53672725e9.18.1797539703618;
+        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
 Received: from Matej-PC (Cust-249-48.Ada-Net.cz. [95.140.249.48])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7a7sm15060544f8f.17.2026.12.17.12.07.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm336659785e9.15.2026.12.17.12.35.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+        Thu, 17 Dec 2026 12:35:03 -0800 (PST)
 From: =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -86,9 +86,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
-Subject: [PATCH] staging: fbtft: remove excess gpios kernel-doc description
-Date: Thu, 17 Dec 2026 21:07:15 +0100
-Message-ID: <20261217200715.71375-1-matej.pacl@gmail.com>
+Subject: [PATCH] staging: fbtft: fb_ra8875: return -EINVAL instead of -1
+Date: Thu, 17 Dec 2026 21:34:38 +0100
+Message-ID: <20261217203438.79842-1-matej.pacl@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -102,29 +102,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-struct fbtft_platform_data no longer has a gpios member, which causes a
-kernel-doc warning about an excess struct member description.
+write_spi() and init_display() currently return -1 on error, which
+corresponds to -EPERM. Return -EINVAL instead to match standard kernel
+error-reporting conventions and other fbtft drivers.
 
-Remove the stale @gpios entry from the struct fbtft_platform_data
-kernel-doc comment.
+Also include <linux/errno.h> explicitly for EINVAL.
 
 Signed-off-by: Matěj Pácl <matej.pacl@gmail.com>
 ---
- drivers/staging/fbtft/fbtft.h | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/staging/fbtft/fb_ra8875.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
-index 9a9c68b70..55878231e 100644
---- a/drivers/staging/fbtft/fbtft.h
-+++ b/drivers/staging/fbtft/fbtft.h
-@@ -122,7 +122,6 @@ struct fbtft_display {
- /**
-  * struct fbtft_platform_data - Passes display specific data to the driver
-  * @display: Display properties
-- * @gpios: Pointer to an array of pinname to gpio mappings
-  * @rotate: Display rotation angle
-  * @bgr: LCD Controller BGR bit
-  * @fps: Frames per second (this will go away, use @fps in @fbtft_display)
+diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
+index 0ab1de664..04b3ba620 100644
+--- a/drivers/staging/fbtft/fb_ra8875.c
++++ b/drivers/staging/fbtft/fb_ra8875.c
+@@ -6,6 +6,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/kernel.h>
++#include <linux/errno.h>
+ #include <linux/init.h>
+ #include <linux/delay.h>
+ 
+@@ -29,7 +30,7 @@ static int write_spi(struct fbtft_par *par, void *buf, size_t len)
+ 	if (!par->spi) {
+ 		dev_err(par->info->device,
+ 			"%s: par->spi is unexpectedly NULL\n", __func__);
+-		return -1;
++		return -EINVAL;
+ 	}
+ 
+ 	spi_message_init(&m);
+@@ -144,7 +145,7 @@ static int init_display(struct fbtft_par *par)
+ 		write_reg(par, 0x1F, 0x01);
+ 	} else {
+ 		dev_err(par->info->device, "display size is not supported!!");
+-		return -1;
++		return -EINVAL;
+ 	}
+ 
+ 	/* PWM clock */
 -- 
 2.56.1
 
