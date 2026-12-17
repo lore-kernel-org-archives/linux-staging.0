@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495009;
-	b=sClJC+6FR6jYH1fwKQVjQShpJQLyruLcm8wXexGUT6MYPA9v5BJHaKjAExUh4CC/h4c1
-	 EPUN0QNVkHm4AE/X2B0p7OfvBM0/8CQHEpqFLbyan/hla/VHBsTDwxGtDjU85g7mo9L6B
-	 KI5dJ8QXD9tqsvf/aYe571woEo1R71CsL7yKCoJpWGGKHBFENBo88L0+8BKwj8mW/Q0Sg
-	 YHZxDNhMhE86YWx5JepY/uzFGnxpk1pfYInUh49w8dwgnypoAFzDCGNBrTbyiIW5PwNNu
-	 pqY22as1vojmKPj/wMK2w+JM1bZrQyhl18zrNJY2OEcs/92n3IzWUPbzhnpWyyzs+gQ==
+	t=1797495012;
+	b=0y75P3LOhVGL1DhuXeUR7P5oYQw+igEm2NkbwZHnMpAp4J4A8+t8x3uGRmOG+q99BC8R
+	 z6dzLt4/Vh+wOaN7RKDaHV0kHjYha9U+rrgppVG0nAGY+K0YByP4owz+lZ/FdFONJnVNS
+	 jURB8elhcwtTIvridpcfykPzo2b9r8IOKmKX+u1PKaWx2rmayfCS6jWhg+Hfbxclyzg90
+	 5rgGFvegApCuBy1jevwgcKMl1CvmZDni0BDS9UrxWjwyb1qr7/ThSKyOa1sy1uV4jhlw+
+	 TeAi7b3TgPealPD8OGTkP0Tits/4hy77TmxbYOaE5Q6OlUIE+lNKjnwOXNNP2Y/eaTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495012;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
-	b=rksd6bZMoqobxFe+30okTrUy+CbK1UWKZoRWHZGWxWe+KApDGn7PubXgsc9V3eh1EcyY
-	 v5IiMlFkhOpa0ueV49E53aPTLJqOipoH+mycdOGc6J+uj6KUxuA1a/TlWj7ZJwpThaiwV
-	 4cbt4Qfg+4FCwPchtCpRyxSC9L9gzgZ8wJgJdofV0VU1F2iK0LsRV4OL3i+lY/DDWhxWB
-	 ijZ0i1d55h111DwdMYZa7+6CAxVkqL5Xr4UzUre9k396Ia0L55Qcw66n5UIC4KH9AT1ho
-	 heqcI/CLGTHmxDitpAII0Sylrrh9g96I9QENrwDsgjzB/LLkG2jmFh9tvqli4msmyWQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u1fH3O6aDIQT41w2NCG8fq8LEO/qNKoli7su876OXvU=;
+	b=E5c2zJhm0XlTiFRPcR2f91f+tvEyswx4xU/30ICIfcHolXpz7Je60CIPhMWomiyZugBC
+	 2zf/cvZn2x+FmhCFLTSN/3IIRx03t6cEnMdL0A8gA7rRb1H8moz5pUjHcFmIXNwH7eKyj
+	 P/8U4jnEjoS9tzclyBSwvXFj6DbIY/ir5yHgh+kdBDp78vgWtV4Ma4d6kU/w4nRaw9QD4
+	 ZSX3Icm99+RcQfkQnWlDDvG6b1uubcSanMBHMSPM2xPy6GPnLWboc32wE3mYigxoBEY+R
+	 TWOqhXRbsSoTqgPvT7/8WdLuPXvZZcw+alKmQRy+3v4/JY2XDvl6lIyiIYkGgjkhM9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YM2E7y4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F240606A31D;
-	Thu, 17 Dec 2026 08:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474E2606A31D
+	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 08:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt6eCF2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764881F00936;
-	Thu, 17 Dec 2026 08:10:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YM2E7y4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E8A1F01566;
+	Thu, 17 Dec 2026 08:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797495009;
-	bh=Re2dgkzHEB4juOKhGenml9rvRltjoGwmP1qmD0vyVdM=;
+	s=korg; t=1797495011;
+	bh=u1fH3O6aDIQT41w2NCG8fq8LEO/qNKoli7su876OXvU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xt6eCF2W6WH0Z2khSWDWOlqyKrtKMjTEpl0nWLDo9XkQt8vrMDzpj9qAUZhYnhT6T
-	 vtWRmz0MG6CYK2AMqc3IjRujW3/3ONBgw3bonNUni3c6x7LGw/qeynA1XdTrilLp8w
-	 xmwwh4LsXt4BTvO2vRdlN404GqVp1pmIthfVaxb4=
-Date: Thu, 17 Dec 2026 09:01:21 +0100
+	b=2YM2E7y4H6T52POlJbz27G3KRV/b3BrPkEUahX6CTITtUnv6TKrdBUDalTpGbXd8U
+	 pULx3Jghc+CwVN34M3xD6Clz6m5kvXTdUFca7s47JhYzA9syjiRS+NmpOzTVX2i5+B
+	 OT37aIKpkQKtfjsVDU3EvzyFUEg94Q4PqfeJUXBU=
+Date: Thu, 17 Dec 2026 09:02:14 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: =?utf-8?Q?Rare=C8=99-Mihai?= Vladu <vladurares@gmail.com>
-Cc: linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] staging: octeon: replace printk_ratelimited() with
- net_ratelimit() helpers
-Message-ID: <2026121707-clique-improper-6755@gregkh>
-References: <20261204160722.3749740-1-vladurares@gmail.com>
+To: aleksandarovcharovcorpo@gmail.com
+Cc: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+	Christian Gromm <christian.gromm@microchip.com>,
+	linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: most: video: add comments for lock definitions
+Message-ID: <2026121758-rebuff-enrich-c0a2@gregkh>
+References: <20261206-staging-cleanup-v1-1-2461396736b2@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -54,26 +54,22 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204160722.3749740-1-vladurares@gmail.com>
+In-Reply-To: <20261206-staging-cleanup-v1-1-2461396736b2@gmail.com>
 
-On Fri, Dec 04, 2026 at 04:07:22PM +0000, Rareș-Mihai Vladu wrote:
-> The rx, tx and rgmii code use printk_ratelimited() without a log
-> level, so these messages are printed at the default level.
+On Sun, Dec 06, 2026 at 10:43:22PM +0200, Aleksandar Ovcharov via B4 Relay wrote:
+> From: Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
 > 
-> In tx and rgmii a net_device is available, so use netdev_err() and
-> netdev_info() guarded by net_ratelimit(). This also prints the
-> interface name, so the "%s: " prefix with dev->name is dropped. In rx
-> there is no net_device at these points, so use net_warn_ratelimited().
+> Document what the spinlock and the mutex in struct most_video_dev
+> protect, as reported by checkpatch.pl --strict. No functional change.
 > 
-> Note that net_ratelimit() uses one shared ratelimit state for
-> networking, instead of a separate state for each call site.
-> 
-> linux/ratelimit.h is no longer used in these files, so remove it.
-> 
-> Found by grepping the driver for printk_ratelimited(). Compile tested
-> with COMPILE_TEST on x86_64, with W=1 and sparse.
+> Signed-off-by: Aleksandar Ovcharov <aleksandarovcharovcorpo@gmail.com>
+> ---
+> Add comments describing what list_lock and lock protect in
+> struct most_video_dev, as flagged by checkpatch.pl --strict.
+> No functional change. Build-tested only (W=1, x86_64 defconfig
+> with MOST_VIDEO enabled), no hardware available.
 
-needs to be tested with real hardware please.
+See the archives for why this type of change needs more than just this.
+
