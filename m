@@ -1,48 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526494;
-	b=rHlZ76WL0Qiy4pSbenW2fpSKeNIIfGojxc+RtJqURiN+vIoYNWpdDxfIKaUbCAi0qCmz
-	 CRHQWjjtItu1sTKtTUbKATx0rzOsl4+c3yFh6kjHMAfdLBxGom8Y9JjaQy3z8J6W60p+F
-	 6Kruw2Ohabb02bK7eZiktkuCM9ixrHHFvfUTqSUuB9ON4b21min1WoPeg3bZxi6P8ZYNW
-	 +b2Gm/nkVpVV1lDz0X9AktMx297N0ov7k2ayy48zArqwYk0dIczBrtFwGj+0celn5eDWX
-	 IZVn/zUG4uZfg+e4NfEGx3o5whtBHinu1WwBZpzE6mqHNJ+9EqcfBE1a55O2qT4Wn+w==
+	t=1797538080;
+	b=xgsu0jraP8gnfyQh+MZcA+LTP//cke0WhOu64+1TTnhUD+U0WmKM1rs7DV1F9IUnjIjh
+	 igsgVuGnnNTRZnAPVlWRKXaQQw9I4uBvQJ5uieB8LC18pAnkzIejh+oH1EBln3HW9s7I+
+	 SAtUZPwPYYSlaqiFOOf9NkVbGfdL9qEi788xdo/L0skCy8SR49t2rCm1+vzBVaLKoOKQ1
+	 /Sgx5EWgJ/mjHWt/mhcX47WPBVXDYNMnDYv82FoPRChqTzN/aBCJiPHQpe+6dusDUgGo5
+	 k5fEI44YRO7TQIUGRRCQUPMKGfBjRYc4wbJ/2Ku9XjIIUBDhSRLYdI0iSvnqI6BSWlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526494;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VTjl/t/n6dU5T+nEBRiCEY2QWu4/2G5MWFIUb+IqMwI=;
-	b=E8FaSMON/xS8yOoKRFh9hs0pE0hPd9pF3jelW1AAkuplS8QhGiiL0+BFXS42C8YIUyeu
-	 f2Z+sL1Df+7Gsfk4QBOREj4mhbkqUhPPgS+LX/6O5obHKsYdDdeDf8nmRJu96aaDpJTwq
-	 bednD0J/91JI5JkT01OFCRKwECRtZzDSEntEs+3ujWME5kk9xkIwRlJGi7OFK637Miu5a
-	 Sz3Yj0JmF4i4AF3qAjyqOsfb2tha65RJ76J538eZl1TreOfnofR1eXkU0G5nZgfyWq6pe
-	 W5tIH9Dij66QIatAo/Dj7VxowgUfUK5Mzr0NQvppx0WRDJAf831q6/NvTJunStyFyjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
+	b=lkv3JbEkZ7ifbJrkZ2z3Myju6brboXAE+36CdMnq2sugiQ6kkKfO1suoae/uMBRZd9pl
+	 6PCY9099cxzYDSUw3g5pmrP1F/RWYd2OgxJlYIhbpV252qpmsMpsNOYrSiKzDYWA/FNUg
+	 d5QYYu7BNkGSPKYEVxX2tWKJVKtU/5XbVGIJyLouPJOtrrj5drzNyjlvyDuKyQ5uYBV8U
+	 a0PD+gEMrf6fDtFOiTtLK+Vz9YGfYQA1Bv/TLSEfcOOK0OBGMtb5d6AIWC4bfTD/na6xm
+	 b2BD11/tIXPr1fwrY1KQr7w55y19UL4t2qJNMwiWLe0mgFjiIzRZuAmVMDQXdPI3lfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6UtpSTE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sffb1xnu;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90508606A32E
-	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 16:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE58606A323
+	for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 20:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCE58606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6UtpSTE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80A3B1F000D9;
-	Thu, 17 Dec 2026 16:54:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797526494;
-	bh=VTjl/t/n6dU5T+nEBRiCEY2QWu4/2G5MWFIUb+IqMwI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X6UtpSTEsbXihmBB/tz5jss3NOebhP6uPOUnga8cWwP+rHIRXlgYn7sq+S3irXfBH
-	 kOl0yXMrnrN9Gjo78IQt/tM/dsOvjBg0estokY2zQ64msa8B9Gnp8VnVCPYzY6kMPz
-	 CzON2GNzFl/1b2Vt6t2rfw+J4qT/WZqoKydiOdVw=
-Date: Thu, 17 Dec 2026 17:52:29 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Petr Nemecek <petr.nemec11111@gmail.com>
-Cc: linux-staging@lists.linux.dev
-Subject: Re: [PATCH v4] staging: octeon: remove duplicate function "strscpy"
-Message-ID: <2026121716-facebook-eldest-40d6@gregkh>
-References: <20261217164503.53191-1-petr.nemec11111@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sffb1xnu
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so683477f8f.2
+        for <linux-staging@lists.linux.dev>; Thu, 17 Dec 2026 12:07:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797538078; x=1798142878; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
+        b=Sffb1xnuIeelva0IvMMRki9k/yCAPMm9JChBbaFVXbau36ZJLZzOhnTJbEwNIPk8PI
+         UgRXymAjIO7vO21/lioFbJfa8Cq+/DBNukWvs7rHQS8AdL02Lg39SJGXy8Bo/wR/6L/9
+         cA9tdic0oIj4XEaYObaA8fUozVIXBgrNVR/YlFXnfMfu5eZ2E/LdJBhi1NrbjHc0CeCE
+         1ZPfgdzxXVa4LtV7D4qgaMCwHaGLpyrkIbjkuqp7ywNpwBXsz2DWFJLcDWKEwmicCwpH
+         p8OpIrfNtgkl4JrG4pwnfXlLoLIHW88/s61rcpzOZzqP8cIR8AnLf7hJyO1hYj2sVL33
+         7WEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797538078; x=1798142878;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3rXtuD7UBP7jgbpktM1pHCYu/ZcdwKzAhVJ6T4bdCY4=;
+        b=CXLMWezSTZWyxxTukg4h0kEzHO0q4NucszF8f8d69yUlKT2fwysEASrXy/2c7t0v2K
+         RlV3fespWdBn9FFX8Fm/6iJxNiJzl2kLXxXoUeAD/0yfByWrMtELMjEx38hzJcFYkPOm
+         TvDtwx/fCe+pm+1bCDhC85HRnrZ8ahzJUGtcqAhR4mcmTqF/7udEHNO/UNN1cmOwx8nw
+         iSSjfoL2AZVq417CjuUntQbPwyMLYQGY+8zkR+YaRbY1ShQuDfJTYvi837xpHm0zegoR
+         Jz2xxmYTG/hTUIpem6f5/B/Ahbt5H6SLaeaInyobirpuecDfo2N/qj1mtUo/uDm+SkW3
+         bmzg==
+X-Forwarded-Encrypted: i=1; AL+hErHi4F90AMPZ4XHo4EWljCxsigf9LZwC3Ulw1yEHjHjEtDZ9yRMeN2Bp1eOmE2YNe7Ol6cLxAzevDoIp9W98@lists.linux.dev
+X-Gm-Message-State: AB4q+uGvXaWHkcKhFF46F+dePnhqMGrZcmEVwzCHhFie3UhNLSnjmNJD
+	UT17jTFhX5LN1I4wKHEaBfB72qNtMpGW0i83hG46MZvAtdj7EDFVDuVO
+X-Gm-Gg: AZFdTZeZKfJKi8qZ6PERqvLAr1dzxoBhfD1YBZ88RtfJdHSn6fQbcKJ9zM+x0uZWKz9
+	oCTjvClreGoYT3F3FRtSYoVKWjwoSA3nfb6NAU1D5thLx8ouJaZgCpJXFvout4AXzfmRwUvC3JN
+	/oSCObYn0I5mblfiT5KHssSNm8Z69K4vZHHjzmea4aUOHIZfFPWGNKLUJsSfpocRenIQVIUH2kf
+	zp1zCN5RDcJFTJ/TerAW4tXwlxg8n+RTQ8zJw4Tp3/zvXAhd4NyDRqB3ZXaC3fNMMxnDJlTPVo9
+	JmJjT2lF/uwaNSgjvJCcZ1qLkEgNMv2S5VQy6bDB3QvLmoiI9WCGQ9pzbgquApw49CUCAwrv+Nw
+	i66st2eD4JpZIuFt0huJeHfIwIWJtO54cvTpCPaNc8nF2hUKNab3gfN9qqkNjURXDFj3t/gqDLg
+	3KfhNflftBkCtWeu1r5KZb4lTcGNubVJwXvLBju9cUYgQfGaPx4bBXhgJh6drUmuMMtzY/9fkB5
+	wf+7EHcQrf+51OmVHFZAppELJdO8ODuAnHwJeDrYIRXYx7M3iR3eF7kpiIsoHdQoKeenqaHKoVz
+	lYhLWqaK+w4a58unDnwUCZWb4ozF1OYplFKN3nFUNL6G0VgRjOjonroUTHPiXZ/4FHc=
+X-Received: by 2002:a05:6000:40c8:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4ec1f1aa4bfmr5846352f8f.34.1797538077912;
+        Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+Received: from Matej-PC (Cust-249-48.Ada-Net.cz. [95.140.249.48])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7a7sm15060544f8f.17.2026.12.17.12.07.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 12:07:57 -0800 (PST)
+From: =?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Mat=C4=9Bj=20P=C3=A1cl?= <matej.pacl@gmail.com>
+Subject: [PATCH] staging: fbtft: remove excess gpios kernel-doc description
+Date: Thu, 17 Dec 2026 21:07:15 +0100
+Message-ID: <20261217200715.71375-1-matej.pacl@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -52,113 +99,32 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217164503.53191-1-petr.nemec11111@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:45:03PM +0100, Petr Nemecek wrote:
-> - Remove duplicated function "strscpy"
-> - Create array of char with length 16 and set interface name by switch case
->   and then execute "strscpy" function
-> 
-> Signed-off-by: Petr Nemecek <petr.nemec11111@gmail.com>
-> ---
->  drivers/staging/octeon/ethernet.c | 16 +++++++++-------
->  1 file changed, 9 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/staging/octeon/ethernet.c b/drivers/staging/octeon/ethernet.c
-> index dea5696a6642..96c19d8524b1 100644
-> --- a/drivers/staging/octeon/ethernet.c
-> +++ b/drivers/staging/octeon/ethernet.c
-> @@ -863,6 +863,7 @@ static int cvm_oct_probe(struct platform_device *pdev)
->  			dev->min_mtu = VLAN_ETH_ZLEN - mtu_overhead;
->  			dev->max_mtu = OCTEON_MAX_MTU - mtu_overhead;
->  
-> +			char dev_interface[IFNAMSIZ] = {0};
->  			switch (priv->imode) {
->  			/* These types don't support ports to IPD/PKO */
->  			case CVMX_HELPER_INTERFACE_MODE_DISABLED:
-> @@ -872,43 +873,44 @@ static int cvm_oct_probe(struct platform_device *pdev)
->  
->  			case CVMX_HELPER_INTERFACE_MODE_NPI:
->  				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
-> -				strscpy(dev->name, "npi%d", sizeof(dev->name));
-> +				dev_interface = "npi%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_XAUI:
->  				dev->netdev_ops = &cvm_oct_xaui_netdev_ops;
-> -				strscpy(dev->name, "xaui%d", sizeof(dev->name));
-> +				dev_interface = "xaui%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_LOOP:
->  				dev->netdev_ops = &cvm_oct_npi_netdev_ops;
-> -				strscpy(dev->name, "loop%d", sizeof(dev->name));
-> +				dev_interface = "loop%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_SGMII:
->  				priv->phy_mode = PHY_INTERFACE_MODE_SGMII;
->  				dev->netdev_ops = &cvm_oct_sgmii_netdev_ops;
-> -				strscpy(dev->name, "eth%d", sizeof(dev->name));
-> +				dev_interface = "loop%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_SPI:
->  				dev->netdev_ops = &cvm_oct_spi_netdev_ops;
-> -				strscpy(dev->name, "spi%d", sizeof(dev->name));
-> +				dev_interface = "spi%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_GMII:
->  				priv->phy_mode = PHY_INTERFACE_MODE_GMII;
->  				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
-> -				strscpy(dev->name, "eth%d", sizeof(dev->name));
-> +				dev_interface = "eth%d";
->  				break;
->  
->  			case CVMX_HELPER_INTERFACE_MODE_RGMII:
->  				dev->netdev_ops = &cvm_oct_rgmii_netdev_ops;
-> -				strscpy(dev->name, "eth%d", sizeof(dev->name));
-> +				dev_interface = "eth%d";
->  				cvm_set_rgmii_delay(priv, interface,
->  						    port_index);
->  				break;
->  			}
-> +			strscpy(dev->name, dev_interface, sizeof(dev->name));
->  
->  			if (priv->of_node && of_phy_is_fixed_link(priv->of_node)) {
->  				if (of_phy_register_fixed_link(priv->of_node)) {
-> -- 
-> 2.56.1
-> 
-> 
+struct fbtft_platform_data no longer has a gpios member, which causes a
+kernel-doc warning about an excess struct member description.
 
-Hi,
+Remove the stale @gpios entry from the struct fbtft_platform_data
+kernel-doc comment.
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+Signed-off-by: Matěj Pácl <matej.pacl@gmail.com>
+---
+ drivers/staging/fbtft/fbtft.h | 1 -
+ 1 file changed, 1 deletion(-)
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+diff --git a/drivers/staging/fbtft/fbtft.h b/drivers/staging/fbtft/fbtft.h
+index 9a9c68b70..55878231e 100644
+--- a/drivers/staging/fbtft/fbtft.h
++++ b/drivers/staging/fbtft/fbtft.h
+@@ -122,7 +122,6 @@ struct fbtft_display {
+ /**
+  * struct fbtft_platform_data - Passes display specific data to the driver
+  * @display: Display properties
+- * @gpios: Pointer to an array of pinname to gpio mappings
+  * @rotate: Display rotation angle
+  * @bgr: LCD Controller BGR bit
+  * @fps: Frames per second (this will go away, use @fps in @fbtft_display)
+-- 
+2.56.1
 
-- This looks like a new version of a previously submitted patch, but you
-  did not list below the --- line any changes from the previous version.
-  Please read the section entitled "The canonical patch format" in the
-  kernel file, Documentation/process/submitting-patches.rst for what
-  needs to be done here to properly describe this.
-
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
