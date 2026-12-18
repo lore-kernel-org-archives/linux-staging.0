@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587231;
-	b=Laj3MejDPQHFhkQx7mtcaBwJsqAVEwN1aUGopwuELyu1PjV1I8Xg1B/e1ytldIhWHsnW
-	 2H1Kh2HibF38k3OQy9ybe2OBdCg+KyQVYwu41xcHveESUxJ27H/7EtROQZ3s0YKZJTZgv
-	 3SXM7MfndNHJSRhSDX1g7RGkio3E5ndv27UARJrNcVwan1i59UUt8iNJ7JBXUH/a/Fgp8
-	 sNMgHPfZ+6hRjJEHhAtVwzD4z/u/jWgoaEsp3hVsu/gQ/bLKT0Zrdd7xRDsBbgMphsy0T
-	 J6tOJilOhHqfPVpPCu80U1pG4sVcS5gqcXHEFI5xA797CDxQGXBbeYdDSTN8KYeyG0g==
+	t=1797588572;
+	b=dcdwBFvxzK9Q357YVmq0ycrdsxbyUhRq2xA0aYGv/6AtQ5Qf5daY+RipaEVhyNBCi1in
+	 n3kFbyUFQcyVnCU3ozkwx/S3BsDBdmxHTYPsJE51xgrOissR9NaLZ1kuNFiw39G+hHdqE
+	 HxVt2UhseimICCyJyNdTO0aUKogJiOLem8qxJXxL7Q5enaFfexXtgf0eXFmo3FniIcp82
+	 yjEp+E+fqoJVFyytVa4m4onHuOVXVJRvo6G2KJwG6MQFm6qAzoJ218EhGC4MQd+FsJEAC
+	 fTdeO6hKqX3T1bywbgedilMEd8ISImPHuGA8NVPppZQeYgHDvHo6DqS/Hg+im7lCHRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587231;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=73b5GIzWxnGbD6IXmIwD1PH23mPQyGbN5J/XwWrt6UM=;
-	b=RpAUaKCmeOR81YRdw6zQs9HfPRBVEAiSvWpX45ielTOq/CXByZeRJIWxQB+eV7Ap8OU9
-	 tSIzS7TiFZmoA6pPLtRN6VPoMYfINW6Qhn6W1Ce984dqVeEZspZWdpqI9X0rnfJ7RIzSJ
-	 QiURGumGYWia9C6CU8ujyY2+ofaFwcjRvkoDI3kg+Q+DUmhhkjqkzF7jr7b45iW164/xu
-	 nm+JzKwqjvLkaPVgNm/zOo7fM+kGgbng6Vaol66s8tiYjUw9a6Qe33JoQZsGl2ifXNzBH
-	 a5DlNxa1JITVF2nZ3SKDjY9kC0RzOsGierNmEPUFdOnyMBEuC/EraglBgJFzVU+ngwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588572;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=i0RN31Sd05so7LoWBaPI73NfL1Qhjs6ayAPdnxdvFO0=;
+	b=k930/HiAMxF9uBGf7cs2v8bXpUuJ9nrVQL1rOq3jsM+SM3TJGm9aHcT8eKvrLd3QPfzz
+	 Yu9pmhO7tCCGShU+eVee31hy1gpRUfiWOHq13rs6Z++kUzRhRtMYDajCcefALDaNoPY6o
+	 DN7vkHHgD6gv5NLK3FDRcuyRzc7UChSTgbnjTkyOs3SDoa2899qSDyCMbeflbf58TwWXr
+	 Tub5KaXHZpevaYdzCWTWpLu1w1h8GrhQF5OQ+n+80f7BkNoxnrcNPgHwKhvu/WswKr8JB
+	 mEUwHlCPeUD95KSZOyeqcERNPiL4zrLWg+x0n/HI6sSPU/nixTE+3WkUB3EJC81+x3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1UfuPHC;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=astralinux.ru;
+	spf=pass smtp.mailfrom=astralinux.ru;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b="lM+/Cziz";
+	arc=none smtp.remote-ip=37.230.196.243
+Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C67606A32E
-	for <linux-staging@lists.linux.dev>; Fri, 18 Dec 2026 09:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C67606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3B1606A33A
+	for <linux-staging@lists.linux.dev>; Fri, 18 Dec 2026 10:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED3B1606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1UfuPHC
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso3783285e9.0
-        for <linux-staging@lists.linux.dev>; Fri, 18 Dec 2026 01:47:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797587230; x=1798192030; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=73b5GIzWxnGbD6IXmIwD1PH23mPQyGbN5J/XwWrt6UM=;
-        b=E1UfuPHCgQaDD5FGhRZvDicc5cz2qJHwFoNwuie5QKDLbX9S6fvLK79IpU66ascQJX
-         4K4aib+EcvaL2qDRCZVGeXImvfKAbBks8D/0mEBf/xvXyZYroyWSso/ZwmiCPMGplFZY
-         oztetgU6bBUmp8OjGPWnFUsTJartYWubcs3Rd8+K1AQFKAgwHtC1Istgpmka90ZXw5co
-         C1KvqRfsvIGPHFloUKGHRd3CBzDEAso8BR2Bih8mk7jwsE7tbu2TjK0urxSs/UP0Icz6
-         o1MjZTqtu7u1/73SC5Jvj/VQIlnKRGBswcygXtJCYJtutTJ76abYiQHLLs0toHWMCmI2
-         rEqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587230; x=1798192030;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=73b5GIzWxnGbD6IXmIwD1PH23mPQyGbN5J/XwWrt6UM=;
-        b=2LX7rGs7jm9rsq9uuT/SBBd4GJd8qWIj8NxrXQI74IpQ7SMpMg3y2dYDlBKWwvWMzc
-         UVFKlq2pR9QKg9sXAdgFfJ2QCemTh9gwmorVOyLrMJF2tuQb7pobsc58FnyOpAMOPY/n
-         AW/wd71RED0pIkBHoa5xxTsgj30nVNBtursyLg9sDeGZThTAUZp+RXgJ24aGbh8IrhAq
-         WFAGf3YvLujYoYnUaHhUvS/KhZ48XNiV+6v5na53NaVANhxCx6B4n29g9NZ2RbjkzzW7
-         VIrv1UbPzO6QnExUFTptwyQDxjYL47LNTJEm9P7Ox+/Y2IR4m+//XViOaDUnr0MZXxrT
-         FsrA==
-X-Forwarded-Encrypted: i=1; AL+hErH1K3H10iDOEZev3jimo6TfxPyNMc2eF4o40I5k9D+2RZrEiJd/709yDf8w4igkUIa9l0WUMYPE/nd1zieq@lists.linux.dev
-X-Gm-Message-State: AB4q+uFf6jKJmYho81Q5NMPLVZs6IE4QwC73QSIf/USCATO+dvBf7zSA
-	KWiq78/lYlxDbJJ2J7IKiFnKhnC1gpCudUM2PAxpfeKudMQw5EiKON2m
-X-Gm-Gg: AZFdTZfg2Mrxeb2a7Gp+3ye1NRXf1bdvfhfgEae+EbM+n6ZPiNJJFsSrG3dgR76RezP
-	DsYpjYok70VvhTRIkHvaQmAGddLIAyGVK2AlvO2B1ntYRwNZu456DrBtsxdT6n26UR8qQyu6pTf
-	qwqqvPGAm6+XIceHfmeduf8gXGgQHJkeDv1fG/5dEfZGdv3OEkmqgrp4Rv17jYA81lUzMhCbDbJ
-	jVpFeBmIdQS7qU8mQADgSDmqaBI5bNuFCskRb9Lusboo47oe0cVzY//ZSxpSE6VDWyDdOypPWLj
-	LVekFJtMr/KyS6ZfW1Z7VN6iM0VFl4g0wwU6vZZSd+mKjzHlnO6d9bUX2BCImFzmQhixsxDbJpJ
-	ua+E7cth77+FJc7BSRS/yoYpHbEJ+XzRSBeIbmQXX7hp6HJK1yD3tBkMfFShp1aTw3z6q2tjn3F
-	spPSrmSYnBJKZKkS42Ycwms2NGioSJ1PQBgohB5qluAJn2fXMUqFoY/8j089RlPy8kNwNqc44Ji
-	FcSxlfIn+Ec/ymbjzsrAJ9vaMMyiWha/0PW6r1FMckUe/zsLWjcVHJasKf7/yh3uDTlKFc/9Ht5
-	q2rKjFaj8R0dul+8kmSxm6Mpv/hZOIf3/XKG622rLPNs9l2I19tPOC9q3jxxgskd/NON1Zh0jMT
-	xsyNWZbhue2f00aKhDAEMSIutndyWbPel8JJSSJkbj/nmFM4s5Zvtmxqsn+2DzTrvv/SLG0f27M
-	CQgyIX+KvFaAi38w==
-X-Received: by 2002:a05:600c:8706:b0:4bd:895e:519d with SMTP id 5b1f17b1804b1-4bd9e12ab2cmr77083685e9.17.1797587230019;
-        Fri, 18 Dec 2026 01:47:10 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2898sm269562285e9.12.2026.12.18.01.47.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:47:09 -0800 (PST)
-Date: Fri, 18 Dec 2026 12:47:05 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Victor-Marian Albu <albu.victor.m@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev,
-	parthiban.veerasooran@microchip.com, christian.gromm@microchip.com,
-	Dan Carpenter <dan.carpenter@linaro.org>
-Subject: Re: [PATCH v2] staging: most: dim2: add missing Return: documentation
-Message-ID: <ayUBGTeVzzSsqExm@stanley.mountain>
-References: <20261104205108.1041666-1-albu.victor.m@gmail.com>
- <20261105202110.1081296-1-albu.victor.m@gmail.com>
- <2026112048-dimmer-ravine-ae33@gregkh>
- <CAE5KA-PZzGXhkqwx27LdEFxHv0gHN83p0k4gC1NW0TQqNRyTHg@mail.gmail.com>
- <CAE5KA-MjuP6T8UWMhhmPP6yg=YCQrtGXz3zdb3V1aCOHGWYmjQ@mail.gmail.com>
- <2026120720-lend-circus-22be@gregkh>
- <CAE5KA-MocHaNSRiaoQytC_6uW0SJZLw-45asObYmkERJ_vo8Pg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=lM+/Cziz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
+	s=mail; t=1797588562;
+	bh=NdaF64cQtlh6cpRjyinN+a3pOHKkwTKuDvYlcLGM2Qw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=lM+/CzizZqTLZeap4lKyjBU0eS4zWhr9hhTOabQBsAVkYvn8HKVesqPFANczSe137
+	 a5pICT7NqEcojJDGfZ72TjlskN6T0JH+eqlT4K4AbjcPAeYyqGR/ZUHxk3skOTY+6Y
+	 6Ab0A2nipFa+oleCzczguQEi8k5CjjsSoRYoMTiAaLHPOSDqL4QdutPCfwld17EJkE
+	 WgXBWBoReVYEfXQtq1Kbe/ktJuQdPG1KwFWnzXgjQCGqyESKU104amkvSXINpQl7E+
+	 cSSMMm8p18NuMNlnij+ulTaBqGvYfrJGycUeFxF/jbcq99H2fpU020PqnD8E9FpRL1
+	 gjKrgfUukIp+A==
+Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 0AA27259FC;
+	Fri, 18 Dec 2026 13:09:22 +0300 (MSK)
+Received: from mail.astralinux.ru (unknown [10.205.207.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
+	Fri, 18 Dec 2026 13:09:19 +0300 (MSK)
+Received: from DESKTOP-D46TNHI (unknown [10.198.51.37])
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jrNfk5DB8zTW;
+	Fri, 18 Dec 2026 13:09:18 +0300 (MSK)
+From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: atomisp: gc2235: propagate write errors when setting exposure
+Date: Fri, 18 Dec 2026 13:08:19 +0300
+Message-ID: <20261218100820.1752-1-mdmitrichenko@astralinux.ru>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -106,35 +85,73 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAE5KA-MocHaNSRiaoQytC_6uW0SJZLw-45asObYmkERJ_vo8Pg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-KSMG-AntiPhishing: NotDetected
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
+X-KSMG-AntiSpam-Info: LuaCore: 139 0.3.139 774ac3deb691ec43dc651ed21a61d7679e3f8555, {Tracking_from_domain_doesnt_match_to}, 127.0.0.199:7.1.2;astralinux.ru:7.1.1;mail.astralinux.ru:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1, {Tracking_test_seen_ips_negative}, {Tracking_test_seen_urls_domains_negative}, FromAlignment: s
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208556 [Dec 18 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/18 09:06:00 #28997693
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 1
 
-On Mon, Dec 07, 2026 at 04:24:53PM +0200, Victor-Marian Albu wrote:
-> On Mon, Dec 07, 2026 at 14:26 +0200, Greg Kroah-Hartman wrote:
-> > Didn't Dan have comments on this? Why not address those?
-> 
-> On Thu, 5 Nov 2026 08:11:25 +0300, Dan Carpenter wrote:
-> > These line lengths are too long.
-> >
-> > Normally we would just say 0 on success and negative error codes on
-> > failure. Spelling them all out like this will be hard to keep in sync
-> > with the code.
-> 
-> Yes. Dan said the lines were too long and hard to keep in sync with
-> the code, so in v2 I shortened them to "0 on success, negative on
-> failure." where I had listed error codes.
-> 
-> v2: https://lore.kernel.org/linux-staging/20261105202110.1081296-1-albu.victor.m@gmail.com/
+__gc2235_set_exposure() only returns the status of the last write
+to the pre-gain register. If either byte of the exposure or the
+global gain fails to reach the sensor, ATOMISP_IOC_S_EXPOSURE can
+still report success.
 
-Oh, Sorry.  I didn't realize this was held up on my feedback.
+Stop at the first failed register write and return its error to
+the caller.
 
-Reviewed-by: Dan Carpenter <error27@gmail.com>
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
-You may want to just send a v3 with my Reviewed-by attached because I
-bet Greg already deleted the v2 patch a long time ago.
+Fixes: a49d25364dfb ("staging/atomisp: Add support for the Intel IPU v2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+---
+The driver was compile-tested on x86_64 with W=1. No hardware test
+was performed.
 
-regards,
-dan carpenter
+ drivers/staging/media/atomisp/i2c/atomisp-gc2235.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-
+diff --git a/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c b/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
+index ee548c75c099..0854385130df 100644
+--- a/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
++++ b/drivers/staging/media/atomisp/i2c/atomisp-gc2235.c
+@@ -224,8 +224,13 @@ static long __gc2235_set_exposure(struct v4l2_subdev *sd, int coarse_itg,
+ 
+ 	ret = gc2235_write_reg(client, GC2235_8BIT,
+ 			       GC2235_EXPOSURE_H, expo_coarse_h);
++	if (ret)
++		return ret;
++
+ 	ret = gc2235_write_reg(client, GC2235_8BIT,
+ 			       GC2235_EXPOSURE_L, expo_coarse_l);
++	if (ret)
++		return ret;
+ 
+ 	if (gain <= 0x58) {
+ 		gain_val = 0x40;
+@@ -240,10 +245,11 @@ static long __gc2235_set_exposure(struct v4l2_subdev *sd, int coarse_itg,
+ 
+ 	ret = gc2235_write_reg(client, GC2235_8BIT,
+ 			       GC2235_GLOBAL_GAIN, (u8)gain_val);
+-	ret = gc2235_write_reg(client, GC2235_8BIT,
+-			       GC2235_PRE_GAIN, (u8)gain_val2);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	return gc2235_write_reg(client, GC2235_8BIT,
++				GC2235_PRE_GAIN, (u8)gain_val2);
+ }
+ 
+ static int gc2235_set_exposure(struct v4l2_subdev *sd, int exposure,
