@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759217;
-	b=kdPIn/xxT78vhIqWCd5mgkt6Ym45rjhlIEyYQbiHkZkj1jGMLhu1VztjBgpvBE7b0kV3
-	 +/lOJjewM/trzXpG0eBG2sFVU0muOL/MLEnfzWoIwuLQTHjSK12ipO5m1jXiJ8RirsCdN
-	 8m948JkQA0bVjCE/HQ1/dadZpEK1fFdGZxwKAyQYk2/yZgdlxNRjoZH9supyRW4ItkIwm
-	 nIYQO+xG6SbMnbJ8BKfOPMHboyMYTTD87ccE45i4NPki72lxCi0R8sca3zlNb9NazAkgC
-	 ODNwJXPfjG1lR7DlVio8HIwOVOD4dCIYvDJ0X56YHcFZBOChRSmf8JsAbZwStQHqdHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759217;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ePAsj/cH7l6QLgK+d9X8aG1NjvS9fgQ9/TBjHD9nH1I=;
-	b=zwpyalNu3OVdnXCOXjk9RR/dbIhCY/NKr/WNZQ3wYylKQGECJFStDyR4cs7rRwPAA8kM
-	 nkyxbDt3TDJgr/MGyyfaYqyZktxGd3maHfC3LrymGAQ3GO/9Wj+Rt6X5pVRP8PeOPsB/Z
-	 dxfJdmkBQ+kQk9DBuuLKTdn2an/qzQJvy0Grw+JQM6Abflra6UapRsjXAarBHvMebkLEf
-	 oR8NHR2a/M7kJxSHeinsbw+n/gHYOr69aIRqlPkGZ9Td7DoMYgDAJmE3HG/R58rN8XwzN
-	 nXgqgINaRGSsIz9pKvz37YQjNbBBtlpgG1znPjtdQ+TdKaSZHPsjcg+Ku9XKeTprMaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DFzV5BmM;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797760229;
+	b=clrc0vYMczRNZsavtBBMbE+rYdZ1nhVLggIr/PRInyA6qHySWs2YAxoJBBATkPL1XYwS
+	 U3z5UP65xWfkEVQVYrMXQRJ6u7ZXcVA5ITSEesyhjx49/0TyPTFegl3x3YuhX+9lPKUl/
+	 EOm3C0dHsE9lz9hwmmCtfyee81Xxvtmu4MyGoJ4ONFhM8XmAdU4M/iSop8miEVbnsgqaw
+	 +KAKLHrH9JDSZ4XIfz67HJwEGN5bvvRhprOGBFjWUha61fjEn7blWOGu2nk2cVmxWRScd
+	 0b22LItYVm6j/gWJ0KmZ6dKKF2SLUMpUExmMbJP+EPpk+3GMtFeJXR8MTM4RqWx4yXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bIZfZrBVQBpHQHmNuw3As/50WdBD98xu8QVA4vv34KU=;
+	b=lSQ5naFeyvyaPY0TigyCtoUl9mAG/3nQP837izLtYJgnIVdaVbCtDuGT9qW2T6wdctaV
+	 r7g1tnjmLIIEGjWWDO/d2yuOyCP/IZat0UucEh0IglRbvigqWgMBmBWwqSEr6csgJYHm1
+	 0GRoOQQLLX/icktC7ZVlRammx20/ALfK/SBX8U1YO01rezoixS9OW5QY64AphkLw4C+4L
+	 d2lafDsXSIH28DoZCLotF0IZLQK3Z3TW40aox9zwaFrw3yqy9cwFXVo4I/Ttb4zZzG/ll
+	 rrXPWKQN8oXTe5QQfTIyOS7j9z/kKOm6acuR81yyrAGUVEkFdq8zsiKQUMEZOCOm21w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4aNVOgM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D8D606A31A
-	for <linux-staging@lists.linux.dev>; Sun, 20 Dec 2026 09:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D8D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3B4606A31A
+	for <linux-staging@lists.linux.dev>; Sun, 20 Dec 2026 09:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3B4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DFzV5BmM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eP
-	Asj/cH7l6QLgK+d9X8aG1NjvS9fgQ9/TBjHD9nH1I=; b=DFzV5BmMMHGqPcL/qR
-	yA7a91HCM50QUuDnG2pF5ZD6vbl9gholDsTIuuHxHeZpOIp9WaZB5E93yXJNtRVV
-	5RBzR9y2HTiSDEHNths/sj7NX1QgUuHNgRFRl0MNNKHIZHdO5UTbgnXK7d0ye1aE
-	1lL32EoX7BKaFd+v7dKX9H4js=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v4zPoCdrKRPlPQ--.31614S2;
-	Sun, 20 Dec 2026 17:33:04 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: atomisp: fix GPIO mapping error cleanup
-Date: Sun, 20 Dec 2026 17:33:01 +0800
-Message-ID: <20261220093301.183165-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4aNVOgM
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef97ca265dso216337f8f.3
+        for <linux-staging@lists.linux.dev>; Sun, 20 Dec 2026 01:50:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797760227; cv=none;
+        d=google.com; s=arc-20260327;
+        b=W1/Ptq7etpW9HSuzdNzVZjDbPqYDAw7LAZUCmmtFROv46nU43yfr3cYUdLwR7oLfpN
+         8w3s3SxuOdGQO/EeFrSVpxDX+as3O3x8zfutib8hUJfhyGx0lo+B2WdxPtKXgzRS+P1Q
+         PVetEZ5Z5hkO2Rrhj7Yk03LIctFKVtxt+nqYpqpQoJ1oqSYnJWe1gKRQm3gpMm1+92k1
+         fnmFApFakTYZrPEt3nkPi3swxdbKKU8Ina0wGEvAXR1k7plP6+ZnsSDQ/DhFarhAcM2X
+         wSVJ64TW7Q6wjZHuUJVWbVjC/y9FYzsbRuz+i9jW3ZLdxeX5FeHDZY9LwKP3DzskZAAL
+         sF/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bIZfZrBVQBpHQHmNuw3As/50WdBD98xu8QVA4vv34KU=;
+        fh=N8p3CTtrRYQPaVM4lsjceyWc6vkwPOtxLvt8iKycM6g=;
+        b=myt9N09STzYlnuvEJY3IkDNJFB82EBw8FBMUxAQipkgj8xjPIDtK6btiJBIZb36l4+
+         /PQfeWSTPzGaXnXOnV4XPwBpUfOJdigzwXQp//H40f1/B0WMNVwlcuRC37zOhnOsr4Sz
+         XtjILtk7gmn8atGRDFaPD5ogo7OWykul8MPLl156pcyafsZDLCX0ruwx3kO1eCZ5ZzUI
+         Zrx8A+P87UYTRMMXxOoT28PYOLMN3pAVizriI73fOJO/bKDuZhvY+D822IW+sKXXmrqP
+         zJqx6HRgS5VPFyEXcoMZiFs76U5BreNt27ljz+aX2mldzjc1eGRcts+QVPNEwi9Ts8V0
+         s81w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797760227; x=1798365027; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bIZfZrBVQBpHQHmNuw3As/50WdBD98xu8QVA4vv34KU=;
+        b=i4aNVOgMdAIjlt6VAWE58YVaqtv5SZj8I78QmmldfaCFNn237d4eTkh0Iq8JvDSzWK
+         oTuvb1vL0GfmMFYUloseJLJWKle5L1DXNN7qtPNDdcZwmcaZp/cXuZrxGX6bC7yuLVOy
+         BVbJpuYYxbAI10E2D81iD93SUDg/PAnwwthbDpVO7MJOfzyzSR2aGCCL6qraFasd4y1H
+         WJ3xEtUK6wD1o+hOOJFQWXbO/X24iCdgi9A6c72oXngS9p793jcjfPQBUo2AEyt+vOEc
+         udwiqt6o8wab0BP0IKqcTvlym+1sYZ7qTlM/JIN3f6KNnRYQvhFMtAP5MMeyWeqYDrZ3
+         4aSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797760227; x=1798365027;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bIZfZrBVQBpHQHmNuw3As/50WdBD98xu8QVA4vv34KU=;
+        b=AcvFTXlzmBjeucL94mpDRHZgTNHhaOkPD2ru0VIxxtS9+aHa3UkRZzSIVeM/D1pGp8
+         UlIwbi7Vq1kCBAg1ObvNp9dXTenndZQGBXADGToMeYGHRpwE8Y7a1XfJ/de7+ujkJ+yO
+         FcALhrUELFT8OabphKXqDWUjqTYuv4lCqzgaf2/QJYy6zH7MPWq/SVSbQETTlv+RItri
+         rk78hsebkaRcVhHZ8SG25OcE/B27eyLs0wQTLg6CgzWaixKVVWu13bEIzBCuSMFrQXVm
+         JVTXcWEezYQHsd5Zm2uF6sITZsSpuO3qaa17BlwFjG0rXewZ9kT48PiVYJgGT4evsuWq
+         kEMw==
+X-Forwarded-Encrypted: i=1; AL+hErG+uucH1Lsv9slyWpe5ewjs0zAHKSgsHMHzNC3NV4FbG4h7sEApczEj+bHC/wPfqgP4lfOV4hZHZ75XPiXd@lists.linux.dev
+X-Gm-Message-State: AB4q+uEp0t76fwyFCvS2BuW/ZkLlz8x7fK3HwP8PaFkAGYI66PMpnsUA
+	h6EwrfHLmqaBb9Zyt/kFCer+UdH41h4dyD5d24ZdwDw3m52w7ZAh+R+dvJdcQ57y/ySx5IapuNL
+	sKehR4auUMQyboAUnlfms6pwyqB7T8ig=
+X-Gm-Gg: AZFdTZeLXIGrvHu6VE9qQ/oNs88KPd26URFOe4GPiLwjsLI1co17PjsMBnsDnPQmcGB
+	u8GU3WhnMz2uJ/RnOBx9hRWa7pKWbL8vJ/yvk2+yJ0ZzgpWquYsb9loNZu4rSyMW/kWK2DGlk6d
+	oMoZnHiD8X+7JPo60nvZhAb5+6FcIrs0Av1zwJ7Ot0XZM5EBxiatgparXlun3By8RjiUEMbhUco
+	9Qgv8m8xnLIe39stRyULafiIE/b4xkvdWEvBx/Cxt2I5ZMHJqNq6VZFMvlLAdgVH1fqsuGdUBja
+	bHqz9a2NrDVN6a029ZYCRbX1BRNizVa9A1pBQ0Z/wPeMlUp4O8alIp9rzDIKMDw+c7CTRa/8qru
+	O1LzWbo6jK8A+9Vr2uIZOTvDqtDbtQSJxXRtyscMzt1TRMf4GLdtT6a7lhw==
+X-Received: by 2002:a05:6000:26c1:b0:4eb:b329:ea72 with SMTP id
+ ffacd0b85a97d-4eef5a4a031mr6205350f8f.21.1797760226941; Sun, 20 Dec 2026
+ 01:50:26 -0800 (PST)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -65,66 +104,56 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v4zPoCdrKRPlPQ--.31614S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4kur1kCry8JryDtrWxtFb_yoW8Kr4kpr
-	WYgwnxCrW8Xr1fGw4DAwnrXayY9a9Yg3srGF95Jw1Sv3W0van7JF1aka4Ygrn0kr97Zw4Y
-	vF4UtFWxWw4DAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uqg4DUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hABUWsnoNB85wAA3J
+References: <20261215203430.110683-1-matej.pacl@gmail.com> <2026121608-tactful-cruelly-943d@gregkh>
+In-Reply-To: <2026121608-tactful-cruelly-943d@gregkh>
+From: =?UTF-8?B?TWF0xJtqIFDDoWNs?= <matej.pacl@gmail.com>
+Date: Sun, 20 Dec 2026 10:50:15 +0100
+X-Gm-Features: Aa3M54qr15T8VMT7ul3r5gn6TKRQtbXf6ALU7QnaVXYvytrCrEFX5_l2UXRSGdk
+Message-ID: <CAFVaNLu-6e_2faf4T+R5d=gey+y+XGxRuhifROukQTXaPwvgWg@mail.gmail.com>
+Subject: Re: [PATCH] staging: greybus: gbphy: add blank lines after struct declarations
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>, greybus-dev@lists.linaro.org, 
+	linux-staging@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-atomisp_csi2_add_gpio_mappings() allocates a faux int3472 object and
-sensor_name, then calls int3472_discrete_parse_crs(). On failure it
-runs int3472_discrete_cleanup() and frees int3472, but never frees
-sensor_name.
+> Nope, the original is more correct as the macro is for the structure
+> right before it, right?
+Makes sense, keeping the macro visually tied to the struct is much clearer.
+Thanks for the explanation =E2=80=94 I'll drop this patch.
 
-The object is zero-allocated, so gpios.list is not a valid empty list.
-parse_crs() registers the lookup table only on success, therefore the
-error path always reaches cleanup with an unregistered table.
-int3472_discrete_cleanup() then calls gpiod_remove_lookup_table(),
-which list_del()s that zeroed list head.
+Best regards,
+Mat=C4=9Bj
 
-Initialise gpios.list before parse_crs(), matching the int3472 probe
-path, and free sensor_name after cleanup.
 
-Fixes: cf101966f4e2 ("media: atomisp: Switch to int3472 driver sensor GPIO mapping code")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
-Not tested on real atomisp hardware; the INIT_LIST_HEAD() +
-gpiod_remove_lookup_table() + kfree(sensor_name) sequence was verified
-in QEMU (x86_64, KASAN + lockdep) via a temporary standalone test
-module calling the real gpiod_remove_lookup_table(): unpatched triggered
-a lib/list_debug.c WARNING in __list_del_entry_valid_or_report();
-patched passed cleanly with zero warnings.
-
- drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c b/drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c
-index cca91c6d71a5..8f900580651e 100644
---- a/drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c
-+++ b/drivers/staging/media/atomisp/pci/atomisp_csi2_bridge.c
-@@ -324,9 +324,16 @@ static int atomisp_csi2_add_gpio_mappings(struct acpi_device *adev)
- 		return -ENOMEM;
- 	}
- 
-+	/*
-+	 * Initialise the lookup list so cleanup can run after a parse_crs()
-+	 * failure. The table is registered only on success.
-+	 */
-+	INIT_LIST_HEAD(&int3472->gpios.list);
-+
- 	ret = int3472_discrete_parse_crs(int3472);
- 	if (ret) {
- 		int3472_discrete_cleanup(int3472);
-+		kfree(int3472->sensor_name);
- 		kfree(int3472);
- 	}
- 
--- 
-2.54.0 (Apple Git-157)
-
-base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
-
+st 16. 12. 2026 v 7:55 odes=C3=ADlatel Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> napsal:
+>
+> On Tue, Dec 15, 2026 at 09:34:30PM +0100, Mat=C4=9Bj P=C3=A1cl wrote:
+> > Add a blank line after the struct gbphy_device and struct gbphy_driver
+> > declarations to satisfy checkpatch.pl LINE_SPACING checks and match
+> > kernel coding style.
+> >
+> > Signed-off-by: Mat=C4=9Bj P=C3=A1cl <matej.pacl@gmail.com>
+> > ---
+> >  drivers/staging/greybus/gbphy.h | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/drivers/staging/greybus/gbphy.h b/drivers/staging/greybus/=
+gbphy.h
+> > index d4a225b76..1de510499 100644
+> > --- a/drivers/staging/greybus/gbphy.h
+> > +++ b/drivers/staging/greybus/gbphy.h
+> > @@ -15,6 +15,7 @@ struct gbphy_device {
+> >       struct list_head list;
+> >       struct device dev;
+> >  };
+> > +
+> >  #define to_gbphy_dev(d) container_of(d, struct gbphy_device, dev)
+>
+> Nope, the original is more correct as the macro is for the structure
+> right before it, right?
+>
+> thanks,
+>
+> greg k-h
