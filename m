@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946380;
-	b=ZoQggNBAA1wMkqBb4JqVEcnmjlZ94WfgGOpYohST7YmGGfZrfyBqLCyAKIyNTSgSD8th
-	 yvPTYVMa8yMRMzBV+6x3z01k5nWlYiDj4BnVeWBuaFhO2wVhCZIKMShiCS1mk54ax51AJ
-	 4bTvjLBA2bnX4iDAHoM3TxGnh+RNQw0w03mEfyroJ4uNxFHkf2Jc8FS5zcx/X9Shxq/Z1
-	 1L+3i6alv35VN0jHyCXGf1lwvANzEPefJeAOwchgkJU34Nlq+q5YgN7n/KIckmSFXW9mH
-	 u4O0Ni7B2wXMr9P88vQFQ+m9fRTBGeZZHWGQO99BwL31+9bH0nO1lzuQo92beqnVBcQ==
+	t=1797946760;
+	b=TqdTMik3ilR2UtsJ/QgKlLBeaqS+4nhIm4dkLdVYrfrQ6V4p0vsOOpRykQh1wZ2Gc44W
+	 hcGDOZlN4jvvf4whBjKdUV+UU5NHhVlpzvd/7KlT3gj03WIKfjzOxN/ueW+JCqg6jGY+U
+	 ZiBAGbJvJLCfSlqB2nDDPeCGi1jWVNoRyX0ckwAWaKTRL4h38cJAEH6M2y6qo4Lf7JoyO
+	 HM/oHSI2eo+yDITt0cghcrz7N/ukVwmoGkbdAIkdnKx1r+mG8SQE3e4Lm11hmAn7Mz1RY
+	 CME9g1ULvOVUBR3Pt5PcaYhI8KXRp7JtSo4lZwYgGZUEQR4eXTzdrahTzkhNga+4R0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946380;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
-	b=u8lVhSJJfsCO6/deD967bXP8mfLLBJNvPY1O0YVUpc62TMDhMkClC+f5GHbDP8CnZs0H
-	 tFEiKabLvkjYOd5BCQHt1iVKugcBsZdXCJGptKeKoreLP8OzRmW+Ibhh0kMvRkUrIWL6w
-	 bZj6hnVu/stXMijECISV7NBCEM4cFtpaMhoCtwXxceT9dkIPiu1QHIulz5ghhoeQgWzA4
-	 4HoXWHRz/f9OXiKFXB9bMZXmqCT51opBn0jsfQFx2uOHRWZF9CiGcXMl1KMI5jooCCHTc
-	 lUZopXsLJG4dfki2rZELVb1y0T7waeqIGMaOlWPHXe9j2BUOrzf6MQrl9BjbNGXW5fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946760;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PoRkQoHmrBRvFZBkgJA4gvTwxWxQkaJG825WK9pnd0M=;
+	b=qxIiKtFmJRndN6Na70F7fMy6N0QOxNcL8PbONqwSaudgREQUH1Epr/Fpqo6waqpJLOTu
+	 vC5XviAuTTUbvKEDnL/4Pxs3VYNiPosY6u8/BV5tYIQ0eWSiQ/TtkLJCDE3QUVX0AcOl3
+	 U0oZL01pfOsLYNT5I5L6S4B4ThWigw7kQO8K8Y9UJm09MD+W0xeooLKrImdwFWnEm/L11
+	 9y2zsaFUM+aHeYLhzDoRwBpjqQiF2xHlSwNMlE2aGIHFuB865mi1B+7zZ6TJ0ADJFbUg9
+	 oRNiZG9o8qk4ZJEMhcEUfkAWdLpcph8rT1DQl3I8JyniJg9K2B8LU72OW2rCk3lxZ5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y88yffZp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB31606A333
-	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 13:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB31606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0D3606A687;
+	Tue, 22 Dec 2026 13:39:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls5Iozfp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797946379; x=1829482379;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=08wAl1mhKdHfSDAUgiUe2N3GbFymcAvKCW1B5vVd1NE=;
-  b=Ls5IozfptZAWPsQjF7Zw5vdr5/0RXyOhCSWadDkRon9RgDiuD3+Fg2t3
-   QYRT66rQVRlmQi7Cxm0t7OE3QYXY97/IPAwFbuXYpd9HgrC3eBBWm9sLU
-   7YP1tAc5b+joEfqYVlv72oH50V+7H08A1dqptv6nMiVADIgp6x26JcXIw
-   4v5A+z1MWqs3mCYxrowD9naSumBsde9iK4YHzDk4w7aPrtUPVLsSqjlpy
-   0Grpg8vFF1gMHmXcAW1+u9ghcVsmXtbtVQmU0aavFNvXohmeH9aIXuZhQ
-   LVEMWRCFyygTD52hlkYxxiGTItftur7pYncTZcLV/9Jn+fZ66J7ZrBjEg
-   w==;
-X-CSE-ConnectionGUID: 10CxTekkTjKcbh6r2P4sgw==
-X-CSE-MsgGUID: OEWWUKLDQcid3WVd82NzxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6953049"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6953049"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:59 -0800
-X-CSE-ConnectionGUID: vMGtZjwgQf+p47ONzIwlDw==
-X-CSE-MsgGUID: PtZgmtbiR2iktNGdPoaYsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="20995883"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 05:32:57 -0800
-Date: Tue, 22 Dec 2026 15:32:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Guanxin Li <202635561@mail.sdu.edu.cn>
-Cc: error27@gmail.com, dawei.feng@seu.edu.cn, hansg@kernel.org,
-	mchehab@kernel.org, sakari.ailus@linux.intel.com, andy@kernel.org,
-	gregkh@linuxfoundation.org, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in
- sh_css.c
-Message-ID: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
- <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y88yffZp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D16F81F000DD;
+	Tue, 22 Dec 2026 13:39:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797946760;
+	bh=PoRkQoHmrBRvFZBkgJA4gvTwxWxQkaJG825WK9pnd0M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=y88yffZp5j39fQf9CfO+oyv9JvTNaq9GEl0dkH42sI2cnNoDhnpSso9R7Ec87Fm+3
+	 ssv0bavg6m1i0zqQovFt0DWnckhTkTquJJeVTaaGtjYfeY4VlpDJl0Xu0el5/fAb/y
+	 +sZHA2L6MR0Y36P830Hplrodys0pmaX2TO3H731c=
+Date: Tue, 22 Dec 2026 14:39:56 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Lorenz Barta <lorenz.b.barta@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: fbtft: align arguments with open parenthesis
+Message-ID: <2026122243-talcum-violin-dc65@gregkh>
+References: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -84,40 +55,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
 
-On Tue, Dec 22, 2026 at 09:47:28AM +0800, Guanxin Li wrote:
-
-Btw, you forgot a cover letter?
-
-> Several functions in sh_css.c jump to ERR to trace the return value.
-> The YUV post-processing loader also cleans up the scaler descriptor
-> when scaling is enabled. Stream creation registers a working stream
-> on success or destroys it on the other paths through its final block.
+On Tue, Dec 22, 2026 at 01:05:16PM +0100, Lorenz Barta wrote:
+> Fix alignment of arguments on the second line of write_reg() in
+> init_display() to match the open parenthesis and clear checkpatch.pl
+> warning.
 > 
-> Name these labels after the work performed at each exit.
+> Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+> ---
+>  drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+> index afa8f1c74..d58b12472 100644
+> --- a/drivers/staging/fbtft/fb_tinylcd.c
+> +++ b/drivers/staging/fbtft/fb_tinylcd.c
+> @@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+>  	write_reg(par, 0xE5, 0x00);
+>  	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+>  	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+> -		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+> +		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+>  	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+>  	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+>  	fsleep(250);
+> -- 
+> 2.53.0
+> 
+> 
 
-...
-
-> +out_cleanup_scaler_desc:
->  	if (need_scaler)
->  		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
-
-I would revisit this and check if we can use more than a single label to have
-less twisted cleanup flow.
-
-...
-
-> -		goto ERR;
-> +		goto out_register_or_destroy_stream;
-
-Especially in this case, try to split that label to have a better granularity
-of a cleanup.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Please look in the archives for where this keeps getting rejected :)
