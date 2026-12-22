@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934346;
-	b=SbVa6n2plfr2gN94GFJunl9QrLXT36mXdHkBGjnRt3X9FK1Bm/2TkE7X0tzlMJcHL1fJ
-	 ulYbciiZL/aNpOShmf61QVcJR3IHMjQGjXeHVkcPN1XyXrsc7blsW+x/XhaikuHiVv+0m
-	 vt0j2WimWKLpNn/jUoVfmPtcGpV+YO6Gc8tVGuvWlnVXkfPigkIzR4+qtvK9tFRthjH6x
-	 th/gUOUU8RHd2Zg07uecRmHQdHUXOhIWOAaEjfteZJHqkCQfnnqRqfu7/DSwAD9h0IWoM
-	 Wc1KmPtbRj0BQTfqKHEJq0t+6sv1pslGyW740QGSEps3aiLZR2ya6Sopcm85oObHnqg==
+	t=1797941144;
+	b=UaCTBK4kxe9TFeVoXu2yYvIGG3DNlDI9WhAwOzGNPZm38b5j93urPIQU/QvYmgC0+9lk
+	 Hp31nxaAywEI3fBvhzKxdzq4RwmDmZm1HFKkOKE+TrPAIOFoqu3n7YKfS0nkyv7cjGhvJ
+	 uGzAgb3n5QyfvqMkQIIGZovyDts96stUuAQVK3j+SJRVvL6qFKAKRge80gwPjjjyPwL1V
+	 Zp0OfiJ2GaXffdsNYbskOeU5LoRsfLXPuARs2GccY5ju3Y8aTAk1Tj7zB3XwHXGOQM14u
+	 N7Dr2Y2kRNo0ixcfEYc85Yy+3bN/vcHtU7LNghtugxk6boRzxXfxIL4XSScihajWB8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v5cHgaJeOplmKY+KcVa/aYVLpJrGYmHzHLvjykJ0uMk=;
-	b=DFKZr1WLLGueb7wgJz2mt5jWK2SU6ihBYrpC/ESxyLcq0wEu0UypDcpfNxlasP+IZpt7
-	 67A9BNRR2Gl+Oo9+w502vL2ecnQSclEbsRCM5huTQPlXy6IG5621DqdUDSer1Yc2pejiV
-	 vpu12L0pBVzmBMqsSHylSjQhQ6FYZ4RJH6XeeluYPtIqOcPAnduisXiBCIUFGyrWiEgoB
-	 UGHwtOgGlkHRkmzmRKrV9VXFYZO/sjqgDi5SW4oeScOm8x7oiTq0q8eMuW1spQtuhQ5yo
-	 rlNdky4FPRLpv9IQ2ogcobRbfGWqJW8oaDl02VYqBKhbkW8mogOxXSELzjBcXvaXIHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k6QAuPg7DUgHjuaL8VjiJtnpjmpZaZjDxpp97T12K/g=;
+	b=t6+syvWfxnzQCcX1c8xxscsHl1X3ERO3M9pDXcW0FWvROLvog98YfWl5ly6hLnxgG2rz
+	 eZhw+dhG6EzVAue6cSkx4SOESuxI2afZ1COC3b274uw0FV7xKEYNORCVohwyu/QxwK5Ae
+	 KbMU4BgPirhDaQxbWNq2I+BI/3HWIHiBWjxlO8PxLiZCc02+VfH73iJvPHfeOHChpdq3v
+	 TzQ6klh7Mv7lBPNlSIOhRLI5Mu0rzdW7Nv8crxzhPb/LEzLIP6xod+c5ztD6yjRXtiaqy
+	 5Xb/92mhAIqd8cQaMjwhJFHfA4e6GuwIoJc0dMF4LvSYeFU5iXePu7gS0VtGbCDODiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mdAwl1B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hog4Ws05;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD1D606A31A;
-	Tue, 22 Dec 2026 10:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0FB606A31A
+	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 12:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mdAwl1B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4721F000DA;
-	Tue, 22 Dec 2026 10:12:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797934345;
-	bh=v5cHgaJeOplmKY+KcVa/aYVLpJrGYmHzHLvjykJ0uMk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=2mdAwl1Bx0exa/mk1jHB5ggKIWh456pPBwiXqUNq/ikyycCsBT6BBiPsyj+pEI+ux
-	 zWfACNSkWO+xsPl2LmX13PzCSp9BU/cTl+bodzebVHlvtdcUgLbF5Jmdi7itbiYTEb
-	 EY1ecM7sMcmJ0T/COWUQZRPP8byZdarR6HisjTNM=
-Date: Tue, 22 Dec 2026 11:13:02 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Mia Kehl <miasophie.kehl@gmail.com>
-Cc: sudipm.mukherjee@gmail.com, teddy.wang@siliconmotion.com,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: sm750fb: remove unused VGA PLL clock types
-Message-ID: <2026122253-steadier-valuables-db52@gregkh>
-References: <20261222100619.19269-1-miasophie.kehl@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hog4Ws05
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so377221f8f.1
+        for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 04:05:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797941143; x=1798545943; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k6QAuPg7DUgHjuaL8VjiJtnpjmpZaZjDxpp97T12K/g=;
+        b=hog4Ws0540MozjL6N8iQX84m0gQcDPtI61sBopQexoJ/xxgk+VvGImPzZdIXSTVLqE
+         SgmXSHDT3/N9XMMQRX+agfejeSTBnosPhmOYLsYNlZkCXQKpfFrcCIKUCWMcFEZkA3JS
+         SVlN8rpTPX3JDobe7ylKHPrq1M8JCReQOiL5t0QDEOW4z9xfKKet48jCgDg629+L1G/W
+         36Z/emniG6k3vxRQqx6I7gSKzeqHdfX6+yBea3v+eW+va5jBH9VuhKiXeYUtOFiF2Nvp
+         ALAxy2ZBYeUWGvxvawsjKWRf+oXo89FUUFfpxZxx69XCAnknN5zZ4HqsDGkFamrd1hq0
+         ajRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941143; x=1798545943;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k6QAuPg7DUgHjuaL8VjiJtnpjmpZaZjDxpp97T12K/g=;
+        b=JmkMCHhovKcs4s3K/7lvPxCTI5FioFf79AvE5R5JHUvmotwH3OoWu+qBIsEghmmc6C
+         QCkvxZ3r/fXnSgoGnsTjbpcZLcpxrwWbIAEzioDmNVBc4FW/rE/iK+L8bsiZV2IisM3h
+         Z4Jw82Ho9di6XmlbkgbEqp+PhKJiZZKRNUwd8ktgYNCBYP5POcaJeWg6CwU0+WCF//yl
+         HwU51x3vTlfBVDKHfO8CSc4AHEblxyhZH+ZSfelNV0BuUX+HZV8BPJ1JQGp9M0+K26es
+         356d/P/mgpDk98WA7jaMWRVCU+62BUOlt2yChsvAaXV2ZMeM5JgksS0Y90ukPHYQukBY
+         oPiw==
+X-Forwarded-Encrypted: i=1; AL+hErGVKJC9Vn6C2eOa5y5nUdF471v5438U9cJCIrHVXQadtVeG5IuC7uOW++6i2hNWm0n4dErj5Wqnsa9fIYpd@lists.linux.dev
+X-Gm-Message-State: AB4q+uGZh9uFtO0mrQXZJfZMmJpZtJmjghZWg3zgQsG3RdpXQ48IU9r7
+	JgqRAg+Xd67R4mexIfhQK+3V+HGc+jtikolARsGsdhqChB7cybuQTSZIQwBZIUrNpdo=
+X-Gm-Gg: AZFdTZc+sIZc9i+54ZFzISFN3P7/lw8jDksJZGdNR25lFwuL/3B8opqJJieVDS4hqjQ
+	BdO2XMNbzP0X4o9RU6DJTF02s/SpXjojpy9zoud2BGL6AIStCy6xx9Ox1Oh7qkrXDshJD042uKa
+	tf4svqX499CaP05tKWGp/1yZZiBN4Y17QWC1/vj5KUVpalcxWSMyOr6wh6M3AtTYagrPmyRpPBq
+	OdGmVD7SGWBVfPGBRSokfn2TKDLnwNvtlO2+BFy9zMVzzqkp1u5yxmkuieugqBcZ7QnNm2QqNN+
+	Wuip1bDItculT3yqs3DIMjjtGuT/lxdGz2thyrDxILJqJtJsIlEGHWXSBq2ztuuGCzOBjg67eSQ
+	UhmqaRK0pwN48oynj54luix8/lNuD5cvbYZmrlysF9MiFLM0+uL+3ZR2Sb8eBDx1T2zpSoYPGRM
+	AaoWraw6EnMbDMTxTtNRwF1ctXJ7mFtCc2y0FLkm22Vh2993ahZilpcpDUF6RFOIvfx9RWTJunI
+	iF7UdCI2qudPQwCXJarD0Cl6mBG0SfjQZYzKrspw/nOw0dFs99DtboEGxcsL6nqwSqqwAuTX9Nb
+	H5nV1Ljrba7hnHeMpN9aBV/u1Q4oxmD8x0vTgCIxOYCEXiKvbKOXDJdqdhagT9eFhnxgnJe7fSA
+	Lv9NFnIXGxf74xRGOS8bpfGjwY7PsYv0191ViXoaIIIeWFK52eakW+Q==
+X-Received: by 2002:a05:6000:184d:b0:4ef:fb02:713b with SMTP id ffacd0b85a97d-4effb7a23cemr3299803f8f.2.1797941142776;
+        Tue, 22 Dec 2026 04:05:42 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de514sm22979409f8f.35.2026.12.22.04.05.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:05:42 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Andy Shevchenko <andy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] staging: fbtft: align arguments with open parenthesis
+Date: Tue, 22 Dec 2026 13:05:16 +0100
+Message-ID: <20261222120516.21812-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -53,17 +98,30 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222100619.19269-1-miasophie.kehl@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 11:06:19AM +0100, Mia Kehl wrote:
-> VGA0_PLL and VGA1_PLL are not used anywhere in the driver. They are the
-> last two entries of enum clock_type, so removing them does not change
-> the values of the remaining entries.
-> 
-> The unused entries were found, removed and compile-tested with the help
-> of Claude Code. Not tested on hardware.
+Fix alignment of arguments on the second line of write_reg() in
+init_display() to match the open parenthesis and clear checkpatch.pl
+warning.
 
-Please read:
-	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+---
+ drivers/staging/fbtft/fb_tinylcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/staging/fbtft/fb_tinylcd.c b/drivers/staging/fbtft/fb_tinylcd.c
+index afa8f1c74..d58b12472 100644
+--- a/drivers/staging/fbtft/fb_tinylcd.c
++++ b/drivers/staging/fbtft/fb_tinylcd.c
+@@ -38,7 +38,7 @@ static int init_display(struct fbtft_par *par)
+ 	write_reg(par, 0xE5, 0x00);
+ 	write_reg(par, 0xF0, 0x36, 0xA5, 0x53);
+ 	write_reg(par, 0xE0, 0x00, 0x35, 0x33, 0x00, 0x00, 0x00,
+-		       0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
++		  0x00, 0x35, 0x33, 0x00, 0x00, 0x00);
+ 	write_reg(par, MIPI_DCS_SET_PIXEL_FORMAT, 0x55);
+ 	write_reg(par, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	fsleep(250);
+-- 
+2.53.0
+
