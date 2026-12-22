@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942082;
-	b=0H2mWlvwQINXrehrCCyVJLaYEAunl0dqTMQBIU1cvDVxYsNchDP/cbwNkvJ51SvRIn5Z
-	 g4Od27AYDeT8CI7DSbRaRFJZ15M00Qae8t6SiuYhqPaIcy+FWmxv848hwzGlDRUckEwSY
-	 7pU9XBsFl20tvqVQdhMm8vdjhaDb8EiTSasZZ7fMEPIowjJe+7Y6QyYmnRpFVw2oDGh8z
-	 P07V4fa9jFBFPrp9RryNgMK7RUJqj7nsb9LPMVBPz8waYEgjHrb7v+y68SJ0+W/cHZpVN
-	 HgGzlb+WI0RnsWGRZFQQamZSVXmp4uSPTYS883S8UseLsA7vSt7QZED+HLmxecrWieg==
+	t=1797943192;
+	b=2aBtv0/KbLyDYk2NoA+NRLca0yPbbv517x3sUOvXtBOembyuwa75i30Os38zlBa6Ucvm
+	 fRPaklt1A2Lf9E/TKIDzIuCJBVobDzh3ahNkd9inghjAfcK3YPC6liXQArjihfKPfGWDs
+	 FvJsz766uQFyuede9zlCNm0ie343o482bFEwdt4bRdWB4KyNgGW7JXelqVvOmHnQVODTs
+	 gnQqmImq5FkpP2mbkaBLUagbjzp6JvdNmaMYavX7NfZw9S99CKKinKy+x96ptUSb+CIIb
+	 q4kdQiWgl9UdFtgl1YHAQC7SImG5+S0SmCLX8X2wUZVHXLWjgKuPk9ftRZxWKSZjZEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JlAq21lhIlu7/x8l7yfQYWdmV09O2WDB4OfUpHOUw34=;
-	b=MfoWoNFjT/vphJYfNTvQVbeqTRIqULhwyNOo2ZSf3klak7zk7W3+qb29YxT7HpBLjg6y
-	 44ackTDTQSve6U3neEgF0bM2RzUF3XRrpued3pleVsDeetC+78gqozNBRCbS9DfmuTaAB
-	 2zpiKlFhlBbzgq5FQ5k5uZUpyuxTbbd3Rlhyav9WuQ77++dtRcqqjyNo63wOF10ETFQv1
-	 4Qx8A/hITJszj8oKMXd2JXaMSmH2SvVROSGIaod4Yh/sRYfjrSTHwwnRawHHjiYkEJk7J
-	 k7EhZKIktXQnt9iuFxtJbdy2CAg3bAl4eMO/R2MGy9PQKxouLKk2NZrkRZCWQv49mlg==
+	bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
+	b=LlBHUN2e6xarV8BbOX04veZUoW6Ut/qC4OlDwXSWOOdGzmLxl/BK4UFy9yIw4d1PyCm+
+	 fnHIjWqBinUzJNrwDxrp9RmC42NGwJOS9CqHW4HSBzH1KpHwAu2HSqhkgZb4XkRFy2bvI
+	 3t0VnVjGCUdnghTCWIVj4qOXevQkK8H4U3yfhB96wjElxxFFP7U+w5NKi5vJWN4yHz/D6
+	 0DxJZOTwHqoVheJlzrV5Bvr168sWWPq3cSzZYLqjhBskyHTP7DHS1y/6tBCmWrkBM3QNc
+	 8k/YyHTzd6rqaO93hCGN4Y97no+Ec6nYc8dBDrnuLSr2H1y2V828LLeqRs7rIK0mNIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwoEopsM;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ld81MyEq;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB00606A333
-	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 12:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB00606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F498606A333
+	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 12:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F498606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwoEopsM
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so7121815e9.2
-        for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 04:21:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ld81MyEq
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso6464475e9.1
+        for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 04:39:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942080; x=1798546880; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797943190; x=1798547990; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JlAq21lhIlu7/x8l7yfQYWdmV09O2WDB4OfUpHOUw34=;
-        b=lwoEopsMK7qorn67SJBR4dy8Z3QaEMKay/5pPcrG0prg/m4DEftgQJLzPVZPmS6Ml9
-         +XXZcF6oJ0BrKr53w2yKR66/tpEDXHKaodU40BUuYHlOpO2YmNEi4gMPw6JEyANCYSVU
-         i1ywVsd9KElC6ZEeVJCVM7IPGzevhiOePVsGfNEHp8ULD7r89krzWGH6G7/+hECdIKr9
-         1vBOE+HF4SMycY5mfQwHiwGv8LUMsflNnbQtFdIoU4LRmCghyve5JjnP28sB/0oR3Y0Z
-         EVS1+COPvwouMBdk5HSz5kWgFmEL/QT2dZv/mFeG41mGrmD3YoCRUBz3tvHHeHti0UU+
-         E3zQ==
+        bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
+        b=Ld81MyEq7gbCFRGIMulEVOTbibBxHZFdq86JBVauvM1dq/oD/7P1BR70zE0R/b4U4w
+         v5shRSIdkM3mPsKnWzJIBAZ20SxohwUAs0enJo/klamuUzCPDhHE60sDlui7vZmyi3Eu
+         DANQREnS/LrXNcPPIWBfL3VgW4ntZhSTs0GDoXoCRGPUyxsVb9d1N/zPXJHbz0ogyENG
+         86AYxKU51Pd9Uyoz1JZfFlkw1VdPnx5epYl06X0aTMGBOWUoGOV0DKW7NOBE0+JL1Auk
+         xfdQ7Tz25BPH6skEUKRw1h8nAnLjuA27aXnBstUlxaMaLzK7jhFF92MXctlNY+xsG5Ir
+         qpRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942080; x=1798546880;
+        d=1e100.net; s=20260707; t=1797943190; x=1798547990;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JlAq21lhIlu7/x8l7yfQYWdmV09O2WDB4OfUpHOUw34=;
-        b=NlhSmEUsy25g1vNOkMmsUYwvqJCMkhuejT4kN8rvV5fGdk15wh57WEKwKO0sngbgby
-         X+UsBDA9AXlqbXLLp7GEeXeUBsrSRI6D9vM+5FeXyd+1yjKw0BpdqsEpdkuJvv/mOzcL
-         aprM6p7CbwqQG3+4w+IH99BrJBkPxl6gptw5CNoQJUE+WQR4wz4xsB7aWfsuVG5mKI9+
-         3tZIjZLrvu5VINjlXsLg+8AUsRh3TaxVfQbFNL3Rdqrpzi4kG3iG1iaoLZnFLhHa7mYo
-         R+MjvW2AHdbAFx4T3a9VaFMvZAOpHj0qCKhycYllBBhWCl60HZ7DT4lEXIhMpIBgJ0LS
-         TAOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfqTQVeVKQzVu444ZrucvJWKf1IGAEoWWs09/TknGK82C24IlSCah6ka+AbgEp0Y9gaH6AfxqJFIrUnyfp@lists.linux.dev
-X-Gm-Message-State: AB4q+uFq1eR4FSG9Gm0VyWupFeNvnmjYlkcayZIUCqMRXK4l07V6LmcH
-	RawjToY0r81p59bo7f+aW9quWo/5EbrTXv3HlxaZpvGtSdyTE+a8PuPw
-X-Gm-Gg: AZFdTZeI0cBw9BpOVdLDX1WzZnCAARu8p9lzMNOCK/KJahDvL5R6rWKsLU6wGq3NMM1
-	yL/LW9pSuaSIaV/nYw1nwSqJ+/aBi9xf52NOi6QB4otL59aReL3nPAAWOsdjZoglzDsUzheUXAP
-	v+HL505/Gvm6GqlPYWwOz/uylmzwMEC3aUmM9KNi1iYutDlQvl4P+PFJ4TNLcckB3hJOz+gpUlt
-	1GZCq7P1FUZx+F1AGraQ6hJqy0nXyscTKqunXIUok+N/u2bqIHVwvB656yvbNvejYbOK/aunB85
-	3ycuRVYxTbcNgcR4eG6O3qews7KhPgXodHLyn0dwaG19l+DhYhom3Src8Bb/VI24neNIyNMWBdB
-	ghkTJ6d8OXR+YweVx0Sx/sxEb5mUZ7B7Ud6mUmYncehXG0WSWA5yRXbjJ+cLcWzJVUOBE43bX6K
-	Vi8j1C+68zIFIQUAp+Jq+niabtvsZyFjvNU+7w/m9FX0kvbLPZq/gUXoybXz58avqfkTbP/NLPK
-	6q7Ynkqlm00+9T0F9gk/YqVmtWMbChjwhoaoIgPGONOZiqJqgUTIgCNxEv9mSylPl+MZmZu/XIM
-	FVm6ZRBWad6xwmh/YBWgxwcjhaiY3/M1fOPao6Ji+8bt0iKgbWw0JbyqArBr2NbzCX0/F1moB3u
-	1VgGrWQh5tDBXahvAUHqBewZwhWxUeGCu
-X-Received: by 2002:a05:600c:c106:b0:4bd:bb06:c60a with SMTP id 5b1f17b1804b1-4bdcf8b93bemr27448295e9.7.1797942080176;
-        Tue, 22 Dec 2026 04:21:20 -0800 (PST)
+        bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
+        b=q3WISQFozuP/BoyBvs3YXptAixl/CRz9i7aZGYZcKhrVKS3mNUfE9ny+UHQvPNnfzv
+         00Cug15GqL6Zrtm2AHBM5wUlfQHMuB3fjz1APR95VYAzd6VWImv7n1qAHLTBoDKi8qP3
+         rR9e+EqM7U/95VMM/nyU11uXr9BCH3JRmY79hF+BPITMsY4SA/r70s2vJKtEAE2kaGEb
+         KaoX4baO6H3r2W5aorBlRh6KQTjK85hVY0p4lG9ffcuzF2YjBoYte3ficje3yHWuh9Zb
+         Q4sW+Wa/t8Q5YNeVH+zoLx8qk+AS0/vEIASvFDZCGvfKKzkptm99EwC4nqEbyfbkHdw0
+         niWg==
+X-Forwarded-Encrypted: i=1; AL+hErELOiSj83zKX5OLVuRPxnvzXfcosj52HdfhY2WsFEFZK9D3hr23DZq7+8u1awhUp09i6MwdhSss6aI/OGjQ@lists.linux.dev
+X-Gm-Message-State: AB4q+uFkATj6G/QE4v8MkIg9B02zhMVFWse5ACD8KuGS4EZcCDZdp2lG
+	sECDYumTu7hHiiCfWrarD5xChlz9uVaJeroZrANWoLM/lZ5Y5r2r/Ewc
+X-Gm-Gg: AZFdTZevSTiD1q20aBg7p/dMJDKGTKqx5hVTSw4qeOz2La4OeQ+tAGbEqHPUEROpbPs
+	cZ92ayf1XhJR7DIqZPpaCP4VZQkETtUurjZ50BR1Kdacqt5qvOXwuXjGVN6/P8f+n2qbWg7Rm6l
+	yE3qpgit7wtP04MgBoRG1CN7/oboaghBqpGhKV3263n0MpQUp2f0p860ufsJzfnVUemXjzv40c5
+	9XsTM16WBNWUJ6s5iOLgUlHqSxmLBYeEwxLSfgXgH15DfZn5gfDmuqpmkTdq9S9JRaW94RkM0n7
+	GGvusWMSdEU+KdSc6AspguSdb2I72KycxrvwxngjomBxd0jeG9zIoqoxoKaXdutYsjLgLlLtCSg
+	r8n+xdviiLyixqSGZmNqrL9g29KPaV0FwgzhEbwEYVYmQyN6ubb930bG43TCiXTOJyw20Xq5n1P
+	xCJ1gwTzbSjjT9RPq9FIFpXDJmfhQifLGm45RvntZAbh6j1H2+zDlyAAEehdAXDeWnjMlAFst7+
+	pSpjHKr/g7Oa9UE36GBkX2X+Yp8S02UkyV+7LrzWNVfsw2yu8iT/2yat7Wqx27cnO60HTIMRF5O
+	CpqzkosJHZYe/iqQb1YqCpUP3QrGknDK9+gQ2DCwM2FVG9xv+l9YhPWSLNdMBeK521dO+dnYYVD
+	DKKIp6jabXeexIbccI91dois98cfCJUaahAVcL/2YUWMLnTyt+BQ3tUQ=
+X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr38752155e9.6.1797943190482;
+        Tue, 22 Dec 2026 04:39:50 -0800 (PST)
 Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm43973265e9.10.2026.12.22.04.21.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm296568765e9.7.2026.12.22.04.39.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:21:19 -0800 (PST)
+        Tue, 22 Dec 2026 04:39:50 -0800 (PST)
 From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Viresh Kumar <vireshk@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>,
+To: Maxime Ripard <mripard@kernel.org>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: greybus-dev@lists.linaro.org,
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-media@vger.kernel.org,
 	linux-staging@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] staging: greybus: fw-management: align arguments with open parenthesis
-Date: Tue, 22 Dec 2026 13:21:12 +0100
-Message-ID: <20261222122112.25454-1-lorenz.b.barta@gmail.com>
+Subject: [PATCH] staging: media: sunxi: cedrus: align arguments with open parenthesis
+Date: Tue, 22 Dec 2026 13:39:43 +0100
+Message-ID: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
@@ -101,28 +106,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Align function arguments on subsequent lines with the opening parenthesis
-in fw_mgmt_ioctl() to satisfy checkpatch.pl.
+Align multi-line function call arguments with the opening parenthesis in
+cedrus_device_run() to match the Linux kernel coding style. Some lines
+exceed 100 columns due to long V4L2 control macro names.
 
 Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
 ---
- drivers/staging/greybus/fw-management.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../staging/media/sunxi/cedrus/cedrus_dec.c   | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/staging/greybus/fw-management.c b/drivers/staging/greybus/fw-management.c
-index 2060ce9f6..e20e9136c 100644
---- a/drivers/staging/greybus/fw-management.c
-+++ b/drivers/staging/greybus/fw-management.c
-@@ -434,7 +434,8 @@ static int fw_mgmt_ioctl(struct fw_mgmt *fw_mgmt, unsigned int cmd,
- 			return -EFAULT;
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c b/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
+index 9f8b0555b..48bcae4e3 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
+@@ -42,48 +42,48 @@ void cedrus_device_run(void *priv)
+ 	switch (ctx->src_fmt.pixelformat) {
+ 	case V4L2_PIX_FMT_MPEG2_SLICE:
+ 		run.mpeg2.sequence = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_MPEG2_SEQUENCE);
++							      V4L2_CID_STATELESS_MPEG2_SEQUENCE);
+ 		run.mpeg2.picture = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_MPEG2_PICTURE);
++							     V4L2_CID_STATELESS_MPEG2_PICTURE);
+ 		run.mpeg2.quantisation = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_MPEG2_QUANTISATION);
++								  V4L2_CID_STATELESS_MPEG2_QUANTISATION);
+ 		break;
  
- 		ret = fw_mgmt_load_and_validate_operation(fw_mgmt,
--							  intf_load.load_method, intf_load.firmware_tag);
-+							  intf_load.load_method,
-+							  intf_load.firmware_tag);
- 		if (ret)
- 			return ret;
+ 	case V4L2_PIX_FMT_H264_SLICE:
+ 		run.h264.decode_params = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_DECODE_PARAMS);
++								  V4L2_CID_STATELESS_H264_DECODE_PARAMS);
+ 		run.h264.pps = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_PPS);
++							V4L2_CID_STATELESS_H264_PPS);
+ 		run.h264.scaling_matrix = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_SCALING_MATRIX);
++								   V4L2_CID_STATELESS_H264_SCALING_MATRIX);
+ 		run.h264.slice_params = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_SLICE_PARAMS);
++								 V4L2_CID_STATELESS_H264_SLICE_PARAMS);
+ 		run.h264.sps = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_SPS);
++							V4L2_CID_STATELESS_H264_SPS);
+ 		run.h264.pred_weights = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_H264_PRED_WEIGHTS);
++								 V4L2_CID_STATELESS_H264_PRED_WEIGHTS);
+ 		break;
  
+ 	case V4L2_PIX_FMT_HEVC_SLICE:
+ 		run.h265.sps = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_SPS);
++							V4L2_CID_STATELESS_HEVC_SPS);
+ 		run.h265.pps = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_PPS);
++							V4L2_CID_STATELESS_HEVC_PPS);
+ 		run.h265.slice_params = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
++								 V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
+ 		run.h265.decode_params = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
++								  V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
+ 		run.h265.scaling_matrix = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
++								   V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
+ 		run.h265.entry_points = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
++								 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+ 		run.h265.entry_points_count = cedrus_get_num_of_controls(ctx,
+-			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
++									 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+ 		break;
+ 
+ 	case V4L2_PIX_FMT_VP8_FRAME:
+ 		run.vp8.frame_params = cedrus_find_control_data(ctx,
+-			V4L2_CID_STATELESS_VP8_FRAME);
++								V4L2_CID_STATELESS_VP8_FRAME);
+ 		break;
+ 
+ 	default:
 -- 
 2.53.0
 
