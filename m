@@ -1,60 +1,205 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904060;
-	b=uMSs5QjU3rHrcM2pOr8BY3Gcph1NJw1MFCjncq6fg0LWGbhwN+gU8WkLQua0vCor1AqH
-	 7ckJ6Ev2YyWdjdyhe6j1UxYr/fI6ZFciNQiI0bh+qGnaTColzLEiMlrM6TfaZ1aiiE4Vx
-	 dhoKN95eyTHA1FBquB0DKYIRITfUvwLxJuL9Vv8NrUse57kpjdeRe29qM5OfAIzKwnpgC
-	 2ydtdGg3EwPZQlLxw0pp8nypkaU6GATN/ECu5lDUwIPQcG2Qe8moSOOGvCcZwxHTSf95P
-	 kDWCf+enisNMbDzMbxKn96+LmIuoynLLwyGn0NTKyXOllLw2+Hi+L8zuKBYwpYNfroQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904060;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/E6Nhcd2qx0n7lmEm/tOKusP7F5AJGEhu7OjIR4VZ8g=;
-	b=Y3I4uDwd8jNF8vv0T/1qo5Mc9Zix7QpjqMaJJiUL9fPz0aGZbVbfORINXnSZzygNqoie
-	 4Crahump+XHR4S9FX2R/E02j4zt8aiGUbhmsmz9n7BPg1ipjvv/xybgeuXrfCUnevmapS
-	 hrFRyt1xXu4i2EHe+7A4SJlgU6JTnfPEo1PlB1metTJDNN9X0JFLV/FJVnU5mWSkxYCpw
-	 k+QATwTQ4MfxBKApjonSZ/GCQ6luErtzlkuEElk8/jZ1YGDsVNeG7ntzrPAgP3MYWWTTm
-	 ASLQ/VSRwiDuVgaf7sVT/IfLBahei7w0qBWQ2G8aRugeE05on+bRzzXXPnlKluo+etg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=SNAyaWlq;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797916303;
+	b=qKAzzGKKV3lZODylklECDpAmxHf2Z2RdXId9lbaUrw0QPJfslvmPXVrjWvSargj9p179
+	 +KPIzJUiDk03Y+ymuVI4ilBBEcl1xUwrQRCCzI+9HI9Rn1GGr3X/ca5RC8Q6gASnLmMKP
+	 /Is/Yt2jQPGTVKboVMSPQ8Q/ioxFlw6KQ0S2LaXr3F1Gm/UgJ1Ohck1o9mUSZnrTN4igc
+	 ZE/+uco1CDakzAmWtEnjAX/S7+6UpDwBXlgZowERyWFNog69BVW8m5amM0cR0u6fmPsZ5
+	 KXPj1UT/6yQsCaq2xPGtObdCogqKIZkkOTHxCcogvw9JCmKP18JO2aKHTvKX5C8Z7ig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916303;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
+	b=WQsA99XxDc020OHt1K9Omtn1L3pvWIBMAMAlNcSYTF5EsvMnrXn2OAwKT/XpVh8K0ULr
+	 oOiAo0mIdASUltcoaUF1doroiz2RdgbZwZlwC6VAFnkWJu/VZ34ySr7ZoKu9oxaWtNeBo
+	 mSNsDyaEf36oL//8scRX/d+VnhNoeHu+TDmR9AwfdDMZGar/dIgLO9WDNRTgM+VWw4A7S
+	 Ay7xRm5SWtb2nfQqOyvrP74dC3PtNqwaBsjD/ZtlI2pT3Pb+6MOcOuY4w/nG2yZRSwXk8
+	 uTrVem4OTlAv5+7Xc7msm5e7aC8/BcHgt1MixX9EHNbZ4TU+gNqR2qHdWv9gWNja0NA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z7VGXr9R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634DE606A687
-	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 01:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 634DE606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63CA606A333;
+	Tue, 22 Dec 2026 05:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63CA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=SNAyaWlq
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:849:2643:8365:5f18])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71c2a1da1;
-	Tue, 22 Dec 2026 09:47:36 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: andriy.shevchenko@intel.com
-Cc: error27@gmail.com,
-	dawei.feng@seu.edu.cn,
-	hansg@kernel.org,
-	mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	andy@kernel.org,
-	gregkh@linuxfoundation.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	Guanxin Li <202635561@mail.sdu.edu.cn>
-Subject: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in sh_css.c
-Date: Tue, 22 Dec 2026 09:47:28 +0800
-Message-ID: <20261222014728.2002253-2-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z7VGXr9R
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797916303; x=1829452303;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
+  b=Z7VGXr9RxWtWQvn5CJgg5RK+Yw77+Xu+uOCAY5IMSETpRH202aBCK7J4
+   pYpZZPAtpA+YEwa8jKo4m8ECw3FgINnswKHLdA/Sh0/TrkpP3lSGWoAx2
+   VOObVPqcudq4sB3Ayy7mo2fJBbKZhm00AX4avuPiNv1/hQFp2/nfun8Ic
+   xhMGPxOCXNFNxnVnCVBrWOhB7n7QK3F3GOnkfdPdWEVXuCq1CfRJkNK92
+   3YcMQT7TUrguGrr0TVpJh5bmSGcJOfnYxtqiv5mF/7xxGwSK0ORWBMr1y
+   PHWCuLaC9ziop8n7H5F8+XhWIOAiZf2F9PsQn1MOOY6SlJbuaCOrqgNMf
+   A==;
+X-CSE-ConnectionGUID: /IvK0hnmT9qrEcY//Kif7A==
+X-CSE-MsgGUID: hi6CSZIST1ijXCKIhjp54g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6617648"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6617648"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:42 -0800
+X-CSE-ConnectionGUID: UpS+urNES96xhZMm6oxGEQ==
+X-CSE-MsgGUID: zgWLH4qHQgS6RRTOKHJ93w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19042291"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:11:41 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 21:11:40 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.1) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 21:11:40 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K1Ijpr/fO5ci6/uFaef/F5a/Bvb3ZSxCbmY+25RiKoDyD3pES2ZHH5mNAQlsMTM1wPhMoKh+3N3Jj+tQ2p4eVSZX8euWg5ZvZRip7ZWWBY6PheYMSzvKGf01f42A6R+0qj4CqYzTQCQ83wrXaq9k0GM4j5C01iokhC+hyqbzW7n+DuzwXzedzoG1+t4CZzkk9XQFExqOcHb4uthVP1oVKZVLMX+MU1s+KGxbNDNY7sFWGMx+HzK5ijg9Pfjl6L+faAySOWIcQJ18qXoDKD4bS8L3qnzhr68VaE2w+SJ/qx4NyVtMklcEpfXBbEymSiVuDy3GMmNcZfoFrT08D4wtUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bHQs+JtLI4NpU4+WeHM19K2hSog49+4RyliFSx8XX8w=;
+ b=Kt64Z/wk1u78ZE5fQ809fuCkrC4wBYSQERFhPIECzpOP/x876O7C4mmTnos62bpubsKBsy1YR5BVoPBic7pk+8hq6w/FKLnJPZlWAZzd7K96lLOOhcHP1Bz+D+st4p0571wid/f5/nR5wLIMEtnZ3f14S4LidkgZR+zF2BfdM3WK1V8SRzCm8yUotCfBccifKgHmnx16p3gTwrSnb+TJFVrtRzYxYVYlxTO0udhzziiq/dwJEe9IQJOD79jloJ9jPLUVUoW/l6oy/kLFUxojA8gvrtIEuo/FVQAcT7ZzaobaCvpaUNIuprzERSnjclFDnrSDbyKd8UaDCXNKKlGQBQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CH3PR11MB566895.namprd11.prod.outlook.com
+ (2603:10b6:610:34d::22) by DS6PR11MB733940.namprd11.prod.outlook.com
+ (2603:10b6:8:46a::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 22 Dec
+ 2026 05:11:38 +0000
+Received: from CH3PR11MB566895.namprd11.prod.outlook.com
+ ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
+ ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 05:11:38 +0000
+From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
+To: Richard Cheng <icheng@nvidia.com>, "bhelgaas@google.com"
+	<bhelgaas@google.com>, "dave@stgolabs.net" <dave@stgolabs.net>,
+	"jic23@kernel.org" <jic23@kernel.org>, "Jiang, Dave" <dave.jiang@intel.com>,
+	"Schofield, Alison" <alison.schofield@intel.com>, "Verma, Vishal L"
+	<vishal.l.verma@intel.com>, "djbw@kernel.org" <djbw@kernel.org>,
+	"karol.wachowski@linux.intel.com" <karol.wachowski@linux.intel.com>,
+	"andrzej.kacprowski@linux.intel.com" <andrzej.kacprowski@linux.intel.com>,
+	"ogabbay@kernel.org" <ogabbay@kernel.org>, "yangxingui@huawei.com"
+	<yangxingui@huawei.com>, "James.Bottomley@HansenPartnership.com"
+	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
+	"jeff.hugo@oss.qualcomm.com" <jeff.hugo@oss.qualcomm.com>
+CC: "iweiny@kernel.org" <iweiny@kernel.org>, "ming.li@zohomail.com"
+	<ming.li@zohomail.com>, "carl.vanderlip@oss.qualcomm.com"
+	<carl.vanderlip@oss.qualcomm.com>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-cxl@vger.kernel.org"
+	<linux-cxl@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "mhi@lists.linux.dev" <mhi@lists.linux.dev>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>, qat-linux
+	<qat-linux@intel.com>, "dmaengine@vger.kernel.org"
+	<dmaengine@vger.kernel.org>, "linux-media@vger.kernel.org"
+	<linux-media@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "intel-wired-lan@lists.osuosl.org"
+	<intel-wired-lan@lists.osuosl.org>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>, "linux-nvme@lists.infradead.org"
+	<linux-nvme@lists.infradead.org>, "linux-scsi@vger.kernel.org"
+	<linux-scsi@vger.kernel.org>, "linux-staging@lists.linux.dev"
+	<linux-staging@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"newtonl@nvidia.com" <newtonl@nvidia.com>, "kristinc@nvidia.com"
+	<kristinc@nvidia.com>, "kaihengf@nvidia.com" <kaihengf@nvidia.com>,
+	"kobak@nvidia.com" <kobak@nvidia.com>
+Subject: RE: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Thread-Topic: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Thread-Index: AQHdjlQz8goVUstIIEitu/W54BRxSrdoiPrA
+Date: Tue, 22 Dec 2026 05:11:37 +0000
+Message-ID: <CH3PR11MB566895F514E21C8EA7FA6378A1E558A@CH3PR11MB566895.namprd11.prod.outlook.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-7-icheng@nvidia.com>
+In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|DS6PR11MB733940:EE_
+x-ms-office365-filtering-correlation-id: b48aac95-89f8-449e-a343-08df5fea0e87
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|38070700021|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006;
+x-microsoft-antispam-message-info: tFissstcEhDyGcvQgsKGdSN86sHq0wi+DbjUMSIWdzJ3z6se7ur2mAJ5ca788EyShYZNbym/GowKnllh30IgwEZeC1BS1AaybysqGe6j75s+zAFFF+vmD+Dlrx5vpsn8KIxbKdCfhUV3uR7sDjMVVK6knQpwDVrMk9omsD5rskdck+kT6deid24+Q3jQeeax/ztnnwsgREESMIMmrZqSoZ68HwmkajyC2Do1ETxU4nQixUsuLuAbmi9yysBMjhDn7qP+iXwEPb/v9wkC/Of2n115QE7ZWAHgzjuO0rXLkfXJmlNLmXoRDyu4jONWln8Sb69OwFDlYIQhRI2iNAW/pu/hyel0E9hHeuDJ9TpnamnBUlInUpLLvuYRUyjMWLVyCaRAw0Z2zCsM8c3yLSvS1TwDc0be81p6UJOO7AVoVvNit7Q/hFhlNkEDSbi+bGhx0ERS736m874VgK66NlUDoqXvv7xxj530klvOOnKFfGEY0Z6Rl9J+jiumJ2jlA3bpNIyChcBxl+5HC/oDnzuJDxdo/35GaFWPHOQBnSXrmRf0tnPOSB9obzZCgQwEtqenldbpxhzrrxEIdqcAjKDeWh6px3q09ixyZ4w/n7TERzYX1RD2LkCbajDK5z2g5KCFeW2OjeiMzmL1sIcBiOcbtexqHJrXMNFajCbcZqZsn0CxbJkkNeBjL2pauvPl0fd1hi6+02pjkGHj3nHpoDSUWrmoss9Hqoal8qr8jnJNX/LJoQQXd2+QtwMPoJN3G3jf
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?43EQvWOiTCiqjmD3QgQd20w08dHhP4kAnGYn2trxXUdLW3SWO7O0xrNPGWnB?=
+ =?us-ascii?Q?KJrKkqnV9zp54YmVu5zVRTwSyiS38wpvQoZSI1/35/9a4Idciyo1QL+NjXgW?=
+ =?us-ascii?Q?PQELLIGW6ZTVDcMv/bavpBYo+DugJpiYF9uA7li7owREHBO8GENFV6WQbdls?=
+ =?us-ascii?Q?0kwHDtGIkio6HaJMs8Y8cL7RHa3TAIB/q5AtupkbMGO33PzjY4FMzgIjOvF8?=
+ =?us-ascii?Q?gW6vdmniCcIOmPFaBtouVMhr+xlzEYfq7oirU4CLsARA4YOlC5jMgOUWEjP1?=
+ =?us-ascii?Q?luYLUnCkVSNBAkLZhSBccyH6CzqjKgb9+hBYCqn6rv9lAkOyl80tc3qAKws+?=
+ =?us-ascii?Q?VBUsTR0WnwUbwAeswri7HinAuFzOwq6RHeL8a5uBBB/g3vG+EV7Uhoe7hpvQ?=
+ =?us-ascii?Q?vXyoH5lQbX5yIVVrDk5BIpFPcp1f00w4+JKLHFPSOj3vdpzaYdygZjqH74So?=
+ =?us-ascii?Q?rHmpI4cnrlKNd2mF3LkKn2RtU55nmqdqASfdC5JS1nYe3k/LEb9+BwX+pzhS?=
+ =?us-ascii?Q?BpaqvheJRrcwyvPpSCk7A4hjp5z0frO4s8B5/n8M9f+IyGzfIb9EjdeW3Aqm?=
+ =?us-ascii?Q?QlFbzGGzUH6TDSa3nhX4bJfgEywKgKWN+TPEkmIsMcUqrXY/nTnErkjWyl6p?=
+ =?us-ascii?Q?dQnqjn+XRnF3Q6w3q9LdEKvNIuhregFTmW/a1yNBi0cCiDdNArFkgGuvrlt1?=
+ =?us-ascii?Q?af2+s9JISGQqVaEW3XvqkdU5RFdSwbO891L1I+p+K8eX3n5glDmmir6pQsiY?=
+ =?us-ascii?Q?EiWL+r93z2cWuZA8kwEp33orSsbMsIKgEV6jswbtccKH7EiTiVwit1zVSB8W?=
+ =?us-ascii?Q?KS298ghuFzy7xzW1jrHmhFj3G3v4Kl4oJWUFR6RCjICTAxC2xMbrCNcJz+SR?=
+ =?us-ascii?Q?vt46ZrUTSBjH7iLDbyRiTrZbDp5TFChiRy8pJZxR61xZuQ4T8q4fRUYV9ktV?=
+ =?us-ascii?Q?W56hX5aQ4Eq1fBaE1wdvPToclngxxgSNzd1WBYowXID5p+MpKaOdsJzQGILq?=
+ =?us-ascii?Q?vARfXn+vTFo1JwsQmjxfkzIf4IMCRGzNbMjE/0Bz8V6kWXsNQqIVZg4UljHd?=
+ =?us-ascii?Q?ZB3/PCr1iD7w/pCqoZFQq45b0kxGYMOyem1K04uLs0rXF8FtZOv5hp6AIKex?=
+ =?us-ascii?Q?YQYTX+XPMke+gsLCXvue9vg6/HCcAaaOuUmZT0KfFO/MWXe8r9qZnFec+xPz?=
+ =?us-ascii?Q?fHUKj65AlMzU/L0lSyyTc9jvxUqTDYMZyargx/gwIe5tVc5wq7bJA8DVI3ka?=
+ =?us-ascii?Q?E6Z7mXLBpzkGH9CntrTKAvJo6+5G286xB63QoMSqINCIYjaXmMdnOsE9zN64?=
+ =?us-ascii?Q?ToByDKcX48/mMwwRT6JVLtsl9QTlFnLWysTuXFLyrzij1tCvI1sr6jpSBT5w?=
+ =?us-ascii?Q?27Lf0nIvnK7RCxPN0XB3nWB2mSttwCSCbvIsYDPtt9TiFR7v1w42Z8VDX2jh?=
+ =?us-ascii?Q?lTbYMJRuXITEKhq51U75/BTcm7O8tkXmjFHGarNO4iuhktlWqogjth5HwbIP?=
+ =?us-ascii?Q?h3KFamfBJfb58D+qLNRjYCuRkUHAeD5j1rifCQOyCn9twUzv0YUM2Nu6BrG4?=
+ =?us-ascii?Q?ZGCQApvDHP4ZOI6hv5fmQCaURejPIDIVcBJG7cjw5hAXiJMJSfHwfk2iT29D?=
+ =?us-ascii?Q?7N2w6P8uRg8w5QBYSlqup6+wS73jTYe+wLAUcnbeDP9C+TVZcShMCbSomg27?=
+ =?us-ascii?Q?tgdalvbWWl3XOnyrbDooeNFlqPhxAH4FF7AFMqetGKUHGk54s0wZcxH4yFZr?=
+ =?us-ascii?Q?DBToHR5Aww=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -64,499 +209,85 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29b6ebecf03a1kunm6b4b2f3611a08a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQh1DVkkeTUNNGUoaQktOGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNPQkFJTU9IQUNITU5BTh1KQ1
-	lXWRYaDxIVHRRZQVlPS0hVSktJQkNDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=SNAyaWlqI/ojLcSzI3l8APzRJWPPZ05P6JMy4g0FL0cWKeS1Z5fw62223CKDGwhrC6bcvhiRiLBkpQZaHS+00eipjwXjsgUht4i37n6kjsJv51cilCium57AUSK8aHwR0Tc9C9Jooaf94vvwvzWwZicvh7Ud8hCBAVawI8SFsrQ=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=/E6Nhcd2qx0n7lmEm/tOKusP7F5AJGEhu7OjIR4VZ8g=;
-	h=date:mime-version:subject:message-id:from;
+X-Exchange-RoutingPolicyChecked: COF2X4CXT6K0/Q0rSKlwbATEBbjZ/ObewjjIPM1nhvUM2Ly5CYZAPlDZJnqaoAaB3FsSSaCIIep8QmMdH6inodx0tWefdaAei2Ct654zwciDFtgu04xKxADHedDavUHVngfEBpfa6UqkWdZ0lwHlwQMVZdu9JCNcX1tyiuUvFEs84nmAjsS8x0luIpDaJF9XMhNGxg3EW+sYxJLX9G95QTKoRuZvUkKGGevu47Sh3j07q9EkoD1sVB3/b6X6Gx3zgpEU8LS4RscEdUoTQ9/BO8V8r97YPI1PpqBlz/5E+gLjqEH3WqH89INiFII/gQ/wLy/Ay2RRTi224c30RLPmcw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b48aac95-89f8-449e-a343-08df5fea0e87
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 05:11:37.9652
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: MDKNWimfjxu8bs1MYymg4581AgNMrEKy1FyfcKFQBGENzkh6bwP6TFGlocWRI0PwsO0hOFtXur+54HKo8yoWeYwd9TDZUjd0HlbhBHqPTNA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB733940
+X-OriginatorOrg: intel.com
 
-Several functions in sh_css.c jump to ERR to trace the return value.
-The YUV post-processing loader also cleans up the scaler descriptor
-when scaling is enabled. Stream creation registers a working stream
-on success or destroys it on the other paths through its final block.
 
-Name these labels after the work performed at each exit.
 
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
----
-Changes in v3:
- - New follow-up covering the remaining uppercase ERR labels in sh_css.c.
+> -----Original Message-----
+> From: Richard Cheng <icheng@nvidia.com>
+> Sent: Thursday, December 17, 2026 10:16 AM
+> To: bhelgaas@google.com; dave@stgolabs.net; jic23@kernel.org; Jiang,
+> Dave <dave.jiang@intel.com>; Schofield, Alison
+> <alison.schofield@intel.com>; Verma, Vishal L
+> <vishal.l.verma@intel.com>; djbw@kernel.org;
+> karol.wachowski@linux.intel.com; andrzej.kacprowski@linux.intel.com;
+> ogabbay@kernel.org; yangxingui@huawei.com;
+> James.Bottomley@HansenPartnership.com; mkp@kernel.org;
+> jeff.hugo@oss.qualcomm.com
+> Cc: iweiny@kernel.org; ming.li@zohomail.com;
+> carl.vanderlip@oss.qualcomm.com; linux-pci@vger.kernel.org; linux-
+> kernel@vger.kernel.org; linux-cxl@vger.kernel.org; dri-
+> devel@lists.freedesktop.org; linux-arm-msm@vger.kernel.org;
+> mhi@lists.linux.dev; linux-crypto@vger.kernel.org; qat-linux <qat-
+> linux@intel.com>; dmaengine@vger.kernel.org; linux-
+> media@vger.kernel.org; netdev@vger.kernel.org; intel-wired-
+> lan@lists.osuosl.org; linux-wireless@vger.kernel.org; linux-
+> nvme@lists.infradead.org; linux-scsi@vger.kernel.org; linux-
+> staging@lists.linux.dev; kvm@vger.kernel.org;
+> virtualization@lists.linux.dev; intel-xe@lists.freedesktop.org;
+> newtonl@nvidia.com; kristinc@nvidia.com; kaihengf@nvidia.com;
+> kobak@nvidia.com; Richard Cheng <icheng@nvidia.com>
+> Subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+> failure after reset
+>=20
+> hisi_sas_reset_done_v3_hw() attempts to reinitialize the controller even
+> when PCI state restoration fails and the device may be inaccessible.
+>=20
+> Skip controller initialization on restoration failure and reuse the
+> existing failure path to clear the reset flags, unblock SCSI requests
+> and release the semaphore acquired in hisi_sas_reset_prepare_v3_hw().
+>=20
+> Signed-off-by: Richard Cheng <icheng@nvidia.com>
+> ---
+>  drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+> b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+> index 15c8b75caa10..d455b43b6197 100644
+> --- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+> +++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+> @@ -5161,11 +5161,12 @@ static void hisi_sas_reset_done_v3_hw(struct
+> pci_dev *pdev, int restore_status)
+>  	struct device *dev =3D hisi_hba->dev;
+>  	int rc;
+>=20
+> -	hisi_sas_init_mem(hisi_hba);
+> -
+> -	rc =3D hw_init_v3_hw(hisi_hba);
+> +	if (!restore_status) {
+> +		hisi_sas_init_mem(hisi_hba);
+> +		rc =3D hw_init_v3_hw(hisi_hba);
+> +	}
+UB: When restore_status !=3D 0, rc is uninitialized.
 
- drivers/staging/media/atomisp/pci/sh_css.c | 114 ++++++++++-----------
- 1 file changed, 57 insertions(+), 57 deletions(-)
+>  	if (rc) {
+> -		dev_err(dev, "FLR: hw init failed rc=3D%d\n", rc);
+> +		dev_err(dev, "FLR: recovery failed rc=3D%d\n", rc);
+>  		clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
+>  		scsi_unblock_requests(shost);
+>  		clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
+> --
+> 2.43.0
 
-diff --git a/drivers/staging/media/atomisp/pci/sh_css.c b/drivers/staging/media/atomisp/pci/sh_css.c
-index 195f8c1..54e47e9 100644
---- a/drivers/staging/media/atomisp/pci/sh_css.c
-+++ b/drivers/staging/media/atomisp/pci/sh_css.c
-@@ -1664,7 +1664,7 @@ create_host_pipeline(struct ia_css_stream *stream)
- 		     stream->config.mode != IA_CSS_INPUT_MODE_MEMORY)) {
- 			err = alloc_continuous_frames(main_pipe, true);
- 			if (err)
--				goto ERR;
-+				goto out_trace;
- 		}
- 	}
- 
-@@ -1672,7 +1672,7 @@ create_host_pipeline(struct ia_css_stream *stream)
- 	if (!IS_ISP2401 || main_pipe->config.mode != IA_CSS_PIPE_MODE_COPY) {
- 		err = allocate_mipi_frames(main_pipe, &stream->info);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	switch (pipe_id) {
-@@ -1684,7 +1684,7 @@ create_host_pipeline(struct ia_css_stream *stream)
- 
- 		err = create_host_preview_pipeline(main_pipe);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 
- 		break;
- 
-@@ -1696,7 +1696,7 @@ create_host_pipeline(struct ia_css_stream *stream)
- 
- 		err = create_host_video_pipeline(main_pipe);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 
- 		break;
- 
-@@ -1708,7 +1708,7 @@ create_host_pipeline(struct ia_css_stream *stream)
- 	case IA_CSS_PIPE_ID_YUVPP:
- 		err = create_host_yuvpp_pipeline(main_pipe);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 
- 		break;
- 
-@@ -1716,19 +1716,19 @@ create_host_pipeline(struct ia_css_stream *stream)
- 		err = -EINVAL;
- 	}
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 
- 	if (copy_pipe) {
- 		err = create_host_copy_pipeline(copy_pipe, max_input_width,
- 						main_pipe->continuous_frames[0]);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	if (capture_pipe) {
- 		err = create_host_capture_pipeline(capture_pipe);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	/* DH regular multi pipe - not continuous mode: create the next pipelines too */
-@@ -1753,11 +1753,11 @@ create_host_pipeline(struct ia_css_stream *stream)
- 				err = -EINVAL;
- 			}
- 			if (err)
--				goto ERR;
-+				goto out_trace;
- 		}
- 	}
- 
--ERR:
-+out_trace:
- 	IA_CSS_LEAVE_ERR_PRIVATE(err);
- 	return err;
- }
-@@ -3049,20 +3049,20 @@ static int create_host_video_pipeline(struct ia_css_pipe *pipe)
- 		err = init_in_frameinfo_memory_defaults(pipe, in_frame,
- 							IA_CSS_FRAME_FORMAT_RAW);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	out_frame->data = 0;
- 	err = init_out_frameinfo_defaults(pipe, out_frame, 0);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 
- 	if (pipe->enable_viewfinder[IA_CSS_PIPE_OUTPUT_STAGE_0]) {
- 		vf_frame = &pipe->vf_frame_struct;
- 		vf_frame->data = 0;
- 		err = init_vf_frameinfo_defaults(pipe, vf_frame, 0);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	copy_binary  = &pipe->pipe_settings.video.copy_binary;
-@@ -3084,7 +3084,7 @@ static int create_host_video_pipeline(struct ia_css_pipe *pipe)
- 		err = ia_css_pipeline_create_and_add_stage(me, &stage_desc,
- 							   &copy_stage);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 		in_frame = me->stages->args.out_frame[0];
- 	} else if (pipe->stream->config.continuous) {
- 		if (IS_ISP2401)
-@@ -3114,7 +3114,7 @@ static int create_host_video_pipeline(struct ia_css_pipe *pipe)
- 	err = ia_css_pipeline_create_and_add_stage(me, &stage_desc,
- 						   &video_stage);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 
- 	/* If we use copy iso video, the input must be yuv iso raw */
- 	if (video_stage) {
-@@ -3130,7 +3130,7 @@ static int create_host_video_pipeline(struct ia_css_pipe *pipe)
- 		err = add_vf_pp_stage(pipe, in_frame, vf_frame, vf_pp_binary,
- 				      &vf_pp_stage);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 	if (video_stage) {
- 		int frm;
-@@ -3171,7 +3171,7 @@ static int create_host_video_pipeline(struct ia_css_pipe *pipe)
- 	ia_css_pipeline_finalize_stages(&pipe->pipeline,
- 					pipe->stream->config.continuous);
- 
--ERR:
-+out_trace:
- 	IA_CSS_LEAVE_ERR_PRIVATE(err);
- 	return err;
- }
-@@ -3231,7 +3231,7 @@ create_host_preview_pipeline(struct ia_css_pipe *pipe)
- 		err = init_in_frameinfo_memory_defaults(pipe, &me->in_frame,
- 							IA_CSS_FRAME_FORMAT_RAW);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 
- 		in_frame = &me->in_frame;
- 	} else {
-@@ -3239,7 +3239,7 @@ create_host_preview_pipeline(struct ia_css_pipe *pipe)
- 	}
- 	err = init_out_frameinfo_defaults(pipe, &me->out_frame[0], 0);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 	out_frame = &me->out_frame[0];
- 
- 	copy_binary    = &pipe->pipe_settings.preview.copy_binary;
-@@ -3254,7 +3254,7 @@ create_host_preview_pipeline(struct ia_css_pipe *pipe)
- 		err = ia_css_pipeline_create_and_add_stage(me, &stage_desc,
- 							   &copy_stage);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 		in_frame = me->stages->args.out_frame[0];
- 	} else if (pipe->stream->config.continuous) {
- 		if (IS_ISP2401) {
-@@ -3281,7 +3281,7 @@ create_host_preview_pipeline(struct ia_css_pipe *pipe)
- 	err = ia_css_pipeline_create_and_add_stage(me, &stage_desc,
- 						   &preview_stage);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 	/* If we use copy iso preview, the input must be yuv iso raw */
- 	preview_stage->args.copy_vf =
- 	    preview_binary->info->sp.pipeline.mode == IA_CSS_BINARY_MODE_COPY;
-@@ -3299,13 +3299,13 @@ create_host_preview_pipeline(struct ia_css_pipe *pipe)
- 		err = add_vf_pp_stage(pipe, in_frame, out_frame, vf_pp_binary,
- 				      &vf_pp_stage);
- 		if (err)
--			goto ERR;
-+			goto out_trace;
- 	}
- 
- 	pipe->pipeline.acquire_isp_each_stage = false;
- 	ia_css_pipeline_finalize_stages(&pipe->pipeline, pipe->stream->config.continuous);
- 
--ERR:
-+out_trace:
- 	IA_CSS_LEAVE_ERR_PRIVATE(err);
- 	return err;
- }
-@@ -4925,17 +4925,17 @@ static int load_copy_binaries(struct ia_css_pipe *pipe)
- 
- 	err = ia_css_frame_check_info(&pipe->output_info[0]);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 
- 	err = verify_copy_out_frame_format(pipe);
- 	if (err)
--		goto ERR;
-+		goto out_trace;
- 
- 	err = load_copy_binary(pipe,
- 			       &pipe->pipe_settings.capture.copy_binary,
- 			       NULL);
- 
--ERR:
-+out_trace:
- 	IA_CSS_LEAVE_ERR_PRIVATE(err);
- 	return err;
- }
-@@ -5986,31 +5986,31 @@ ia_css_pipe_create_cas_scaler_desc(struct ia_css_pipe *pipe,
- 				      descr->num_stage);
- 	if (!descr->in_info) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_trace;
- 	}
- 	descr->internal_out_info = kmalloc_objs(*descr->internal_out_info,
- 						descr->num_stage);
- 	if (!descr->internal_out_info) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_trace;
- 	}
- 	descr->out_info = kmalloc_objs(*descr->out_info,
- 				       descr->num_stage);
- 	if (!descr->out_info) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_trace;
- 	}
- 	descr->vf_info = kmalloc_objs(*descr->vf_info,
- 				      descr->num_stage);
- 	if (!descr->vf_info) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_trace;
- 	}
- 	descr->is_output_stage = kmalloc_objs(*descr->is_output_stage,
- 					      descr->num_stage);
- 	if (!descr->is_output_stage) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_trace;
- 	}
- 
- 	for (i = 0; i < IA_CSS_PIPE_MAX_OUTPUT_STAGE; i++) {
-@@ -6075,7 +6075,7 @@ ia_css_pipe_create_cas_scaler_desc(struct ia_css_pipe *pipe,
- 		}
- 		tmp_in_info = descr->internal_out_info[i];
- 	}
--ERR:
-+out_trace:
- 	ia_css_debug_dtrace(IA_CSS_DEBUG_TRACE_PRIVATE,
- 			    "ia_css_pipe_create_cas_scaler_desc() leave, err=%d\n",
- 			    err);
-@@ -6119,12 +6119,12 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 	assert(pipe->mode == IA_CSS_PIPE_ID_YUVPP);
- 
- 	if (pipe->pipe_settings.yuvpp.copy_binary.info)
--		goto ERR;
-+		goto out_cleanup_scaler_desc;
- 
- 	/* Set both must_be_raw and must_be_yuv to false then yuvpp can take rgb inputs */
- 	err = ia_css_util_check_input(&pipe->stream->config, false, false);
- 	if (err)
--		goto ERR;
-+		goto out_cleanup_scaler_desc;
- 
- 	mycs = &pipe->pipe_settings.yuvpp;
- 
-@@ -6133,7 +6133,7 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 			err = ia_css_util_check_vf_out_info(&pipe->output_info[i],
- 							    &pipe->vf_output_info[i]);
- 			if (err)
--				goto ERR;
-+				goto out_cleanup_scaler_desc;
- 		}
- 		vf_pp_in_info[i] = NULL;
- 	}
-@@ -6148,20 +6148,20 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 		err = ia_css_pipe_create_cas_scaler_desc(pipe,
- 							 &cas_scaler_descr);
- 		if (err)
--			goto ERR;
-+			goto out_cleanup_scaler_desc;
- 		mycs->num_output = cas_scaler_descr.num_output_stage;
- 		mycs->num_yuv_scaler = cas_scaler_descr.num_stage;
- 		mycs->yuv_scaler_binary = kzalloc_objs(struct ia_css_binary,
- 						       cas_scaler_descr.num_stage);
- 		if (!mycs->yuv_scaler_binary) {
- 			err = -ENOMEM;
--			goto ERR;
-+			goto out_cleanup_scaler_desc;
- 		}
- 		mycs->is_output_stage = kzalloc_objs(bool,
- 						     cas_scaler_descr.num_stage);
- 		if (!mycs->is_output_stage) {
- 			err = -ENOMEM;
--			goto ERR;
-+			goto out_cleanup_scaler_desc;
- 		}
- 		for (i = 0; i < cas_scaler_descr.num_stage; i++) {
- 			mycs->is_output_stage[i] = cas_scaler_descr.is_output_stage[i];
-@@ -6174,7 +6174,7 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 			err = ia_css_binary_find(&yuv_scaler_descr,
- 						 &mycs->yuv_scaler_binary[i]);
- 			if (err)
--				goto ERR;
-+				goto out_cleanup_scaler_desc;
- 		}
- 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 	} else {
-@@ -6215,7 +6215,7 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 				       next_binary);
- 
- 		if (err)
--			goto ERR;
-+			goto out_cleanup_scaler_desc;
- 
- 		/*
- 		 * NOTES
-@@ -6260,7 +6260,7 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 	mycs->vf_pp_binary = kzalloc_objs(struct ia_css_binary, mycs->num_vf_pp);
- 	if (!mycs->vf_pp_binary) {
- 		err = -ENOMEM;
--		goto ERR;
-+		goto out_cleanup_scaler_desc;
- 	}
- 
- 	{
-@@ -6272,12 +6272,12 @@ load_yuvpp_binaries(struct ia_css_pipe *pipe)
- 								&vf_pp_descr, vf_pp_in_info[i], &pipe->vf_output_info[i]);
- 				err = ia_css_binary_find(&vf_pp_descr, &mycs->vf_pp_binary[i]);
- 				if (err)
--					goto ERR;
-+					goto out_cleanup_scaler_desc;
- 			}
- 		}
- 	}
- 
--ERR:
-+out_cleanup_scaler_desc:
- 	if (need_scaler)
- 		ia_css_pipe_destroy_cas_scaler_desc(&cas_scaler_descr);
- 
-@@ -8005,7 +8005,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 
- 	err = ia_css_stream_isp_parameters_init(curr_stream);
- 	if (err)
--		goto ERR;
-+		goto out_register_or_destroy_stream;
- 	IA_CSS_LOG("isp_params_configs: %p", curr_stream->isp_params_configs);
- 
- 	/* sensor binning */
-@@ -8049,19 +8049,19 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 						 false);
- 			if (!capture_pipe) {
- 				err = -EINVAL;
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 			}
- 		}
- 		/* We do not support preview and video pipe at the same time */
- 		if (preview_pipe && video_pipe) {
- 			err = -EINVAL;
--			goto ERR;
-+			goto out_register_or_destroy_stream;
- 		}
- 
- 		if (preview_pipe && !preview_pipe->pipe_settings.preview.copy_pipe) {
- 			err = create_pipe(IA_CSS_PIPE_MODE_CAPTURE, &copy_pipe, true);
- 			if (err)
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 			ia_css_pipe_config_defaults(&copy_pipe->config);
- 			preview_pipe->pipe_settings.preview.copy_pipe = copy_pipe;
- 			copy_pipe->stream = curr_stream;
-@@ -8072,7 +8072,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 		if (video_pipe && !video_pipe->pipe_settings.video.copy_pipe) {
- 			err = create_pipe(IA_CSS_PIPE_MODE_CAPTURE, &copy_pipe, true);
- 			if (err)
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 			ia_css_pipe_config_defaults(&copy_pipe->config);
- 			video_pipe->pipe_settings.video.copy_pipe = copy_pipe;
- 			copy_pipe->stream = curr_stream;
-@@ -8092,7 +8092,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 			effective_res.width,
- 			effective_res.height);
- 		if (err)
--			goto ERR;
-+			goto out_register_or_destroy_stream;
- 
- 		/* sensor binning per pipe */
- 		if (sensor_binning_changed)
-@@ -8107,7 +8107,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 
- 		err = sh_css_pipe_load_binaries(curr_pipe);
- 		if (err)
--			goto ERR;
-+			goto out_register_or_destroy_stream;
- 
- 		/* handle each pipe */
- 		pipe_info = &curr_pipe->info;
-@@ -8115,7 +8115,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 			err = sh_css_pipe_get_output_frame_info(curr_pipe,
- 								&pipe_info->output_info[j], j);
- 			if (err)
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 		}
- 
- 		if (!spcopyonly) {
-@@ -8129,17 +8129,17 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 								   &curr_pipe->config);
- 
- 			if (err)
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 			err = sh_css_pipe_get_grid_info(curr_pipe,
- 							&pipe_info->grid_info);
- 			if (err)
--				goto ERR;
-+				goto out_register_or_destroy_stream;
- 			for (j = 0; j < IA_CSS_PIPE_MAX_OUTPUT_STAGE; j++) {
- 				sh_css_pipe_get_viewfinder_frame_info(curr_pipe,
- 								      &pipe_info->vf_output_info[j],
- 								      j);
- 				if (err)
--					goto ERR;
-+					goto out_register_or_destroy_stream;
- 			}
- 		}
- 
-@@ -8152,7 +8152,7 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 	err = map_sp_threads(curr_stream, true);
- 	if (err) {
- 		IA_CSS_LOG("map_sp_threads: return_err=%d", err);
--		goto ERR;
-+		goto out_register_or_destroy_stream;
- 	}
- 
- 	for (i = 0; i < num_pipes; i++) {
-@@ -8164,13 +8164,13 @@ ia_css_stream_create(const struct ia_css_stream_config *stream_config,
- 	err = create_host_pipeline_structure(curr_stream);
- 	if (err) {
- 		IA_CSS_LOG("create_host_pipeline_structure: return_err=%d", err);
--		goto ERR;
-+		goto out_register_or_destroy_stream;
- 	}
- 
- 	/* assign curr_stream */
- 	*stream = curr_stream;
- 
--ERR:
-+out_register_or_destroy_stream:
- 	if (!err) {
- 		/* working mode: enter into the seed list */
- 		if (my_css_save.mode == sh_css_mode_working) {
