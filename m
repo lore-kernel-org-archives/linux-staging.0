@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797947826;
-	b=nxNtwrd7p7l45vTOg1ntsidx5ir5KAD+UCgfpKzNaOVvHyCM0Hs3tptwzL8t474xIrK2
-	 1KRdb+s52zOL7TyQyj+IGGmiDLqoKIm7XvHRMXmgHCZ+kT9iIZ/c5FnXV++PTY8F3g3tk
-	 4+OBQ4JM1JLGMwKoUcDa5BQXGRaQ+inhv7W4ViipEIRwP3m3WFa+uQXcVVq1tsbwPkJ4Q
-	 a6XllQ62M/6kPqt762CPj7yVn9r3b7QV7OgqeM5Gna1MpdAL5rlMLQLNiYdPaVB29Bra+
-	 gBR0v227b+FTtE765ConUbfscvfo8i4GGDm+U0T1ZY3N24AlTCGRWyigm8ynIJPPWwg==
+	t=1797985675;
+	b=z4eGHnywU5/RVlWXAXtoNx8ckuYfLh5bj2TiESfL/pNdS3V7fD+Wo+OYbZiQGHLEWhUB
+	 N4fY+FK68D9hxIkonL/v+bYIGdUYYqd5hNuHwgSMUbdovjnyLaR3Y7R0Sex+1g8dQzmvb
+	 DSdhoUjXi7bepzde44c7P8okwQ+Jhao6f/6foG9UA4xYuUNjPOIk96OyM6fm/4aWiMJJP
+	 dK3ouAHY0wm8z0hvEkfVjsR2DQetypv7UkWQR+nNtBmWEf+yudbpbOA+lDnT1wxNlw8bU
+	 AS3/DgNl8qznm3LbkKFT3PbFAgBYIfjTuXiCvwhdhRKAznuAwBe0rpu+2Jm/MFdG2vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
-	b=YCQnyZhakAHAuf6aY/CJO3ZEroFEy2ouPyjS1jYT5rYAri+pTv7MeiG/pNPFRIQuVJfq
-	 PxDZw2nckWVfEbtjOAsNnh3Zu/jiVYbHzBaajVB9PPN3gQu4eIUM3iP7abFJUEvYrX5Q6
-	 3bsRjYfkuccZLCqBB0UwblkiNPc5qe7bwuetfVa+w8kWv3+eZf/lUdS7dLoMsbG3kxTKp
-	 pXvM33KEWCiEhQeRSrnryPeoW9hQmZzBqQ3RvLMSgUXGHFgbo3bNiEquq9/dUQmrKswvU
-	 w2ylNiWY7Q6i53o+kefVnQ5Clrnau1gF/gN00W5ZV5n5RzGKlhKi70o6XN/Iz1I8nMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985675;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=MYBzvIZ+9lMBUrHP6aiIGyuIhQztxfwejHECqmtJhRo=;
+	b=ld7UtfvhlSy30oky17B5Zlew2mfmcqkRPbUuuwQZImb3OzF2ZB5iNuxiqLF0E5+6te1d
+	 m8pzln+re4HaQoiWiwYlEAxkSzqBdRBGvolSimIj6MX3BMwA5OhMtkhuxWwMBDvoiPlrC
+	 fT3NTOXHu/62i4oV/CwFmvNN3gFzANR+35K9f09Efp89reU0eHA/5X/xudQ4SBzLSg8XO
+	 n8yBs3rqkFAfLEJ1gjAJSU9SNGZMGZJL6JbFweielLe8qZdJPds5Ft61F4lN7EDwSI4Gx
+	 IeFRfZcYUTMfc9hq8Zgqn8j9aLxSp1OkxwVMnUfvRA9ITGH1LfgvKq39Xvd+KYftD/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7XhWNll;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tu+AUHb3;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0AF606A31A
-	for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 13:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0AF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7058F606A31A;
+	Wed, 23 Dec 2026 00:27:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7058F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7XhWNll
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso484579f8f.0
-        for <linux-staging@lists.linux.dev>; Tue, 22 Dec 2026 05:57:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797947825; x=1798552625; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
-        b=U7XhWNllTb7jWOBNPXep/cJp/XY9/MfE431IICeZIWRYPAwU1ieoAEOFzG/Xf3JFX6
-         7he3u49NePr6QMpMxXHirxauDurh2Uv5i4GYFxMyCL/k/urngQNENWzfutGAdiQxj9LX
-         xe5ZdNjHd6qUKlvzMQV0sPPOIAfbiV7O52uN5DmYrPN8jLla+NTx13kR44TxPbsLuX91
-         Z0sDwFRrwichl7OU8enHMiDS+tl5mwEdmyIuIQUzQJ4rpd54z2sw1e2n4O/1Tk8rIQHW
-         IcEruvhsLLWwfctOjA09kBe2Vyc1aPyIqihoXJlVUFuVZWmSC5wqIRwREI95bBpZApL6
-         gwNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797947825; x=1798552625;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3CejPooNm+IvWSFEsIQphw0suysTyxh3ikJh83YcSMs=;
-        b=rbCDSC6Eq1GXKre1TB8awplU7ohkBmE1Zimsuq5PXWTV2FcpTEpftBvpKaZ9cFUUEc
-         qonAVnsekFiQHkA7FbNyy4Mz0hZtkpd1f3gSE2c2GhPZO15W//hMfPQzQn82DZ8NiRaD
-         XLOqZ5I6+ZlLnNEt4m6y4kQnYpVLj78vlRGA7kmGFsyxvUrWiJigfnjrcRZC/eZs+K96
-         U7ujlW2Ru3T6aN0JZJytZsFbI8eNlPgfbYYm4GS7SlM+6ArkaMHgYU7m924BKCkkN024
-         hHb47a33MeW7OH1Pzsk6YmEBM1jVSUsA6yE4S/Chz4r0RUDl8HvjNvTytpAcItUrYrId
-         JeYg==
-X-Forwarded-Encrypted: i=1; AL+hErGjppjeWrbso5UHslVNm1hdSBGeU4mO0fO5ZRmcRLSZGK0yYyiwWpcTiXQoCYkZKgA0ywP9Fc6s84MvZlFn@lists.linux.dev
-X-Gm-Message-State: AB4q+uHzjBfHuaOFTkYLbq0sRTbpNzgFIjlIRfJLyJ32jsSQSYrJF0Hq
-	Yq/fTsdXClGHBCHitAgXFLYjqUmxP9cOKWoaII6Co805JqPlKmxeLUJw
-X-Gm-Gg: AZFdTZdLFlaEJmEGO/KLlsw9S5j7oRQLr/qBU2d8SHaVM8+cl9rOTdvrwV15Ebx4JuN
-	bVVqvFcSYBTNCjet/0N+RKg9SdKq71rb8bG4F25gILrJGCKm79MrSQq1ieWbri5e1gZaWVRE4mc
-	oHraVVwQtibMO9Wo+JM/NrhJZ/J4mgCCAF3/5Qx/33Nu/JhJ9bHoQ95GSySxUY55TWCbR4WtFYh
-	3nJthThuBVD+Xx5RPcaXIjXUgVeW3sY1BECU3awKdyWNYOJ1J5BbBDFhZ2FeK39rLGe8i1MdDEI
-	2oWbTQOPTZ7q0tAp1fZXMKElM8Va9IUjjYDorTF2fHCutSSuPHrD3xkhAfq0uT5KetaNLtpNtbI
-	CXgHACSDiPVkxuLne+5n6OCAJmjHMAZgCXlC84VU8J3kpIecahvFPqIWW8swYkH64cVQeerr/tJ
-	/61xu/HoZcZQpAVQ4n+V7so6a3zfIPfWHMVIvFLdI+8geEaODcgshv+jlwced7jjhDP5STyRer5
-	jxaQrsVtJN0l9uFAQqSPvj9YdVdaZNQNSgwVc0WtbRaTJdfC2XsTjj77vOD8tVun8OpUGDVe4To
-	aSC86rQH/AVhS+L3RFPRSsI/IY115NRd4p+lcbHatWflHim3D2Q9qpHs8B+Gjkny50kDyNNhxcp
-	QqnlT+X4NQPNcpoqsZvjMQ+3Xz0cl1/K4RZTQlQzBAkiqmviGd1+uU//e1b/Z3DfhxzQbiC2uxu
-	hL9h0PiSrobweh5OR1kzc7Dt/ztw3DOaxljg==
-X-Received: by 2002:a05:6000:4283:b0:4ef:dfb5:d641 with SMTP id ffacd0b85a97d-4effb79715emr3614933f8f.4.1797947824819;
-        Tue, 22 Dec 2026 05:57:04 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm3112547f8f.55.2026.12.22.05.57.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:57:04 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:57:00 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Paul Kocialkowski <paulk@sys-base.io>
-Cc: Lorenz Barta <lorenz.b.barta@gmail.com>, gregkh@linuxfoundation.org,
-	jernej.skrabec@gmail.com, linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
-	linux-sunxi@lists.linux.dev, mchehab@kernel.org, mripard@kernel.org,
-	samuel@sholland.org, wens@kernel.org
-Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with open
- parenthesis
-Message-ID: <ayqBrJuBQRDeLm5u@stanley.mountain>
-References: <ayp0xSla3hptcnmS@stanley.mountain>
- <20261222132249.54344-1-lorenz.b.barta@gmail.com>
- <ayp7tLLkgjOO_1Ai@collins>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tu+AUHb3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MY
+	BzvIZ+9lMBUrHP6aiIGyuIhQztxfwejHECqmtJhRo=; b=Tu+AUHb3zTU1IlK1n0
+	AbVpoXQWPPHZo8ROsx5+qJXc514IcYfzdo+jqHKnljoq5bjjdFEH/77m1uQ0uETU
+	7hXSzvmCZtDc8BeKPPqnKgwOEIlkXeQwoXm+CQvjTl3ZiQ0ZsD0njLGywyk3mtGo
+	QPz6jbGyFRxUwzg7os7xeJWhM=
+Received: from SYPC (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXtCFzFStr1WKEQg--.40947S2;
+	Wed, 23 Dec 2026 08:27:32 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Paul Kocialkowski <paulk@sys-base.io>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: cedrus: align linear YUV output stride to 64 bytes
+Date: Wed, 23 Dec 2026 08:27:24 +0800
+Message-ID: <20261223002724.1901229-1-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -105,38 +68,87 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayp7tLLkgjOO_1Ai@collins>
+X-CM-TRANSID:_____wDXtCFzFStr1WKEQg--.40947S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryDWry3Wr1xCFWxuryUKFg_yoW5Cr1rpr
+	4jka1qya9rJa1rK3y7JF18XFy5W34kXFyF93s3A3W7uFyrJF97Xryfta4UArs8u393u342
+	yF15Gw1xCw1vyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6GQgUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hQIPGsrFXR7GAAA3M
 
-On Tue, Dec 22, 2026 at 02:31:32PM +0100, Paul Kocialkowski wrote:
-> Hi,
-> 
-> Le Tue 22 Dec 26, 14:22, Lorenz Barta a écrit :
-> > On Tue, Dec 22, 2026 at 04:01:57PM +0300, Dan Carpenter wrote:
-> > > On Tue, Dec 22, 2026 at 01:39:43PM +0100, Lorenz Barta wrote:
-> > > > Align multi-line function call arguments with the opening parenthesis in
-> > > > cedrus_device_run() to match the Linux kernel coding style. Some lines
-> > > > exceed 100 columns due to long V4L2 control macro names.
-> > >
-> > > So, you're just exchanging one checkpatch warning for another...  The
-> > > original was better.
-> > 
-> > Hi Dan,
-> > 
-> > Thanks for the review and the explanation. That makes sense — I will
-> > drop this patch and avoid trading checkpatch warnings in the future.
-> 
-> Yes honestly this was done on purpose. The single-tab align is a lot
-> more readable than parenthesis align.
-> 
+On H616, a 720-pixel-wide H.264 stream decodes I-frames correctly but
+P/B frames are corrupted with the current 16-byte aligned stride, while
+widths that are already 32-byte aligned (704, 736, 768) work.
 
-Of course kernel policy is aligned, but when you can't do that like
-here, then I prefer two tabs.  That way it's aligned by itself instead
-of with the surrounding code.  (But obviously I'm not going to get too
-terribly bothered about it either way.  Just saying it because you
-brought it up).
+Align the linear NV12/NV21/YUV420/YVU420 stride to 64 bytes in
+cedrus_prepare_format().  cedrus_dst_format_set() now uses the
+negotiated bytesperline for the chroma plane size and stride registers,
+so the hardware configuration always matches the buffer layout.
 
-regards,
-dan carpenter
+Tested on RG35XX-SP (H616): 720x480, 720x540 and 720x544 H.264 P/B now
+match software decode 60/60; 640x480, 704x480, 736x480, 768x480 and
+1280x720 are unchanged.
+
+AI assistance: the code change and commit message were drafted with
+the help of an AI coding assistant (Claude), then reviewed and edited
+by the submitter.
+
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
+---
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_hw.c b/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
+index fd22115..f43dfb2 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
+@@ -84,8 +84,8 @@ void cedrus_engine_disable(struct cedrus_dev *dev)
+ void cedrus_dst_format_set(struct cedrus_dev *dev,
+ 			   struct v4l2_pix_format *fmt)
+ {
+-	unsigned int width = fmt->width;
+ 	unsigned int height = fmt->height;
++	unsigned int stride = fmt->bytesperline;
+ 	u32 chroma_size;
+ 	u32 reg;
+ 
+@@ -94,7 +94,7 @@ void cedrus_dst_format_set(struct cedrus_dev *dev,
+ 	case V4L2_PIX_FMT_NV21:
+ 	case V4L2_PIX_FMT_YUV420:
+ 	case V4L2_PIX_FMT_YVU420:
+-		chroma_size = ALIGN(width, 16) * ALIGN(height, 16) / 2;
++		chroma_size = stride * ALIGN(height, 16) / 2;
+ 
+ 		switch (fmt->pixelformat) {
+ 		case V4L2_PIX_FMT_NV12:
+@@ -116,8 +116,8 @@ void cedrus_dst_format_set(struct cedrus_dev *dev,
+ 		reg = chroma_size / 2;
+ 		cedrus_write(dev, VE_PRIMARY_CHROMA_BUF_LEN, reg);
+ 
+-		reg = VE_PRIMARY_FB_LINE_STRIDE_LUMA(ALIGN(width, 16)) |
+-		      VE_PRIMARY_FB_LINE_STRIDE_CHROMA(ALIGN(width, 16) / 2);
++		reg = VE_PRIMARY_FB_LINE_STRIDE_LUMA(stride) |
++		      VE_PRIMARY_FB_LINE_STRIDE_CHROMA(stride / 2);
+ 		cedrus_write(dev, VE_PRIMARY_FB_LINE_STRIDE, reg);
+ 
+ 		break;
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+index 2521315..e9db601 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+@@ -148,8 +148,12 @@ void cedrus_prepare_format(struct v4l2_pix_format *pix_fmt)
+ 	case V4L2_PIX_FMT_NV21:
+ 	case V4L2_PIX_FMT_YUV420:
+ 	case V4L2_PIX_FMT_YVU420:
+-		/* 16-aligned stride. */
+-		bytesperline = ALIGN(width, 16);
++		/*
++		 * Use a 64-byte aligned stride.  With the previous 16-byte
++		 * alignment a 720-pixel-wide H.264 stream on H616 decodes
++		 * I-frames but corrupts P/B frames.
++		 */
++		bytesperline = ALIGN(width, 64);
+ 
+ 		/* 16-aligned height. */
+ 		height = ALIGN(height, 16);
+
+-- 
+2.56.1
+
