@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228153;
-	b=y8sJAp16IzC8vLzw5hU0vbmccuV09X3DnrweiXJIFNTYxFfw2I19wanoP/sAHqaUXccW
-	 8KgbzrLZMSzZZtx6/RmkLfb/IMDyY1j49ZtBgaYQUiuixjcp2SaejmTW/qfL92UTNN6MW
-	 P8ADTHW0Bz/2Li4T3pXAZfFtRD3/yNEPu46+D4Rnqdj+RIzg8FbkbQOABiEm/VQKjaR3S
-	 QqLePlyJdI0GgR22b09xDG6xzKqed6ddqInRIWBlPPf5wdCTe39M7mdStxwgI3vIIgeXI
-	 yAqaHvYjEtrWZUtRyYLMTXSwiyVRBqUExf5DAclA0YcCOs6iLdnzM8LMtK6G9ga4Y8w==
+	t=1798229499;
+	b=M7hwT7ATr4zrjPS4C2Q2d0kvDGG2pfgeyZFEeLmGk5KxSODXZrUSzghiHSpOAKca9rg6
+	 aflpU3uLcN1sUEWnxbB0YZdGf2a8/wl1kMKbirIvlV0NHfOXUVLnoju844kMLLw3/9WNJ
+	 mb99Yh+Ne1r6TW6YiG6uEoko/PdcTZTJln1M1YtXImhCAhj1a1J4bI+fFca/SGrEctPfV
+	 w/IU6GYvQ66sRzsAHJ4yRRywQXeVufUxmLOcPQYJ8HVrIzvBJPw0gyZ4qsh8wVdqvsGJo
+	 puh8D6+jGm6zTR+av9F9CscdjeH868RTlNQCSI805ezIV5ORTUx9duiATpxQw40ix6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798229499;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
-	b=xC6prThzGkqkai3YGRcsGqZ+Jv/d2ksYQaRLeFrZ6NYYODGbfEHxKdV9C5caGcK9MOz5
-	 611QJYivvpC8zAcY0qb9IwYnpf/lS8uyscNU6fmv051+zWz+8eEfrMTAp5KlLfYND4Lr6
-	 0qBH8omIK7VNiaprfwCIJHA8XH8K79kbxAtUEAMcBXiN/n/qfuDWifeLah5WLpzePcSwy
-	 5lmFIP6ejm+MValPUI7kAkPv0JJSNR7ZQL7X0H+PDPC+egGsaCO3bKyiSaSyE/K7HvWSi
-	 YVQdxmP1soX7J7nLG3yHt3RBBtZEx3PpgxCRYjhSvFbgGrn5eTiSwBhY0wWDV0c5lKw==
+	bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
+	b=es4AS4I+VNFfzcXbxvU6b1gF/UrSiox7QAQdDD5yes+wDkvsopLzyPD77ae4jFc60Ar2
+	 zIjX6no+Nw+RDhSyBC1cNsLOKS/s9EVNMLV487/R1Ftn9wNU/eQcP4okOSkC/j6cSt756
+	 DQS1L4XJm0OgrBFdniMBQd/VlURUZWLSE/ATpsgi5310aQIss0nva0u3iuY80+/H6wSKn
+	 S8E10zJ9mtmm7Iurd4GIc9eht5I9Q1jZjZE06NNS6+k1qQgcTV5HmWvNO19W/u4MwoPXl
+	 k99uLsJZNyzh6HHN0ZsHEBbTs397td3GCuaEigCduUpnc8utWOVPaOXhvtRM6hlh29A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruBCl12i;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0;
+	arc=none smtp.remote-ip=77.75.76.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B250606A31A
-	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 19:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B250606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9294606A31A
+	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 20:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9294606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruBCl12i
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2518326b3a.3
-        for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 11:49:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798228152; x=1798832952; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
-        b=ruBCl12iPENB6S7W9tJDxG1TADO+UGYkOZB/JPgfuJ5gCHwJxH/F6O6SY1mDSVG4vC
-         CMNWqBh6NRLkLB5JgndApEStdSFiWlCc5Yrq1FuZxOEneQ3k0HeidLOj3CquBewtqxoP
-         hcOgCTh0ihgTHNqYU+zKKLSU1BVe14dFRUvPsal2CssZtgm1kpe2MHJNIFmX2MBFb3Y+
-         25id1I8GNlNunyXL3aB/Y7cQ7I6JPkDOCUMzKjEIdhYrBW8wpJpmlcCXDxVYBkJ7NmTD
-         gQziiVtsnTN9c/pVrmdop99kXPRWVjNtAZsHWfHBk0KazfsGo+ElDr8bK2o1r3It8mUv
-         tX4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228152; x=1798832952;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
-        b=bDySrzt7pxaIVaqKzGZXvu/d/kmRt6grTQeTXU8dtToqkbNWAdZDaWqleaDnGKvB4Y
-         h70LcWnB6ZjeKyjIYirnNk4qBhZpdGeT2K86GUTI2Ad35LEEjYxYqCGFsYWr7ERqsnP+
-         ou8fPPGsRVM/bvKWM/XV0BeiQJk6YTf4U/LEPli+LQPgRgBu/Y1IzYkemfAibm1lxipv
-         tTUyCoaBUjpNFp86MXjkjK9mNBSnIOKF7ezF6DbqInouwDI4na9sntpMgLiRMnYZvTvT
-         YNmTJZN1MHnzuXv+epPEvdQrHwQuLiKmO1ymDtp/LZjdfIb4ETjqxUil/4Sl3jkgrPw4
-         ie1g==
-X-Forwarded-Encrypted: i=1; AL+hErF5o1q2/pOwvG8zSGqbf5gvxXeRr8YPCsutqDNHgPTpE65iK0h7wq/5tP85HxxrvtrzyNfToleLeto1SfoN@lists.linux.dev
-X-Gm-Message-State: AB4q+uERZcGfFXMkJZ0aROgH5vO8fSIk20Gx5m4zPIBrGVxTjCDU1S4N
-	x4EAfqHSXU2nWv/i4j9Es8dc26Vfi/YiB9+AsDbDK7ODjSyRuw2N53yt
-X-Gm-Gg: AZFdTZcdQd1cqL7FdTe1oM3G500BmLwU7rJ84l/lTVg6PnH2o1MdkihqQ+h/tSRWhqH
-	25uZPUlMNpHJ7UYcZ+DDoEBW6tWPa1dn+hSxqxiqlix/Kp0rPAV0DG3wQCeNRtGluJ5dooVVGj9
-	rLcwm88vSsgk/WrvzUAH5sL80zCGPX4m9bJ9moURVdqdikCyDb/dpAYJcGwKs0WvsWN7bEjszd2
-	omTw4IqDwXCQ17P1Mcd6pD/yvi6ujhw4DrpJYShUUGqb/6zwPzhn+gEisSTePm/uXLBJxhHBesM
-	IA6pm5TylfjqRcZfxyeeDGIXSWzZ5kwsPFWionDR3I9Rklp0orvRZE50/HrfVGE0dcBcNdWISfY
-	gAv9aNmTUhbIQXzLMJIgl4BlSpKvTSQHUiQVIHooRZKQ76hvR3Qlafrhc5WAdT0wemuhJwkT+j8
-	o/38NE3sl1eeYeZWzUoOSzqGC26tkFNa0U5CMUnnpUgTqOQCHqmMuvSpcguKdoPTHzuznYxzQuJ
-	sLihR2c3dv89rzmaHzwXFn6DJIJ34n5j9iyHAfd5G+n2t5Idfeu34ZCFnqqU2/Pn8s0b61qkqR9
-	URTxfnFyehXxPMxGRWZc0y6ZXG/p6kv9ZQKh5JSfmVbVdlWvz6L7HbMKkJ0HtSgv0+Ltu9pWkjm
-	iDCaCs3Jhgtq318g2hLE2DnfghQRW543mbmw2a/ioHyXk4W7G
-X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr11086344a91.18.1798228151722;
-        Fri, 25 Dec 2026 11:49:11 -0800 (PST)
-Received: from Anshlaptop.localdomain ([223.181.79.82])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm26176410a91.3.2026.12.25.11.49.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:49:10 -0800 (PST)
-From: Ansh Gupta <anshguptavortex@gmail.com>
-To: rmfrfs@gmail.com,
-	johan@kernel.org,
-	elder@kernel.org,
-	gregkh@linuxfoundation.org
-Cc: greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] staging: greybus: power_supply: fix property change detection
-Date: Fri, 25 Dec 2026 19:48:47 +0000
-Message-ID: <20261225194847.55140-1-anshguptavortex@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0
+Received: from email.seznam.cz
+	by smtpc-mxd-6d8fb8bb44-lmf29
+	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
+	id 2a929baf92fdb620286c0133;
+	Fri, 25 Dec 2026 21:11:21 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1798229481; bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=kCPY3qp00Z5cylVulVnTyPGIjmQ70zIF/WUWVIqYbICQ5X7I6wLh95L2Y/r4PwvaF
+	 SNnm71UhfW27ppYZEfV02eePSstLGch355QO7cyRl9ptR8u0/r0ZoN3TOT1YHkKVwg
+	 XQjx52vcrT2Vu9FF9jCooLQv9P7RVn6sW1hux0qiaVvxOheOl4MEP4bqKz9h4G7Usl
+	 ct8zrgLbDl7Lf9s+SVM89HJ3hA24qCg1WpAisVwz/HoC55kV2WooSD0Oa3xk5Ej+x6
+	 cU8Kkmdb2nPFrrceIX/rRz5B3HJ7xRzZjdrgpHA3RDvWB8qPZNEllpwEGeI/m7Jwex
+	 wog3oSI2sgY6w==
+Received: from archlinux.localdomain ([88.146.244.229])
+	by smtpd-relay-5dfd47847-4q7c5 (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 737d0908-bedf-441a-a5c4-e0ae692d6e5d;
+	Fri, 25 Dec 2026 21:11:19 +0100
+From: =?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
+To: gregkh@linuxfoundation.org,
+	sakari.ailus@linux.intel.com
+Cc: mchehab@kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	=?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
+Subject: [PATCH] staging: media: ipu3: Use dev_err_probe() in imgu_pci_probe()
+Date: Fri, 25 Dec 2026 21:11:12 +0100
+Message-ID: <20261225201112.12795-1-vo.kratky@seznam.cz>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -98,58 +72,122 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-check_changed() looks up a property in psy_props_changes[] to decide
-whether a new value has to be reported with power_supply_changed(). The
-property it looks up is an enum power_supply_property, but the table is
-filled with GB_POWER_SUPPLY_PROP_* protocol values.
+Use dev_err_probe() instead of dev_err() for error reporting in
+imgu_pci_probe() to simplify the error paths and standardize output.
 
-The two sets of numbers are not the same. Only STATUS matches. The value
-used for ONLINE is POWER_SUPPLY_PROP_PRESENT, and the value used for TEMP
-is POWER_SUPPLY_PROP_ENERGY_NOW. As a result, ONLINE and TEMP changes are
-never reported, while PRESENT and ENERGY_NOW changes are reported by
-mistake.
+In the dma_coerce_mask_and_coherent() failure path, preserve the
+returned error code instead of overriding it with -ENODEV.
 
-Use the POWER_SUPPLY_PROP_* values in the table.
-
-The problem was found by code review with an AI assistant (Claude), which
-also wrote the fix and this changelog. It was tested by calling
-check_changed() from a local KUnit test on User Mode Linux: ONLINE, TEMP,
-PRESENT and ENERGY_NOW were all handled wrongly before the change and
-correctly after it. It was not tested on Greybus hardware.
-
-Fixes: 47becc556d4e ("greybus: power_supply: convert greybus properties to power supply properties")
-Signed-off-by: Ansh Gupta <anshguptavortex@gmail.com>
+Signed-off-by: Vojtěch Krátký <vo.kratky@seznam.cz>
 ---
- drivers/staging/greybus/power_supply.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/staging/media/ipu3/ipu3.c | 41 ++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/staging/greybus/power_supply.c b/drivers/staging/greybus/power_supply.c
-index 1eeccf452eaf..68860744b7b0 100644
---- a/drivers/staging/greybus/power_supply.c
-+++ b/drivers/staging/greybus/power_supply.c
-@@ -89,15 +89,15 @@ static void gb_power_supply_state_change(struct gb_power_supply *gbpsy,
- 					 struct gb_power_supply_prop *prop);
+diff --git a/drivers/staging/media/ipu3/ipu3.c b/drivers/staging/media/ipu3/ipu3.c
+index 8f8817c83f15..f8ad1dfabbbe 100644
+--- a/drivers/staging/media/ipu3/ipu3.c
++++ b/drivers/staging/media/ipu3/ipu3.c
+@@ -629,10 +629,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	imgu->pci_dev = pci_dev;
  
- static const struct gb_power_supply_changes psy_props_changes[] = {
--	{	.prop			= GB_POWER_SUPPLY_PROP_STATUS,
-+	{	.prop			= POWER_SUPPLY_PROP_STATUS,
- 		.tolerance_change	= 0,
- 		.prop_changed		= gb_power_supply_state_change,
- 	},
--	{	.prop			= GB_POWER_SUPPLY_PROP_TEMP,
-+	{	.prop			= POWER_SUPPLY_PROP_TEMP,
- 		.tolerance_change	= 500,
- 		.prop_changed		= NULL,
- 	},
--	{	.prop			= GB_POWER_SUPPLY_PROP_ONLINE,
-+	{	.prop			= POWER_SUPPLY_PROP_ONLINE,
- 		.tolerance_change	= 0,
- 		.prop_changed		= NULL,
- 	},
-
-base-commit: 56a798102047d888d67c291556c659daff140593
+ 	r = pcim_enable_device(pci_dev);
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to enable device (%d)\n", r);
+-		return r;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to enable device");
+ 
+ 	dev_info(&pci_dev->dev, "device 0x%x (rev: 0x%x)\n",
+ 		 pci_dev->device, pci_dev->revision);
+@@ -641,10 +640,10 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	phys_len = pci_resource_len(pci_dev, IMGU_PCI_BAR);
+ 
+ 	r = pcim_iomap_regions(pci_dev, 1 << IMGU_PCI_BAR, pci_name(pci_dev));
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to remap I/O memory (%d)\n", r);
+-		return r;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to remap I/O memory");
++
+ 	dev_info(&pci_dev->dev, "physical base address %pap, %lu bytes\n",
+ 		 &phys, phys_len);
+ 
+@@ -661,10 +660,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 	pci_set_master(pci_dev);
+ 
+ 	r = dma_coerce_mask_and_coherent(&pci_dev->dev, IMGU_DMA_MASK);
+-	if (r) {
+-		dev_err(&pci_dev->dev, "failed to set DMA mask (%d)\n", r);
+-		return -ENODEV;
+-	}
++	if (r)
++		return dev_err_probe(&pci_dev->dev, r,
++				     "failed to set DMA mask");
+ 
+ 	r = imgu_pci_config_setup(pci_dev);
+ 	if (r)
+@@ -677,37 +675,36 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 
+ 	r = imgu_css_set_powerup(&pci_dev->dev, imgu->base, 200);
+ 	if (r) {
+-		dev_err(&pci_dev->dev,
+-			"failed to power up CSS (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r,
++			      "failed to power up CSS");
+ 		goto out_mutex_destroy;
+ 	}
+ 
+ 	imgu->mmu = imgu_mmu_init(&pci_dev->dev, imgu->base);
+ 	if (IS_ERR(imgu->mmu)) {
+-		r = PTR_ERR(imgu->mmu);
+-		dev_err(&pci_dev->dev, "failed to initialize MMU (%d)\n", r);
++		r = dev_err_probe(&pci_dev->dev, PTR_ERR(imgu->mmu),
++				  "failed to initialize MMU");
+ 		goto out_css_powerdown;
+ 	}
+ 
+ 	r = imgu_dmamap_init(imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev,
+-			"failed to initialize DMA mapping (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r,
++			      "failed to initialize DMA mapping");
+ 		goto out_mmu_exit;
+ 	}
+ 
+ 	/* ISP programming */
+ 	r = imgu_css_init(&pci_dev->dev, &imgu->css, imgu->base, phys_len);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to initialize CSS (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r, "failed to initialize CSS");
+ 		goto out_dmamap_exit;
+ 	}
+ 
+ 	/* v4l2 sub-device registration */
+ 	r = imgu_video_nodes_init(imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to create V4L2 devices (%d)\n",
+-			r);
++		dev_err_probe(&pci_dev->dev, r, "failed to create V4L2 devices");
+ 		goto out_css_cleanup;
+ 	}
+ 
+@@ -715,7 +712,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
+ 				      imgu_isr, imgu_isr_threaded,
+ 				      IRQF_SHARED, IMGU_NAME, imgu);
+ 	if (r) {
+-		dev_err(&pci_dev->dev, "failed to request IRQ (%d)\n", r);
++		dev_err_probe(&pci_dev->dev, r, "failed to request IRQ");
+ 		goto out_video_exit;
+ 	}
+ 
 -- 
-2.43.0
+2.56.1
 
