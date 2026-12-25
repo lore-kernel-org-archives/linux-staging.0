@@ -1,50 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113607;
-	b=dotlcK+2tUQ4ba/9G1qzUIJPX1sOYC3OuUt0SjqOzP2/RsdMhS4QqOR7IJQcawIMi2TG
-	 aegPc88ALZZONlvbqk+nAe1wxtZA8bxsIY9SaJIHnP6klvhHQ+E1dzznh8iR2rz1QytgG
-	 cuDk8wvZI9HuEC0ClC7fAacuFwFeGvBwq4YTUO7Lx0ztCA2KgL3dIN3HpBN18mxD7QamZ
-	 sKbRtBeKO571v/fPK2DGM+40MluXxmC2oxItm5uu/ycsI3zYl0VTBvMU+Lyol6it8dtji
-	 J9J8CtdDN9u6M0VOTE6mqtbJgY8NGHYZxkeJKXFttMjJws8WMnC+5n72/sTfSKkHqtQ==
+	t=1798200707;
+	b=MU+AIx7YugE/09y/Bf305ICAusJIVzov3a54Z3s0ZjYlnlFTcbGHDUlvMmFQD9CSBaJU
+	 mbe6lcNGJZzZp4UNuxsxhW31DhrOqTuq4/lrqZMDApO8gBsDQM4Igqo8l9sxr5pThnABT
+	 +xfcKX1AkJtymWMsuUjFyaR1BdvfTxdVnr4WLLj+zmmYoAP7cJwJ8j4+7ul6C3kGUJpuI
+	 n8305I3eAFltuiGEMU6AxLndUbnUG33PK/1+lx+SV3PjYuELL+t3E1QJQUJa1YifqnYPe
+	 PLQoROAZsHlotHBk0bkZ1Ii3XyAUhtGSKdbkFF9kpxvAbEJwJ0/Ij36QXgrTkpo4ndg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mSQfGwPkYFxReGUVFAQgTHbp79uCsQwrAW0Ea8ob2uw=;
-	b=bxUFqdPUdJe3TgNBP7EtBSApn/Y2hZCBXcHM2Lhvsqcgwl5fO6rmZBXccM4lwD+Oc31H
-	 fzCyyyZxup6KLt6gZUgb4ad7Thg0Xn1dcIUqw4n5fYT8mqBXAeSoct6/HNEhacxde6/Qo
-	 T2zmMcrjv+qJ6qRzm2eeSXZ2WWwf0Vt/vu/myn0JAjRCVuozbBnKOxZvccbt+OCM/Y5J1
-	 V7DV+zBoTqvOVy1lQtWo8hfADIKL+uFKeY7fgz3C803vMh43BIEr0zfX7ILQVqtR52sGA
-	 REb75ip5LlNkJxNFJ/v98bN6mUMk8tD4GhVVY+CwQvWxqDd5NIXhc75tD2AytT/w0Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200707;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
+	b=oyp1GNzhGjb/qIrRPt1givtfY7o+mE06+S6WL7gAfr7RjLOBzTvHH1c7lAERLO1jJoEJ
+	 TqqMzHVoSf2x9O2hHhNw/hLWbYgR8//o+YU0ZnPJz5eSYXsR4/FK0DvtFjwq5sempt2o7
+	 u2hTXMpHPc9rYBNPKa7p+mHARdkGM2AoivHZ0RrUaqh3WPqzzDxBtG0OEA259WvyWmLnY
+	 cj6BvtYTXgu3ZTEjV1i5Zsh7w95t3jhYp9I2PGTHhhJzYsQDYNAPg8kaTcNcae8vcfCsk
+	 VMIfPiMoxRfJG+2GcTZKAUHceuGftfaAC2bjjnZZHN9JGW8FjJx5Q41KFfMYnWNrf3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGy8hpC6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56557606A33D;
-	Thu, 24 Dec 2026 12:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D87606A31A
+	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 12:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D87606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGy8hpC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C9E1F000DD;
-	Thu, 24 Dec 2026 12:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798113606;
-	bh=mSQfGwPkYFxReGUVFAQgTHbp79uCsQwrAW0Ea8ob2uw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hGy8hpC637aggUkhRwb8tkh9ptwXZCUuCLYdGqG1gOzfAniyyIcf9MCwZ89GDOsG/
-	 Elw4/QILfU7umvAcsEoZbvw49zjoOWWzXTBhHzbdx1nlTH9+FDqUsMcDlK4+ADY2QE
-	 D2+J0POEwqK9TZHO5sdmc+SdklIP8kgBFHCcWIM4=
-Date: Thu, 24 Dec 2026 11:26:09 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Petr Nemecek <petr.nemec11111@gmail.com>
-Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
-	Teddy Wang <teddy.wang@siliconmotion.com>,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: sm750fb: simplify sm750_set_current_gate()
-Message-ID: <2026122429-stimulate-shed-235d@gregkh>
-References: <20261224095239.46766-1-petr.nemec11111@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:82ab:1a1c:8231:1d83])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72415a472;
+	Fri, 25 Dec 2026 20:11:38 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: andriy.shevchenko@intel.com
+Cc: Guanxin Li <202635561@mail.sdu.edu.cn>,
+	Dan Carpenter <error27@gmail.com>,
+	Dawei Feng <dawei.feng@seu.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	andy@kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in sh_css.c
+Date: Fri, 25 Dec 2026 20:11:34 +0800
+Message-ID: <20261225121135.2499008-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn> <20261222014728.2002253-2-202635561@mail.sdu.edu.cn> <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -55,43 +66,44 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224095239.46766-1-petr.nemec11111@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2ad1d272103a1kunm5bebfcd3212ebc
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUkaVhpLH0oeGU9KHxpKGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNJGhlBShpKGEFDSUhKQUofQ0
+	hZV1kWGg8SFR0UWUFZT0tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=R1P0wxoeP1c+iR0l1pqoKwTD7h8O3PEb+xqHq+b1J6QpR1sl4kChBvJ4Z5uQJlKN1fy8bdVHMVFw1ecJDbb4zzHXNC4/Ft7Y5OxsZGlyGzlkB+hprYqRYQlV1hA11OdIEQFYDUfGWkwfRAYboIvUjwZo2Cp6WKz5D4+lZ1xwG90=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 24, 2026 at 10:52:39AM +0100, Petr Nemecek wrote:
-> Both branches call poke32() with the same value and differ only in
-> the register. Use a conditional operator to select the register and
-> remove the duplicated call.
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Petr Nemecek <petr.nemec11111@gmail.com>
-> ---
->  drivers/staging/sm750fb/ddk750_power.c | 5 +----
->  1 file changed, 1 insertion(+), 4 deletions(-)
-> 
-> diff --git a/drivers/staging/sm750fb/ddk750_power.c b/drivers/staging/sm750fb/ddk750_power.c
-> index cd63f43283f7..01ac0ae5fe82 100644
-> --- a/drivers/staging/sm750fb/ddk750_power.c
-> +++ b/drivers/staging/sm750fb/ddk750_power.c
-> @@ -74,10 +74,7 @@ void sm750_set_power_mode(unsigned int mode)
->  
->  void sm750_set_current_gate(unsigned int gate)
->  {
-> -	if (get_power_mode() == POWER_MODE_CTRL_MODE_MODE1)
-> -		poke32(MODE1_GATE, gate);
-> -	else
-> -		poke32(MODE0_GATE, gate);
-> +	poke32(get_power_mode() == POWER_MODE_CTRL_MODE_MODE1 ? MODE1_GATE : MODE0_GATE, gate);
+Hi Andy,
 
-Ick, no, please no.
+Sorry, we missed the cover letter in v3.
 
-? : should almost never be used.
+For v4, I plan to send a complete series based on the original
+baseline, retaining the v3 leak fixes and adding the following changes:
 
-We write code for people first, compilers second.  And in this case, the
-compiler should be creating the same code either way, so there's no
-benifit in this change at all, sorry.
+* Move the single-output constructor's trace and return before the
+  error-unwind labels. The success path will fall through to the trace,
+  while each allocation failure will unwind through the appropriate
+  label and then jump to the trace.
 
-thanks,
+* Split load_yuvpp_binaries() into a scaler-descriptor cleanup label
+  and a trace-only label. Failures during scaler setup will destroy a
+  partial descriptor. Paths after the normal descriptor release will
+  only trace and return.
 
-greg k-h
+* Split ia_css_stream_create() into an error cleanup path and a
+  successful stream-registration path. Initialization failures will
+  destroy curr_stream, while the existing non-working-mode teardown
+  remains unchanged.
+
+I will also include a cover letter describing the series and the
+changes since v3.
+
+Does this approach look correct? If so, I will prepare and send v4.
+
+Thanks,
+Guanxin
