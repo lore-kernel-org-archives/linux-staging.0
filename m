@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798200707;
-	b=MU+AIx7YugE/09y/Bf305ICAusJIVzov3a54Z3s0ZjYlnlFTcbGHDUlvMmFQD9CSBaJU
-	 mbe6lcNGJZzZp4UNuxsxhW31DhrOqTuq4/lrqZMDApO8gBsDQM4Igqo8l9sxr5pThnABT
-	 +xfcKX1AkJtymWMsuUjFyaR1BdvfTxdVnr4WLLj+zmmYoAP7cJwJ8j4+7ul6C3kGUJpuI
-	 n8305I3eAFltuiGEMU6AxLndUbnUG33PK/1+lx+SV3PjYuELL+t3E1QJQUJa1YifqnYPe
-	 PLQoROAZsHlotHBk0bkZ1Ii3XyAUhtGSKdbkFF9kpxvAbEJwJ0/Ij36QXgrTkpo4ndg==
+	t=1798228153;
+	b=y8sJAp16IzC8vLzw5hU0vbmccuV09X3DnrweiXJIFNTYxFfw2I19wanoP/sAHqaUXccW
+	 8KgbzrLZMSzZZtx6/RmkLfb/IMDyY1j49ZtBgaYQUiuixjcp2SaejmTW/qfL92UTNN6MW
+	 P8ADTHW0Bz/2Li4T3pXAZfFtRD3/yNEPu46+D4Rnqdj+RIzg8FbkbQOABiEm/VQKjaR3S
+	 QqLePlyJdI0GgR22b09xDG6xzKqed6ddqInRIWBlPPf5wdCTe39M7mdStxwgI3vIIgeXI
+	 yAqaHvYjEtrWZUtRyYLMTXSwiyVRBqUExf5DAclA0YcCOs6iLdnzM8LMtK6G9ga4Y8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798200707;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
-	b=oyp1GNzhGjb/qIrRPt1givtfY7o+mE06+S6WL7gAfr7RjLOBzTvHH1c7lAERLO1jJoEJ
-	 TqqMzHVoSf2x9O2hHhNw/hLWbYgR8//o+YU0ZnPJz5eSYXsR4/FK0DvtFjwq5sempt2o7
-	 u2hTXMpHPc9rYBNPKa7p+mHARdkGM2AoivHZ0RrUaqh3WPqzzDxBtG0OEA259WvyWmLnY
-	 cj6BvtYTXgu3ZTEjV1i5Zsh7w95t3jhYp9I2PGTHhhJzYsQDYNAPg8kaTcNcae8vcfCsk
-	 VMIfPiMoxRfJG+2GcTZKAUHceuGftfaAC2bjjnZZHN9JGW8FjJx5Q41KFfMYnWNrf3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
+	b=xC6prThzGkqkai3YGRcsGqZ+Jv/d2ksYQaRLeFrZ6NYYODGbfEHxKdV9C5caGcK9MOz5
+	 611QJYivvpC8zAcY0qb9IwYnpf/lS8uyscNU6fmv051+zWz+8eEfrMTAp5KlLfYND4Lr6
+	 0qBH8omIK7VNiaprfwCIJHA8XH8K79kbxAtUEAMcBXiN/n/qfuDWifeLah5WLpzePcSwy
+	 5lmFIP6ejm+MValPUI7kAkPv0JJSNR7ZQL7X0H+PDPC+egGsaCO3bKyiSaSyE/K7HvWSi
+	 YVQdxmP1soX7J7nLG3yHt3RBBtZEx3PpgxCRYjhSvFbgGrn5eTiSwBhY0wWDV0c5lKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruBCl12i;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D87606A31A
-	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 12:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D87606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B250606A31A
+	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 19:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B250606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:82ab:1a1c:8231:1d83])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72415a472;
-	Fri, 25 Dec 2026 20:11:38 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: andriy.shevchenko@intel.com
-Cc: Guanxin Li <202635561@mail.sdu.edu.cn>,
-	Dan Carpenter <error27@gmail.com>,
-	Dawei Feng <dawei.feng@seu.edu.cn>,
-	Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	andy@kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruBCl12i
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2518326b3a.3
+        for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 11:49:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798228152; x=1798832952; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
+        b=ruBCl12iPENB6S7W9tJDxG1TADO+UGYkOZB/JPgfuJ5gCHwJxH/F6O6SY1mDSVG4vC
+         CMNWqBh6NRLkLB5JgndApEStdSFiWlCc5Yrq1FuZxOEneQ3k0HeidLOj3CquBewtqxoP
+         hcOgCTh0ihgTHNqYU+zKKLSU1BVe14dFRUvPsal2CssZtgm1kpe2MHJNIFmX2MBFb3Y+
+         25id1I8GNlNunyXL3aB/Y7cQ7I6JPkDOCUMzKjEIdhYrBW8wpJpmlcCXDxVYBkJ7NmTD
+         gQziiVtsnTN9c/pVrmdop99kXPRWVjNtAZsHWfHBk0KazfsGo+ElDr8bK2o1r3It8mUv
+         tX4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798228152; x=1798832952;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pl1PblrWRw1DiaFV/vQPVe29xvcX4qmXd92ZPeGLj5c=;
+        b=bDySrzt7pxaIVaqKzGZXvu/d/kmRt6grTQeTXU8dtToqkbNWAdZDaWqleaDnGKvB4Y
+         h70LcWnB6ZjeKyjIYirnNk4qBhZpdGeT2K86GUTI2Ad35LEEjYxYqCGFsYWr7ERqsnP+
+         ou8fPPGsRVM/bvKWM/XV0BeiQJk6YTf4U/LEPli+LQPgRgBu/Y1IzYkemfAibm1lxipv
+         tTUyCoaBUjpNFp86MXjkjK9mNBSnIOKF7ezF6DbqInouwDI4na9sntpMgLiRMnYZvTvT
+         YNmTJZN1MHnzuXv+epPEvdQrHwQuLiKmO1ymDtp/LZjdfIb4ETjqxUil/4Sl3jkgrPw4
+         ie1g==
+X-Forwarded-Encrypted: i=1; AL+hErF5o1q2/pOwvG8zSGqbf5gvxXeRr8YPCsutqDNHgPTpE65iK0h7wq/5tP85HxxrvtrzyNfToleLeto1SfoN@lists.linux.dev
+X-Gm-Message-State: AB4q+uERZcGfFXMkJZ0aROgH5vO8fSIk20Gx5m4zPIBrGVxTjCDU1S4N
+	x4EAfqHSXU2nWv/i4j9Es8dc26Vfi/YiB9+AsDbDK7ODjSyRuw2N53yt
+X-Gm-Gg: AZFdTZcdQd1cqL7FdTe1oM3G500BmLwU7rJ84l/lTVg6PnH2o1MdkihqQ+h/tSRWhqH
+	25uZPUlMNpHJ7UYcZ+DDoEBW6tWPa1dn+hSxqxiqlix/Kp0rPAV0DG3wQCeNRtGluJ5dooVVGj9
+	rLcwm88vSsgk/WrvzUAH5sL80zCGPX4m9bJ9moURVdqdikCyDb/dpAYJcGwKs0WvsWN7bEjszd2
+	omTw4IqDwXCQ17P1Mcd6pD/yvi6ujhw4DrpJYShUUGqb/6zwPzhn+gEisSTePm/uXLBJxhHBesM
+	IA6pm5TylfjqRcZfxyeeDGIXSWzZ5kwsPFWionDR3I9Rklp0orvRZE50/HrfVGE0dcBcNdWISfY
+	gAv9aNmTUhbIQXzLMJIgl4BlSpKvTSQHUiQVIHooRZKQ76hvR3Qlafrhc5WAdT0wemuhJwkT+j8
+	o/38NE3sl1eeYeZWzUoOSzqGC26tkFNa0U5CMUnnpUgTqOQCHqmMuvSpcguKdoPTHzuznYxzQuJ
+	sLihR2c3dv89rzmaHzwXFn6DJIJ34n5j9iyHAfd5G+n2t5Idfeu34ZCFnqqU2/Pn8s0b61qkqR9
+	URTxfnFyehXxPMxGRWZc0y6ZXG/p6kv9ZQKh5JSfmVbVdlWvz6L7HbMKkJ0HtSgv0+Ltu9pWkjm
+	iDCaCs3Jhgtq318g2hLE2DnfghQRW543mbmw2a/ioHyXk4W7G
+X-Received: by 2002:a17:90b:1a8b:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3bbbb44f27emr11086344a91.18.1798228151722;
+        Fri, 25 Dec 2026 11:49:11 -0800 (PST)
+Received: from Anshlaptop.localdomain ([223.181.79.82])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm26176410a91.3.2026.12.25.11.49.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 11:49:10 -0800 (PST)
+From: Ansh Gupta <anshguptavortex@gmail.com>
+To: rmfrfs@gmail.com,
+	johan@kernel.org,
+	elder@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: greybus-dev@lists.linaro.org,
 	linux-staging@lists.linux.dev
-Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in sh_css.c
-Date: Fri, 25 Dec 2026 20:11:34 +0800
-Message-ID: <20261225121135.2499008-1-202635561@mail.sdu.edu.cn>
+Subject: [PATCH] staging: greybus: power_supply: fix property change detection
+Date: Fri, 25 Dec 2026 19:48:47 +0000
+Message-ID: <20261225194847.55140-1-anshguptavortex@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
-References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn> <20261222014728.2002253-2-202635561@mail.sdu.edu.cn> <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -65,45 +98,58 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2ad1d272103a1kunm5bebfcd3212ebc
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUkaVhpLH0oeGU9KHxpKGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNJGhlBShpKGEFDSUhKQUofQ0
-	hZV1kWGg8SFR0UWUFZT0tIVUJCSU5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=R1P0wxoeP1c+iR0l1pqoKwTD7h8O3PEb+xqHq+b1J6QpR1sl4kChBvJ4Z5uQJlKN1fy8bdVHMVFw1ecJDbb4zzHXNC4/Ft7Y5OxsZGlyGzlkB+hprYqRYQlV1hA11OdIEQFYDUfGWkwfRAYboIvUjwZo2Cp6WKz5D4+lZ1xwG90=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
-	h=date:mime-version:subject:message-id:from;
 
-Hi Andy,
+check_changed() looks up a property in psy_props_changes[] to decide
+whether a new value has to be reported with power_supply_changed(). The
+property it looks up is an enum power_supply_property, but the table is
+filled with GB_POWER_SUPPLY_PROP_* protocol values.
 
-Sorry, we missed the cover letter in v3.
+The two sets of numbers are not the same. Only STATUS matches. The value
+used for ONLINE is POWER_SUPPLY_PROP_PRESENT, and the value used for TEMP
+is POWER_SUPPLY_PROP_ENERGY_NOW. As a result, ONLINE and TEMP changes are
+never reported, while PRESENT and ENERGY_NOW changes are reported by
+mistake.
 
-For v4, I plan to send a complete series based on the original
-baseline, retaining the v3 leak fixes and adding the following changes:
+Use the POWER_SUPPLY_PROP_* values in the table.
 
-* Move the single-output constructor's trace and return before the
-  error-unwind labels. The success path will fall through to the trace,
-  while each allocation failure will unwind through the appropriate
-  label and then jump to the trace.
+The problem was found by code review with an AI assistant (Claude), which
+also wrote the fix and this changelog. It was tested by calling
+check_changed() from a local KUnit test on User Mode Linux: ONLINE, TEMP,
+PRESENT and ENERGY_NOW were all handled wrongly before the change and
+correctly after it. It was not tested on Greybus hardware.
 
-* Split load_yuvpp_binaries() into a scaler-descriptor cleanup label
-  and a trace-only label. Failures during scaler setup will destroy a
-  partial descriptor. Paths after the normal descriptor release will
-  only trace and return.
+Fixes: 47becc556d4e ("greybus: power_supply: convert greybus properties to power supply properties")
+Signed-off-by: Ansh Gupta <anshguptavortex@gmail.com>
+---
+ drivers/staging/greybus/power_supply.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-* Split ia_css_stream_create() into an error cleanup path and a
-  successful stream-registration path. Initialization failures will
-  destroy curr_stream, while the existing non-working-mode teardown
-  remains unchanged.
+diff --git a/drivers/staging/greybus/power_supply.c b/drivers/staging/greybus/power_supply.c
+index 1eeccf452eaf..68860744b7b0 100644
+--- a/drivers/staging/greybus/power_supply.c
++++ b/drivers/staging/greybus/power_supply.c
+@@ -89,15 +89,15 @@ static void gb_power_supply_state_change(struct gb_power_supply *gbpsy,
+ 					 struct gb_power_supply_prop *prop);
+ 
+ static const struct gb_power_supply_changes psy_props_changes[] = {
+-	{	.prop			= GB_POWER_SUPPLY_PROP_STATUS,
++	{	.prop			= POWER_SUPPLY_PROP_STATUS,
+ 		.tolerance_change	= 0,
+ 		.prop_changed		= gb_power_supply_state_change,
+ 	},
+-	{	.prop			= GB_POWER_SUPPLY_PROP_TEMP,
++	{	.prop			= POWER_SUPPLY_PROP_TEMP,
+ 		.tolerance_change	= 500,
+ 		.prop_changed		= NULL,
+ 	},
+-	{	.prop			= GB_POWER_SUPPLY_PROP_ONLINE,
++	{	.prop			= POWER_SUPPLY_PROP_ONLINE,
+ 		.tolerance_change	= 0,
+ 		.prop_changed		= NULL,
+ 	},
 
-I will also include a cover letter describing the series and the
-changes since v3.
+base-commit: 56a798102047d888d67c291556c659daff140593
+-- 
+2.43.0
 
-Does this approach look correct? If so, I will prepare and send v4.
-
-Thanks,
-Guanxin
