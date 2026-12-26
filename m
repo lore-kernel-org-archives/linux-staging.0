@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798229499;
-	b=M7hwT7ATr4zrjPS4C2Q2d0kvDGG2pfgeyZFEeLmGk5KxSODXZrUSzghiHSpOAKca9rg6
-	 aflpU3uLcN1sUEWnxbB0YZdGf2a8/wl1kMKbirIvlV0NHfOXUVLnoju844kMLLw3/9WNJ
-	 mb99Yh+Ne1r6TW6YiG6uEoko/PdcTZTJln1M1YtXImhCAhj1a1J4bI+fFca/SGrEctPfV
-	 w/IU6GYvQ66sRzsAHJ4yRRywQXeVufUxmLOcPQYJ8HVrIzvBJPw0gyZ4qsh8wVdqvsGJo
-	 puh8D6+jGm6zTR+av9F9CscdjeH868RTlNQCSI805ezIV5ORTUx9duiATpxQw40ix6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798229499;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
-	b=es4AS4I+VNFfzcXbxvU6b1gF/UrSiox7QAQdDD5yes+wDkvsopLzyPD77ae4jFc60Ar2
-	 zIjX6no+Nw+RDhSyBC1cNsLOKS/s9EVNMLV487/R1Ftn9wNU/eQcP4okOSkC/j6cSt756
-	 DQS1L4XJm0OgrBFdniMBQd/VlURUZWLSE/ATpsgi5310aQIss0nva0u3iuY80+/H6wSKn
-	 S8E10zJ9mtmm7Iurd4GIc9eht5I9Q1jZjZE06NNS6+k1qQgcTV5HmWvNO19W/u4MwoPXl
-	 k99uLsJZNyzh6HHN0ZsHEBbTs397td3GCuaEigCduUpnc8utWOVPaOXhvtRM6hlh29A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seznam.cz;
-	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0;
-	arc=none smtp.remote-ip=77.75.76.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798269689;
+	b=pX0CiHVZqVMVNVcVh9D1u9eYH0R6vLqKLHLCrF2tu999V4rTUoPP85lJMZ+z2jlev5sU
+	 SKGhK+91lzKAcCSa30yUULlFKaHqW4SV4uWOjKz+Qz23FLPhe/+o/9Fmm6RweQMUn2fOI
+	 5TOkiErhNtAi5AUO5ZrE82IzH1poK8hVPR+E/J7ri7UhA1zmVrOimLVsPMG+x8OV7hD+F
+	 vlY3x4yclZjqdWbPtLowxlg24eMTiCwNs5okHfnqGTi0ckBxJRnxzOwwxufAD6QzjPW6y
+	 rtsLv2sVu7ZUx7hv3oMY9ScTboYoSwAlWrCrYjAGk3ipl3L8hDGisMdE+iPFeyz5zcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798269689;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
+	b=lWsY4t2pYulZvgj6H0GTy860LOd9QMfg6A0O9bhvgt2b8RPhEc/RrR81LTkGbozRNeWx
+	 DglNpNx3B1nB9nyaD5SHyFHJWowRuhEx4Oev+vaHnKcS/SC53/tFBGAFnxTM03sg7120z
+	 qYOnXgH7/T8WqWNohj1YLTMZYySytaq4w+sOlu4IKQlygfaA9pW+/naepw5kKiAZNGsX8
+	 1lb1/LgclptAHBiigEiZAo2B12Gpo/h+0d29gQFpvCktbWWp58/kTBffvEaE+3Tv1b9M4
+	 QXuqs8GzeyLOTn5uj3hspEuaC1rjlaA72DodEBfQx2lpKwquq1Km+Dk+xUBSNFd+OyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS44irF4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3105D606A31A;
+	Sat, 26 Dec 2026 07:21:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS44irF4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798269688;
+	b=SeOhEryz1pgi5Y/jjZLcaqLbWxsYXqEPFjnEOhFdt85c3IuZhVQ36vjYt3eRsnfLHwV/
+	 sSakec1yGyHnsQ7TTPqZEvqpEwOwahw+nuk0FC4uTw9dFaPzdCpnfFN0ZrPueKKLnzCcG
+	 /MhT/e2eLJ6JvVhQC+WFKyir3bajOiz58Q+QaozOUDYW24XEmt6KfcM0AnmqQagX/K1x+
+	 TRoFd6VXq9PoQN8OPaXN5klpFz9hHwjfy1HCw18wC7aLnrtsLvaT+VZGhk8+tfCSK5nmQ
+	 fuh72j5eZTlKqJPq2UClfvKQTfPxBNSB6PnaMRWV829N1xDZd+xmn+iEpFZvUhOiBsQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798269688;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
+	b=OCZ5U/xi/XNBF45p6iCm5QX0QUrgcH1PxRmnbV/qufMo/i9K5g1qowd7d1ljK8kM2MFv
+	 T2gHqJ5GbPQkfhFjTNsLvFpS5fNYTVKBC2P0m4ZEQjVWHm3QligvIUd6/XFQpuONWtOOk
+	 Wj/RUyiFz49NaNRq9yyxSdqSP59085UXDtDbzAIApO90g0s/7UVmS/ZWSCa6C/wW8c5ZL
+	 F+y2SzcHHWvWBfUkkxb8hymBvnAqDGYlU/j/kfKvBaKhzz1HgL1q4X0FqAT+fxz32oB8l
+	 aCEfH07HFY2U15Ly5nT6nwAK2NuH2+nJhOP351+113PjO/Bqj/NzLjr4CMkdrbj9uLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9294606A31A
-	for <linux-staging@lists.linux.dev>; Fri, 25 Dec 2026 20:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9294606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=kCPY3qp0
-Received: from email.seznam.cz
-	by smtpc-mxd-6d8fb8bb44-lmf29
-	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
-	id 2a929baf92fdb620286c0133;
-	Fri, 25 Dec 2026 21:11:21 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1798229481; bh=mHCp2imTbOK8euvwV+LBpaGD5UAcg3w2EZC+LcTE7ZU=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=kCPY3qp00Z5cylVulVnTyPGIjmQ70zIF/WUWVIqYbICQ5X7I6wLh95L2Y/r4PwvaF
-	 SNnm71UhfW27ppYZEfV02eePSstLGch355QO7cyRl9ptR8u0/r0ZoN3TOT1YHkKVwg
-	 XQjx52vcrT2Vu9FF9jCooLQv9P7RVn6sW1hux0qiaVvxOheOl4MEP4bqKz9h4G7Usl
-	 ct8zrgLbDl7Lf9s+SVM89HJ3hA24qCg1WpAisVwz/HoC55kV2WooSD0Oa3xk5Ej+x6
-	 cU8Kkmdb2nPFrrceIX/rRz5B3HJ7xRzZjdrgpHA3RDvWB8qPZNEllpwEGeI/m7Jwex
-	 wog3oSI2sgY6w==
-Received: from archlinux.localdomain ([88.146.244.229])
-	by smtpd-relay-5dfd47847-4q7c5 (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 737d0908-bedf-441a-a5c4-e0ae692d6e5d;
-	Fri, 25 Dec 2026 21:11:19 +0100
-From: =?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
-To: gregkh@linuxfoundation.org,
-	sakari.ailus@linux.intel.com
-Cc: mchehab@kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-media@vger.kernel.org,
-	=?UTF-8?q?Vojt=C4=9Bch=20Kr=C3=A1tk=C3=BD?= <vo.kratky@seznam.cz>
-Subject: [PATCH] staging: media: ipu3: Use dev_err_probe() in imgu_pci_probe()
-Date: Fri, 25 Dec 2026 21:11:12 +0100
-Message-ID: <20261225201112.12795-1-vo.kratky@seznam.cz>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 377981F000D9;
+	Sat, 26 Dec 2026 07:21:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798269688;
+	bh=VP4tPoGsxcDWJPVTHQYanvCXPndtcNF0a9zU/hQGf7M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cS44irF4mn4RmdysMxI/NkBkrYYR6axEyOjlgPjcNT6msYHBhUtjwvXt+3/QR2y/D
+	 GMjr0hpupPEw0+EX0OxmL4X3oQXzv4uUUtSr3qHgrPDB6AYCq12SdXwLxzPVlqpfHp
+	 1kbrMY2vjnD4Hur+4c+v0CGGv3qlzQ8lQVyemBRDGYlsAlFs/Ad8+sB5uIYUhvGxV3
+	 r9/WnQijdImUAVzzRPDtoKe/34PjmMlANk1iWkEKAYZuM6ZOkLjaAIxvk/u6lFNCxM
+	 hThDA1JOfoRlQt+UiPjRCwVVlVpLb0nw6K6cxESmGOKh2oRq5/WFv39z+zxD/m35VN
+	 Poe3k6Ppsq/5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0B7E057B7B;
+	Sat, 26 Dec 2026 07:21:27 +0000 (UTC)
+From: Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 15:21:22 +0800
+Subject: [PATCH] staging: iio: frequency: ad9834: remove unnecessary else
+ after return
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -72,122 +83,76 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AM7WKuYq4kDi2Q9FIAmqR3
+ L3gO8C7kDWZZni6kHS3bHGFJ1cRwmdc38o2wRPkIY0TaXj5sVnkI6YvP7Vuu5e4LoQJFWFLOtt
+ 5b/1Qyh9EGURrXQAAAA==
+X-Change-ID: 20261226-my-iio-work-3e4795219ccd
+To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux@analog.com, linux-iio@vger.kernel.org, 
+ linux-staging@lists.linux.dev, 
+ Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798269686; l=1504;
+ i=rjbalala.thefrontier@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=e+TRtOS/trxvwyLqTenOMyoIyaGtJejDmdd5IfcmzAo=;
+ b=0LCUaIBHCCVTZdr01JiXnztyiGq5PoJK+uRkhtBosanwBN3Snq/eNV4aDd2YUSfM8jhzuK6mv
+ SNjg9XoF3rYDBLYKKds8wX6VtHoi5omKKrTbvJ6PQolFJze7yhvCZNH
+X-Developer-Key: i=rjbalala.thefrontier@gmail.com; a=ed25519;
+ pk=s3HXxlLBzG3qmaiRTitDiqOwxXR3yGnMA9nGlBePHxY=
+X-Endpoint-Received: by B4 Relay for
+ rjbalala.thefrontier@gmail.com/20261226 with auth_id=1996
+X-Original-From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+Reply-To: rjbalala.thefrontier@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Use dev_err_probe() instead of dev_err() for error reporting in
-imgu_pci_probe() to simplify the error paths and standardize output.
+From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 
-In the dma_coerce_mask_and_coherent() failure path, preserve the
-returned error code instead of overriding it with -ENODEV.
+Remove a redundant else branch after returning -EINVAL when
+configuring the triangle wave mode, and unify the common AD9834_MODE
+bit assignment. This fixes a checkpatch.pl warning and simplifies
+control flow without changing any behavior.
 
-Signed-off-by: Vojtěch Krátký <vo.kratky@seznam.cz>
+Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 ---
- drivers/staging/media/ipu3/ipu3.c | 41 ++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ drivers/staging/iio/frequency/ad9834.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/staging/media/ipu3/ipu3.c b/drivers/staging/media/ipu3/ipu3.c
-index 8f8817c83f15..f8ad1dfabbbe 100644
---- a/drivers/staging/media/ipu3/ipu3.c
-+++ b/drivers/staging/media/ipu3/ipu3.c
-@@ -629,10 +629,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
- 	imgu->pci_dev = pci_dev;
- 
- 	r = pcim_enable_device(pci_dev);
--	if (r) {
--		dev_err(&pci_dev->dev, "failed to enable device (%d)\n", r);
--		return r;
--	}
-+	if (r)
-+		return dev_err_probe(&pci_dev->dev, r,
-+				     "failed to enable device");
- 
- 	dev_info(&pci_dev->dev, "device 0x%x (rev: 0x%x)\n",
- 		 pci_dev->device, pci_dev->revision);
-@@ -641,10 +640,10 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
- 	phys_len = pci_resource_len(pci_dev, IMGU_PCI_BAR);
- 
- 	r = pcim_iomap_regions(pci_dev, 1 << IMGU_PCI_BAR, pci_name(pci_dev));
--	if (r) {
--		dev_err(&pci_dev->dev, "failed to remap I/O memory (%d)\n", r);
--		return r;
--	}
-+	if (r)
-+		return dev_err_probe(&pci_dev->dev, r,
-+				     "failed to remap I/O memory");
+diff --git a/drivers/staging/iio/frequency/ad9834.c b/drivers/staging/iio/frequency/ad9834.c
+index 9cb1fcbcb1ba..b681c0884523 100644
+--- a/drivers/staging/iio/frequency/ad9834.c
++++ b/drivers/staging/iio/frequency/ad9834.c
+@@ -259,14 +259,12 @@ static ssize_t ad9834_store_wavetype(struct device *dev,
+ 			if (is_ad9833_7)
+ 				st->control &= ~AD9834_OPBITEN;
+ 		} else if (sysfs_streq(buf, "triangle")) {
+-			if (is_ad9833_7) {
++			if (is_ad9833_7)
+ 				st->control &= ~AD9834_OPBITEN;
+-				st->control |= AD9834_MODE;
+-			} else if (st->control & AD9834_OPBITEN) {
++			else if (st->control & AD9834_OPBITEN)
+ 				return -EINVAL;	/* AD9834 reserved mode */
+-			} else {
+-				st->control |= AD9834_MODE;
+-			}
 +
- 	dev_info(&pci_dev->dev, "physical base address %pap, %lu bytes\n",
- 		 &phys, phys_len);
- 
-@@ -661,10 +660,9 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
- 	pci_set_master(pci_dev);
- 
- 	r = dma_coerce_mask_and_coherent(&pci_dev->dev, IMGU_DMA_MASK);
--	if (r) {
--		dev_err(&pci_dev->dev, "failed to set DMA mask (%d)\n", r);
--		return -ENODEV;
--	}
-+	if (r)
-+		return dev_err_probe(&pci_dev->dev, r,
-+				     "failed to set DMA mask");
- 
- 	r = imgu_pci_config_setup(pci_dev);
- 	if (r)
-@@ -677,37 +675,36 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
- 
- 	r = imgu_css_set_powerup(&pci_dev->dev, imgu->base, 200);
- 	if (r) {
--		dev_err(&pci_dev->dev,
--			"failed to power up CSS (%d)\n", r);
-+		dev_err_probe(&pci_dev->dev, r,
-+			      "failed to power up CSS");
- 		goto out_mutex_destroy;
- 	}
- 
- 	imgu->mmu = imgu_mmu_init(&pci_dev->dev, imgu->base);
- 	if (IS_ERR(imgu->mmu)) {
--		r = PTR_ERR(imgu->mmu);
--		dev_err(&pci_dev->dev, "failed to initialize MMU (%d)\n", r);
-+		r = dev_err_probe(&pci_dev->dev, PTR_ERR(imgu->mmu),
-+				  "failed to initialize MMU");
- 		goto out_css_powerdown;
- 	}
- 
- 	r = imgu_dmamap_init(imgu);
- 	if (r) {
--		dev_err(&pci_dev->dev,
--			"failed to initialize DMA mapping (%d)\n", r);
-+		dev_err_probe(&pci_dev->dev, r,
-+			      "failed to initialize DMA mapping");
- 		goto out_mmu_exit;
- 	}
- 
- 	/* ISP programming */
- 	r = imgu_css_init(&pci_dev->dev, &imgu->css, imgu->base, phys_len);
- 	if (r) {
--		dev_err(&pci_dev->dev, "failed to initialize CSS (%d)\n", r);
-+		dev_err_probe(&pci_dev->dev, r, "failed to initialize CSS");
- 		goto out_dmamap_exit;
- 	}
- 
- 	/* v4l2 sub-device registration */
- 	r = imgu_video_nodes_init(imgu);
- 	if (r) {
--		dev_err(&pci_dev->dev, "failed to create V4L2 devices (%d)\n",
--			r);
-+		dev_err_probe(&pci_dev->dev, r, "failed to create V4L2 devices");
- 		goto out_css_cleanup;
- 	}
- 
-@@ -715,7 +712,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
- 				      imgu_isr, imgu_isr_threaded,
- 				      IRQF_SHARED, IMGU_NAME, imgu);
- 	if (r) {
--		dev_err(&pci_dev->dev, "failed to request IRQ (%d)\n", r);
-+		dev_err_probe(&pci_dev->dev, r, "failed to request IRQ");
- 		goto out_video_exit;
- 	}
- 
++			st->control |= AD9834_MODE;
+ 		} else if (is_ad9833_7 && sysfs_streq(buf, "square")) {
+ 			st->control &= ~AD9834_MODE;
+ 			st->control |= AD9834_OPBITEN;
+
+---
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+change-id: 20261226-my-iio-work-3e4795219ccd
+
+Best regards,
 -- 
-2.56.1
+Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+
 
