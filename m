@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798456210;
-	b=hoeqTkhdYmLDJJJSXN2TvyOE+HPCHPz+ZX2yW45GPXGgVbEjGryrRobTu4XQjl6lCOvp
-	 fFH9VsFxx03+fvmuoeJM3iVJrAu+mQHvKgqmKs8EPfq7cn1/s6lNJEr/ZvOzYQLcWvsYP
-	 yPUv4AhRh76vkgEalEsSRSFlCkwgcSJrKzSOlt0LKO9aM6l1qGpVDLSfN2f4N+6KhEaNj
-	 WWbiiqB+PUSvqYoETZPOZvAQGnmhmiUPXsxehZXZHUeDWqhA7OXaekzEmbyIES2sKpoXE
-	 eGVUUIsSxmts3k2rMH5KwbAmbePA3Y+g9Svfd0FITRqxJLKzaUK72MjLDKNzBhjXFtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=k1E8CazlzOFkxT0EPw9LVepmF5jqN4g8AKKQugvv6fo=;
-	b=qVCTfw1saTjhMqZvP0eNoBSVusL9WmJQUqi7hSslnaSE3OpuNoyAV6cirEttWIPrIS76
-	 Zg66pR5N4W1ecKSIBS3aEGtV+UaxBUs+8fQ3gyJS7DZZXaUEM0R7KXad1UVnl5211GERH
-	 j0WRMpzMlqzz6jCHlyTKiYZNDZcWfAQ+NGvXqVnO/Hr+X2kJTI8HF8rVcXabzTiy+pKMT
-	 ezMDrvgLSRiW1qOFZoypxiV+tlVik8LOSnTDVwf1DXxVLP/FMcTRxnkiNH/Xd6OcxBVOx
-	 N0eHiNbxWwdZ0R7/Z74QEWdxfll74RB/jIYg/2TlcDOapPKQ6jmUf8Ztgvr0RHthfpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0tKOhVS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798463749;
+	b=cMiiAZVcwaINCMLPp2Iy3shZZPuCVnPnGeLQCF9kiGOCndZQfwGfvBK4m6tA4I7nfFHT
+	 xNa80MK3M49Syxmi12DVSxpX4GGWRJkNCfv0GOC3Fa/LAaT4tk2MZopQUdEjHFzlDNqVN
+	 LIkUaHKts3gTHpdluh43xLI65hjcdTd7GxkA6xz9f75v2yaJ2a3kcVmPrMmEDuMRTYVct
+	 jFkTB9VhETqAfX+5lUiTVQ4xlcGcnX/LLW/pK5xCuhxu6prvY1oOOKu1GYOq69ThXIPWd
+	 Wtdim73c7hqvgaxFY2DF5ik2N+Pn3wY8AOCcMihqgzpj0bz+vk0XYpI0z2gtGnki6Yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463749;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=nKOiUITBfE6YFGkYvb+mHTvB4kUNNSOwqUoUlN8lr+8=;
+	b=k2OCHkVAr1ZARFxPWtpbEFDHWV4jutGmvfaiWAD9SMsI7I7+ojF1XrQausYdP2EfYHe/
+	 o11WWrcGfrgh+ev71yRdYnj39nORze1M9aqF6uRngw0J7TbREihRRGkF1MptovClmYr//
+	 kbzbqri+qU+UVQ/PBjR7MlDyCjBfCnjgAn7yY3DofP4QaK1Ju0bW9ngiBN5eNfntqfeQ5
+	 Y3w6nfIRL6OMRDcFNLSxvtWoMo6QbC5dt6XtNRCdD11Egx4w3Opoyd8ePm4HTXw6fOD7s
+	 drhaaeUGoIunr4ukpDdohiFZfyupEWBKyd/Il0mSuoJnKIyEOSlEFGnxRE6k2rQ/m0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vDZ6ri3t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F90B606A697
-	for <linux-staging@lists.linux.dev>; Mon, 28 Dec 2026 11:10:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F90B606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2110C60A3830;
+	Mon, 28 Dec 2026 13:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0tKOhVS
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3c3506ec257so33314391fa.2
-        for <linux-staging@lists.linux.dev>; Mon, 28 Dec 2026 03:10:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798456208; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aOamX7VfDTMaAFjeu98EXqR7DYUabaAQU2A3eF0EniX5hV7695ncbig+KjlHmBl+Bg
-         zGFC4U02DF7nYy1jvmWXO5Us1G3cc+EjRpjshgWykrzyaKqhxcVNk3AhNU5ggno/Cp38
-         59VIdEoL4m4wkHkHIAto2lpAMIN/XCvfEdbmJdjWwABMZqqqU8TdNtRd4vYIUvC0Si5F
-         E3QK8Os3EUhfAE3AKsRhVaSKQc1Kn0ZlGMDKbT676B6tQie3Rv+n8grZBi8Qjj48G5Sp
-         vmT/ahs48EUYV7uHfsf7cclsnbl4+o06w3IFSTw/Ryhrz+eekoMFfBXj8R1X3XWZkdMy
-         x+sA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=k1E8CazlzOFkxT0EPw9LVepmF5jqN4g8AKKQugvv6fo=;
-        fh=53jwF2dhoVBlpT2IhKUbEafWROqZ1f/X1jqREcurhHA=;
-        b=Qa/s01zdTF+89vRGjeAEKyl1NKMsHWKNlejJjUnLU3emL/Ge7h0pvFri8d52fh4LvT
-         H6qn1gcWBxJ0JqrkYSo+XotpzFR5s03i2UpLcGQuy1tlst9modmbMP+Z0lVLSWW9BwzS
-         Df7WWNgeaWuwNT2MI7xrnG2UsoJtiMv6JSEATpT/IRc1yWRJ5v9Z1gpp8sNKKRTDzypA
-         h0c953QsGeCHpPaInWvLhHVb/HDpVgTEnDp7B+fc1GVCC1zysTiMTKv5H4KFklReDpM0
-         VjKbBvhcBKL5zou3CcuCPk36uaEWYtHzY5x0YOlYr/fNLtnuw2vG08nHnSr1WxZvd8AP
-         toDw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798456208; x=1799061008; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k1E8CazlzOFkxT0EPw9LVepmF5jqN4g8AKKQugvv6fo=;
-        b=M0tKOhVSqDvK6m7cZGHi7vXJ2bDAJ+j72AMuGlkt5JuTb6HkGO5uBrL5shDjxAs+Ud
-         VZ3WTAeGgLZUHtfXnbgFoutadSYX+DwVDHL0dCjwjmpF+uEhYNL44ThJ4gbr6ZeVpMjz
-         G1nCqe+CYxpmarch9wJnD51Bs19CmFrHbQM0VTIzbup8nVeset/OBPRtB5Z/ZFolMX8L
-         lr8Ccpwlg4jRxcDn5IYo7w+MQtu5CDVfk75i0WTvmICcSPvSyJ2MP0LI6YnYh/oFzDxx
-         5PzI37mO3dt2OZTdKcnjCrJvZ1mbV18Vb+GiBUmYhNwcDrZoCmV5UtR2Hhyuz5Ioxl3H
-         6DBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798456208; x=1799061008;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=k1E8CazlzOFkxT0EPw9LVepmF5jqN4g8AKKQugvv6fo=;
-        b=PnqGPHlAS+ZWHTLawhywxgWH5ny/7gcLy0gWgulKNLtnBYzbnRSe+fnZt3Wy/tWIvP
-         rNp4Ysc88VhLMhlJ78sTiSzhco5JeoTaSPX9VFzxBUVx5Mg+JoAbGd3G+s7l/B6r8Frl
-         hPnqU/HXaf3DTK8uObqNIYHj5EzarIZ8jAxxjClBAVh/ok75psRXsL1+et1oC1oDTsZ5
-         4ysA8rYN7FTxmqI34iv4UWkLwHRT16Rdb17948/ftIlbW9w/kwp246ocf8JdMkXTL2t7
-         wwuhKPrp88pJCswL5+Ly3Y5e2r/by0SrUSHTYMB9V2MJzex/9Z5pRLr6R4aJT7rKm7Em
-         RPtg==
-X-Forwarded-Encrypted: i=1; AL+hErFySo3wsmorNlpD4xvIZd+ih0FAZOClaVRRo6yaQRidbWY78IYgUARx6U6H2cestii5963fyMDa1fJ1JHBi@lists.linux.dev
-X-Gm-Message-State: AB4q+uE7oOouDwNSJ/tEzoMi6JbJHHQ+Qb+4bZQ/gnBRNgz7dsbBkDtb
-	JSfJI3CQvInyyCzKi/i0ZFw/ow3fWuFyuhb3kvBtNe/2Gitk+esSls7nnCMKHnA/oWRYFjEiGrn
-	sHPqVrbRPQfBEcMvCJvib6kp9uWG4KQ0=
-X-Gm-Gg: AZFdTZfhx2pb7O497Kp/Oiv6dV4pkuyWyvZhhWRSoudLIaJbgbVvlpXfEvM+er+nN+0
-	nb2QEcnbKCbDf9aqsXyD3kMbrAdJjV37te7H8SG13hUr2AkCT9UkbyPJ7sIUm9Ts3WYgz0mlu7C
-	ALhpreqcBwtZdUotfTcKbML1dpXrP39Mn87E+VA3xf9HqW5yB0uEOHeA0zsjmAIemQv5xOCJ/rs
-	2TNt2PZmqbPoA+tUWR+7+BIxfXxw724uRzmYNm6wAro9YxjFL/R/0JlaPuX6g3YSpaeIyIVrM2r
-	5VmOUPOgVx2QwdFo1ozNYyGN41oeE4Gs33lMIcOjKKmBhjC+NgHTTApFMKxIxmm0+i8R9GpVrXJ
-	kMFBCzX/Uas2UVs4yHBY4gvdEXQEBrqHKq63vPqFSo0bJBmk0B3nzMIlryDVEeBCLj8T3QtxBZC
-	C3JgonBli88GiP7prWlcE3oln/Fz2liVVI7MkcLyhNiIllVB/yZbTC2xLCs1lhy7DMxlzTh4R24
-	YRiBX7b3t7B72WT6/eU
-X-Received: by 2002:a05:6512:251e:b0:5c5:c293:931b with SMTP id
- 2adb3069b0e04-5c5c2939486mr3803458e87.51.1798456208249; Mon, 28 Dec 2026
- 03:10:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vDZ6ri3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CDA71F00AF2;
+	Mon, 28 Dec 2026 13:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798463748;
+	bh=nKOiUITBfE6YFGkYvb+mHTvB4kUNNSOwqUoUlN8lr+8=;
+	h=Date:From:To:Cc:Subject;
+	b=vDZ6ri3tNx0TPNsONTgORZpipq23u5buRk9QJlmQktaERL+DvnX6RdSDUoXbuTUJO
+	 4QuZjpsbTo2heNMvQMWOjZ5/WOh6jqLCZL6A2Hep5l7hbkxyInxn4QuSyhPaCDepLB
+	 OVy7vrLPGG1n4C5YR6gJ5IoaKVaJJsDMW5VQRVyw=
+Date: Mon, 28 Dec 2026 14:16:22 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: [GIT PULL] Staging driver changes for 7.5-rc1
+Message-ID: <azJhJrA1fXvcEpe_@kroah.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -105,25 +53,167 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAMB3tSm_CWkPYEh143Nd0KvVSw=TjYCGSOwib6-YNp84b-VdDw@mail.gmail.com>
- <CAHp75Vfs=mJyT1cfUChafhupogcsGDxMt6+=U-a1MwWO4OFU=A@mail.gmail.com>
-In-Reply-To: <CAHp75Vfs=mJyT1cfUChafhupogcsGDxMt6+=U-a1MwWO4OFU=A@mail.gmail.com>
-From: Yash Dodia <yashdodia.work@gmail.com>
-Date: Mon, 28 Dec 2026 16:39:56 +0530
-X-Gm-Features: Aa3M54ptEBwMLxrXvnKgskW66m2-_w770yu608un_ZU5lXZmBkD2SnHWlm1i_TU
-Message-ID: <CAMB3tSmidmoHUT5es3Bu3og7sY05b2ewU01Q9BU90B6Uzg7ZZg@mail.gmail.com>
-Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: andy@kernel.org, gregkh@linuxfoundation.org, linux-staging@lists.linux.dev, 
-	linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Andy,
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-Sorry about that. The first mail was rejected by the staging and fbdev
-lists because it had HTML in it. I sent the same patch again in plain
-text so the lists would take it. There is no code change in the
-resend. I should have written this clearly in the resend mail.
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
-Thanks,
-Yash
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git tags/staging-7.5-rc1
+
+for you to fetch changes up to 56a798102047d888d67c291556c659daff140593:
+
+  staging: fbtft: remove macro trailing semicolon (2026-12-17 09:09:44 +0100)
+
+----------------------------------------------------------------
+Staging driver changes for 7.5-rc1
+
+Here is the "big" set of staging driver changes for 7.5-rc1.  I say it
+in "" because it's really small, probably one of the smallest set of
+staging driver -rc1 merges ever.  This is primarily due to all of the
+low-hanging fruit in drivers/staging (excluding drivers/staging/media)
+being fixed up now, combined with the removal of the "obviously broken"
+drivers during the 7.4 cycle.
+
+So this means we will probably have to reconsider the future of
+drivers/staging/ going forward, either we take the code that is
+currently in there and merge it to the "proper" place in the kernel tree
+as it is good enough, or we delete the drivers as obviously no one cares
+about them anymore.  Odds are it will be a mix of the two, and we'll
+figure it out over the next development cycle...
+
+Anyway, here's the highlights of this merge request:
+  - sm750fb driver cleanups for fields and code that is not used at all
+  - octeon driver cleanups for unused code
+  - fbtft minor cleanups
+  - greybus driver minor cleanups
+  - other even more minor cleanups over many of the tiny staging
+    drivers.
+
+All of these have been in linux-next for weeks with no reported issues.
+
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+----------------------------------------------------------------
+Akito Nakano (1):
+      staging: axis-fifo: flush the whole packet on RX read errors
+
+Antonio Arias (1):
+      staging: sm750fb: remove unused v_cursor field
+
+Eileen Blessing Kabi (1):
+      staging: fbtft: fix spelling mistake "writte" -> "written"
+
+Gabriel Changamire (1):
+      staging: sm750fb: clean up sm750_hw_imageblit() kernel-doc comment
+
+Gleb Titov (1):
+      staging: nvec: use dev_err_probe() for reset control error
+
+Greg Kroah-Hartman (1):
+      Merge tag 'v7.4-rc5' into staging-next
+
+Haasham Khan (1):
+      staging: sm750fb: remove unnecessary goto
+
+Himanshu Bakshi (2):
+      staging: fbtft: remove unused fbtft_init_dbg()
+      staging: fbtft: remove macro trailing semicolon
+
+Hussain Sitamouwala (1):
+      staging: sm750fb: fix spelling mistakes in readme
+
+Jiaqi Shi (3):
+      staging: sm750fb: remove unused MHZ macro
+      staging: sm750fb: remove more unused struct fields
+      staging: sm750fb: remove duplicate SM750LE_REVISION_ID definition
+
+Kanishka Solanki (1):
+      staging: sm750fb: remove redundant assignment to info->screen_size
+
+Maria Sheikh (1):
+      staging: most: dim2: fix non-kernel-doc comment in errors.h
+
+Massi Djaiz (1):
+      staging: octeon: Fix return value documentation warnings
+
+Okhuomon Ajayi (1):
+      staging: greybus: fw-management: fix argument alignment
+
+Omar Yiğitcan Mengü (2):
+      staging: most: dim2: remove unused sysfs.h and struct medialb_bus
+      staging: greybus: bootrom: keep fw->size access under bootrom->mutex
+
+Prapti Patra (1):
+      staging: sm750fb: remove unused info field from struct lynxfb_par
+
+Rareș-Mihai Vladu (1):
+      staging: octeon: remove unused cvmx_pko_get_base_queue_per_core() stub
+
+S Tarun Kumar Lywait (1):
+      staging: octeon: Align function parameters
+
+Svyatoslav Mikhailov (1):
+      staging: sm750fb: rename p_PLL to pll in sm750_format_pll_reg()
+
+Torra Sowmya (2):
+      staging: greybus: fix loopback Kconfig help text
+      staging: greybus: Use GFP_KERNEL for audio manager allocation
+
+Vaibhav Chahar (1):
+      staging: sm750fb: Use str_has_prefix instead of strncmp()
+
+Yalagada Pavan Kumar (4):
+      staging: greybus: remove redundant error message
+      staging: greybus: loopback: Use fsleep() for delay
+      staging: greybus: Replace format specifiers
+      staging: greybus: bootrom: use firmware size for debug output
+
+Yi-Feng Lin (1):
+      staging: octeon: fix typo in comment
+
+ drivers/staging/axis-fifo/axis-fifo.c          |  2 +-
+ drivers/staging/fbtft/fb_st7789v.c             |  2 +-
+ drivers/staging/fbtft/fbtft.h                  | 23 +++++++-----------
+ drivers/staging/greybus/Kconfig                |  4 ++--
+ drivers/staging/greybus/audio_codec.c          | 24 +++++++++----------
+ drivers/staging/greybus/audio_manager_module.c |  2 +-
+ drivers/staging/greybus/audio_topology.c       | 32 +++++++++++++-------------
+ drivers/staging/greybus/bootrom.c              | 14 +++++------
+ drivers/staging/greybus/fw-download.c          |  2 +-
+ drivers/staging/greybus/fw-management.c        |  5 ++--
+ drivers/staging/greybus/gbphy.c                |  2 +-
+ drivers/staging/greybus/gpio.c                 |  2 +-
+ drivers/staging/greybus/light.c                |  2 +-
+ drivers/staging/greybus/log.c                  |  4 ++--
+ drivers/staging/greybus/loopback.c             | 14 ++++-------
+ drivers/staging/greybus/power_supply.c         |  2 +-
+ drivers/staging/greybus/raw.c                  |  6 ++---
+ drivers/staging/greybus/sdio.c                 |  4 ++--
+ drivers/staging/greybus/spilib.c               |  2 +-
+ drivers/staging/greybus/uart.c                 |  5 ++--
+ drivers/staging/most/dim2/dim2.c               |  2 --
+ drivers/staging/most/dim2/errors.h             |  4 +---
+ drivers/staging/most/dim2/sysfs.h              | 19 ---------------
+ drivers/staging/nvec/nvec.c                    |  7 +++---
+ drivers/staging/octeon/ethernet-mdio.c         |  4 ++--
+ drivers/staging/octeon/ethernet-mem.c          |  4 ++--
+ drivers/staging/octeon/ethernet-rx.c           |  5 ++--
+ drivers/staging/octeon/ethernet-tx.c           |  6 ++---
+ drivers/staging/octeon/ethernet-util.h         |  6 ++---
+ drivers/staging/octeon/ethernet.c              | 10 ++++----
+ drivers/staging/octeon/octeon-stubs.h          | 11 ++++-----
+ drivers/staging/sm750fb/ddk750_chip.c          | 10 ++++----
+ drivers/staging/sm750fb/ddk750_chip.h          |  2 +-
+ drivers/staging/sm750fb/ddk750_mode.h          |  2 --
+ drivers/staging/sm750fb/readme                 |  4 ++--
+ drivers/staging/sm750fb/sm750.c                | 28 +++++++++-------------
+ drivers/staging/sm750fb/sm750.h                | 17 --------------
+ drivers/staging/sm750fb/sm750_accel.h          |  6 ++---
+ drivers/staging/sm750fb/sm750_hw.c             |  5 ++--
+ 39 files changed, 120 insertions(+), 185 deletions(-)
+ delete mode 100644 drivers/staging/most/dim2/sysfs.h
