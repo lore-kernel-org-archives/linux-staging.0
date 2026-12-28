@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476694;
-	b=iNOlD2DMFlmUzttVSu2wm6T5r5seq/B7vgx8q5EGFilWsYqynoI3M5Dmcpf/Q8+b0+bg
-	 sku79qz1nVA0BUZ549VYTkMhpwOAqEqdLm1voRnXpTeHB4AjKjr8/BlqmMAez1OF+ZDfn
-	 Lejpkw3kiAcZ7Zj12QCFXDhpj5Byj4vx0O2d9UqEmzcQ6BdSvC9jRWrWLLAExBFt6/2ZG
-	 6vPbDplJBpMlC2UM3iKbUv3kZ9bsgCvvB/Hdy0aaEIlIsSl0GpLM2xc0awSfV/xYuR1aY
-	 P0DHXzhX831Am8Xyd42SOXt0alXOt7vTfFc53bWlxq+Xg+5shcYzZZfBKtpfeliwiHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=woLMu67noKFRLRsKLM5bCd7TztAjpKO92wM0c9VeNcw=;
-	b=Ur/SypjzO6AEsymkKPhE58you8FJfBtJD48L4c0BBJaGhO2CMnk0iqPxUYc/A0x0+jCk
-	 z+afIPU5XaExP351ykqsHE+rg7/QmfLIJxCPlhiJui/Bf4kV+sqQ0wW705MJVjPvqH0DI
-	 6UYi4L/19hc6Rp0t8ms3uxz04U2Y/lnXZIuSSE6qEvAMbUTiy9rkKy2o/78JodLf3AefD
-	 LnG2rMP2hE7FvKJREUvX4udjWEhKICCpIJN3b7Zk9r8shs7eCRhNdta6N11QPYclJq3Yv
-	 oZYzxSsimqik10PFpxEH9kZbaHxZ+4qcV6CdFqTTm0CDO200vhVWL3Qs3MARuwdMv7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/Fx8zKG";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798477274;
+	b=q6l168LtP4IRo48WzgrRHGjetHVWmXWdFDBYW/zeYrbbdtmd4rmiRnayYzyy9+L+KZ4e
+	 9a0L8a01pApe+E0TRySQeN7Nb/Pzhr2SvCAYb7YMjmLtmdpeUrSncCwkzx9OXa8+HKkut
+	 Y27Mt5rKH3IMy2D8x9M9IOUIG+h8RnPhJVsDJhjpvFr6/0sz4lsYN5gCTR3j8QzMkYdU+
+	 FuOgSfB2LINJCCGEB0tGg/zM3v31E6H9la+OIDSfWuSTmj5sZpjcMxi/bcAVYFyc5rAVt
+	 H2FcIIA7hUadM2F8ieAXg9TxxEYoZR73XIwf+tQ9zudFJKB77QbfgHIzjTtqOjtW9Yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477274;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:From:X-Google-Nh-Sender:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+	b=LMOFDmQya+wxcmig871qB+796JKTAuiWdgGdRwYAgf1BMiBRlFI6v/qHK6BJVq0AfgI4
+	 yJTi2Ew/raoolWqGEhqe1MZ8XCOTwJenPILBh0MumczVVP+vwcojhlr7pXV14a1Ludr1Z
+	 xGP+B2eiE2SOPTPOEjyjOVPyC4ZRAnzia99lkMuguaAGjzDlSqfciyhYPN9rxB/IP0500
+	 1Rpc9FNawEeRSro3hrJcqaAO6c6M2rbuT8KuqsknagPXHPrq0BH/H4fIvdUL5tIBag4iK
+	 jB+txZCpqm2/uhU88iIjbip33OYPoCGJJD1qVQ7RycUH4HCNpFfTqE+E1cm6PPLJGNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h/Ekn1fu";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA214606A31F;
-	Mon, 28 Dec 2026 16:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1C6606A31F
+	for <linux-staging@lists.linux.dev>; Mon, 28 Dec 2026 17:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A1C6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/Fx8zKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE161F000D9;
-	Mon, 28 Dec 2026 16:51:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476694;
-	bh=woLMu67noKFRLRsKLM5bCd7TztAjpKO92wM0c9VeNcw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=D/Fx8zKGtKjALdirl6F925SH5fbD6sPMe01u5k1B98eMteXeNAJczOn2EoXwQt0Rp
-	 4jWmmD4hjEUGNFomlmrTSDPa+ozxFIhZmF0Z7eBFCRQOGfHa4N9mDsju66Y38/r6ed
-	 wjwCx37XxqZwfozK1AK7BdcfqkSnhPJaUZPvQcXIGi+2eiGdO0eSFavgPr+oquf7nr
-	 0jqqjzQQMFoOcrxYDD8tQYV40ZR0TaxpU3sCujhHjcAMnqzYL7+DE+bwFiYxbSwiEl
-	 LXMSEKRb8Og4glashqHx5xoicv8AUPgCDgjr1CqI/FZ3itD3TO7//47xgNv4Dh0gJh
-	 TanBWwH5IOC/g==
-Date: Mon, 28 Dec 2026 16:51:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ram Jhydell Balala via B4 Relay
- <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
-Cc: rjbalala.thefrontier@gmail.com, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux@analog.com,
- linux-iio@vger.kernel.org, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: iio: frequency: ad9834: remove unnecessary
- else after return
-Message-ID: <20261228165125.1696d73d@jic23-hlaptop>
-In-Reply-To: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
-References: <20261226-my-iio-work-v1-1-cbf7efbe0d56@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/Ekn1fu
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-930c0f9c1b1so757273285a.1
+        for <linux-staging@lists.linux.dev>; Mon, 28 Dec 2026 09:01:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798477273; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MbHTuWsd0dEWQr7d0g6DpmidY9mNqUT9UFLT2cFT0HNNSv53DobRwVg7Y11K1Am9dq
+         feALO20Mcqbs7nkX0IobaEzlrUcHzHBSqT2kDpmx+z433FiHXPIiAByIZcntJOtNv78C
+         I2tWNSKY3BNsgVjzWDZNH9kdnJUJi4X/VOBXLX9vPWXBQrkEq0ZYTXL9hlWWaxLlzKes
+         rvl27BlVjdRRsEBoCIBJAh9B8u1hiXR48hzPhRElqxz9xF8XwffvCWBHDgMSKTXrP7Sm
+         bt0uO0icsAR4TFNbBdMHnLv5K1HF7bjZWdCt1jKEb4ByhWWBofY9EShx/Tqj008UmE1z
+         /oag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        fh=0G/QnugQKlwr5Appko+/qJOXba97KJEvUgCi0lj6Yo8=;
+        b=la1Q7xHXvhX8RmXz/VTT7MCi4Uxvpb22ByyYnli8C5MD26o7Jd9mmFcrmkJTsaGRDx
+         FuXRc58PoNCS3/RiPDp9x6NWF6j7w/vZXNcrRoPhqQI36EXXvdVjKvem3+c+7eBvzDIV
+         3jHuL5djTL7NWThIP+pLv+n0KwwTKeX3lXF3TUbo7st21GxGH5Kkgm3pD9MOIg5em73E
+         OY10h/SMwFmxNuYCpDDUex+BmGAliK7EZUm87qpX7hfyzQ/GcHQM3bkoNkGeqdvMIV8m
+         IVeIbjMJeFIXpJ2CAeYs6Gh1yoEhND8BWOTa7Oim7BjYyVnI576Tzna091kWa593tni+
+         uqww==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798477273; x=1799082073; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        b=h/Ekn1fuVMwwPBiyUouQLT9gvizuHa9sYOH/j92QJML6SdbfkVxGbUoO3taL75gsgH
+         vrZrcqyUW7ANEu48p6njjQYvvYmPyf1NaApC9Uukxz4mhSu7dwbkkw63LITGZRSrItHf
+         NrJrfAtgSidTQALnPfk06pRN9uRtDZ8E80ZFxaU/E4QjjQBUTz3VhQOqUpGTFbrBBvx9
+         VhmRQ186bUsdVhV0w8OkZ4JTA8UQr/b7iU5AjEznT7ggJJTJJsiyXmGlUTavoswmxYlo
+         EdsPX3QCI3p1Gv/2kmwvVd+2OlfuKmofqNnLsW6KX7voWucuUSsalkW0aOIb4pA0Jc9e
+         O2oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798477273; x=1799082073;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TwZJYwpgSl3NqrbUsrdjRUdiobII+r5WPp+2tiA/Ni8=;
+        b=yrtOY9WhqP5KuSE452v3p9DOxcJ/XxJ7ghWPIA5YNzAqh5W84pZPQxs8G4lBgXKQMQ
+         sZCqoq95Gd1fvWJrnuKPRjVvFHk5U+B1L25xgGh8bVBp2YPB2f+cfttdJ87VTjgnpkbb
+         GkIyKs/voaKXn3IbbfLX0xowSrEifapw6J8fh8xgtW35IdWMr31N+mDzAD9Fwc3tFhuk
+         JwMD9C1tqr1U6MqN0WpyFIXzdJ3qIPw75YmGgYERz4g+q3RlgRgaRDjBSN2Yz/SfsdsC
+         W+V/mPoLoQK8wS7uOkcAOU96Js9uXBO8qE26f5skXTj19F4ghkeod7sIq22y9a91uby3
+         9kzA==
+X-Forwarded-Encrypted: i=1; AL+hErG2MVd2FrxXuGmxP3VTYkV1RlQBJ20Z7vvEIEdMh0DeyvzyffSujadW5Ioc361aC3Kl+KkTJPD01RQ763QJ@lists.linux.dev
+X-Gm-Message-State: AB4q+uEoS6U1X4VqFw7f4vMqPcIjl7mlZVSsiJ3KO02hkul//+T0Dz76
+	dNljRe70+wszqAeQv9udS7tzXE8ZfwdgL8H9l5Da9yNjI6lIYL385W+8ypU7rjgdowAK8KI0zU0
+	mhQZGrwOs/U0c7UwM9C1H4emZyvX/ENraQh/2YOG7NQ==
+X-Gm-Gg: AZFdTZcvYxtbloO+uKqDAXHFp57H3POmeMGT9ihqvBoA8eOTesJCxSfmiA2Lp4LI1oz
+	THQLuROaqmLEt13bAmJ1ae8YHyRFmqBgEBiMK4zMOUu5wv23/GyROjMCej03L3EPB4s385Mdts4
+	efvw9L/mMXzOD7MoWOoJ3qccKz9hn2pAU9ygFs7eikAbe+BgfDJQtxmgg+j2g6lBUaTRZ8h927S
+	NBCR+2NJkfDB94D5wZraN6gqVdh9MrU3XpViU8d2dadbayDJVLVkQcEDhEv92sDsJkORRb/RlWZ
+	mOz4oVxt/MgqGDLg/PGA2dur/0viyC8y74UZo1Q7Zt7sZjHzIJl11Osf4kkCjq7r2qEWL/ubaPH
+	66UkdcbxOCUSSS03/HX1OHEW+RgYfRNvNPyD3joyf3l98axZ1vErN1TWiUg==
+X-Received: by 2002:a05:620a:2802:b0:949:b8b0:1b11 with SMTP id
+ af79cd13be357-9562af7f052mr3849194885a.44.1798477273111; Mon, 28 Dec 2026
+ 09:01:13 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 12:01:12 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 11:57:05 -0500
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -64,60 +105,86 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 28 Dec 2026 08:50:19 -0500
+From: liu1298662399@gmail.com
+X-Google-Nh-Sender: AW_J_Uo3e__zWsIk48eb31CFm77VWNNuKVu2O-CwhzEUTrMTMAZQgrdXg1vMLDlh6Y3ti6xplEzpGVoMM-i7rf0bnfbQwHVRvqPYHdOEUcCXPIue_GkvL3K3ebGOMwivwWSNJdmzBFYIh4aeRHkWdRaJMqOyAab6jDU3rCoK1gFZ63qK1tdxxrhxI264jnMBsihQi7KURvXWpPxOQ9KhIx4XTkAkl65I5gfTAGxEqC8dI1CK-q18KdvhCK-MItDpSPEYkw
+Date: Mon, 28 Dec 2026 12:01:12 -0500
+X-Gm-Features: Aa3M54owVjI9OU2UQZoAYtfADCgbOyddSkVouM7FUEMB3OQ_xclEAPq19Ru_O10
+Message-ID: <nh-e48c101b-64a9-4c00-8db7-4697b4a5e73f@google.com>
+Subject: [PATCH 6.1.y] staging: rtl8723bs: fix buffer over-read in rtw_update_protection
+To: stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, linux-staging@lists.linux.dev, me@cipherat.com, 
+	luka.gejak@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 26 Dec 2026 15:21:22 +0800
-Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org> wrote:
+From: Salman Alghamdi <me@cipherat.com>
 
-> From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-> 
-> Remove a redundant else branch after returning -EINVAL when
-> configuring the triangle wave mode, and unify the common AD9834_MODE
-> bit assignment. This fixes a checkpatch.pl warning and simplifies
-> control flow without changing any behavior.
-> 
-> Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-Given the flow in question, I'm not sure it adds a massive amount, but it doesn't
-harm things either so fair enough.
+[ Upstream commit 514ab98364595007d4557ecc85d7e5f012c504d3 ]
 
-Applied to the testing branch of iio.git.
+rtw_update_protection() is called with a pointer offset into the
+ies buffer but the full ie_length is passed, causing a potential
+buffer over-read.
 
-Thanks,
+Fixes: e945c43df60b ("Staging: rtl8723bs: Delete dead code from
+update_current_network()")
+Fixes: d3fcee1b78a5 ("staging: rtl8723bs: fix camel case in struct
+wlan_bssid_ex")
+Reported-by: Luka Gejak <luka.gejak@linux.dev>
+Closes: https://lore.kernel.org/linux-staging/DI2H39EAAFBZ.3KI5NWN02AQ2S@linux.dev
+Cc: stable@vger.kernel.org
+Signed-off-by: Salman Alghamdi <me@cipherat.com>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Link: https://patch.msgid.link/20260508222649.23989-1-me@cipherat.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-Jonathan
+[ 6.1 backport: update_current_network() still has the old nested block
+  removed by e945c43df60b upstream; correct both 6.1 callers in place. ]
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/staging/rtl8723bs/core/rtw_mlme.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-> ---
->  drivers/staging/iio/frequency/ad9834.c | 10 ++++------
->  1 file changed, 4 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/staging/iio/frequency/ad9834.c b/drivers/staging/iio/frequency/ad9834.c
-> index 9cb1fcbcb1ba..b681c0884523 100644
-> --- a/drivers/staging/iio/frequency/ad9834.c
-> +++ b/drivers/staging/iio/frequency/ad9834.c
-> @@ -259,14 +259,12 @@ static ssize_t ad9834_store_wavetype(struct device *dev,
->  			if (is_ad9833_7)
->  				st->control &= ~AD9834_OPBITEN;
->  		} else if (sysfs_streq(buf, "triangle")) {
-> -			if (is_ad9833_7) {
-> +			if (is_ad9833_7)
->  				st->control &= ~AD9834_OPBITEN;
-> -				st->control |= AD9834_MODE;
-> -			} else if (st->control & AD9834_OPBITEN) {
-> +			else if (st->control & AD9834_OPBITEN)
->  				return -EINVAL;	/* AD9834 reserved mode */
-> -			} else {
-> -				st->control |= AD9834_MODE;
-> -			}
-> +
-> +			st->control |= AD9834_MODE;
->  		} else if (is_ad9833_7 && sysfs_streq(buf, "square")) {
->  			st->control &= ~AD9834_MODE;
->  			st->control |= AD9834_OPBITEN;
-> 
-> ---
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-> change-id: 20261226-my-iio-work-3e4795219ccd
-> 
-> Best regards,
+diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme.c
+b/drivers/staging/rtl8723bs/core/rtw_mlme.c
+index 8a83d1fedeac..9b7c33ada902 100644
+--- a/drivers/staging/rtl8723bs/core/rtw_mlme.c
++++ b/drivers/staging/rtl8723bs/core/rtw_mlme.c
+@@ -508,8 +508,11 @@ static void update_current_network(struct adapter
+*adapter, struct wlan_bssid_ex
+ 		/* if (pmlmepriv->cur_network.network.ie_length<= pnetwork->ie_length) */
+ 		{
+ 			update_network(&(pmlmepriv->cur_network.network), pnetwork, adapter, true);
++			if (pmlmepriv->cur_network.network.ie_length < sizeof(struct
+ndis_802_11_fix_ie))
++				return;
++
+ 			rtw_update_protection(adapter,
+(pmlmepriv->cur_network.network.ies) + sizeof(struct
+ndis_802_11_fix_ie),
+-									pmlmepriv->cur_network.network.ie_length);
++									pmlmepriv->cur_network.network.ie_length - sizeof(struct
+ndis_802_11_fix_ie));
+ 		}
+ 	}
+ }
+@@ -1138,8 +1141,11 @@ static void rtw_joinbss_update_network(struct
+adapter *padapter, struct wlan_net
+ 			break;
+ 	}
 
++	if (cur_network->network.ie_length < sizeof(struct ndis_802_11_fix_ie))
++		return;
++
+ 	rtw_update_protection(padapter, (cur_network->network.ies) +
+sizeof(struct ndis_802_11_fix_ie),
+-									(cur_network->network.ie_length));
++									(cur_network->network.ie_length - sizeof(struct ndis_802_11_fix_ie)));
+
+ 	rtw_update_ht_cap(padapter, cur_network->network.ies,
+cur_network->network.ie_length, (u8)
+cur_network->network.configuration.ds_config);
+ }
+-- 
+2.34.1
