@@ -1,77 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539826;
-	b=ExgW/yg97RPZgQTw3/P9bma8Wio2wNjR2rcz3ChgHx5fHQi/lBXPLy/byVHTvbuFpLzf
-	 LxusHJwh5dMpoUTJ0lPR74Nl66i9T5rFtsmTHh+2xjbJULaZxyuhfdcKmZ8leguYhlqwk
-	 HZpYV8oUghSWcqE4VlGJse03YfFRu/vUiIH10PwSIf1hXErdjUMlzh8J2zfqk6i9KsF7S
-	 JTocQju98mp56do6YTFGWbhhaCCMO0UMQWlyzILo30ue6npUomnuUyE52GXnYoF1FogHX
-	 9HkoojKnbTlEQt5O2N9DgLRjwdjZE6MqTnwq2y2XnnWVqsMQWdsBi8SwaEUyeN/DyyQ==
+	t=1798540622;
+	b=0iDleX7WgNzL0X2e1aJGzuSi3Lny84nIxR+KLap1WfSmXxvNV/nf2JKumYNpSfHeYoCb
+	 fuxY5wA29zt1OBVnO250aaYXf1ez3I5/rKs/+kN0J5pE2Z8pm8WixxWw/xa5iNrIJWMFP
+	 WRuwbCRKICLs2krY8lqCcJETNM52z5apKDsW3smSj8hgKNOjM3CynivZgoIawRgdRCRs1
+	 wEG0raWZo7r2T7pG5VIbMddS7E/sU8ZE9r6FD3w0k/7ZOh8uIShLxLmGxxhhJBUtyyNs4
+	 Jyzd8Ce8GN3P2HiiTIh+GysO54ZTz7z0P/f0LhQFfUKhgAKPiHkxD6xiPyhISbf4Nrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540622;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=SXkoS2AUjPrHW36yVa0Gf1iVXb6+vIVRnjaf26Pct3E=;
-	b=4hROTwJVRn4CLxY2SmXbObsMzr8WYp1Sc8Ej4gSSk9DSx8ghvLXQF9EPw3Lbql5R1bjJ
-	 s+5siK6h19OIQd73jrWSkmnauzBvpKH2awSIfho8IW2kT4x9ar9i/CbpiBej03nWoEg1I
-	 dwNhO4BgudESpu8p2yZqT4/jl2YU2KvI78H9Mb+CTXz17IGlJOyumhq0+D4i6vxhJC1OC
-	 yOtZyf6RpSvkxvGDlngkN3Wtbr0fdMn7jgmZNoQoxGf/Dg4Av78QT/bP7LxH135Y0TqDm
-	 m8kbg3QgpjovGoZs4Jpe6Er+6iBJMGwQ9Ld4jrtrrIo8hsR1colz2tDM1qMISgxfwHQ==
+	bh=VBPkaM6/ITspruEcCdV4LwHWhF9KZMz442lrtbnmekI=;
+	b=DQtFnUUrdERcKWTWYTyfD2mMeDcDCRx4tKBydO5tm4roFgF/GHiDqqNgsLQ+DABfeAlu
+	 6WzR85N8GW1bpd8x72ZzBqVQM1KuF8ivnuh9nlosm5w68512hlAK/SQ3V821k9DydOkAs
+	 Sb8j/tw4vw44ItfhGiG/tB1G1wuYItraDAr5oQx1rhUBkWTdAKsIQAA7NgQkFaL7qidab
+	 F10VPsRB0yEUKypEajCYslrce+0YAApuG6WZ0g72Ilvecc0I6fnUN0ofLrcgzsgWabANm
+	 xMAGgq1uQDfMwTwJ+r1O1lSSiJF+uLLYOHqVFaWSOOZpjITbxnADugdfyyk+wtb5yHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPYOs+1r;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NRxo57xG;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D306A606A330
-	for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 10:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D306A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C5606A330
+	for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 10:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75C5606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nPYOs+1r
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NRxo57xG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798539826; x=1830075826;
+  t=1798540622; x=1830076622;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=SXkoS2AUjPrHW36yVa0Gf1iVXb6+vIVRnjaf26Pct3E=;
-  b=nPYOs+1rChDip0/daP5c4chu1Z2Dai5Y7RQXH13q4S5KCZ7XNJbf8zoW
-   nRHvWpt42oogV9P7GOBQ568y6OkjKpY6aXSkDP/dbi8xE9EQGw/Saw1g1
-   RkO0cfz2GjxIFTWn2718uTSJ6q4gvclFAPCPcV5bEXHUdmUbHGZNoe5HS
-   kB9+RjIpob7udKVkr7oS7YQpKd9nAkUgUGoekYWQZpH+I96wxUKiQ/lyT
-   pfTBsk7yRFsPjkrBLB4YDDMQ8VcZD65Brtw1GFcdkYwWWXMDRuKNA6Kqg
-   /8rdG5u+H/xkMRgSqbVsaNpM6VpsB2+u+8UWui7VzMeTG1iauU/uau/7/
-   A==;
-X-CSE-ConnectionGUID: nGW4G8ZDR0S6Txjxhx1pcw==
-X-CSE-MsgGUID: MkvnxdcbS2mAKBeNxOaMwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7430793"
+  bh=VBPkaM6/ITspruEcCdV4LwHWhF9KZMz442lrtbnmekI=;
+  b=NRxo57xG7YHOOe4fVTMQQFZG9NXisBI9/7GATilT8X4xsOPVylxDhJgQ
+   rKsiX5aq9ibU9GheWhYLPvyPM+dUZETiatwEIapJmKCflxVBToAy+IzeO
+   q3mw3nzK8H8lJnm3z6QRdyFYBzU8aDiNZu6ZIxZNSc4K6vKILLLybpqEf
+   5J0XCvivJsTjc1eHwV3XibySoWNjSe/hxk9ImIwxYztCVeBm/hpejZ2in
+   7Kq5FKhkfPKhyvWK57awZ9N0B0APvM9qfkmHE2qevBVHzfCvKzIkJkRce
+   lPz/vopMy7KnciuqHEo4cUPSWbvwdJb0xi6Bq4Sl1X1Ov00GapW7CYDnx
+   Q==;
+X-CSE-ConnectionGUID: f6wBx5UgTm+Yn+rMgSIuCQ==
+X-CSE-MsgGUID: WzcnU0tkQmSe+iSsHSRA6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7479110"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7430793"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:46 -0800
-X-CSE-ConnectionGUID: UuuclP2UTRuk62o2X2h+ig==
-X-CSE-MsgGUID: CdK9Z565SsC5kwyUuhrLQQ==
+   d="scan'208";a="7479110"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:37:01 -0800
+X-CSE-ConnectionGUID: xts8L4yuSJWrEv3QqLdDug==
+X-CSE-MsgGUID: cbjLGL33Q1iAGdHIV91FMw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="17092596"
+   d="scan'208";a="20736594"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:43 -0800
-Date: Tue, 29 Dec 2026 12:23:41 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:36:59 -0800
+Date: Tue, 29 Dec 2026 12:36:57 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nikita Rusakov <nrusakov079@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: fbtft: drop unused argument from
- FBTFT_SPI_DRIVER()
-Message-ID: <azOKLU4mbMNXglNx@ashevche-desk.local>
-References: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
+To: yashdodia.work@gmail.com
+Cc: andy@kernel.org, gregkh@linuxfoundation.org,
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
+Message-ID: <azONSat6n3o-mita@ashevche-desk.local>
+References: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -83,21 +81,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d2356544-c1b9-43ba-8d0f-8fd0304ffe40@gmail.com>
+In-Reply-To: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 27, 2026 at 07:02:06PM +0500, Nikita Rusakov wrote:
-> The _compatible argument of the FBTFT_SPI_DRIVER() macro is never
-> referenced in its body, because the OF device ID table is defined
-> separately by FBTFT_DT_TABLE() in both callers.
+On Tue, Dec 29, 2026 at 03:48:30PM +0530, Yash Dodia via B4 Relay wrote:
 > 
-> Remove the unused parameter from the macro definition and its two
-> call sites (FBTFT_REGISTER_DRIVER() and FBTFT_REGISTER_SPI_DRIVER())
-> to simplify the interface and resolve the checkpatch.pl warning about
-> an unused macro argument.
+> fbtft_init_display_from_property() allocates count + 1 elements so
+> that the pre-increment reads at the end of the init sequence stay in
+> bounds. Only count elements are filled from the device property, so
+> the extra sentinel element is uninitialized when it is read into val
+> after the last command or delay entry.
+> 
+> Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+> zero, which is neither a command nor a delay marker, and the loops
+> terminate on the index check without consuming uninitialized memory.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
+
+This should go after the '---' line below.
+
+> Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
+> Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
+> ---
+> Resend with no code change. Previous mail was mangled by Gmail.
+> Sending via b4 relay as Andy suggested.
+
+...
+
+> -	values = kmalloc_objs(*values, count + 1);
+> +	values = kzalloc_objs(*values, count + 1);
+
+Nice, but have you read the code?
+
+>  	if (!values)
+>  		return -ENOMEM;
+
+...
+
+NAK. Please, try to understand what code does before modifying it.
 
 -- 
 With Best Regards,
