@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540622;
-	b=0iDleX7WgNzL0X2e1aJGzuSi3Lny84nIxR+KLap1WfSmXxvNV/nf2JKumYNpSfHeYoCb
-	 fuxY5wA29zt1OBVnO250aaYXf1ez3I5/rKs/+kN0J5pE2Z8pm8WixxWw/xa5iNrIJWMFP
-	 WRuwbCRKICLs2krY8lqCcJETNM52z5apKDsW3smSj8hgKNOjM3CynivZgoIawRgdRCRs1
-	 wEG0raWZo7r2T7pG5VIbMddS7E/sU8ZE9r6FD3w0k/7ZOh8uIShLxLmGxxhhJBUtyyNs4
-	 Jyzd8Ce8GN3P2HiiTIh+GysO54ZTz7z0P/f0LhQFfUKhgAKPiHkxD6xiPyhISbf4Nrw==
+	t=1798541551;
+	b=X6VQsscIf2q+IcAmO3I4CFi5NwtIrF565Fss730PjuhhIvuZP16qG5OGnc1LvFHE7CCP
+	 hg8WGKAZHlmPijDccZIIS2n1aSpIwTm1JugLhlRWLn0fQhPLI/9BxTGnkiLhTjdUKnXHQ
+	 1b2435h+33WvPhbl174Om9LpaaqVPE4Nq2AwgMHYP3Qb9X154S9DsIIn26HfTeMOT/czE
+	 m9Og4+j0pI3nMB2RRkkL//aLtr2bG7t/9qovnCYDRkzE9TpEPnqtM+fm5mcZ+gXz+HzwB
+	 dC9U70v6+x8zKA/FRSwT3vxPQcVI5dxQHbSOstbWfqTfT/VQiRl9Smd/pnC5guJLNDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540622;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=VBPkaM6/ITspruEcCdV4LwHWhF9KZMz442lrtbnmekI=;
-	b=DQtFnUUrdERcKWTWYTyfD2mMeDcDCRx4tKBydO5tm4roFgF/GHiDqqNgsLQ+DABfeAlu
-	 6WzR85N8GW1bpd8x72ZzBqVQM1KuF8ivnuh9nlosm5w68512hlAK/SQ3V821k9DydOkAs
-	 Sb8j/tw4vw44ItfhGiG/tB1G1wuYItraDAr5oQx1rhUBkWTdAKsIQAA7NgQkFaL7qidab
-	 F10VPsRB0yEUKypEajCYslrce+0YAApuG6WZ0g72Ilvecc0I6fnUN0ofLrcgzsgWabANm
-	 xMAGgq1uQDfMwTwJ+r1O1lSSiJF+uLLYOHqVFaWSOOZpjITbxnADugdfyyk+wtb5yHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541551;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=2rS2zqTfc/0Zmw6FrGmX6ycB5RA5SPkUYfSd66gTq0M=;
+	b=TG3eqLwwktJzolPIEv3gryvX8ZRdebbjJRyi2QQm5UAp/yzhAf4kaqrr3DLrWWBwM8f9
+	 ZLhHoLXYX9K0PGR98rsjndFWe/QP/ghgnHSzyLZEAiX1QsjyIAIvBAG48hLEmcA0BROIV
+	 i0WMR5L+zpCyhmvSQxqbcKfFtVaXrvIVGwjcjY8aPZRij2uug/GdsZlj9TWbTN4z6IV0f
+	 1d6WX8fzDVBhjdXpkChVAZam73E17oeHSlSqxjoh4adnMahrKoAVvztbZ3G3U3t2tMAiC
+	 DknYSI73lvMV4wD3yFYi8rbO9ZZJkB5/0rYByeFtfHM2HsIO+dEpllmFJaiP8paVMFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NRxo57xG;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVfHT9qi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C5606A330
-	for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 10:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75C5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CAD606A31F;
+	Tue, 29 Dec 2026 10:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NRxo57xG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798540622; x=1830076622;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=VBPkaM6/ITspruEcCdV4LwHWhF9KZMz442lrtbnmekI=;
-  b=NRxo57xG7YHOOe4fVTMQQFZG9NXisBI9/7GATilT8X4xsOPVylxDhJgQ
-   rKsiX5aq9ibU9GheWhYLPvyPM+dUZETiatwEIapJmKCflxVBToAy+IzeO
-   q3mw3nzK8H8lJnm3z6QRdyFYBzU8aDiNZu6ZIxZNSc4K6vKILLLybpqEf
-   5J0XCvivJsTjc1eHwV3XibySoWNjSe/hxk9ImIwxYztCVeBm/hpejZ2in
-   7Kq5FKhkfPKhyvWK57awZ9N0B0APvM9qfkmHE2qevBVHzfCvKzIkJkRce
-   lPz/vopMy7KnciuqHEo4cUPSWbvwdJb0xi6Bq4Sl1X1Ov00GapW7CYDnx
-   Q==;
-X-CSE-ConnectionGUID: f6wBx5UgTm+Yn+rMgSIuCQ==
-X-CSE-MsgGUID: WzcnU0tkQmSe+iSsHSRA6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7479110"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7479110"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:37:01 -0800
-X-CSE-ConnectionGUID: xts8L4yuSJWrEv3QqLdDug==
-X-CSE-MsgGUID: cbjLGL33Q1iAGdHIV91FMw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20736594"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:36:59 -0800
-Date: Tue, 29 Dec 2026 12:36:57 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: yashdodia.work@gmail.com
-Cc: andy@kernel.org, gregkh@linuxfoundation.org,
-	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
-Message-ID: <azONSat6n3o-mita@ashevche-desk.local>
-References: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVfHT9qi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0A2F1F000DA;
+	Tue, 29 Dec 2026 10:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798541551;
+	bh=2rS2zqTfc/0Zmw6FrGmX6ycB5RA5SPkUYfSd66gTq0M=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=VVfHT9qiJ7rWEYLvaOymf6LejSHvOFib/Ir6hJyCXl/WJjlMcbd2CjP3AXCOP2yXo
+	 NhbqQVz3e0XSpAtL84RaAnht9dR+fRDfnMsVAeyj2m9ahdygJJvnkxn7ffnuBLNdgc
+	 on+PgeqaT+Tyk6TxMbi+hEfNN05/fDmOdUsXS+nn683FOKVz6krYecrVNxtMfp2UoN
+	 AGjI6QZV527J5demKHBbxBTWwd37bjef0T8rDapATKMHoieokiST5dUZaC+LpI//j0
+	 +EVH7zhhY1PmA5q+PV9kfibbcCF5yBSK4KtCcgc5wjVemnzdCybkJM5o50QVoa2f1p
+	 ZNyvKsDuR+aVQ==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 37C32198003A;
+	Tue, 29 Dec 2026 05:52:29 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Tue, 29 Dec 2026 05:52:29 -0500
+X-ME-Sender: <xms:65Aza2Zu9fCZWccaCp1bRbwnkXJa1-5tO8yFiaRDDefG_wE0PlPwDw>
+    <xme:65Aza0N5Ri_tQkDsfdKhFk5f6bad_cULBJVclr68Zyu6Dk1v1I9OhAw4JEBqiOEDI
+    ubANwB5W10QgC2rfxCj-ek7Y9oef0BaqUaqIkxSJWFzzw8tpRLnSZ_xlg>
+X-ME-Proxy-Cause: dmFkZTF0k9jKou+ibfcqMTujednCy3FkBoNDNNb6VPEAFOZWZr3Mobq0mdGT06obnkIEVz
+    dd2MxvN10FBu6D1CdW8qm9lm7NRKZ7/uiWOy+JtV8n773FxeEti5FljH3+Ak56BlfppJ62
+    FyhevTYGc3tFHk4K5DCwUMT5Cv3pd6ThbRu4Glhkcv5eOUw2A0dj3RidVwk4YE8xwQ6hVr
+    brsMKxKttjqDVYcfKi1PdioUf/q0STIsHSPr6094/S/yX/qiLzEfXnfB3JGo5svflq1RDX
+    vm0PcpRl7RKWaIWF2695WkMxi+9JfrymfCEjMePv8dr+O1VUliBA1X4nPCpCLaWxI0Q0dT
+    aLt8P9s7c1jAYc2Ska6SyZ/5MIVJ61cStufBenDtU+qYn6243n1/+dPfSGVqiTkEXFeDks
+    LuhQa4yds8eMX4yxaLxjf3haRj0yqhaSlKyn6r113cj2CuDC7y+9yHhV74Aa06qfc7p2iM
+    oejR9Ya5HwABvJNKeituu8xuvGPubSyGvF8KKp9pY8mH8YMl5vOEz29UktmaPpakfq+Dn1
+    zcNR72u6q//2G68Doxba/YrsVrhAqIq1EH0Le0owXLWVzOuVL6hZ9IBisxBx3zqCHl0LFA
+    r8YAVVRLGZRlO3LjgQvHV14C96zBj+IbBmjtjAPXCXSKOdsBEFvdSupopk4g
+X-ME-Proxy: <xmx:7ZAzawG0AkhjYStbTxBV4nDCmGBMML63jODC89tMkNAqa7VhqGgFeQ>
+    <xmx:7ZAzawNx-AD96za5m31NvwH6csUZrs-PRcYeF0i-PErWdR0nDe725A>
+    <xmx:7ZAzaydjJwtQ26j6RIEA9fKmRE-r20aya6796E-sJE_mz9j6lsO5ZA>
+    <xmx:7ZAza9trb-L8jj0Mkhmf3t1Ln_Ar6DTXidUVuAU85GM2dM2BE6yAkA>
+    <xmx:7ZAzazlrURHq65K8euuzmvFBGDXsHCoq9ysVOHVrLT263jQXb17Kc5w3>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 633A82F8005D; Tue, 29 Dec 2026 05:52:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -79,50 +77,55 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-ThreadId: A946o44-Eqp3
+Date: Tue, 29 Dec 2026 15:52:07 +0500
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev, linux-mips@vger.kernel.org,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>
+Message-Id: <73060682-dca3-4ee7-951b-22cdf35a8a5d@app.fastmail.com>
+In-Reply-To: <2026122345-bodacious-froth-5e36@gregkh>
+References: <20261223134936.8473-1-kaloz@kernel.org>
+ <2026122345-bodacious-froth-5e36@gregkh>
+Subject: Re: [PATCH] staging: octeon: Support in-band status on SGMII ports
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 03:48:30PM +0530, Yash Dodia via B4 Relay wrote:
-> 
-> fbtft_init_display_from_property() allocates count + 1 elements so
-> that the pre-increment reads at the end of the init sequence stay in
-> bounds. Only count elements are filled from the device property, so
-> the extra sentinel element is uninitialized when it is read into val
-> after the last command or delay entry.
-> 
-> Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
-> zero, which is neither a command nor a delay marker, and the loops
-> terminate on the index check without consuming uninitialized memory.
+On Wed, Dec 23, 2026, at 18:57, Greg Kroah-Hartman wrote:
+> On Wed, Dec 23, 2026 at 02:49:36PM +0100, Imre Kaloz wrote:
+>> An SGMII port with no PHY in the device tree, such as an SFP cage
+>> holding a copper module, can only learn its link from the SGMII
+>> autonegotiation in the PCS. With managed = "in-band-status" such a
+>> port got a fixed PHY that never reports link.
+>> 
+>> Power the PCS up at open and take link, speed and duplex from the
+>> link partner's SGMII word in the periodic link poll instead.
+>
+> Please don't add new feature support for this when it's in staging.
+> Work to get it out of staging instead.
 
-> Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
+Fair enough, please drop this one.
 
-This should go after the '---' line below.
+> What is left to do?  Does it work properly for you?  if so, want to move
+> it and take ownership of it?
 
-> Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
-> Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
-> ---
-> Resend with no code change. Previous mail was mangled by Gmail.
-> Sending via b4 relay as Andy suggested.
+It works fine on the boards I have here, from CN3005 to CN6880. And yes,
+I'll take ownership. I've asked Thomas (Cc'd), and he's fine with it.
 
-...
+The TODO still lists a general cleanup and untangling it from the code
+in arch/mips/cavium-octeon, and that's most of the work. Thomas has a
+branch that removes a good part of the unused code already, so I'll
+start with that and send it together with a MAINTAINERS entry. How it
+leaves staging in the end, by moving it or by a new driver that replaces
+it, I'd like to settle with the netdev people once that's done.
 
-> -	values = kmalloc_objs(*values, count + 1);
-> +	values = kzalloc_objs(*values, count + 1);
+Until then, would you still take the two small patches I sent the same
+day? They aren't new features. One skips ports that are disabled in the
+device tree, the other sets the port's node on the net_device, without
+which a DSA switch behind the port never probes:
 
-Nice, but have you read the code?
-
->  	if (!values)
->  		return -ENOMEM;
-
-...
-
-NAK. Please, try to understand what code does before modifying it.
-
--- 
-With Best Regards,
-Andy Shevchenko
+https://lore.kernel.org/r/20261223134155.26752-1-kaloz@kernel.org
 
 
+Thanks,
+Imre
