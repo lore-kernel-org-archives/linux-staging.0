@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798538535;
-	b=FAz3rNRZZ0S9wgW4qjPhfuTHkc/WWOvDaLg+XM9YMEnuGIUoAj+W4xubx4OkvBTYIqAm
-	 FOM7EbxzSiFgHS+IJvLxmUUqePLtBJwlL2q1EOL2GE8kG+0z8vkLaRfhpwe6IxRnusoLc
-	 yxrGDIeSZX5ybsr6EoRn8qsdzuZoOe8EO3lHdp4kTZm2j0IG8eErKbewhobvDE5bZDHE4
-	 wri9KnD9YlFXQRkh8xEKid9E4uHneOJkCcd4FlYmKJshbhyCSOLh+WEOLn7HJw9Mgz1RS
-	 sHOtKnEdMU/Q5RquGfPlzvc8OV1rVLMVU63zdfIuzxEuKPaTyk9077+RM40aLgHANZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798538535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ykzO7mk6P4MWKTZq56NfwEdbNbyrcrPvG8OSKlVwoco=;
-	b=zmkhsX+ZcBRustq8Jw+FpcRZeCZEEO0aoUGD6YEpf2cGquoCu0iZPbGDaAmU988Z2xi5
-	 Vzx4Fp0sHAa6kGUETDAHEO1082REOwN54px/LOXcw6wf6S9vGV7aSnUPK0mnPjcGrP6+a
-	 y+pMtiVbuaov9m9v6shGE0CJHco9eRPbF0vbi5bCEFT0ov9UPoS8hy0SY4TlgGdpEUCel
-	 jL1cuqRMRJaaHiS6C0g0X4VJgnuoiJ/ELOHFpFUm4L1sTxAe3ya9P5VZRtyAzJs5ZCqHl
-	 JazJFLGqAYFZKFU4um8PotkrJTY0SV8COL6sIN5E1okvoIREo81MDJCpXIGeZrjmROw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/ThsFAF";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798539519;
+	b=gV4dBO/ozd/rQtCGLGSbT7XqjTe/ZCgN+V7PM4Pt60YD9uMcLC5OMbJSi6+eO1bWsqDu
+	 2wMN3lOXUVsnzTNYgE3W+eRnLha+GHy8BX6fkyabt4NjE2pzSJ7s77se7beJstsLNnNPD
+	 PrfvrJKak9ndCms3gD1HTEpfke0oSrh8QBJ7Pw79fMrSowWcKOomvZQGVF7seknrQS9Zd
+	 34EWykE+7P96SsiyYhS2hFrGeEqNPFBe1T5He+ns3BsXPIeo+6dVc7Vs7Sp1z0NxQaeja
+	 dZKPdpAcy2vDu7ZunDX/eGsFu6Wh+UzpcQOxlzJLAxhHrvOtQVMgclBQWf5+F3LkStQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539519;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	b=fhdQGpljDjZAtOkdX0t5PzWsD1BLzI1htPe1/0mk/vLDxHxKe4ySmDeVbkmrjUBrG7E3
+	 xxjyTSFc0L6GJAh8M5ZLp2DOL6dgEXXWI2aNH0R45i5garlWrj7cze2nLpFNb+Jy8xW5J
+	 UxjLG/w6vzG4rv/qzWUwzMH3IW/aQPj2VD2+n9NJuE+QMNf2uBnSTDSEQXwMKGtW1QSJD
+	 vwIzXDXC18MR9NihTKOsliKbcBTdAMPSphz/S2J2q0407cAhLFCYL0tHv/bnTb6RzoKjt
+	 TIqT33U3zKtR8L5E2urx65DRLZQ0zBMwFb6IfYWJc0ktDCKEGUQHdfJS+3Bvrw+PRPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/EkP6Kw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1109B606A31F;
+	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/EkP6Kw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798539518;
+	b=HXrOQ2SN9Zv5WAJAPOX2bCBu1y6EU+6aSvZJ/kiw6TvNxpVVvzOlenZa29Jkrop6sU+4
+	 1ASzaUNOOQPAvNKxU9JonG4mlOlQPwFtEE31eXVJDB/2w49+pv4Z54rJ2kxcImdsAGuef
+	 oTHKQ+Wkvjm5Ep9sKA4tNK/KUvBZvE6YuP+hwXIH7UX4tJR8X85YKFJwp4wcdAVW6z/I1
+	 Is5OsXHlotxxqY/tjjAg7YG6Ne9PUoWyZLL2Y91EPjnz141H+tqKJn27Kl+Rl5/qK7T6E
+	 Hm0N7+tVzIbe54jPpwu31AYYgXAm643mZeFCbwmvmwNAyeVIC6AMdr3nVu6p8yhb+1Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798539518;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	b=G8oTQUkWNYEctlFkehosngb1cj7Yr1Hh/vrsMEvXQpX1IvPIXjMJSYaEc9662Nx6IhE9
+	 Y4SwzZFcuWdBoWRVXExF90KDDwM46l7psA0UU84mK8UnO6PFSV0LURCFpuZAHxX5dnWjd
+	 QzO5vC/Jqaz6UgfN7jPshTLoM7WSYvyzlg0m9T0EUxt6hlavE1ReSCXw8NMOYU+QF1+10
+	 drecqt4gTAfKoeiav2D30Vqdj5aBMYWctRBL5Ydk8yfyoqBqGqL//Yg1LkFTKfXgfge0z
+	 jUE+LOsnqOsOQYRZgq+9oaSUW1qL/+rNdHDpRhDyFnB3d5iu+KsleIuyt1BYEWW2FOg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C38606A31F
-	for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 10:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C38606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/ThsFAF
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso10870486eec.0
-        for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 02:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798538534; x=1799143334; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ykzO7mk6P4MWKTZq56NfwEdbNbyrcrPvG8OSKlVwoco=;
-        b=p/ThsFAFjaCZP1xwpMHTS80o0LOqmV56AWX7yi755/HeY7UqNxoJ3Oi62+ejEJJ1XG
-         8ONE+JGBk0ZMdFHjm1dZ2tNxhmprXAlut08jSAsgRnUrvFbai+iwKNmdbnuePnthfXw1
-         gyA1Z/gIcitk1C87s1QVg3DOdHU22GqyIL46hmADzzCnyiUpcSuZSdEVuYQN2G3/LSz+
-         7N/EQAoUBmzEUL7VeBQUeHyr/dmVe9nUTIooB7q/J6wyaC/VcF3eK8G8BWUhc0yekVU2
-         aBLG/SE1+2qUhtoIgMlqWuQCYLqa7CxnhAkcPrUsdftc7aQX6PsXuVQFrNehOxmrPT5l
-         R0eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798538534; x=1799143334;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ykzO7mk6P4MWKTZq56NfwEdbNbyrcrPvG8OSKlVwoco=;
-        b=FzBxDZYPeIbLMJF8hUm+liXnvvJSTTF5Md3Ninjw493v/Zg6unRIVBnsFE+ppgz8O7
-         Qmc7I+oO56MoLN6p1IT7iht2PdJORSLEagswV4sJlyllhF6KhzUWB28pQpYPwyrRLrRD
-         gWfJMs4jngGd20uYGo2WDQ8zcszj97ec0iPCwK5iDGgdom8Ki/9OvT1scJgfHHy9Alvx
-         TxMOBPTfJjKIs+XFXD+jdtJD1Icu83+HlKqVyBsWqNphd7OPXGLcVBMP5i6JTe0GqvDP
-         RYS7YB9tJJCzmys1lyNyYXdAPKheD6+xdCrouPVmFMqjo/PLzrVPR1mIGX3H6RvX6d76
-         RxLg==
-X-Forwarded-Encrypted: i=1; AL+hErGpmn1dpupokkKuUWlxxdVG19L0SfBxsc8SAL00JkrPWQkSx1/KT8H0wNpkh1uwdR/NeFtBef/bCAWnCfMI@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyINBt5G28B+voEFAfTPI2Hy7CkLZBdmUKnJhJIXMubX+tSzal
-	KTry4+66AU19c1GDMQkvRkO7ORO7WFR8b9YVhqGJ1TNLCsN+5TUIoavt
-X-Gm-Gg: AZFdTZfo/LxGhkA5v2elVeoqV3xXTaAdhNZBYjIzDiJs1hqXsHMwIbwXy0cOl/4Nm7X
-	WI7/Yph4eqPgQx1+IAQJ7AAz21RUIfVQcoCLCabZwUhu71OrxQ+sv8lrWhVebJ5HgD7E32BIpeS
-	2+FyCo5hlF9Pfi0iCprnCZ7QD0j6NY6wOAZHeZqv1Ziz2WJwFO4BUItgH7+3YhvYSycd+OHnl4v
-	KWQJ3M7ic/5ZuB7GE+nSrnnd/GOyqQwcVf+OABgUqEtHjsLBoNubR2Vc8NXnLmT1CuAJ5HDTscI
-	Jd6LJxlqOs0Ow34BAslvqXmD7GwMUdBkMs75Wf5JdpOevlJkjTeg6dYN9AUthNoTwGpiFgaqftB
-	BAKP73halNmmYCNW1yREjE7PVYC9ofvwQDGSQ5iSYqCqz/lY4AIRahUjmJuD5Q16IpIf+uSrN5G
-	OlEpKZUYAETAOMeFZJixKcEvVYew0kgdbs+wxV/F4XPw/07XgQAXeYSg7Rg6KZUyyJ4ofoREDLB
-	nwECZWrZZHcFyFOXpaV93d9TZHz04H/qnzjDT8Q0pCyjB80sdtlIdVKN54b5SmRrmKwGlaLj6ln
-	8x3RZ6P9H8DCzDKcGdCXgFtrETIhto7GZVWY991wVt8PrYbK95FvRy+rSy4yJfPlODtquxmu1Nx
-	5B7YZ
-X-Received: by 2002:a05:7300:d0c:b0:381:1eb7:938e with SMTP id 5a478bee46e88-38b181e7711mr35071862eec.4.1798538533761;
-        Tue, 29 Dec 2026 02:02:13 -0800 (PST)
-Received: from Anshlaptop.localdomain ([223.181.72.63])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm102663118c88.11.2026.12.29.02.02.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 02:02:13 -0800 (PST)
-From: Ansh Gupta <xevrane@gmail.com>
-To: rmfrfs@gmail.com,
-	johan@kernel.org,
-	elder@kernel.org,
-	gregkh@linuxfoundation.org
-Cc: greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH] staging: greybus: power_supply: fix memory leak on probe failure
-Date: Tue, 29 Dec 2026 10:02:02 +0000
-Message-ID: <20261229100202.389-1-xevrane@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 284D61F000D9;
+	Tue, 29 Dec 2026 10:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798539518;
+	bh=DHnxpEyVehtLTvpYjpwpWuH4JwhUnqfV+GHSNyJW1Wk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=a/EkP6KwfaMw5NBYKTauO8+tusyJWEbXIM3RC3wD7xDtzD0/M7yCMAwGG2dFgn/FI
+	 VroLjkmVmYwxy/1K69jf1iMO0giAI8K56MzTeiUGI71mt7r63uTO7tLLpbEb/RP5P5
+	 eoTEV+36e2z+yFi134MqcY++VBrITOajOW65DLEaFviUCq7yz1d5x1N82KPJmwOYk+
+	 Mqz0iGWox45JyheALYUV7W2o9F232ig9wGrhC4q1bVVgvoPwOcBTVo/CASHsIc0b1+
+	 OzjTeDYUyHh6nqKCzxSUWORIP3WbBC8G/ai6EB8vGfgGipvKApQrObL2MfmJzHDtsr
+	 9CxBjpthxBRAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7C19F585F6;
+	Tue, 29 Dec 2026 10:18:37 +0000 (UTC)
+From: Yash Dodia via B4 Relay <devnull+yashdodia.work.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 15:48:30 +0530
+Subject: [PATCH RESEND] staging: fbtft: zero-init init sequence sentinel
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -98,55 +82,78 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-staging-fbtft-init-sentinel-v1-1-eecafa1a58ab@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPaIM2sC/yXMsQoCMQyA4Vc5MhuwFZRz9lYHHcWhvaY1IlGaK
+ MJx727V8f+HbwKlyqSw7Sao9GLlu7Rwiw7GS5BCyKk1+KVfO+97VAuFpWCOlg1Z2FBJjIVu6Fx
+ OIaxy7DcJmvColPn9009wGI7Dfgfn/9dnvNJoXxrm+QNKTEI2hwAAAA==
+X-Change-ID: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
+To: andy@kernel.org, gregkh@linuxfoundation.org
+Cc: linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, Yash Dodia <yashdodia.work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798539516; l=1800;
+ i=yashdodia.work@gmail.com; s=20261229; h=from:subject:message-id;
+ bh=jQ2UazSh5o+xxVaUX/vgYJFyvter1cXJN5o9zg7+C/0=;
+ b=/6v1WyJGoZLzCFSXj/dpqSHTKwM33cLhhbKIcUVQFz/a39GjpGAmQwlGJeRK7HAovyXTp5pkI
+ TgHer9OH2GaAO8VJEcflO+GcBK0DKxs/QIYkkNkrv60iozD6GzDQPfd
+X-Developer-Key: i=yashdodia.work@gmail.com; a=ed25519;
+ pk=vnRHepKlVkbf85YE5Ezl7sOt3v1G+La7pLheK41pop8=
+X-Endpoint-Received: by B4 Relay for yashdodia.work@gmail.com/20261229 with
+ auth_id=2037
+X-Original-From: Yash Dodia <yashdodia.work@gmail.com>
+Reply-To: yashdodia.work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-_gb_power_supplies_release() returns early when supplies->supply has not
-been allocated, without freeing supplies itself. The structure is
-therefore leaked when gb_power_supply_probe() fails to create the
-connection, to enable TX, to get the number of supplies or to allocate
-the supply array.
+From: Yash Dodia <yashdodia.work@gmail.com>
 
-Free supplies in that case too. The rest of the function still has to be
-skipped, as supplies_lock may not be initialised yet and supplies_count
-may already be set.
+fbtft_init_display_from_property() allocates count + 1 elements so
+that the pre-increment reads at the end of the init sequence stay in
+bounds. Only count elements are filled from the device property, so
+the extra sentinel element is uninitialized when it is read into val
+after the last command or delay entry.
 
-The problem was found by code review with an AI assistant (Claude), which
-also wrote the fix and this changelog. It was tested by running
-gb_power_supply_probe() from a local KUnit test on User Mode Linux with
-KASAN, with the Greybus calls stubbed to fail. supplies was not freed
-after a failure to create the connection, enable TX or get the number of
-supplies before the change, and is freed once after it. It was not tested
-on Greybus hardware.
+Use kzalloc_objs() instead of kmalloc_objs() so the sentinel reads as
+zero, which is neither a command nor a delay marker, and the loops
+terminate on the index check without consuming uninitialized memory.
 
-Fixes: 23f25ba6edd4 ("greybus: power_supply: free supplies at release")
-Signed-off-by: Ansh Gupta <xevrane@gmail.com>
+Build tested with CONFIG_FB_TFT=m on x86_64 defconfig; no hardware test.
+
+Fixes: 4bcd9eae7310 ("fbtft: Fix the initialization from property algorithm")
+Signed-off-by: Yash Dodia <yashdodia.work@gmail.com>
 ---
- drivers/staging/greybus/power_supply.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Resend with no code change. Previous mail was mangled by Gmail.
+Sending via b4 relay as Andy suggested.
 
-diff --git a/drivers/staging/greybus/power_supply.c b/drivers/staging/greybus/power_supply.c
-index 1eeccf452eaf..8a64688dc07a 100644
---- a/drivers/staging/greybus/power_supply.c
-+++ b/drivers/staging/greybus/power_supply.c
-@@ -855,13 +855,15 @@ static void _gb_power_supplies_release(struct gb_power_supplies *supplies)
- 	int i;
+To: Andy Shevchenko <andy@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-staging@lists.linux.dev
+Cc: linux-fbdev@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+---
+ drivers/staging/fbtft/fbtft-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-core.c
+index c69ba12d4..d0281168f 100644
+--- a/drivers/staging/fbtft/fbtft-core.c
++++ b/drivers/staging/fbtft/fbtft-core.c
+@@ -849,7 +849,7 @@ static int fbtft_init_display_from_property(struct fbtft_par *par)
+ 	if (count == 0)
+ 		return -EINVAL;
  
- 	if (!supplies->supply)
--		return;
-+		goto free_supplies;
- 
- 	mutex_lock(&supplies->supplies_lock);
- 	for (i = 0; i < supplies->supplies_count; i++)
- 		_gb_power_supply_release(&supplies->supply[i]);
- 	kfree(supplies->supply);
- 	mutex_unlock(&supplies->supplies_lock);
-+
-+free_supplies:
- 	kfree(supplies);
- }
+-	values = kmalloc_objs(*values, count + 1);
++	values = kzalloc_objs(*values, count + 1);
+ 	if (!values)
+ 		return -ENOMEM;
  
 
+---
 base-commit: 56a798102047d888d67c291556c659daff140593
--- 
-2.43.0
+change-id: 20261229-staging-fbtft-init-sentinel-11fdaa3fb97d
+
+Best regards,
+--  
+Yash Dodia <yashdodia.work@gmail.com>
+
 
