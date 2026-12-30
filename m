@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603684;
-	b=kCbJx8+BN7MfbgYIpeCImguZeBMEgmoo8BV5YR0w+PYhjYckP7Vkw9vE5VzdvbEieUgC
-	 57gne3yoVpi/xVYpBq+fN/y1SjJarC29KEYWGv5B0g074Y9OeC7cOx0/CrItGyfudCNhb
-	 qbdtTWoaQQ9z+0nNKI6vkhP0jtdswVHcSdH7kBDX59qa0iFXu5QuudBSX5G7f5FsIBcqR
-	 AZjOLtAJNELwR2QCKx+sG+4MTwO4AZdqOtWQdG6agOmvxEw74hb/mxq68U8iELzTjy/a5
-	 o6rmb3lfoqPnSIMutKqnJwbIIECi+U7RHWOgWTcVseWMpSKXw/hBuLNUGTrg8mlc7Qw==
+	t=1798639655;
+	b=rOjmz7ZCc0VD44O9eSXqOuU8yeeToRKXeae/RDSiaJPxa6aUKSkdjX4jG25Q/oJPnX/A
+	 ocjYx6gCciq9Fv/oywiWSStqUt2anRoH9ZBd3xVGl4clBSN6n2MEGV5daQd5HXA42eApE
+	 7t/OafRKOnzA2/1U6ewv0a/ti3UBiisM8G9NZ+LUGUuQPXADv1LXosvaiMIK41fEmqUv6
+	 PNAAQVp+mDLLDBjzJD92eHyGWnkJdmRRSGhQf+EEHcLHYfJOdFD8GtSrchOkpIPtITdoq
+	 98GnpSFMTe0aCpzjk3JL80pkkENmc38HdaVtb7yvCEX5KU9DLLtfcDLGABw5Iod3rXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=bI4mBu+MbsgQxCywm6AE+JNxa050ZMfQ6PNDQ1IBoTI=;
-	b=vjWt/MLUZTrimcqQtCfaBjRGCPSk7BzHNzZcRUe/n5IqB27qconED7E3tOsfV40yEQ6u
-	 JBbQPR1icY09TfwkuxbueKuLfHZe0vNodxL0hdVLSJn5ipjYCGw9e6ER3bImYt2cGAHoI
-	 gEPljaHtw1T79hUZf3aSEjV3eVIWKkwZTXEMKUtoCzbyDoMTy2MqifTNrm5ViSnpM8FJQ
-	 Bd3WO2muPOyBCZQY5PAepiHzl5HJvmvrV6OCIe7XpT26EDz55dfTEBACgsv+ASsYY5V/H
-	 nVs9Mvz9/+TnDXlo1P5tfKZ1yEqXLeTN42AkaicpIHCe3FCA+njxIv+W6+OXQ7ZNrDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639655;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ANaedzCVzbFssNZK1enNGXWzAhILnyCoHgr5KcRBi3U=;
+	b=ZdU3zet1HHfzZUa/feyTND7CSKtOFf/2hW77p6NCu8RClWfAa7oWTEJyu1ytebB6N4ub
+	 WNDTpdlPmTNrdTgW0PUW/UysIVE4P6yxUX4KbkocTS7mHWw5VkhH0ET/fwNT4h3CiqSQ7
+	 u8GfLDmwtq9N4BSpJaPZRwMLkgNa7KDM7Zvh3sk32pH860lSx726HnzYMUoFjlVtC0Jko
+	 kx/7qzDX65CZfx0yj3VLm7WbsbEpZpV0BJ4LDVING+tRl8CoWNOmpu9Rmc0kQVvQTK6ZY
+	 1u8eOIUbSethtSqJ3HsknnjZRzXKX4yXETC0FVhLrAT6owHGKiMUehpGu0EXN79O0xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gziuOVO4;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZmbdkps;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A4E606A31F
-	for <linux-staging@lists.linux.dev>; Wed, 30 Dec 2026 04:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A4E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABCE606A31F;
+	Wed, 30 Dec 2026 14:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gziuOVO4
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so8105580eec.1
-        for <linux-staging@lists.linux.dev>; Tue, 29 Dec 2026 20:08:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798603683; x=1799208483; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bI4mBu+MbsgQxCywm6AE+JNxa050ZMfQ6PNDQ1IBoTI=;
-        b=gziuOVO4wyT4Su+PC9Q4FOfxtGB/Ef1Na46Ma2FuzJ3KZ/P1uFKGRoV2q48ftkYIVl
-         5F5fvoEkVts/6bRwP+Bw6VNJ6//8yR2yjQq2Ek1vIeXnBp4HqVWh+oliTQGhjjlzdD33
-         kZV5F60Qu4DOzk9e5Vbpojv4yxOqhb0xJxKenocilUz16qlS9PemZjOkB0dj+1h1wu6r
-         PCLljRaza0Lp4jMVzFcKvcrLoyXihFLRaOTv90d9a3qqvZxazk5H/OtARqhVa/P3ZAgR
-         8TMtk4aZMAwdhTIxIDEBZ5+8Cpkbm3Wu87mYzFHPvVozf3aJbo3naDC5UM1WSlHuet+O
-         VAoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798603683; x=1799208483;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bI4mBu+MbsgQxCywm6AE+JNxa050ZMfQ6PNDQ1IBoTI=;
-        b=oGfqH/Gjdcx6ItVyutgIEFQ1Frn8WCb37b7yweRWzuhigGOGZJeJUvEOtNjCfSBgac
-         DTxW4n6ygJQg/Igeiw2OCcVmVFo6ZsrWGjSZWdJ/wD4h8wtdxm3xBAgs6Z/DpcaTMli4
-         00f0VuFaqGTYqiIbNNklhWIuy+FkiOl6Mp7TKDTpHqlceumTR6h6QQ8Vn/F6toekb1u0
-         SYjIUf84sOi+6sTBnmVuqs1Bu6HU3BE+DhRRA4yOUp65ftLPi2SDPUJyaElN+Tj7iGWn
-         l5ChycbxOE9uPKKiqvdl3JFwWfQn92XX7IeQwPONsRdir14bWhO85vnZN+ut5dmxDwBY
-         6/Kw==
-X-Forwarded-Encrypted: i=1; AL+hErFp861JIhVdKB4+EL2Dp5/Yr1Dwuph5pepo8vtYOTRmolGdCr8FjbUckmPpcSX+mMwRSKH7akiIik45Jw91@lists.linux.dev
-X-Gm-Message-State: AB4q+uER36+sWEO/+S//kaPdLqpsP/f/Z192GQLkAv9X7yGDUc2z2kzr
-	G4E1BlAYHMNYmcOjSnz4l2hsr1fFVRfLM8MfCijk+JWJtFH25fVILheg
-X-Gm-Gg: AZFdTZdjFRS6G/eKOyr7EVEzVUAY3lAp3Q0+bEz5YrT7KDuMXMggrR/+aM6AWY0AjJ0
-	7Eimk/CR8zcy7fahT2E+LPrym9ONdrgpvbPPNkSeEzN2Dn9upSeYheDEfWyqgmdd4t00CJYWbu1
-	EU/x/lsr2s/Swmd/gNeG8zRx3uFM1IzfM+2HjsnIGQaWhPxv9Ah9Gdfgu4u6hO1aDnVkf594RRG
-	DuEbVgXLmM6oTAmAIrUiOsYPN/wjC682yZl7wh118Gfx9dN9drH2sUTlVOLl4s8mEhM29/e52Gq
-	LbuaGtVWCd+f3swPayrdq1U/5eENHL72U4sA96pZtFJ9TBlkI7/IUd/mjx3m5NiL2G41n0ox/XC
-	toE1UMbGe59lVVQD2bk+Mz8i2U0bdV+NY1gXYBJEhIoV7L7RV5S6YmEjqkFRsP8mFmr/PTAIp7w
-	VNRESQzAGfz4Kkp7ymYUaioHWK5iMqIoemaAh1HYth0u0GHj/8epXcjxIEEJZwlotvFCXP5aETv
-	Yjdsvxr8sJ7TZT7yiFoC8B/gTcZ4qEsXAEJYQhxJhD5M3Y6OzadT3QDQVz0BjLYLNRM02uaS3CE
-	So3HFTS+bQV6Xho7AuKNrjHcczmS8pZxNOxYaGD5jCa1M2pvf+7MxRvANm9MNPUGnPce+OUYMHW
-	btMJZ/Cu3vGAttDooBFitxi/wqdQVFseEGI+gGEyKw82daSblh2w1y3oNHiapHYkqNEHRRFN2TD
-	EEZQmW19v2aK1rrrMiVVR82Td068qRgQ==
-X-Received: by 2002:a05:7301:3e1b:b0:38d:36bc:73a3 with SMTP id 5a478bee46e88-38d36bc7b19mr20720137eec.23.1798603682542;
-        Tue, 29 Dec 2026 20:08:02 -0800 (PST)
-Received: from carmenere ([2804:1b3:a940:7726:afdc:8e85:47d9:6945])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm62029134eec.8.2026.12.29.20.08.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 20:08:02 -0800 (PST)
-Date: Wed, 30 Dec 2026 01:07:59 -0300
-From: Ellian Costa <elliancarlos@gmail.com>
-To: yashdodia.work@gmail.com
-Cc: parthiban.veerasooran@microchip.com, gregkh@linuxfoundation.org, 
-	christian.gromm@microchip.com, linux-staging@lists.linux.dev
-Subject: Re: [PATCH] staging: most: dim2: fix DBR mask for 32-block
- allocations
-Message-ID: <azR88-7dmm4sYj6p@carmenere>
-References: <20261229-staging-most-dim2-dbr-mask-v1-1-3fb549078719@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZmbdkps
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A261F000D9;
+	Wed, 30 Dec 2026 14:07:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798639655;
+	bh=ANaedzCVzbFssNZK1enNGXWzAhILnyCoHgr5KcRBi3U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QZmbdkpsjtCBSc8sf8HXBvAuh6UsUpaCPzXJjDngRlFMJpaT+sJ/c5xmZfCevog34
+	 6aJvPa1edKlrxuRVknTNQmQw7H7E7Dlp1ADxvrZkLdNBttp0lUnxEDnUbeUXeiwEku
+	 FJC7DvjY12dVgr2ZoTevde8gJWQ2NWuSxbcnUQPiA31qk/xN12NZUsciLIcvb9uyPV
+	 pcDRf9x/wgMBrxQk41rTT5IS2AI6WNCyuU4n9uY1uq4dBMENCWLJBwRp5QvJZJ1QDc
+	 6i5le2e+cYNVsHIgbpBYtQMWOr6dqf6yxN1hONAp8oh0djSdTpwGjRocywRkBzwFFI
+	 PYwQCabRKtyPw==
+Date: Wed, 30 Dec 2026 14:07:26 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
+ linux-staging@lists.linux.dev, linux@analog.com, Marcelo Schmitt
+ <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v4 1/8] staging: iio: impedance-analyzer: ad5933: fix
+ swapped real and imag data
+Message-ID: <20261230140726.08cf5fd6@jic23-hlaptop>
+In-Reply-To: <20261214145256.196744-2-punnaysharma805@gmail.com>
+References: <20261214145256.196744-1-punnaysharma805@gmail.com>
+	<20261214145256.196744-2-punnaysharma805@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -99,45 +65,62 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229-staging-most-dim2-dbr-mask-v1-1-3fb549078719@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 04:57:23PM +0530, Yash Dodia via B4 Relay wrote:
-> From: Yash Dodia <yashdodia.work@gmail.com>
+On Mon, 14 Dec 2026 20:22:49 +0530
+Punnay Sharma <punnaysharma805@gmail.com> wrote:
+
+> Fix inverted choice between REAL and IMAG when reading channels.
+> REAL has scan index 0, IMAG scan index 1, but the code assumes they
+> are the other way around.
 > 
-> alloc_dbr() and free_dbr() build the allocation mask with
-> ~((~(u32)0) << blocks).  DBR_BLOCK_SIZE is 256 and
-> dbr_get_mask_size() accepts sizes up to 8192 bytes, so a size
-> between 7937 and 8192 bytes gives blocks == 32.  Shifting a
-> 32-bit value by 32 is undefined behaviour.  On x86 the shift
-> count is masked, the mask becomes zero, and alloc_dbr() can
-> return an offset without marking any blocks as used, so the
-> same DBR region can be handed out again.
+> Fixes: 32b5eecab0f2 ("staging:iio: Switch the channel masks to bitmaps so as to allow for more channels.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
+I'm going to nibble away at this series and apply what I think is ready now.
+Given there are far too many fixes floating around and this is in staging
+I'm not going to rush this one in.
+
+Applied to the testing branch of iio.git. That makes it 7.5 material.
+
+Make sure your next version has correct base and dependencies for sashiko
+to work on it. That's easiest done using b4 to prepare the series but you can
+do it by hand.
+
+Thanks,
+
+Jonathan
+
+> ---
 > 
-> Use GENMASK_U32(blocks - 1, 0), which gives 0xffffffff for
-> 32 blocks and the same mask as before for fewer blocks.
-> blocks is never zero here: alloc_dbr() rejects a zero size
-> and free_dbr() is called with a previously allocated size.
+> Notes:
+>     v4: no change.
+>     
+>     Tested in a virtme-ng VM with i2c-stub. I have no AD5933 hardware, so
+>     there is no real sweep and no real ADC data here. The stub holds 0x1234
+>     in REAL_DATA and 0x5678 in IMAG_DATA.
+>     
+>     Before: with only real enabled, the sample is 0x5678. With only imag
+>     enabled, it is 0x1234.
+>     
+>     After: only real gives 0x1234, and only imag gives 0x5678. Both enabled
+>     gives 0x1234 0x5678, before and after.
 > 
-> Found by reading the DBR allocator and tracing the maximum
-> dbr_size accepted by dbr_get_mask_size().
-
-I checked the possible values for blocks (1 to 32) and this seems like a
-good cleanup tied with the bug fix. Just a heads up: if blocks could
-ever be 0, the GENMASK_U32 would not be correctly defined.
-
-Build and boot tested only, I couldn't test on real MediaLB hardware.
-
-Reviewed-by: Ellian Costa <elliancarlos@gmail.com>
-
-This has been there since the driver was added, so maybe you could add
-this in a v2 if needed:
-
-Fixes: ba3d7ddfb5c6 ("Staging: most: add MOST driver's hdm-dim2 module")
-
----
-
-Happy Holidays,
-Ellian Costa
+>  drivers/staging/iio/impedance-analyzer/ad5933.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/staging/iio/impedance-analyzer/ad5933.c b/drivers/staging/iio/impedance-analyzer/ad5933.c
+> index 51d73c5ab9a1..bd85cb37ca4b 100644
+> --- a/drivers/staging/iio/impedance-analyzer/ad5933.c
+> +++ b/drivers/staging/iio/impedance-analyzer/ad5933.c
+> @@ -624,7 +624,7 @@ static void ad5933_work(struct work_struct *work)
+>  		int scan_count = bitmap_weight(indio_dev->active_scan_mask,
+>  					       iio_get_masklength(indio_dev));
+>  		ret = ad5933_i2c_read(st->client,
+> -				      test_bit(1, indio_dev->active_scan_mask) ?
+> +				      test_bit(0, indio_dev->active_scan_mask) ?
+>  				      AD5933_REG_REAL_DATA : AD5933_REG_IMAG_DATA,
+>  				      scan_count * 2, (u8 *)buf);
+>  		if (ret)
 
