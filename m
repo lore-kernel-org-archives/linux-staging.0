@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640169;
-	b=Xoo68azgPTQ3BvZDbPMG6kbVwSsOuZVllqhWvLelpxy41obfD7aCGORmFqTblx+lCA/t
-	 o3gYhQUJrhp3M/SII7b5iql4bfHOe5CS1TSjdWznGaqqOM75noWDrMbJu+URC0IQy17zd
-	 59LljjJGLC6bp6XkQHKKmb/NAMDqTdoRv1Fkp/4PcANlYuPwUMPZLP4cMtl6wWRowG3Zu
-	 x6LVcEBlQofXjidPE8LD/3skKVGy0AfTmA1uK5sTLPf/DSCtOU8CBGh3I3cxHpwkgkRG8
-	 jWVsiEqet8rO7mD9uEiwx7IZH6cM4zanY3JHeIxo9So4H6vdRAPhyC3IjOQvZ8syJjA==
+	t=1798663516;
+	b=ZtECXOM96YE3D0nnPEjLaqfZ+ariYrhgxJZ+BDyvhXXsFLia0lUfKrhb6NZCwazZomFy
+	 VZjaY/VZie91L7Y6HQz99jgHCNcFd3nV1mUfCkBsoBEZtCmIfhk3MFBriZ7u8OX+De+Ym
+	 peB/LEhkrNPnMUHYoWug5eMQMImHjUZxej/Bg541OZinQu6zR682Uux0EQZkBPy/40nU+
+	 ZJEXbFsqv8wCr1oA99LUihfthWz+TcpF4aByi/5yefsfiO7uqc136x2dmepNtOYxofAH8
+	 1pXmOkC7IB+5BRDMIO1uM401OjFBQPO8WbrsCOmAbOAtQSJpke1gFOTHIJeRBcESz4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640169;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VKBNffB1IrbntqIjfAXD5FqNT95lNWKsj61Cn+L1Znk=;
-	b=ldkcpwR56ewl2LiuZNg9VSBfM0DWkNpt7iXAkq5j1xa/SxKih0RJTWWlgIIJE2bZdCdp
-	 cUlXoBoHvmlrqvoMe/LiQj/Qm+EV7eWMOXOMISjZUkE4+fHBo4alvTwoujHMMcufX+WnD
-	 84GDrFzSkyBmc3G3z3flujNSjdqimCn0BrizoMkhJ64V79lXaPJxQtbqhAOuHOf0ZVRWb
-	 cDFf2xnk0UhqWz+Xwi9cfCAfoFwoi2tqUSnpaRxwLDFm1Ozk6Sh7g+e5BUukX1uoinBWi
-	 Kk+pCzjW5nGEDG6whSvbWV8hQx0uP1A97xXNiNziMNWzqQMD6DGi4UKcQkDaDvkpJuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663516;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=My3+wz1IEV32WDK7kdvHG3TpGC279+qAs3kkxfcHRq4=;
+	b=FT5KaYXxN4F++CwxSsLDgOvrH2rhgivtLQDW5JaFubTrAnEIGUO5j2bnJNe/YaMzYIk+
+	 HsQ3id/xVyVl8eBJS30+/KMQSr4MLkE72KgwT3MZXsPU4Gxi7Hga77FB+cE6H1SWsngU1
+	 ETL7AtWHgcBkN5bBmEylBOjICjfp0+399fA17AUABIy0c0qaGHBMenjmc00yenvcGIbyH
+	 7PTcY753YBa/8Pdu1nSMnoGdZevELvMc/sy/Ar2fJCgTblRGhbpNYpdwEkiTygx3xMdFu
+	 J81nx4Lf+gxpAxtL2SevUbJ0MdYDDJUPP3b2xj92MfywwKRTjhzQjtARxfv82YICidw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK7w0Ify;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHiOhLgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BBE606A31F;
-	Wed, 30 Dec 2026 14:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4343606A688;
+	Wed, 30 Dec 2026 20:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK7w0Ify
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007A11F000DA;
-	Wed, 30 Dec 2026 14:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHiOhLgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29821F000DA;
+	Wed, 30 Dec 2026 20:45:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640168;
-	bh=VKBNffB1IrbntqIjfAXD5FqNT95lNWKsj61Cn+L1Znk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DK7w0IfyE/uDtXJSo73/2X2xU+JcyuyW3bmTNi+3LnSeYwruoma3UCORc1QryTQiZ
-	 HWK4XltHccuzIm64oKPB9RTnrDejrr9rA1pepy4PeBanGwFB5Rghc7Hf7nnPbxnttb
-	 gz6M9FYdh0YdRNwAgDnmBxNWRxIFAmXzKawRWBjflmWFkS9hJ6h6/LNgRy9RkYfkN2
-	 wKia7pVxc3jCvMAO2LSkDNFINzl+UgRWKKQyS4NjzFC5OsngXDjGt7E6WQuASlcjVF
-	 mk/ekEIh4Lo+VlQF0SCw2w9sc3LsHcsfUcYaL3nYPF/Qwd/mHRf4y+eT/0wYl2wTNf
-	 z2waN7mgPlCpg==
-Date: Wed, 30 Dec 2026 14:15:59 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-iio@vger.kernel.org,
- linux-staging@lists.linux.dev, linux@analog.com, Marcelo Schmitt
- <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 6/8] staging: iio: impedance-analyzer: ad5933: clean
- up frequency handling
-Message-ID: <20261230141559.5b8e87a6@jic23-hlaptop>
-In-Reply-To: <20261214145256.196744-7-punnaysharma805@gmail.com>
-References: <20261214145256.196744-1-punnaysharma805@gmail.com>
-	<20261214145256.196744-7-punnaysharma805@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798663515;
+	bh=My3+wz1IEV32WDK7kdvHG3TpGC279+qAs3kkxfcHRq4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dHiOhLgR6wVjzT27opRz8liOg7BpQTbY0cL2rQ49JdkmBfBOadZ6l3fksY9FcI5Lz
+	 1iQmJqOv9j7cKaYy7fFKqkeWqbu5jnIOQHjdrVDP9T+8V79FIYxRIWdrM1vCcKyjLi
+	 RNcf1KOYxZPapRvE0zu3Ha409+EibIS9H/3lMrXai0ea3YN3QhVaOpUpsOZtknXdFK
+	 RAngokIo2vB0pa9soFhzow1pHfxREVVtbXLXTxzYR15uhNawTujXflgbSG6Kl6k2bP
+	 9QnWcN4A3p2XhpT4cmoZ156/f8Z8rrv9Zmn5j5+1lC5ZXoQBzikXCxQ0jvaqTpT5zm
+	 gxd7GFrghquyQ==
+From: Sasha Levin <sashal@kernel.org>
+To: liu1298662399@gmail.com,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	gregkh@linuxfoundation.org,
+	linux-staging@lists.linux.dev,
+	me@cipherat.com,
+	luka.gejak@linux.dev
+Subject: Re: [PATCH 6.1.y] staging: rtl8723bs: fix buffer over-read in rtw_update_protection
+Date: Wed, 30 Dec 2026 15:44:43 -0500
+Message-ID: <2026-12-30-1-daily-reply-0011@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <nh-e48c101b-64a9-4c00-8db7-4697b4a5e73f@google.com>
+References: <nh-e48c101b-64a9-4c00-8db7-4697b4a5e73f@google.com>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -65,25 +62,21 @@ List-Unsubscribe: <mailto:linux-staging+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 20:22:54 +0530
-Punnay Sharma <punnaysharma805@gmail.com> wrote:
+On Mon, Dec 28, 2026 at 12:01:12PM -0500, Jiawen Liu wrote:
+> Fixes: e945c43df60b ("Staging: rtl8723bs: Delete dead code from
+> update_current_network()")
+[...]
+> diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme.c
+> b/drivers/staging/rtl8723bs/core/rtw_mlme.c
 
-> ad5933_set_freq() takes the frequency as unsigned long, but it is at
-> most 100 kHz and gets stored in an unsigned int. ad5933_show_frequency()
-> still uses BIT(27) and 0xFFFFFF, and casts both sides of a multiply to
-> u64 although freqreg already is u64.
-> 
-> Take an unsigned int in ad5933_set_freq(), like the helpers, use the
-> frequency defines in ad5933_show_frequency() and drop the casts. No
-> functional change.
-> 
-> Suggested-by: Andy Shevchenko <andy@kernel.org>
-> Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
-Stands on it's own, so applied.
+Your mailer wrapped the long lines: these, the other Fixes: tag, both hunk
+headers and more, ten in all. Git can't parse the patch.
 
-thanks,
+The change itself is right for 6.1. Could you resend it with git
+send-email, unwrapped?
 
-Jonathan
+-- 
+Thanks,
+Sasha
