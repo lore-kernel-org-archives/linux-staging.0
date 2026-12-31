@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798743316;
-	b=X9Q7y3DjHTEIhYWzXs62zzVjONVi0gFVl8H52f1Ff/jn7k3C6p/EaQhcTemz9czcWXMZ
-	 1B27HiMGVICn1KADPN5VT/3HT3Bz8NVSCM433a4X59WGwYvnjH0J4x/6e8DJ9rWXbKsz3
-	 gxB3mH5YdOVRPE6uRC/jcVNy4HKSmCF82KKV8NfxGonDqpkoW3DbEzTkM9dzsN+mCmh2q
-	 hz/8fmSyEeblT9jGgqb7ZS2g2KTVxalV+yyMun/7yp6ZzAcFih5YBqXNP6Pdz32SXUwa4
-	 3bC4DIdDwo6W9oMscM4rzgnAGnf9BcyNsmDYMnK8Smxhm1+eu2tXLs49VqwWgwmrpdw==
+	t=1798743319;
+	b=e4cWkEAuVqLA2yszllOGiSeLAZp9HaJ4WcJIh/wldA8J1OzWlCyD5WZWh7YekBMKB+vs
+	 5+Ih8bGUo4rR70CZcjvMynsf3sYmJcdnwwAzazOwirsBnB0NQMUt8/lQ77BgmcCO+nWFZ
+	 A/kAugL+ds3XKrQVG2ha5jaklMG018BWsQ4LIFGWVbqJ890hbrQwKSYauhV/v2uSykf0+
+	 uu88CHHxu+TU63RAXORthmBSYVOLjf9pW3p7RN8SbHqVgLJjvfzUBYZzS9k61jFIVGOmG
+	 UHUS809z1mo5yZSjORhdMwzmo3pWg9+HEbOQqBOxoV8snhcYnn1bxARZAyAqnWbNlBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=LOR19tiV+/3KVr9eJ9XpZSTCQYUL5spRRw/4P9iukA0=;
-	b=Xly2oD4i3MfiCyCuDadwgDppsJhpDWGGBL+cLRxoVv8IjCwTIYDLJFCtekKSj0EO6rPd
-	 FX2Ltv8MxoDmnD3nWDlIlF+Wvc0BOKzD9jbOjpiQZunIYeCMr1ODAtN2co905uOzWwUsu
-	 8yOIWbdoIsSmN6/BV0A7iR6q/YIhR/QKNiTNjl8bVFiUTkMWPm+lCAvN4uNoKQV5P+fGA
-	 S7riUA3n+S7D+NFjGUNKr5lWjnmTJK0+wDkTELt04v7L6EovB9cKo5qABx4Kq2lOq7UaX
-	 ohl7cKYpgN8fWHfXG46nJWfy70P/QCrqSH1D60qCelKxMjRyAMzz0nSaZbImJpK0ZMw==
+	bh=T04P0AsA5cwj0NjQ36lHoFjzbWlf6cik6hJr2vEF+PM=;
+	b=yElMx4AcEHToHpEh/np0GoqQ43CTgLLV6ghu17JAEG/Hr4Bk+exOLrbjPBoOLtfZ+b2U
+	 d2Q0EZUcI7+oVykO++A7r73gcbOm2r4zUhIyec4AGd7g4FCOo0eqy0wMMUScMJUkTDlNd
+	 0qL9gK+JFugzTleA/Gmq/0XOQK2ra1YQ23WHn66/uJjvYercyDKb5dsLdDf/LNVj7XpBS
+	 74Ml9zVkJUzdCpopJzUVke7tRs8orANnxk8HZdowiggPIIT/aM3Z796sq8VkAOQfZesHu
+	 p1Wn4MwU/F51x8SA6Kuj9bup+zpZiuGwoNPCtFYa6byMnVjP95VsIvAQ6NA18mXF42Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqmGeX6m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQISsbok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86781606A31F
-	for <linux-staging@lists.linux.dev>; Thu, 31 Dec 2026 18:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86781606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D6C606A31F
+	for <linux-staging@lists.linux.dev>; Thu, 31 Dec 2026 18:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D6C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qqmGeX6m
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa67866a5so1100965eec.2
-        for <linux-staging@lists.linux.dev>; Thu, 31 Dec 2026 10:55:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798743316; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQISsbok
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38d398afdc9so485261eec.1
+        for <linux-staging@lists.linux.dev>; Thu, 31 Dec 2026 10:55:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798743318; cv=none;
         d=google.com; s=arc-20260327;
-        b=fhKIv7T574xPZvHbSffUOkgxeFZ7nx+EMZYsQmweekTrNp2t+akHlXwt5t8A6o3/Oa
-         nZLKGkRvdu28Z5Yfq+qwyz4XRJLcGZwW374pW2sN1NwVTMMOs6h/rVB+DKo8gGOmbKi7
-         jhLUoC/fj4eaDslYfZpkzWC6AApitRlv+U9z1NqR14dbawALiMzd1qUbTnWy+jyMvC8T
-         QVKfkpGAQZbO1yNC5TLNuA1M5tvLCz/7hvJ8CV6hqv+wxsT4SgBPJLwDYhVgnsdgz3nA
-         +7fkYUOpSgUanNzp9vmUO1EcjDuc8cv0c9sUnKFtZxjMNE0WkDeA0vPeQ2hnmAiDRhL+
-         rbOw==
+        b=ZxsnUEnFHXjkS+Dkz/lwWGQm/LMi1bAXIfBFYGHAsRitxxoN/4nfeb+oHb1o9ZfLrY
+         s060fFXJKoAJ8rbItXzQK4T1ybbfIiMc2vI10e95NNipQxY3ElYYYpqXfLK30incuFdU
+         cff7l+XTUk74aNt4pEVQO2jgIrg6dnkNHeUaCajU1G1kHNk7nK+XQJ2qa1Yv4ljkTY+F
+         6k84knUvfE6WDjYK9yE2fLl1JZRpJ2W0FssnEFNp6G+QJiznzGjmjt0LqwDSoYHPenot
+         GTkRqkgXvePAIF28/Y//FV3A9pfVq8cEWDD8MzXd4vZByMb5qWezlBIqYy/YC9LSDE6Z
+         T27Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=LOR19tiV+/3KVr9eJ9XpZSTCQYUL5spRRw/4P9iukA0=;
-        fh=/U3fIfNQl+IWd3rp24asbPrvwzEDFZoHTAvfupt8K/E=;
-        b=Cb9EDUEzZVw51jyMZVnlC0qu8z4cEjKQDJa+h/bgHvyaaF5hc1rcuTff+agod34kf2
-         vP9g6m/5N6h6On/DWLtEvGT6mTX2Ar7pi05CwYzBYGcxXZruW0CoHPfX8zO9f7hXkCmj
-         DWdtRIHuM7PhAazncp4VsLUV0JU6HlzoM21t+oqdL3bemQa7kV5abKsEwRO0hJCDfX0v
-         4EAKAzpzWisCBDAncRw9SBQ+ikD5mc8n0VeGC5vBNm9RyqvKArwAuiQ/viNs0Ss4kxZp
-         3MjdkZGoGpz8XzizxUZ/ohjT/yF8/B6jxSs9rrD1twSLHIpo8S4NYJsIhm4Pdt7GWm0G
-         +bFQ==;
+        bh=T04P0AsA5cwj0NjQ36lHoFjzbWlf6cik6hJr2vEF+PM=;
+        fh=RROy8cPwC9lKgB6RIz5/F+5O8cjfOUWauOuhC3gHeBk=;
+        b=gfwuDSjWOJT92mOETug129FnfkLm9dVfVU57oVOXug4DWCwAdUAUy/TqUbf90hVKTB
+         Fe5qGcZd9yIOK8QUCZnZPYAiLynOWhdaFdBZr0V6HXXaW4GnSLMo2oA0S5cOtEM07aQt
+         ngstVthTPUEuN2AjurPJlw6BZn+QUwdZ2yEhglp3MufV3n6mzI3tEoS8lNbrkl7yOx4N
+         /imSy2yA4gGXNiGqTPtfWvUTrihwa2OcnRbAzZV02h9r+xmySOohxWvSqZOKw0L7Cf0H
+         gSMwSd/YNcYGwvoWbatzus6CYyg6qkLU/nyvURmHdYGKweeT5245P9Aunf4x4ZX9Fqqk
+         5Qhg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798743316; x=1799348116; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798743318; x=1799348118; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LOR19tiV+/3KVr9eJ9XpZSTCQYUL5spRRw/4P9iukA0=;
-        b=qqmGeX6mwk/21wc7NtUMjJuiGBJ0CNV4CtBA9n1pL7YcOyza2KWJuv9flV7i+GwmUP
-         srxmRuyJCrMOUZKHB6C+Vk8c3FCZQ2Ch2BL09hPGzNEaIVHIFpbHXmcwwd9WeK/6v5Nl
-         VsQFhNfvDPMU4iqoyK7Oh0sXArPbrgfhDUQ93OHhi3aQMAqo18vg5SLxa2SEwlaLUqmm
-         cCas+4Om9bOP2/Wbsxs3v8BW8VnnXjJiHXmd2WR2Fm+obf3609HjYFuvn3rjp4AaAEKs
-         l9405Mz0KEjZaRcYYyRWpdijYmYDhCaua3HweJGo/IbD99L8RCkNY42bRST3bLdjVKLB
-         P88w==
+        bh=T04P0AsA5cwj0NjQ36lHoFjzbWlf6cik6hJr2vEF+PM=;
+        b=FQISsbok3SnkI3poNpeWZWyQJPM4Gdb7F3bIq60FARI8EbCyd4E2QUh3aj8ZzDSWcq
+         etA0Th/tm45+Hu8CR9ZtARUlJTdu5peGklTNyjoBbLHQqHpLa3OxC3ZYmCKZFeZeg1RV
+         yeV8j8eLEjSJPMsJMN7MzWAH9D7csP3EFx50scuqPnkq7F4ScVbhTsWyXYQzSJwWA19i
+         4OQ2JXw0QzeKhlzg1USamro3kvsqcbA787tKaxu4i7AjY26TL6pcXLwI/Gv0qGSGL2qE
+         6isqevHm0A2N7QIRNCl9B2IYY9FpEBF/HgRJQY4caedN9FiF628ClzlsxuHKld2Dm7BY
+         ifyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798743316; x=1799348116;
+        d=1e100.net; s=20260707; t=1798743318; x=1799348118;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=LOR19tiV+/3KVr9eJ9XpZSTCQYUL5spRRw/4P9iukA0=;
-        b=gqPuGHuAkDWnbTdjIlbS9p4fGvfjiwm4n0cwZ01SO7q9PsVxMyBbd1Im2wYk9srphd
-         wD1rWenII/vZhZwQNQsvocuSPVkoAJ0/lhfe2jQlYr5h8yF8CN/8fhCTd20iOqvegyLK
-         +SPWaoxn8Onjl+wOh6W2Rd6QAGo/5Yzdf02LZZ0A5QrmjdHq/Lk847HJmuayqzCMPg0x
-         s4Opxzw1491/2aKHTilEPg75ByBuFTfnuGa/JN39piEvxSqBoQQW/em8M41MAcVHjBpy
-         bYLvhop0jHQxncfpnTpADIIV/LG4U/siCoGfIzobXuSAj4DygDZbBc/N6nP4tBBeXJC9
-         q4yQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBAN9Xun2nHTatmqQSPQClZsq3D4LB9V8WmOeci/16xDiMCJ+rMumqYErFZBSLBPMViNxYcqPwmB55DmH+@lists.linux.dev
-X-Gm-Message-State: AB4q+uHX1h25HUBRqKq2ESQDMwUAOeb3LuTIgoXkwE9y5Kx04rwqCLD9
-	gY/D47oX4YQFSGtdHOt6fUHAfpEIwOuT4Eh/yGn/UisFIaInobTrut5fs7pPwA8ah60o8MslVu8
-	+jMmaSvYs3fb+mg72iw6cRGvVoRZkvDY=
-X-Gm-Gg: AZFdTZfkixsqL3yLJViZp887dhKY9oXdThwp75oy0v34L0o0fOzXh39o0FJGSn9OzF1
-	M9tHfeDvrkxxECAr6AYKGT+XWw7IRoAm9s4zIvkPg2wrSjvKb2oI3RNlCBL22rpCBj6D175rsKY
-	mUOZr6R5mWe0XYWkaH1iZhWckbQ3Kas4SbhthtodM/fVGkTBcmnK0Ky/WNHCX5SVVtNO/i2kSv7
-	ptbK7GYVc4w7tQb+GK5XZSiKaSUOlJfYkQL1a5Cs/okvBcfmz3HvxaNbA4Sl9qaHhzNBV78mm3L
-	eKeZVDb/EapyW1aQNxjNJ8wwXzEdhRF3jU8fVgBuz8/M3Orw6OWflmq1phZr156JjTbjsBN2AOa
-	RPSmvw0Vrm2mnaEgDpBkOm1eMGsT7XEtT8toGTdS9aYimNUH/j8yYmU8/xrJJheOxkgaCgB8HIo
-	qXjrdGEG9MrOjxNw==
-X-Received: by 2002:a05:7023:e62:20b0:1b6:2f33:5324 with SMTP id
- a92af1059eb24-1c9ac29dabfmr39344502c88.0.1798743315390; Thu, 31 Dec 2026
- 10:55:15 -0800 (PST)
+        bh=T04P0AsA5cwj0NjQ36lHoFjzbWlf6cik6hJr2vEF+PM=;
+        b=kqUzM4k+v5kCZj8MPZuPS6rWDA0mGdpp9V5t68RURwlL2hJzHt/50ov/fxYh9c3i3Z
+         am3bHd/K5OMons2yh0WKJgOqmiyZ+oXhpXgieKRv7QI6/BKg+U9aHttk0YlUsT2V3Ev0
+         zMPPNqHk5xxy8/iIwndkCWWEfNfkEM9EqxSMsRCt9esYW+cfeyGY79q1D+CpBsfSk7hu
+         UGeOWuhORQ5fNUt6hDbm8kblnyVJWSVgFS8P9yGJl+s8plCNOt1Av0nftKJ1/o3bHamg
+         Su10bm0t+mkDdpG+pHV4XAuR63zNUOCDzQgCJU2i6QDBdwM/ON2PW6iMJgtV6dKv3V7m
+         PYIg==
+X-Forwarded-Encrypted: i=1; AL+hErG/ga1BFwaICRt27DVDa8DXZQdR5K6fDm3gsU8l8kkJISbOa7UOl4a1VWA5uNcza/Bf7nMfxdj1x9QS9MY9@lists.linux.dev
+X-Gm-Message-State: AB4q+uEReZcgViY69JzGPhoAPn4PgO/bptH+igE/gD33iD1g406JJ55Z
+	FzaNdPALZQMwIT578YxWOYoeSSKAV5T+o2zNfW9viScLMsaeu9J5CKRqef6jNzXe7pkIK6XPChV
+	Qoel0O15JtZJIsjyEYkrbHXCaq6Et/Wg=
+X-Gm-Gg: AZFdTZdFtu/hhMrmJJ+rgtf7ktkut/dOKSB+NsEvn1QQePEqD71mFWrCQzfi9IMfSOI
+	bDoqAHr/r2Nhkg3Oz4ef5enUjk83PB8+dD9fLapcAEnMmGhiIdq5rqGevmcq9yPrvWcl3osShRv
+	Pq0GdLGFc/AUPLy8HMWID98LQsGgc3OuqqlBZGypRKbGQN8agdrx5lu+ARwwJ1nheY/9bvSPka/
+	CJ9HQU4KGCrjTo55H8kCeMYJtK0AubE6TMUw/brrq4VyHrLjNiEmNxDWSTY+IdisevfYw8jRt+h
+	DQoncB+eIWiPTP1nOkuVbeY6/1CebJxlis9ixmM3vpgoBs+u//S40YTHEYnvC1hNuWUJBucfVZf
+	DY5AHNSTSbj71CoOinru8mfY/YpaQImTCfLFKb9WZidcqa7Jhxj1oZQPX9mEsDhDOxbGKebnqZi
+	djCeT/gWGBIa3EtQ==
+X-Received: by 2002:a05:701a:cc44:20b0:1c4:52cd:f665 with SMTP id
+ a92af1059eb24-1c9b78e6684mr39723021c88.2.1798743317873; Thu, 31 Dec 2026
+ 10:55:17 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 12:55:14 -0600
+ HTTPREST; Thu, 31 Dec 2026 12:55:17 -0600
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -105,11 +105,10 @@ List-Owner: <mailto:linux-staging+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 From: Subhadip Sarkar <sarkarsubhadip604@gmail.com>
-Date: Thu, 31 Dec 2026 12:55:14 -0600
-X-Gm-Features: Aa3M54pkyyF39agQDu5PcYazHwAorJKrODHB8WjFZSWrPpUgAjHy9mKXPxTjotI
-Message-ID: <CABDBFJoOk27i_L_nmiihL2G+zdTxhuE1O3EWmhH8+dQxQkD=Gg@mail.gmail.com>
-Subject: [PATCH 1/2] staging: greybus: fw-download: protect fw_req->disabled
- with mutex
+Date: Thu, 31 Dec 2026 12:55:17 -0600
+X-Gm-Features: Aa3M54rDE-jI0FJ4Sryr7bySc3x_9nlOBbXzvl4Zgf3fQTEy70fEZy-B8s5P0NY
+Message-ID: <CABDBFJpwjduVbdd+3wFzr2GJMQ_hnLjR7Wkg1pKyCC9fCF+6nQ@mail.gmail.com>
+Subject: [PATCH 2/2] staging: greybus: fw-download: arm timeout after response alloc
 To: vireshk@kernel.org, johan@kernel.org, elder@kernel.org, 
 	gregkh@linuxfoundation.org
 Cc: greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev
@@ -117,14 +116,17 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Subhadip Sarkar <subhadip@subhobhai943.xyz>
 
-In free_firmware(), fw_req->disabled is read and updated outside
-fw_download->mutex. If two callers invoke free_firmware() concurrently
-(for example fw_request_timedout() racing with another caller), both
-can observe fw_req->disabled as false, resulting in a double list_del()
-on fw_req->node and a double put_fw_req() leading to use-after-free.
+find_firmware() schedules fw_req->dwork while fw_req only holds its
+initial kref count of 1. In fw_download_find_firmware(), if
+gb_operation_response_alloc() fails, free_firmware() is called without
+canceling fw_req->dwork, freeing fw_req while the delayed work is still
+armed. When the timer expires, fw_request_timedout() runs on the freed
+fw_req, causing a use-after-free. It can also race with free_firmware()
+if the timeout fires before response allocation fails.
 
-Move both the check and the update of fw_req->disabled inside
-fw_download->mutex.
+Move schedule_delayed_work(&fw_req->dwork, NEXT_REQ_TIMEOUT_J) into
+fw_download_find_firmware() after gb_operation_response_alloc() succeeds
+and the response payload is populated.
 
 Signed-off-by: Subhadip Sarkar <subhadip@subhobhai943.xyz>
 ---
@@ -132,34 +134,31 @@ Compile-tested with gcc (W=1) and verified with checkpatch.pl --strict
 (0 errors, 0 warnings, 0 checks). Not hardware-tested (no Greybus
 device available).
 
- drivers/staging/greybus/fw-download.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/staging/greybus/fw-download.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/staging/greybus/fw-download.c
 b/drivers/staging/greybus/fw-download.c
-index 9f7f68411..cd1747dbd 100644
+index cd1747dbd..af938ec1e 100644
 --- a/drivers/staging/greybus/fw-download.c
 +++ b/drivers/staging/greybus/fw-download.c
-@@ -113,15 +113,17 @@ static struct fw_request *get_fw_req(struct
+@@ -208,7 +208,6 @@ static struct fw_request *find_firmware(struct
 fw_download *fw_download,
- static void free_firmware(struct fw_download *fw_download,
- 			  struct fw_request *fw_req)
- {
-+	mutex_lock(&fw_download->mutex);
- 	/* Already disabled from timeout handlers */
--	if (fw_req->disabled)
-+	if (fw_req->disabled) {
-+		mutex_unlock(&fw_download->mutex);
- 		return;
-+	}
+ 	fw_req->release_timeout_j = jiffies + req_count * NEXT_REQ_TIMEOUT_J;
 
--	mutex_lock(&fw_download->mutex);
-+	fw_req->disabled = true;
- 	list_del(&fw_req->node);
- 	mutex_unlock(&fw_download->mutex);
+ 	INIT_DELAYED_WORK(&fw_req->dwork, fw_request_timedout);
+-	schedule_delayed_work(&fw_req->dwork, NEXT_REQ_TIMEOUT_J);
 
--	fw_req->disabled = true;
- 	put_fw_req(fw_req);
+ 	return fw_req;
+
+@@ -264,6 +263,8 @@ static int fw_download_find_firmware(struct
+gb_operation *op)
+ 	dev_dbg(fw_download->parent,
+ 		"firmware size is %zu bytes\n", fw_req->fw->size);
+
++	schedule_delayed_work(&fw_req->dwork, NEXT_REQ_TIMEOUT_J);
++
+ 	return 0;
  }
 
 -- 
