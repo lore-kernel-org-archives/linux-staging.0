@@ -1,93 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790613;
-	b=1TYG/UAdxH3cnzruoBijfo7XI+r29ch+fJn0BxLXJeexFWM7tTs6gCqJi1+0y04v/ji7
-	 YL8OzSrtSmJ3FBbQDI4mfRTKUun17WSAD3Nru49WVvSckPvbknohZj/Vspeih5VtPB62w
-	 4JE9cOXrv2SVDrXTXmGO3WIrpb8XEc4F6WWQEAetyUQwprSviU0VYWnhxlfIS3KO3/jKZ
-	 5ExSKQujyHZvtXFbJLJdLLIencxA8/gZ7xa1c3EK6UuUNT6fuW+t+QlvZTCXFziRlaZUx
-	 XzIHyDfCLy+ThXp1Lxa8UY+DhGAsrQbMAe97tGV/Oke+hC+fRWn46XNvV5IGJdbWehQ==
+	t=1798808627;
+	b=yRrOHZjquFiQoXqUlcsRDQhvwIXXf+Ul6vcxuYY4Eovj7CJf8ahgCxvvEPRxYPQtsVII
+	 iTyQnKeUFFnD5qafEbgK5dIeZLIIqLPTuSgp6KWEVIeeAH3bDbLAeEqpNclRJRO4jIwWg
+	 f2t7E1a9ZnSsQTFGBkgW0O5NgtLldBaeerh80h8nTxS0ZBUAPnH7xPWIxOgYb+lloMfPs
+	 CXEa9/hSrU9BfUKNH4NrygzcrtGqxkDtI6Ah1O37/xU32rTh6jNhVK6oEGpLU1PcY8qX+
+	 wDT8Id/AhKuprBeX0fIBQyZVk80VkPTXkwHnLE0qbsOBqdYlF8T3ksWLjXue8jZTtvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OlsvV7ZuFNpS798xF6C8RQVq3v7K9Xqflvf714MpxsQ=;
-	b=Euzsd8KU8lBNyABEwPitsKGdL8c3WwRA+oYnaqanh2Ci8f8VbOLlsKCVe/ktgbNjoEjz
-	 XbdBL1L8vyAyMVcngaU0SI3RZPd4stxoR/agAJAy/U55QUh7Q31jxsYPOTT8cDkc2W/iW
-	 giGWw7uoMI6gGE1lyKOWESY9pvJL4ChAqqBM80pZmZK1rZgIkApIz2+z+07T9MUWNvypf
-	 hTZyIPaSCfN54mmhe+dJBypTZhgGr7mn1H6HBbr534fJl0rPWVlAo9lUOy7scF8xHLlBK
-	 6DiojZpzhQuyhrgH4a2WaKMZuHmPQ2lB2c7FJ7G7eTDzZY+F/kGfgGCatZiycYCYSdA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+	b=QlcvVplMrJIMBeqNv5wS2/vjaqPouxXlXY0kjwkSwcuoejP5g3rmnfZqrHyt35AHHAt8
+	 AutbsOPvVSanN1RCB4TCpWUDU1ojKypRDJPKPCgjxn5M1QhntXfdDhwD4Sg8QdYJx3O47
+	 Va014xP8dcd205uSbev4Fqn4BF3tCe64LQ2hDhrTEkUcFPoo8JdZpCO2AsTQVm50SntQ+
+	 DBWtL4cJ/B+NLErGKW6eKldXzr2xhJZDv3i5aU9DHyFLy3aVj0GbRMrX9QHaoL8Fun0Qc
+	 5IEu3iNgP+tOboQaiU04Mgh0wv64W7LjOYYB8GjZoI9WwMl5Tapog25GBCP1vrS1KEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7ksjm8+;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w12xmCw9;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAA1606A31F
-	for <linux-staging@lists.linux.dev>; Fri,  1 Jan 2027 08:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AAA1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FCA606A31F
+	for <linux-staging@lists.linux.dev>; Fri,  1 Jan 2027 13:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FCA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7ksjm8+
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso63343911fa.0
-        for <linux-staging@lists.linux.dev>; Fri, 01 Jan 2027 00:03:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w12xmCw9
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so56067525e9.1
+        for <linux-staging@lists.linux.dev>; Fri, 01 Jan 2027 05:03:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790611; x=1799395411; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OlsvV7ZuFNpS798xF6C8RQVq3v7K9Xqflvf714MpxsQ=;
-        b=x7ksjm8+IkxnP3KUlSKn3Axnv8CoaTNk7NP0p0Okztcbq4x1RpF9RTq690nyY/7Cx6
-         D8aWjpZb9/JXrjX+3cD7bPRqp+w6xmz0ZIyo3uApv0WM3GhVp4A1c5b6VrRFJ3IFGOdd
-         oGelJdC++KcZKeZ1u7/fGH02C0yWZRHU05TmCeFekFpsSfsvzj+q+Zhr5d0CrChgaihx
-         9qi4+D9ewYiqRedCaOeDxO/nd2EPlk9i+Z30fgaHjiSCErqgEQGKHD6UnWrlpx6s9WXd
-         JzQnXY8OzSRFYw2XPhrw4C+bAvJQb9dNrXNRiaKy5BX10b8SeyxVEw8KgZxJMaZ9NIx7
-         0XbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790611; x=1799395411;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798808625; x=1799413425; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OlsvV7ZuFNpS798xF6C8RQVq3v7K9Xqflvf714MpxsQ=;
-        b=ESlyqK+yDUD6Dp4kJUpEFhvKMOS+Lcv4ChQmdblm59cD7p6oDbUmqN5LGyW+2xM23T
-         joUJbV5aHq1U2RXOdi/AwdJjpzOS2yj4jJ4NOrf4scbtz5gj3a6M4wFHqpMosmBjJJ5X
-         JY7XxTnjRpLt9WeDD5E/u6VYOx4TBbn0NvI+8n64EPPDcalt10jXysxLMSINhf9xwyoe
-         mJRjSWxWXZzAjbda7yrwWa5TID3jrD4xU6t2n9eo4JYs6qI2kmOe1iuJmwon3b9JpruG
-         FWRUKxcKXDqbnU8iMEPIqPPGE7zSMoT4h6yv0lKR0fZvFhWor3Flq2Gzpp87lhX8XGdQ
-         MHSw==
-X-Forwarded-Encrypted: i=1; AL+hErEC9pCPmwk4Vhl5h0tIxZEUp75Z5y05B+mZiXsvqId3tKxdoDnV7q9TouE+vXQ+CfymsqqwZH4we37WNP00@lists.linux.dev
-X-Gm-Message-State: AB4q+uHPiCFaOAl82Alxry6xK9ntVt0Y7a69jEnOyd9XwgJFqlWVwopR
-	JFSKju3shNFBHH5iN5b9jnElLQ/UtNqx07605IKxExoW8D2z7ME+bThk
-X-Gm-Gg: AZFdTZeJLiUGqCckjnvThd6rc9/zMQ3yvONEJ5AlZnzqmhj95vqglBFsZmlvDKU2cXP
-	wt0XXoHIp38l9Z3DMrMOXreeLgKAyHM8tmGuUaDVK/90l8M6h+lRHr/xgeXJDzGZxNHwC6Dhuvy
-	h0aM1YH6bMMSK+ZcIbazoBYVZJp0EPAfIk1VxrcmTaxxeEB7lg1KmO9vO18xe5/sYGZc2fDSakw
-	NPcto8oQ1MIOwDBz0iJ+BK4EUiAi84yhTCb/rZYZyVWcy6N28ceWkiFZ8I1dJBCm13JVPherdEt
-	THLd5fINqm3ISaXPJLq+jexkqp/jrwht6gjHSRB4QLmoHjex66Zwoqf/hj6u+PMtviHRpN1/yBP
-	cUJ0FopKNdd57zMC6UY9ruY5zPUVt7k2ympz7mloFP4HNz/I8xUTytOvJqLf6vM5O5O6Q7N62TM
-	8y78MY1bio8JBTVZPyOyr7SihmFFRlseC77zvQYK1pSr74zEicfk1ZpWm3Y/h3oJfr17/bliL9O
-	K6dG6Siw/sNpj2CytRIXOnjAqgpU9Jg2PIPNLmz8QTdVBfim8jiUJPJW6G3UDtcdLCzvPNhknOb
-	jiH9E0ZdkPjloQtLbLv8J5weDCIAVrM+Oc/YazMTuYssGYI9FnU=
-X-Received: by 2002:a05:6512:3c8f:b0:5c5:50a0:1a13 with SMTP id 2adb3069b0e04-5c5a3cf7ffdmr6923064e87.19.1798790611243;
-        Fri, 01 Jan 2027 00:03:31 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2027.01.01.00.03.29
+        bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+        b=w12xmCw9OUwWX6J9VVVwVntdyqpiON+5JqnEtWnkOY8TPw+9GRj2c6ZSdaOqxAJgCp
+         +7G5to6jOq6oz4xz1WJsyUDepHdghYaYGG6IYatrA3B7yKCNj3BFQpjn/72P8KITVyeQ
+         1FpQ6QYjt0XYnvk/wI2rI9W+ZXLd2Ei8qlHqB2bxkk0ZB4/17Ru53ktCZMzIppQeFXk5
+         XpvoOtOnoMUCzr4UATpY0zHvDSZWrDK9a0KWbBwLb6C5wp8P541hRz6+zlxQ9GO/jNl7
+         wunCIpzgiDkPp7lVR6AzYZAYlkQrtKNMu3FpeZxQrRQ1gtonN1V2d62JyI7gKchtTdxg
+         jhdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798808625; x=1799413425;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tL1eTDwP4HbjswkYR8vVbs4WleHfK+OZ0Km8VeMVV6o=;
+        b=sP0jykMuiLlgzZB360lzx9v1iiEnZnzLynyPABKsFCQy3RrvwjQLok6mnDw939PPBS
+         u+giOHIywTZ3GfgjjkVKlmj+Jrh4iqdP3e+05ZggQI2wWODufCdLxvioGGTdPp24hrvy
+         0uBGG178PVqkEajZTdwxUP6hj8nQ3EnIVzPSkIpXR+PwriEEMuerCBIxmtUepO385XJ1
+         04L3DzkcKowMDE94hhuKphFEh1vN69YFVAq69j5oK8Izh6kgSdU1OQz8rw5ItMiurNUm
+         GQ46BK4asmQ5rKawul16s+EpTpAfCu3srR51Tp6X2oYMqrtAguuIyClBAM2KjCkeKOV7
+         I8hQ==
+X-Forwarded-Encrypted: i=1; AL+hErHyftE7Y5U0Zx9NgtN18Veu5QJ7mJRCrKUkCXdNnGT25tx6VHkxhnBCywS9/0JVIiKcXZGIryq73eXCrWTz@lists.linux.dev
+X-Gm-Message-State: AB4q+uFoYyR6A8NL4FacuapXDgw9gCqugZa+nO45EmBaDKtYGelM5yeG
+	V9rd1zYLCuJuNBILK58rjxJTZVzlrCFqKXbyTNxdofeLWhHY2l1hTBF4
+X-Gm-Gg: AZFdTZfig7cI+tqVr/yICnYLN34dGxU0iWl629J/eaCzOzdoiZWbQFEktcuSnkD0eOM
+	mNiz+5esHsj20qKkwzYYWSbGLtrs0roRWCqDe+OFtuf8shkU5lutnfbNG5glj/Cc0FbULP+rQj4
+	lD02carWcCkSJyYCfusjHx6CnPmsQB7b2GAzxQbc0d7A0yMdUQLC3H2VlLHLR8wUIt2SexGrFPy
+	+BkKbr+Icpw8mr1L/Do8at9qG3Tb1FoJvKRaMis0rqZCigUfaqy5oKqaILPS0y1hKXaRE1QRATs
+	UQ3QTwuZCwEse/oIGgtGpcq+oq0U1g6GZCRWt8RxevNqyMq5hVrKPEzkTrOFiMCg7v4+HC+xBNf
+	Deoogu0Nh6fgA5D+Gfs7nhIhNSspw4fL0OtuTeFsmgkunj5q2bUSaGk0aZT4+qWp03iTRMZR4vv
+	jbfBBUKsghLYfzeAO9ImG60QUY439or4KspDknrKwT5gu4Jchzf7Aern/4Q8Af1G7Lfy0MWpplv
+	S0ywbEYZ7NNmmZ2O37iOuyGzq/sKxhSGqSm4Kr/A+z2P8uQ1tGBA/MYjswDHIRet4osxhiD0xcg
+	9jtir/DFNuoR9g/L3HlLLfQMvspr4xN05d4fb+ZKv3d8WtEpw0MMGkxSpLonIJrO2FtktbwlOMX
+	JwzBxQROJD9c67JBT1xi5ncC/OchdlikuSX98gfMl
+X-Received: by 2002:a05:600d:8492:b0:4bd:cccd:44f with SMTP id 5b1f17b1804b1-4bdcf8b8a7amr330914375e9.28.1798808624767;
+        Fri, 01 Jan 2027 05:03:44 -0800 (PST)
+Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:e1a8:a691:7fba:7056])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1306492205e9.8.2027.01.01.05.03.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 00:03:30 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
+        Fri, 01 Jan 2027 05:03:44 -0800 (PST)
+From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
+To: doruk@0sec.ai
+Cc: nicolas@ndufresne.ca,
+	error27@gmail.com,
+	linux-media@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
 	linux-staging@lists.linux.dev,
-	me@cipherat.com,
-	luka.gejak@linux.dev
-Subject: [PATCH 6.1.y v2] staging: rtl8723bs: fix buffer over-read in rtw_update_protection
-Date: Fri,  1 Jan 2027 11:45:58 +0400
-Message-Id: <20270101074558.606-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	sancelot88@gmail.com
+Subject: Re: [PATCH v2] media: meson: vdec: fix use-after-free of in-use frames in codec_vp9_rm_noshow_frame()
+Date: Fri,  1 Jan 2027 14:03:28 +0100
+Message-ID: <20270101130328.939-1-sancelot88@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <20260627063905.79363-1-doruk@0sec.ai>
+References: <20260627063905.79363-1-doruk@0sec.ai>
 X-Mailing-List: linux-staging@lists.linux.dev
 List-Id: <linux-staging.lists.linux.dev>
 List-Post: <mailto:linux-staging@lists.linux.dev>
@@ -100,68 +106,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Salman Alghamdi <me@cipherat.com>
+Hi Doruk,
 
-[ Upstream commit 514ab98364595007d4557ecc85d7e5f012c504d3 ]
+Nicolas asked for a test on hardware, so here is one, on an X96 Mini (Amlogic
+S905W, GXL). The bug is real: I see the bad frees without the patch. v2 stops
+them, but it can also stall the decoder, so I am not giving a Tested-by for v2
+as is.
 
-rtw_update_protection() is called with a pointer offset into the
-ies buffer but the full ie_length is passed, causing a potential
-buffer over-read.
+Setup: 6.12.122 with local meson-vdec patches (seek fixes, HEVC, and my fix
+for the NULL prev_frame), not mainline. codec_vp9_rm_noshow_frame(),
+codec_vp9_show_frame() and codec_vp9_sync_ref() were the same as in mainline.
+I added a message where a hidden frame that is still in use is freed or kept.
 
-Fixes: e945c43df60b ("Staging: rtl8723bs: Delete dead code from update_current_network()")
-Fixes: d3fcee1b78a5 ("staging: rtl8723bs: fix camel case in struct wlan_bssid_ex")
-Reported-by: Luka Gejak <luka.gejak@linux.dev>
-Closes: https://lore.kernel.org/linux-staging/DI2H39EAAFBZ.3KI5NWN02AQ2S@linux.dev
-Cc: stable@vger.kernel.org
-Signed-off-by: Salman Alghamdi <me@cipherat.com>
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-Link: https://patch.msgid.link/20260508222649.23989-1-me@cipherat.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Clip: 600 pictures at 720p, 279 hidden frames, libvpx-vp9 in two passes with
+-auto-alt-ref 6. Decoded with ffmpeg and vp9_v4l2m2m:
 
-[ 6.1 backport: update_current_network() still has the old nested block
-  removed by e945c43df60b upstream; correct both 6.1 callers in place. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-v2:
-  Resend through git send-email after v1 arrived with wrapped
-  patch lines. The diff and commit-message body are unchanged.
-v1: https://lore.kernel.org/r/nh-e48c101b-64a9-4c00-8db7-4697b4a5e73f@google.com
+  without the patch: 152 frames freed while in use, 812 "couldn't find VP9 ref"
+  with v2:           no frame freed while in use, 0 "couldn't find VP9 ref"
 
- drivers/staging/rtl8723bs/core/rtw_mlme.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+The stall: in Kodi, which holds more CAPTURE buffers, v2 stops after less than
+2 s on this clip with "No dst buffer available", and no vdec IRQ comes any more.
+Without the patch it goes on. My reading: the function returns after
+one free. When every hidden frame is still in use it now frees none, and that
+buffer is never caught up later.
 
-diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme.c b/drivers/staging/rtl8723bs/core/rtw_mlme.c
-index 8a83d1fedeac..9b7c33ada902 100644
---- a/drivers/staging/rtl8723bs/core/rtw_mlme.c
-+++ b/drivers/staging/rtl8723bs/core/rtw_mlme.c
-@@ -508,8 +508,11 @@ static void update_current_network(struct adapter *adapter, struct wlan_bssid_ex
- 		/* if (pmlmepriv->cur_network.network.ie_length<= pnetwork->ie_length) */
- 		{
- 			update_network(&(pmlmepriv->cur_network.network), pnetwork, adapter, true);
-+			if (pmlmepriv->cur_network.network.ie_length < sizeof(struct ndis_802_11_fix_ie))
-+				return;
-+
- 			rtw_update_protection(adapter, (pmlmepriv->cur_network.network.ies) + sizeof(struct ndis_802_11_fix_ie),
--									pmlmepriv->cur_network.network.ie_length);
-+									pmlmepriv->cur_network.network.ie_length - sizeof(struct ndis_802_11_fix_ie));
- 		}
+Freeing every hidden frame that is not in use fixed that here:
+
+-	struct vp9_frame *tmp;
++	struct vp9_frame *tmp, *n;
+
+-	list_for_each_entry(tmp, &vp9->ref_frames_list, list) {
++	list_for_each_entry_safe(tmp, n, &vp9->ref_frames_list, list) {
+
+ 		vp9->frames_num--;
+-		return;
  	}
- }
-@@ -1138,8 +1141,11 @@ static void rtw_joinbss_update_network(struct adapter *padapter, struct wlan_net
- 			break;
- 	}
- 
-+	if (cur_network->network.ie_length < sizeof(struct ndis_802_11_fix_ie))
-+		return;
-+
- 	rtw_update_protection(padapter, (cur_network->network.ies) + sizeof(struct ndis_802_11_fix_ie),
--									(cur_network->network.ie_length));
-+									(cur_network->network.ie_length - sizeof(struct ndis_802_11_fix_ie)));
- 
- 	rtw_update_ht_cap(padapter, cur_network->network.ies, cur_network->network.ie_length, (u8) cur_network->network.configuration.ds_config);
- }
--- 
-2.34.1
 
+The clip then plays to its end in Kodi, without a missing reference.
 
+Could you send a v3 along these lines? I can test it.
+
+Two clips without show_existing_frame (one with 26 hidden frames) are
+bit-exact with the software decoder in all three cases, 300 pictures of 300.
+
+The clip above is still decoded wrong in all three cases, but that is a
+separate bug: the driver only logs show_existing_frame = 1, and starts a
+decode instead of showing the frame it already has. With a local fix for that
+on top of v2 and the change above, all 600 pictures are bit-exact (9 before).
+
+Two more problems are separate too, and I have local fixes for them: the
+decoder never restarts after it ran out of CAPTURE buffers, and it decodes
+from a non-key frame after quick seeks. With everything applied, a one hour
+run in Kodi with seeks (166 plays, 33 of them VP9) had no crash, no "couldn't
+find VP9 ref" and no "No dst buffer available". That run does not detect frozen
+pictures. I plan to rebase these fixes on mainline and post
+them, on top of your patch.
+
+The tests, the analysis and this text were made with an AI assistant
+(Claude Code).
+
+Stéphane
