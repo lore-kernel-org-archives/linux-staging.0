@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829908;
-	b=3aNNkkMz/7QFm6JXkxgvdskt+9OgKENvQlB2K4z91pGb3vt+g2SRizhYxcKiRVBZFFau
-	 L8PRfktKb1hlD8dFM5Dn3sK4wNv7CpKV0BoLKgRGcAOHJURsJ/dCw7N+9pOy0odTAtCHo
-	 7QndMgzP//5IjPy6D080qGPrTIvD6bdiZJfZ482INoYC5E0zNUqYmmBZM+q84nhE2q8Wl
-	 Cgltly3O62O2UhMVvd7sLs8eABXpwnLhiVMO/2/OgSf2XlrSdXtGneb7pp3+dggyQ5U5d
-	 admlMByO4S9KGi893nKVUe6qzl7+Fl3Db7rYjmUOuMaWHqGOYKTUwq1Ne3XasoRycWw==
+	t=1798829912;
+	b=H7ful3o4iZxkF58pee7a5MydkHfOjYzkQVlPckRMNhesLYlo4yjVubUSA1gBfiQbqVha
+	 uRKZInHnTMRcHNj+3MGOkJA1Ggt90eYdZKClubmBYjojfdVBXmhJiIpgvZ1/F24ynQdnZ
+	 1C/vB5fI8Thrjo9IkIC3j/WkSK1FZLcG3GjqrBbZ2J1UX0MhkLuKjkAky879/6Ki89AgH
+	 VWgGVEmuwtmXq203y11ROJ1rf8xIYFUZBMjriJonzQCutwrROtJtP7XFhyFM6KonbZzfj
+	 LJuhAO36OxIDP/o2GI6FgwGsXWfDRSvd6DURWOc9suE3dw0SX0sp0tmBmJKvzKLjgew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eZVxr6lkdhc0mF2I1tGzSHUXy0Uazapu6PWsiAW/DAg=;
-	b=r24eAYsyfLfPNxS1CPk8Onlk1XQFBWzkX5erUp0kICMKWHWzfiEVMb9TNh6mZKC1tkN5
-	 Di5nUZh6XgODp4V2BPHxITiFfDEtCb4cbagpgO8RNOhtk0B7xhUKRHidcVIYKS7vYV6XO
-	 ZJTxylVH4FUMump5IyM4RfAjCV1Imn37vxzVNKxbBr84mE3W8bTky9mUr6jvxi3AQlKvj
-	 267pKxSe8cDdcz+mLjVfAILwFCe/cHfbD/PEnJghOvy0J3CRSkzVO3qgbiaQ6fZYtBsCt
-	 BL3l3plhddYg75k/YxYwysmwuT5ZGOzXOppGVgXNUieG+0VM3K5JTLDPrDkBbUXnWPA==
+	bh=ul1BzlbI8TU+PM7CmAPXuR+PoD6R9bP1XeA0E3PZiII=;
+	b=W1WUG4i8nnfucze4FPXR/ENOTrw8Ax9iWtzDaBX2yVvo0T+Bri/19QE4lL9FTlkU6VMq
+	 MarbNQTZCwM7uV2wFHzUtzc2cY7tOE1F+MK6AaLxxliO6AVf4a79udQuZgJa4nMYLEgfM
+	 ZX8oEscPf5fSLkBlYdg1C+188SQPdy074T2eH5maQCyHgAE/lvzABp+HUh6hM2xzYJgg7
+	 mV34fETR3jnGH2eCUK925FfdXsofuragxC0V61Ko05TiP06WC+6w1oXdTTHOGzcVC8BAS
+	 99lHIKV0t7quOT48BzrsUPleP8MMmmR1fvoXNshLyd3nEjx7wC/Ejgt/oi1jyewmrtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9llY2Ca;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzYG8DwF;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE6E606A31F
-	for <linux-staging@lists.linux.dev>; Fri,  1 Jan 2027 18:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE6E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326FE606A684
+	for <linux-staging@lists.linux.dev>; Fri,  1 Jan 2027 18:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326FE606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w9llY2Ca
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so79460985e9.0
-        for <linux-staging@lists.linux.dev>; Fri, 01 Jan 2027 10:58:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzYG8DwF
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f157907a7dso3601840f8f.2
+        for <linux-staging@lists.linux.dev>; Fri, 01 Jan 2027 10:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798829906; x=1799434706; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798829910; x=1799434710; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eZVxr6lkdhc0mF2I1tGzSHUXy0Uazapu6PWsiAW/DAg=;
-        b=w9llY2Ca9iqPG0EyPB9pu1ck+tF1XTluq3x/PN3ZJUKraa1yV+F6E46d6Q4IjBmFF/
-         X5XKn79O4xtjm+z+2ulwn7GKs9gp9VTg8/1sndzL0ZrKJMZeUv/wB3dgP2wxQRqmYWj+
-         17B9wu4kVwUDm4UT67wQ9Mr8djdT9hskFpURWBdeHuk7p3l9KtCxghi/pUdC795pfOYY
-         HqBU7qchWJ3BfQr6n5tQ8TmSVPUojGB3vvHAQJgecPpid2bUho93rPPuGh1hF5Fm1K+d
-         SLozJqtqGjLEPUP3Gby5/qiqn5MeqKIYPB37nsIGla5+5rcYkNXngjEA2cXBELHnsklq
-         Zryg==
+        bh=ul1BzlbI8TU+PM7CmAPXuR+PoD6R9bP1XeA0E3PZiII=;
+        b=WzYG8DwFMBCFn1kv1sYarohx7psoLRPgmxBzjG1FoXdUGlkUA2D1aLrVo4Q7cpOW/M
+         cDGXA68fK9RDOb3l0uKY3pATS0ew5tWfKElBnqd1YjvIkoNqPvkxiUbUu1/JK/VMrvxX
+         X7iOGg4SFOuqqy1rL0mXpP7uv4STnWunw9xyYwTVSTS+y+01TlazzL37iAZpYJCU0nd+
+         IcHNTOBoJ7jUMeGI4FeIAjKeQJ/1YhWgZr57zu5Oc74ycUqOTu1OjQixMR2dBzG0uXnr
+         azq/4Z3ql1XokbIrJXQx8r+t1IkI6oFgUXDQ6MJyvBQ3ijuEUS7hpI/dJW8dmI3pda04
+         1jDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798829906; x=1799434706;
+        d=1e100.net; s=20260707; t=1798829910; x=1799434710;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eZVxr6lkdhc0mF2I1tGzSHUXy0Uazapu6PWsiAW/DAg=;
-        b=qwlsFhyPjCh3bfyb3xsGUztuqmolvaDn6i58aAkTgYq2Ie4XWTN9IzkfPFlsLNQou9
-         0nNCuw2R+lBiKdojKuOt21RPEUVSVi1thl4Ey47ObdXoapAJyP2Ecdoq9wq+O6R2CKV4
-         /WS6c2XS2lBVPEe+9abKgs69omLCzCw7SwtB85KsbxAjMlBNlhyYnnMrrZwWRTVGKhGt
-         ZiH0a42i6h30NZXoa25OAXE5uroVWUROqO7hM7VR/Ztcx3UeFyUppWbu1Ilmi6PEJ2xe
-         5SKhdSzJhIHsjydThHXa2RIN/CCp1vCAe4sczkph4UYDFcNkgBjKFpaqYfJ5SImJtp4q
-         E/qA==
-X-Forwarded-Encrypted: i=1; AL+hErEYO7KpySrBc0fGmMeem+Q/fXuw9PI6zOj7lcuuch7JV5YRWoBwNzeUL5MFZpICxRv7Jwm0+EYYZpGUTmnP@lists.linux.dev
-X-Gm-Message-State: AB4q+uFixkho8CishrHbzVldRP0s9OXC9cbCp45ZGyUw5ehLvQE35PZR
-	Oh0fNynL4mSpeXEjJ2ruHq9RK9DPmE8XCvfbIBc3uPyooWpxtH4VIxPs
-X-Gm-Gg: AZFdTZfj/mDVU1OI4BFDKVZLL3z9TJ9ARBjpILKFwChHJH+AkxylAGxbCJTBftizZ/9
-	bhw6lMXT0s/cbdq8Ehn9SQ3p5WkI8BfWgAg/zBdhWQN4rNh18o44TRAC+kDyJZ4acskKgT6SMd6
-	XOlE8dZK5JiK+5/8LMZe0ENClHd2UCf2kx/97Qr7lJbhUA9m/uHumOYcSaC+bPO5dX0moUNub2F
-	sJklmGf4QVafjec4GrepOZNkzk4/zbiTBHngF2vqyKqwcl61o0ixuCQ4qcttRYHU+Ljf7hW4WeN
-	pd+/+IPKOWiFf9RVLqqeDEbP3xgpyMW6I64Fr8AYKJ60vY3j8ezyFFQ0MmRLO0kanyLC/pPJNCp
-	ySFlP5Dmx2ZTRohgSrJi9dWVo3LKVyAsTO7xAD9uyhwdGUqw/GUsO4zLjd63vcwupga5j5ZjjR8
-	l0DGqoJ+TYJQtLdaKjLPukb3r3B+kplEnD0baKuyWa5995b+HRlfFGjqtYOHetZ6gD+8mtFV+1v
-	08awmgvF5oveF9LnBXEopUSBLJhLj6wo9XZUd6T8gfHaWYIyEK6pupMZgAP0jq6PZuCAofH3IJU
-	krP6V4HF+cu7f0F4tVwUaHLozvuMOrck4Lo92++lcWWyqs9O44UWzCrC3FDqYhb15ulPRm3H9SN
-	uZK8U7q3Q33jWHkA7iwYTf9lDoefHuR4sigAdXm80Q54mZqq/GCnbNU0ugPX5tTe80bE/LRvtf3
-	OzxvtmQqzxnlcg5WIK6ZD0cnyBretiKCDl52wHOJ2sjoSTqEVJS70gLOPMy6EMVsEbX2fchNLIM
-	m+5pzue+XkJROjB3/4qpOjQ0rY8FA==
-X-Received: by 2002:a05:600c:34c9:b0:4bf:4d6e:52ac with SMTP id 5b1f17b1804b1-4bf4d6e5336mr33971045e9.22.1798829905905;
-        Fri, 01 Jan 2027 10:58:25 -0800 (PST)
+        bh=ul1BzlbI8TU+PM7CmAPXuR+PoD6R9bP1XeA0E3PZiII=;
+        b=gzohjpxW1l2vusYL4Ev6wUpmXraNdOtfzEoE30+SZqqJ81xGNqV4HLh8SOH6xrnp8B
+         lM5wzyva/YQMDQ0vqz58Mz1Dwp2aIJ4BA+inAic16ihLs1KIxJK05+YJ3V7oXqVrj47P
+         jJUm4mh/m3IcdC6T692Z6pmup9lwLT226NGBADX6dNZ8/GdKZH0/LIdG7tBHJHma89kD
+         lS+qNioiMYicnqklltoKSfDvX5/yYtbd2uExGD4S4kIyy8ZA8O4/JgjCVsDClx2e565x
+         iM+My7/CGMEPnunrembTR5w1Njo9QKVZAO5RYLoX2FkkeWwgUfaRIGZP41wNBWXoOh+y
+         pAaQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRgETIpP1S+Piy6DctbEBz2BUqAxTPLpufXQNI4icUAnvNsndw/Dj6+Mhe0dFP765xsyYLNjBYZdVuDvYJ@lists.linux.dev
+X-Gm-Message-State: AB4q+uGyZt98QJPeN+/Xyhvq4+XS4JlyQKcA9Megm6TgQ1Zxi8x20QP9
+	o0loMAY2OUxcQ2Fja2KJpvFDViwfbfLW8baidsZOkiApnUQ7a2thJFPk
+X-Gm-Gg: AZFdTZcLKgKv9wWuxx1Kt7mV7GYLhzArI8wfzyIcKPQhglrTN1dC/YbcFr2aFezxvRN
+	w/WSEr7dMVoM7mOHtF1TWCNlGV4RM3p2dbRYQ+3iPWuZTaua69SmQfH3UV6ruT5xH9vFe9DQc7h
+	NNw66coFiPsrglILTJweh7DnBxMS188rilRXLmRJBrtvkJ3e7FUHN8uNM42mOVzlv1EaUvwQxbA
+	P+PlKyyKY1u5BWqOyBQpw+Ncfs7Y15qP6zLPGqFmcm6cIUJnsLN/BSM4dGTuuTgmsVmIlcMF0gB
+	jCEtqdC1qeuobkmDixNmqsyeamq/oxKUK1Z6Cw0pDQHCVhqVqm6xoP60ciy7mU0YlWo8NP2zFCa
+	Wp7xjX02dgQyWkdwUYhi6VmT9W76ewrvaivYexxUOa/7ZT/EOom+85TKJujs9Naw8tvjVvmJHYO
+	t769FYs5vjm2UFNsjdpPaLOsOJvOHDFxVfgIZEur8Ywpg4Ssxn+BCqLp7GHqNBYa/ObpJVAOdDg
+	V/G1uL8/wQgzvkdChO5Psrps4hykBs5L+CfWWZ3HClnGy3ztxSC9UX8tB0Z9hIDWH53Mc7Aqwyq
+	7+vvLiN2O0+emKnQ+nHz1DReDcMEjZHOm0OAXcaYrqi78mGXV91SGEG+yr0XwnXF0jUaLEx/DL4
+	iOYzw/yq/9EC6QNKeJpEb0+DiHkHrYV9msydd/XAEoi4MSVHIp0y2GyR8SB5b476XuaVup3nqIE
+	OH06Fn+nnUQgQRHbthCqvD8eIUic1OtaBlaE9jhOuLIXKf8NWIpqIGu5s7Q3rIzFazYykeLbjlB
+	7fdexbaGnQtDHiM5XfBF0dmvqf0tQ==
+X-Received: by 2002:a05:600d:2:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bdcf8b1af9mr399713665e9.23.1798829910146;
+        Fri, 01 Jan 2027 10:58:30 -0800 (PST)
 Received: from localhost.localdomain (p200300f4af3bf000c813c5f2bfb2feb9.dip0.t-ipconnect.de. [2003:f4:af3b:f000:c813:c5f2:bfb2:feb9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf3baa405dsm384603325e9.14.2027.01.01.10.58.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf3baa405dsm384603325e9.14.2027.01.01.10.58.29
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 10:58:25 -0800 (PST)
+        Fri, 01 Jan 2027 10:58:29 -0800 (PST)
 From: Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -88,9 +88,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	linux-fbdev@vger.kernel.org,
 	linux-staging@lists.linux.dev,
 	Aditya Dhruva Bhaskara <adityadhruva2003@gmail.com>
-Subject: [PATCH 2/3] staging: fbtft: fb_ra8875: use usleep_range() instead of udelay()
-Date: Fri,  1 Jan 2027 19:57:04 +0100
-Message-ID: <20270101185705.34878-3-adityadhruva2003@gmail.com>
+Subject: [PATCH 3/3] staging: fbtft: fb_upd161704: use usleep_range() instead of udelay()
+Date: Fri,  1 Jan 2027 19:57:05 +0100
+Message-ID: <20270101185705.34878-4-adityadhruva2003@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20270101185705.34878-1-adityadhruva2003@gmail.com>
 References: <20270101185705.34878-1-adityadhruva2003@gmail.com>
@@ -106,31 +106,58 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 ---
- drivers/staging/fbtft/fb_ra8875.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/staging/fbtft/fb_upd161704.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/staging/fbtft/fb_ra8875.c b/drivers/staging/fbtft/fb_ra8875.c
-index 0ab1de6647d0..edd467c6bf1a 100644
---- a/drivers/staging/fbtft/fb_ra8875.c
-+++ b/drivers/staging/fbtft/fb_ra8875.c
-@@ -210,7 +210,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
- 	}
- 	len--;
+diff --git a/drivers/staging/fbtft/fb_upd161704.c b/drivers/staging/fbtft/fb_upd161704.c
+index 7288140e7c3e..94ae5bbf0547 100644
+--- a/drivers/staging/fbtft/fb_upd161704.c
++++ b/drivers/staging/fbtft/fb_upd161704.c
+@@ -32,27 +32,27 @@ static int init_display(struct fbtft_par *par)
  
+ 	/* oscillator start */
+ 	write_reg(par, 0x003A, 0x0001);	/*Oscillator 0: stop, 1: operation */
 -	udelay(100);
 +	usleep_range(100, 150);
  
- 	if (len) {
- 		buf = (u8 *)par->buf;
-@@ -231,7 +231,7 @@ static void write_reg8_bus8(struct fbtft_par *par, int len, ...)
+ 	/* y-setting */
+ 	write_reg(par, 0x0024, 0x007B);	/* amplitude setting */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0025, 0x003B);	/* amplitude setting */
+ 	write_reg(par, 0x0026, 0x0034);	/* amplitude setting */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0027, 0x0004);	/* amplitude setting */
+ 	write_reg(par, 0x0052, 0x0025);	/* circuit setting 1 */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0053, 0x0033);	/* circuit setting 2 */
+ 	write_reg(par, 0x0061, 0x001C);	/* adjustment V10 positive polarity */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0062, 0x002C);	/* adjustment V9 negative polarity */
+ 	write_reg(par, 0x0063, 0x0022);	/* adjustment V34 positive polarity */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0064, 0x0027);	/* adjustment V31 negative polarity */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0065, 0x0014);	/* adjustment V61 negative polarity */
+-	udelay(10);
++	usleep_range(10, 20);
+ 	write_reg(par, 0x0066, 0x0010);	/* adjustment V61 negative polarity */
  
- 	/* restore user spi-speed */
- 	par->fbtftops.write = fbtft_write_spi;
--	udelay(100);
-+	usleep_range(100, 150);
- }
+ 	/* Basical clock for 1 line (BASECOUNT[7:0]) number specified */
+@@ -60,7 +60,7 @@ static int init_display(struct fbtft_par *par)
  
- static int write_vmem16_bus8(struct fbtft_par *par, size_t offset, size_t len)
+ 	/* Power supply setting */
+ 	write_reg(par, 0x0019, 0x0000);	/* DC/DC output setting */
+-	udelay(200);
++	usleep_range(200, 250);
+ 	write_reg(par, 0x001A, 0x1000);	/* DC/DC frequency setting */
+ 	write_reg(par, 0x001B, 0x0023);	/* DC/DC rising setting */
+ 	write_reg(par, 0x001C, 0x0C01);	/* Regulator voltage setting */
 -- 
 2.54.0 (Apple Git-157)
 
